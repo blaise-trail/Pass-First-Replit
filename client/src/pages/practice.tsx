@@ -222,8 +222,11 @@ export default function Practice() {
           </div>
         </motion.div>
 
-        {/* Socratic Drawer */}
-        <SocraticDrawer userId={user?.id} />
+        {/* Socratic Drawer with question context */}
+        <SocraticDrawer 
+          userId={user?.id} 
+          questionContext={`Question: ${question.questionText}\n\nOptions:\nA) ${question.options.a}\nB) ${question.options.b}\nC) ${question.options.c}\nD) ${question.options.d}\n\nTopic: ${question.topic} (${question.section}.${question.subsection})`}
+        />
       </div>
     </div>
   );

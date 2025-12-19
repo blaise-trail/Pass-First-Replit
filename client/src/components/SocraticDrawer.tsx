@@ -10,13 +10,14 @@ import { motion, AnimatePresence } from "framer-motion";
 
 interface SocraticDrawerProps {
   userId?: number;
+  questionContext?: string; // Current question being worked on
 }
 
-export function SocraticDrawer({ userId }: SocraticDrawerProps) {
+export function SocraticDrawer({ userId, questionContext }: SocraticDrawerProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<{ role: 'user' | 'ai'; text: string }[]>([
-    { role: 'ai', text: "Hello. I'm your Socratic mentor. I won't just give you answers; I'll help you find them. What topic shall we explore today?" }
+    { role: 'ai', text: "Hello. I'm your Socratic mentor. I won't just give you answers; I'll help you find them. I can see the question you're working on—let's think through it together. What would you like help with?" }
   ]);
   
   const { mutate: sendMessage, isPending } = useSocraticChat();
@@ -36,7 +37,7 @@ export function SocraticDrawer({ userId }: SocraticDrawerProps) {
     setInput("");
 
     sendMessage(
-      { userId, message: userMsg },
+      { userId, message: userMsg, context: questionContext },
       {
         onSuccess: (data) => {
           setMessages(prev => [...prev, { role: 'ai', text: data.response }]);
