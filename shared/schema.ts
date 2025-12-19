@@ -70,7 +70,12 @@ export const chatHistoryRelations = relations(chatHistory, ({ one }) => ({
 }));
 
 // === BASE SCHEMAS ===
-export const insertUserSchema = createInsertSchema(users).omit({ id: true, createdAt: true });
+export const insertUserSchema = createInsertSchema(users)
+  .omit({ id: true, createdAt: true })
+  .extend({
+    examDate: z.string().or(z.date()).nullable().optional()
+      .transform(val => val ? (typeof val === 'string' ? new Date(val) : val) : undefined),
+  });
 export const insertQuestionSchema = createInsertSchema(questions).omit({ id: true });
 export const insertMasterySchema = createInsertSchema(mastery).omit({ id: true, lastActive: true });
 export const insertChatSchema = createInsertSchema(chatHistory).omit({ id: true, timestamp: true });
