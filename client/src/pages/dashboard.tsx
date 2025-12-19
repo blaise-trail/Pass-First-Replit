@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { useUser } from "@/hooks/use-users";
 import { useMastery } from "@/hooks/use-mastery";
 import { SocraticDrawer } from "@/components/SocraticDrawer";
@@ -104,12 +104,16 @@ export default function Dashboard() {
                 <Brain className="w-5 h-5" />
                 <span className="text-xs font-bold tracking-wider uppercase">AI Morning Brief</span>
               </div>
-              <h3 className="text-2xl md:text-3xl font-display font-bold leading-tight mb-4">
-                "Focus on <span className="text-[#00D084]">Real Estate Finance</span> today. You've missed 3 questions on mortgages recently."
+              <h3 className="text-lg md:text-xl font-display font-bold leading-relaxed mb-4 line-clamp-3">
+                Focus on <span className="text-[#00D084]">Real Estate Finance</span> today. You've missed 3 questions on mortgages recently.
               </h3>
-              <Button className="bg-white text-[#121417] hover:bg-gray-100 border-none rounded-xl px-6">
-                Start Focused Session <ArrowRight className="w-4 h-4 ml-2" />
-              </Button>
+              <Link href="/practice">
+                <Button className="bg-white text-[#121417] hover:bg-gray-100 border-none rounded-xl px-6" asChild>
+                  <a data-testid="button-start-focused-session">
+                    Start Focused Session <ArrowRight className="w-4 h-4 ml-2" />
+                  </a>
+                </Button>
+              </Link>
             </div>
           </motion.div>
 
@@ -191,7 +195,11 @@ export default function Dashboard() {
           >
              <h3 className="text-lg font-bold font-display">Quick Practice</h3>
              <p className="text-sm text-gray-500">5 min rapid fire session.</p>
-             <Button className="w-full rounded-xl" variant="premium">Start</Button>
+             <Link href="/practice">
+               <Button className="w-full rounded-xl" variant="premium" asChild>
+                 <a data-testid="button-quick-practice">Start</a>
+               </Button>
+             </Link>
           </motion.div>
 
         </div>
