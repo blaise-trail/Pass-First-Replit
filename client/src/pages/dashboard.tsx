@@ -108,10 +108,8 @@ export default function Dashboard() {
                 Focus on <span className="text-[#00D084]">Real Estate Finance</span> today. You've missed 3 questions on mortgages recently.
               </h3>
               <Link href="/practice">
-                <Button className="bg-white text-[#121417] hover:bg-gray-100 border-none rounded-xl px-6" asChild>
-                  <a data-testid="button-start-focused-session">
-                    Start Focused Session <ArrowRight className="w-4 h-4 ml-2" />
-                  </a>
+                <Button className="bg-white text-[#121417] hover:bg-gray-100 border-none rounded-xl px-6" data-testid="button-start-focused-session">
+                  Start Focused Session <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
             </div>
@@ -196,8 +194,8 @@ export default function Dashboard() {
              <h3 className="text-lg font-bold font-display">Quick Practice</h3>
              <p className="text-sm text-gray-500">5 min rapid fire session.</p>
              <Link href="/practice">
-               <Button className="w-full rounded-xl" variant="premium" asChild>
-                 <a data-testid="button-quick-practice">Start</a>
+               <Button className="w-full rounded-xl" variant="premium" data-testid="button-quick-practice">
+                 Start
                </Button>
              </Link>
           </motion.div>

@@ -7,17 +7,22 @@ import fs from "fs/promises";
 import path from "path";
 import { OpenAI } from "openai";
 
-// Initialize OpenAI client (requires OPENAI_API_KEY)
-// Since we use the Replit AI integration blueprint, it should be set or we use the standard way if available.
-// If using Replit AI Integrations, we don't need a key, but the library might expect one.
-// We'll try to instantiate it. If it fails, we handle gracefully.
+// Initialize OpenAI client using Replit AI Integrations
 let openai: OpenAI | null = null;
 try {
-  openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY || "dummy" }); // Blueprint handles auth internally or via env?
-  // Actually, for Replit AI, we usually just need to call the endpoint or use the SDK if configured.
-  // We'll assume standard OpenAI SDK works if the blueprint set the env var.
+  const apiKey = process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
+  const baseURL = process.env.AI_INTEGRATIONS_OPENAI_BASE_URL;
+  
+  if (!apiKey) {
+    console.warn("Warning: AI_INTEGRATIONS_OPENAI_API_KEY not set. Socratic mentor will not work.");
+  }
+  
+  openai = new OpenAI({
+    apiKey: apiKey || "sk-placeholder",
+    baseURL: baseURL,
+  });
 } catch (e) {
-  console.log("OpenAI client init failed", e);
+  console.error("OpenAI client initialization error:", e);
 }
 
 export async function registerRoutes(
