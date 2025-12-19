@@ -1,0 +1,78 @@
+The Master Replit Prompt: PassFirst AI
+Copy and paste the entire block below into the Replit Agent:
+
+1. Project Identity & Context
+Project Name: PassFirst (Texas Real Estate Edition) Core Mission: A high-end, AI-driven exam prep platform for Texas Real Estate Salespersons and Brokers. The "Bible" Reference: All content structure, weighting, and categorization must strictly follow the Pearson VUE National and State Exam Outlines. Differentiation: This is NOT a quiz app. It is a Personal Knowledge Portfolio that uses a Socratic Mentor to guide students through scenarios.
+
+2. Visual Identity & UX (Origin/Appleseed Style)
+Aesthetic: "Sophisticated Minimalism."
+
+Palette: Background: Off-white (#F9F9F9), Text: Deep Slate (#121417), Primary/Success: Success Green (#00D084).
+
+UI Components: * Bento Grid Dashboard: Use a modular grid for all widgets.
+
+Geometry: 24px rounded corners on all cards/containers.
+
+Effects: Subtle glassmorphism on navigation and the AI Socratic Side-drawer.
+
+Gamification: High-fidelity 3D metallic trophies (Gold, Chrome, Carbon Fiber) for mastery milestones. No "cartoony" elements.
+
+3. The Discovery Phase (Onboarding Flow)
+Before the dashboard, implement a multi-step "Discovery" sequence (one card per screen):
+
+Selection: Choose track (Salesperson vs. Broker).
+
+Targeting: Set Exam Date (calculates daily study requirements).
+
+Baseline: 1-10 confidence sliders for Law, Ethics, Finance, and Contracts.
+
+Persona: Select learning style: Analyst (data-heavy), Visionary (concept-heavy), or Rapid-Fire (high-speed drills).
+
+4. The Socratic Learning Engine
+The Logic: Scenario → Inquiry → Discovery → Mastery. The AI Tutor (Harvard Mentor Mode):
+
+Rule 1: Never give the answer immediately.
+
+Rule 2: If the user is incorrect, the AI must respond: "I see your reasoning, but consider [Variable from Pearson VUE Outline]. How would that influence the [Legal/Ethical Outcome] according to TREC rules?"
+
+Rule 3: Guide the user to the "Aha!" moment through 1-2 clarifying questions before revealing the final rationale.
+
+Special Case: Enable "Case Study" modules for Broker track only, featuring multi-part narrative questions.
+
+5. High-Fidelity Bento Widgets
+Build the following interactive tiles for the Dashboard:
+
+Readiness Gauge: A high-fidelity circular progress ring showing "Pass Probability %" (calculated from mock exam performance).
+
+Risk Heat Map: A visualization of Pearson VUE content areas (e.g., "Fiduciary Duties," "Property Ownership") showing decaying mastery.
+
+Knowledge Portfolio: A gallery of mastered concepts represented by the metallic trophies.
+
+AI Morning Briefing: A summary text tile: "You are 82% ready. Your risk in 'Contracts' is increasing. Let's mitigate that today."
+
+6. Technical Architecture & Data Logic
+Frontend: React / Next.js with Tailwind CSS.
+
+Database: Use PostgreSQL (Supabase) or Replit Database to track user_profiles, mastery_scores (per Pearson VUE subsection), and question_history.
+
+Taxonomy: Questions must be tagged by Section (National/State), Topic, Subtopic, and Cognitive Level (Knowledge, Application, Analysis).
+
+Spaced Repetition: Implement a "Decay Function": mastery scores for a topic drop by 2% for every 48 hours of inactivity, turning the Heat Map tile from Green to Amber.
+
+File Ingestion: Prepare a schema to ingest JSON question sets matching the provided Pearson VUE structure (National vs. State).
+
+7. Initial Deployment Task
+Create the Bento Dashboard shell.
+
+Implement the Onboarding Flow.
+
+Create a "Scenario Simulator" side-drawer where the AI Mentor presents a question from the "State" question bank and uses the Socratic Method for feedback.
+
+Seed the database with the provided sample questions from the "Ownership/Estates" and "Commission Duties" files.
+
+💡 Pro-Tips for You (The User)
+Uploading your 2015 questions: Once Replit builds the database schema, upload your JSON files. Tell the Agent: "I am uploading my master question bank. Please write a script to map these to the Pearson VUE taxonomy we established in the database."
+
+Referencing the Kaplan Material: Since you cannot copy/paste the copyrighted text, use the Agent to summarize concepts based on your prompts. For example: "Using the Kaplan 'Contracts' class as a reference for your knowledge base, generate a Socratic scenario regarding 'Specific Performance' in a breach of contract."
+
+Broker Case Studies: Since these are your "secret sauce," tell Replit: "Only show the 'Case Study' bento tile if the user selected 'Broker' during the Discovery phase."
