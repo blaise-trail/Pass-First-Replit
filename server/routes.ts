@@ -71,10 +71,22 @@ export async function registerRoutes(
   // Users
   app.post(api.users.create.path, async (req, res) => {
     try {
-      const input = api.users.create.input.parse(req.body);
+      // Handle date coercion from ISO string
+      const bodySchema = api.users.create.input.extend({
+        examDate: z.string().or(z.date()).nullable().optional().transform(val => 
+          val ? (typeof val === 'string' ? new Date(val) : val) : undefined
+        ),
+      });
+      const input = bodySchema.parse(req.body);
       const user = await storage.createUser(input);
       res.status(201).json(user);
     } catch (err) {
+      if (err instanceof z.ZodError) {
+        return res.status(400).json({
+          message: err.errors[0].message,
+          field: err.errors[0].path.join('.'),
+        });
+      }
       res.status(400).json({ message: "Invalid input" });
     }
   });
