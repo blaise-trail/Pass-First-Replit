@@ -1,38 +1,111 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { db } from "./db";
+import {
+  users, questions, mastery, chatHistory,
+  type User, type InsertUser, type Question, type InsertQuestion,
+  type Mastery, type InsertMastery, type ChatMessage
+} from "@shared/schema";
+import { eq, and } from "drizzle-orm";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
+  // User
+  getUser(id: number): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  updateUser(id: number, updates: Partial<InsertUser>): Promise<User>;
+
+  // Questions
+  getQuestions(section?: string, limit?: number): Promise<Question[]>;
+  getQuestion(id: number): Promise<Question | undefined>;
+  createQuestion(question: InsertQuestion): Promise<Question>;
+  seedQuestions(questions: InsertQuestion[]): Promise<void>;
+
+  // Mastery
+  getMastery(userId: number): Promise<Mastery[]>;
+  updateMastery(userId: number, section: string, score: number): Promise<Mastery>;
+
+  // Chat
+  addChatMessage(userId: number, role: 'user' | 'assistant', content: string, context?: string): Promise<ChatMessage>;
+  getChatHistory(userId: number): Promise<ChatMessage[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-
-  constructor() {
-    this.users = new Map();
-  }
-
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+export class DatabaseStorage implements IStorage {
+  async getUser(id: number): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user;
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async createUser(user: InsertUser): Promise<User> {
+    const [newUser] = await db.insert(users).values(user).returning();
+    return newUser;
+  }
+
+  async updateUser(id: number, updates: Partial<InsertUser>): Promise<User> {
+    const [updated] = await db.update(users).set(updates).where(eq(users.id, id).returning());
+    return updated;
+  }
+
+  async getQuestions(section?: string, limit: number = 50): Promise<Question[]> {
+    let query = db.select().from(questions);
+    if (section) {
+      query.where(eq(questions.section, section));
+    }
+    return await query.limit(limit);
+  }
+
+  async getQuestion(id: number): Promise<Question | undefined> {
+    const [q] = await db.select().from(questions).where(eq(questions.id, id));
+    return q;
+  }
+
+  async createQuestion(question: InsertQuestion): Promise<Question> {
+    const [q] = await db.insert(questions).values(question).returning();
+    return q;
+  }
+
+  async seedQuestions(qs: InsertQuestion[]): Promise<void> {
+    if (qs.length === 0) return;
+    await db.insert(questions).values(qs).onConflictDoNothing();
+  }
+
+  async getMastery(userId: number): Promise<Mastery[]> {
+    return await db.select().from(mastery).where(eq(mastery.userId, userId));
+  }
+
+  async updateMastery(userId: number, section: string, score: number): Promise<Mastery> {
+    const [existing] = await db.select().from(mastery)
+      .where(and(eq(mastery.userId, userId), eq(mastery.section, section)));
+    
+    if (existing) {
+      const [updated] = await db.update(mastery)
+        .set({ score, lastActive: new Date() })
+        .where(eq(mastery.id, existing.id))
+        .returning();
+      return updated;
+    } else {
+      const [newItem] = await db.insert(mastery)
+        .values({ userId, section, score })
+        .returning();
+      return newItem;
+    }
+  }
+
+  async addChatMessage(userId: number, role: 'user' | 'assistant', content: string, context?: string): Promise<ChatMessage> {
+    const [msg] = await db.insert(chatHistory)
+      .values({ userId, role, content, context })
+      .returning();
+    return msg;
+  }
+
+  async getChatHistory(userId: number): Promise<ChatMessage[]> {
+    return await db.select().from(chatHistory)
+      .where(eq(chatHistory.userId, userId))
+      .orderBy(chatHistory.timestamp);
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();

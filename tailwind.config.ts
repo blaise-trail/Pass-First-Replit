@@ -11,6 +11,11 @@ export default {
         sm: ".1875rem", /* 3px */
       },
       colors: {
+        // Custom PassFirst Palette
+        "deep-slate": "#121417",
+        "off-white": "#F9F9F9",
+        "success-green": "#00D084",
+        
         // Flat / base colors (regular buttons)
         background: "hsl(var(--background) / <alpha-value>)",
         foreground: "hsl(var(--foreground) / <alpha-value>)",

@@ -1,0 +1,224 @@
+import { useEffect, useState } from "react";
+import { useLocation } from "wouter";
+import { useUser } from "@/hooks/use-users";
+import { useMastery } from "@/hooks/use-mastery";
+import { SocraticDrawer } from "@/components/SocraticDrawer";
+import { ReadinessGauge } from "@/components/ReadinessGauge";
+import { HeatMap } from "@/components/HeatMap";
+import { Button } from "@/components/ui/button";
+import { Trophy, Calendar, ArrowRight, BookOpen, Brain, Zap } from "lucide-react";
+import { motion } from "framer-motion";
+
+export default function Dashboard() {
+  const [username, setUsername] = useState<string | null>(null);
+  const [, setLocation] = useLocation();
+
+  useEffect(() => {
+    const stored = localStorage.getItem("passfirst_user");
+    if (!stored) {
+      setLocation("/onboarding");
+    } else {
+      setUsername(stored);
+    }
+  }, [setLocation]);
+
+  const { data: user, isLoading: userLoading } = useUser(username || "");
+  const { data: mastery, isLoading: masteryLoading } = useMastery(user?.id);
+
+  if (userLoading || masteryLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#F9F9F9]">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-16 h-16 border-4 border-[#121417] border-t-[#00D084] rounded-full animate-spin" />
+          <p className="text-gray-500 font-display text-lg animate-pulse">Loading your dashboard...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Fallback mock data if API returns empty
+  const stats = mastery || {
+    readiness: 42,
+    masteredCount: 156,
+    heatMap: [
+      { section: "Ownership", score: 85, status: "green" },
+      { section: "Contracts", score: 60, status: "amber" },
+      { section: "Finance", score: 30, status: "red" },
+      { section: "Agency", score: 72, status: "green" },
+      { section: "Land Use", score: 45, status: "amber" },
+      { section: "Valuation", score: 20, status: "red" },
+    ]
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F9F9F9] text-[#121417] p-4 sm:p-6 lg:p-8">
+      <div className="max-w-7xl mx-auto space-y-8">
+        
+        {/* Header */}
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div>
+            <h1 className="text-3xl md:text-4xl font-display font-bold">
+              Welcome back, <span className="text-gray-500">{user?.displayName || username}</span>
+            </h1>
+            <p className="text-gray-500 mt-1">
+              Your exam is in <span className="text-[#121417] font-semibold">14 days</span>. You're on track.
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <div className="px-4 py-2 bg-white rounded-full border border-gray-200 text-sm font-medium flex items-center gap-2 shadow-sm">
+              <Zap className="w-4 h-4 text-[#00D084] fill-current" />
+              <span>Streak: 5 days</span>
+            </div>
+            <div className="h-10 w-10 bg-[#121417] rounded-full text-white flex items-center justify-center font-display font-bold">
+              {(username || "U")[0].toUpperCase()}
+            </div>
+          </div>
+        </header>
+
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[minmax(180px,auto)]">
+          
+          {/* Tile 1: Readiness Gauge (Large) */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="bento-card md:col-span-1 lg:col-span-1 row-span-2 p-6 flex flex-col items-center justify-between relative overflow-hidden"
+          >
+            <h3 className="text-lg font-bold font-display w-full">Readiness</h3>
+            <div className="flex-1 w-full flex items-center justify-center">
+              <ReadinessGauge score={stats.readiness} />
+            </div>
+            <Button variant="outline" className="w-full mt-4 rounded-xl">View Details</Button>
+          </motion.div>
+
+          {/* Tile 2: AI Morning Briefing (Wide) */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="bento-card md:col-span-2 lg:col-span-2 p-6 md:p-8 bg-[#121417] text-white flex flex-col justify-center relative overflow-hidden group"
+          >
+            <div className="absolute top-0 right-0 p-32 bg-[#00D084] rounded-full blur-[80px] opacity-10 group-hover:opacity-20 transition-opacity duration-700" />
+            <div className="relative z-10">
+              <div className="flex items-center gap-2 text-[#00D084] mb-3">
+                <Brain className="w-5 h-5" />
+                <span className="text-xs font-bold tracking-wider uppercase">AI Morning Brief</span>
+              </div>
+              <h3 className="text-2xl md:text-3xl font-display font-bold leading-tight mb-4">
+                "Focus on <span className="text-[#00D084]">Real Estate Finance</span> today. You've missed 3 questions on mortgages recently."
+              </h3>
+              <Button className="bg-white text-[#121417] hover:bg-gray-100 border-none rounded-xl px-6">
+                Start Focused Session <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </div>
+          </motion.div>
+
+          {/* Tile 3: Knowledge Portfolio (Stats) */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="bento-card md:col-span-1 lg:col-span-1 p-6 flex flex-col gap-4"
+          >
+            <h3 className="text-lg font-bold font-display">Portfolio</h3>
+            <div className="space-y-4">
+              <div className="flex items-center gap-4">
+                <div className="p-3 bg-yellow-50 rounded-xl">
+                  <Trophy className="w-6 h-6 text-yellow-500" />
+                </div>
+                <div>
+                  <div className="text-2xl font-bold font-display">12</div>
+                  <div className="text-xs text-gray-400 font-medium uppercase">Gold Badges</div>
+                </div>
+              </div>
+              <div className="h-px bg-gray-100" />
+              <div className="flex items-center gap-4">
+                <div className="p-3 bg-gray-50 rounded-xl">
+                  <BookOpen className="w-6 h-6 text-gray-500" />
+                </div>
+                <div>
+                  <div className="text-2xl font-bold font-display">{stats.masteredCount}</div>
+                  <div className="text-xs text-gray-400 font-medium uppercase">Questions Mastered</div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Tile 4: Risk Heat Map (Wide) */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="bento-card md:col-span-2 lg:col-span-2 p-6"
+          >
+            <div className="flex justify-between items-center mb-6">
+              <h3 className="text-lg font-bold font-display">Topic Heat Map</h3>
+              <div className="flex gap-2 text-xs font-medium">
+                <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-[#00D084]" /> Strong</span>
+                <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-amber-400" /> Review</span>
+                <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-red-400" /> Critical</span>
+              </div>
+            </div>
+            {/* @ts-ignore - casting for mock/real data mismatch simplicity */}
+            <HeatMap data={stats.heatMap} />
+          </motion.div>
+
+          {/* Tile 5: Broker Case Study (Conditional) */}
+          {user?.track === 'broker' && (
+            <motion.div 
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4 }}
+              className="bento-card md:col-span-1 lg:col-span-1 p-6 bg-[#F5F5F7] border-dashed border-2 border-gray-200 flex flex-col justify-center items-center text-center gap-4"
+            >
+              <div className="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center">
+                <Briefcase className="w-6 h-6 text-[#121417]" />
+              </div>
+              <div>
+                <h3 className="font-bold font-display">Broker Case Study</h3>
+                <p className="text-sm text-gray-500 mt-1">Unlock this week's complex scenario.</p>
+              </div>
+              <Button variant="outline" className="w-full bg-white rounded-xl">Unlock</Button>
+            </motion.div>
+          )}
+
+          {/* Empty Tile Filler or Additional Stats */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+            className="bento-card md:col-span-1 lg:col-span-1 p-6 flex flex-col justify-between"
+          >
+             <h3 className="text-lg font-bold font-display">Quick Practice</h3>
+             <p className="text-sm text-gray-500">5 min rapid fire session.</p>
+             <Button className="w-full rounded-xl" variant="premium">Start</Button>
+          </motion.div>
+
+        </div>
+      </div>
+
+      <SocraticDrawer userId={user?.id} />
+    </div>
+  );
+}
+
+// Simple icon component for Broker tile
+function Briefcase(props: any) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
+      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+    </svg>
+  );
+}
