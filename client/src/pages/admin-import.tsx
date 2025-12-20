@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { useLocation } from "wouter";
 import { useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -30,6 +30,7 @@ export default function AdminImport() {
   const [jsonData, setJsonData] = useState<any[] | null>(null);
   const [validationResults, setValidationResults] = useState<ImportRow[]>([]);
   const [stage, setStage] = useState<"upload" | "preview" | "importing">("upload");
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const validateMutation = useMutation({
     mutationFn: async (data: any[]) => {
@@ -75,7 +76,7 @@ export default function AdminImport() {
     },
   });
 
-  const handleDrag = (e: React.DragEvent) => {
+  const handleDrag = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     e.stopPropagation();
     if (e.type === "dragenter" || e.type === "dragover") {
@@ -85,7 +86,7 @@ export default function AdminImport() {
     }
   };
 
-  const handleDrop = (e: React.DragEvent) => {
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
     e.stopPropagation();
     setDragActive(false);
@@ -120,6 +121,10 @@ export default function AdminImport() {
       }
     };
     reader.readAsText(file);
+  };
+
+  const handleBrowseClick = () => {
+    fileInputRef.current?.click();
   };
 
   return (
@@ -169,11 +174,17 @@ export default function AdminImport() {
 
         {/* Upload Stage */}
         {stage === "upload" && (
-          <Card className="p-12 rounded-3xl border-2 border-dashed border-gray-300 hover:border-[#00D084] transition cursor-pointer"
+          <div
+            className={`p-12 rounded-3xl border-2 border-dashed transition cursor-pointer ${
+              dragActive
+                ? "border-[#00D084] bg-green-50"
+                : "border-gray-300 hover:border-[#00D084]"
+            }`}
             onDragEnter={handleDrag}
             onDragLeave={handleDrag}
             onDragOver={handleDrag}
             onDrop={handleDrop}
+            data-testid="drop-zone"
           >
             <div className="flex flex-col items-center gap-4">
               <Upload className="w-12 h-12 text-gray-400" />
@@ -183,23 +194,27 @@ export default function AdminImport() {
                 </p>
                 <p className="text-gray-500 mb-4">or click to browse</p>
               </div>
-              <label className="cursor-pointer">
-                <input
-                  type="file"
-                  accept=".json"
-                  onChange={handleFileInput}
-                  className="hidden"
-                  data-testid="input-json-file"
-                />
-                <Button variant="default" className="rounded-full px-8" data-testid="button-browse-files">
-                  Select File
-                </Button>
-              </label>
+              <Button
+                variant="default"
+                className="rounded-full px-8"
+                onClick={handleBrowseClick}
+                data-testid="button-browse-files"
+              >
+                Select File
+              </Button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".json"
+                onChange={handleFileInput}
+                className="hidden"
+                data-testid="input-json-file"
+              />
               <p className="text-xs text-gray-400 mt-4">
                 Supports JSON arrays with fields: id, question_text, correct_answer, explanation, topic
               </p>
             </div>
-          </Card>
+          </div>
         )}
 
         {/* Preview Stage */}
@@ -284,7 +299,7 @@ export default function AdminImport() {
                     .filter((r) => !r.isValid)
                     .map((row) => (
                       <div key={row.rowIndex} className="text-sm text-red-800">
-                        <strong>Row {row.rowIndex + 1}:</strong> {row.errors.join(", ")}
+                        <strong>Row {row.rowIndex + 1}:</strong> {row.errors.map((e: any) => e.message || e).join(", ")}
                       </div>
                     ))}
                 </div>
