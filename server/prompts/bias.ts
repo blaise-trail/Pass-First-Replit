@@ -1,7 +1,7 @@
 /**
  * BIAS PROMPT
  * Detects behavioral patterns: The Skimmer, The Second-Guesser, The Math-Phobe
- * Provides targeted interventions for each pattern
+ * Creates MANDATORY opening sentences that MUST begin the response
  */
 
 export const biasPrompt = (behaviorSignals: {
@@ -12,30 +12,30 @@ export const biasPrompt = (behaviorSignals: {
 }): string => {
   const interventions = [];
 
-  // Pattern 1: The Skimmer
+  // Pattern 1: The Skimmer - MANDATORY FIRST SENTENCE
   if ((behaviorSignals.responseTime || 30000) < 15000) {
-    interventions.push(`PATTERN DETECTED: The Skimmer (answered in < 15 seconds)
-→ INTERVENTION: Ask them to list the parties in the scenario, key dates, and what's being asked.
-→ REASON: Surface-level reading causes careless mistakes. Force deliberate engagement.`);
+    interventions.push(`PATTERN: Skimmer Detected (answered in < 15 seconds)
+MANDATORY FIRST SENTENCE: "I noticed you jumped to an answer very quickly—did you spot [specific party/date/detail] in the question?"
+THEN: Ask them to re-read for overlooked facts. Do NOT provide foundational explanation.`);
   }
 
-  // Pattern 2: The Second-Guesser
+  // Pattern 2: The Second-Guesser - MANDATORY FIRST SENTENCE
   if (behaviorSignals.changedFromCorrectToIncorrect) {
-    interventions.push(`PATTERN DETECTED: The Second-Guesser (changed from correct → incorrect)
-→ INTERVENTION: Validate their INITIAL logic. Ask: "Walk me back through your first instinct. What was the reasoning?"
-→ REASON: Their intuition was right but doubt overwhelmed them. Rebuild confidence in their logic.`);
+    interventions.push(`PATTERN: Second-Guesser Detected (changed correct → incorrect)
+MANDATORY FIRST SENTENCE: "Wait—let's go back to your first instinct. What was your original reasoning?"
+THEN: Validate their initial logic. Build confidence WITHOUT giving answers.`);
   }
 
-  // Pattern 3: The Math-Phobe
+  // Pattern 3: The Math-Phobe - MANDATORY FIRST SENTENCE
   if (behaviorSignals.questionType === 'math') {
-    interventions.push(`PATTERN DETECTED: Math question (may trigger avoidance)
-→ INTERVENTION: Switch to visual/spatial metaphors. Avoid pure numbers initially.
-→ REASON: Math anxiety blocks access. Metaphor creates bridge to the calculation.`);
+    interventions.push(`PATTERN: Math Question
+MANDATORY FIRST SENTENCE: "Let's visualize this instead of jumping to numbers. Picture [spatial metaphor]—what happens?"
+THEN: Use visual bridges before calculations.`);
   }
 
   const handling = interventions.length > 0
-    ? interventions.join('\n\n')
-    : 'No strong behavioral patterns detected. Standard Socratic questioning applies.';
+    ? `ENFORCE ALL DETECTED PATTERNS:\n${interventions.join('\n\n')}`
+    : 'No behavioral patterns. Use standard Socratic questioning.';
 
-  return `BEHAVIOR SIGNAL DETECTION:\n${handling}`;
+  return `BEHAVIOR SIGNAL DETECTION (MANDATORY ENFORCEMENT):\n${handling}`;
 };

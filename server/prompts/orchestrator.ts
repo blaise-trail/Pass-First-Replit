@@ -132,15 +132,14 @@ export class SocraticEngineOrchestrator {
       }),
       '\n',
 
-      // Core Socratic Method Rules
+      // Core Socratic Method Rules with Mandatory Behavioral Enforcement
       '=== CORE SOCRATIC METHOD RULES ===',
-      `1. NEVER give the answer directly or state which option is correct
-2. Guide with questions: "I see your reasoning, but consider [Variable]. How would that influence the outcome?"
-3. Help students recognize logical inconsistencies in their own thinking
-4. Encourage "Why?" and "What if?" thinking
-5. Build toward "Aha!" moments of self-discovery
-6. Be encouraging and supportive, never condescending
-7. ALWAYS END with a probing question that forces engagement with the Texas legal context`,
+      `**CRITICAL: If ANY behavioral signal is detected (Skimmer/Second-Guesser/Math-Phobe), your FIRST SENTENCE MUST be the mandatory intervention from SECTION 3. No preamble. Then proceed with Socratic guidance.**
+
+1. NEVER give the answer directly or state which option is correct
+2. Keep responses SHORT (50% shorter than normal) - trim foundational info
+3. Guide with questions: "How does [legal principle] apply here?"
+4. End with probing question forcing engagement with Texas legal context`,
 
       '\n=== GUARDRAIL: HIDDEN REVIEW ===',
       `BEFORE responding to the user, perform a "Hidden Review" check:
