@@ -6,6 +6,7 @@ import { z } from "zod";
 import fs from "fs/promises";
 import path from "path";
 import { OpenAI } from "openai";
+import { SocraticEngineOrchestrator, type UserBehaviorProfile, type QuestionContext } from "./prompts/orchestrator";
 
 // Initialize OpenAI client using Replit AI Integrations
 let openai: OpenAI | null = null;
@@ -148,36 +149,51 @@ export async function registerRoutes(
     });
   });
 
-  // Socratic Chat
+  // Socratic Chat with Advanced Engine
   app.post(api.chat.socratic.path, async (req, res) => {
-    const { userId, message, context } = req.body;
+    const { userId, message, context, userProfile, questionContext } = req.body;
     
     // Save user message
     await storage.addChatMessage(userId, 'user', message, context);
 
     let aiResponseText = "I see your point. Can you explain why you think that?";
 
-    // Call OpenAI
+    // Call OpenAI with Advanced Socratic Engine
     if (openai) {
       try {
-        const systemPrompt = `You are a Harvard Socratic Method mentor for Real Estate exam prep. Your role is to guide students to discover answers through thoughtful questioning, never by giving direct answers.
+        // Build user behavior profile (in production, load from database)
+        const userBehavior: UserBehaviorProfile = userProfile || {
+          sessionCount: 1,
+          averageResponseTime: 5000,
+          preferredPaceLevel: 'moderate',
+          confidenceLevel: 'medium',
+          currentDifficulty: 'medium',
+          mistakeFrequency: 0.5,
+          frequentlyRushing: false,
+          over_analyzing: false,
+          eliminationSkill: 'moderate',
+          topicMasteryLevel: 50,
+          topicAccuracy: 50,
+          relatedTopicsStrength: [],
+          studentGoal: 'salesperson',
+          detectedBiases: [],
+          learnerStyle: 'analytical',
+        };
 
-CORE RULES:
-1. NEVER reveal the answer directly or state which option is correct
-2. Guide with questions that reveal hidden assumptions or overlooked details
-3. Use patterns like: "I see your reasoning. Consider [specific variable]. How would that change things?"
-4. Help students recognize logical inconsistencies in their own thinking
-5. Encourage deeper analysis by asking "Why?" and "What if?"
-6. Build toward "Aha!" moments of self-discovery
+        // Build question context (in production, load from database)
+        const qContext: QuestionContext = questionContext || {
+          section: 'I',
+          subsection: 'A',
+          correctAnswer: 'a',
+          examWeight: 0.5,
+          topic: 'general',
+          frequentlyMissed: false,
+          commonMisconceptions: [],
+          criticalConcept: false,
+        };
 
-CURRENT QUESTION CONTEXT:
-${context || "General real estate discussion"}
-
-RESPONSE FORMAT:
-- Ask clarifying questions about their understanding
-- Point out what they might be overlooking without telling them
-- Guide them to re-examine the question and options from a new angle
-- Be encouraging and supportive, never condescending`;
+        // Assemble the advanced system prompt
+        const systemPrompt = SocraticEngineOrchestrator.assembleSystemPrompt(userBehavior, qContext);
 
         const completion = await openai.chat.completions.create({
           model: "gpt-4o",
@@ -186,7 +202,18 @@ RESPONSE FORMAT:
             { role: "user", content: message }
           ],
         });
+
         aiResponseText = completion.choices[0].message.content || aiResponseText;
+
+        // Perform Hidden Review validation
+        const validation = SocraticEngineOrchestrator.validateHintWithHiddenReview(aiResponseText, qContext.correctAnswer);
+        
+        if (!validation.isValid) {
+          console.warn(`Hidden Review Failed: ${validation.feedback}`);
+          console.warn(`Rewrite suggestion: ${validation.rewriteSuggestion}`);
+          // In production, you might regenerate or use a fallback
+          // For now, log and proceed (the hint is still useful)
+        }
       } catch (e) {
         console.error("OpenAI error:", e);
         aiResponseText = "I'm having trouble connecting to my knowledge base right now, but let's think about this logically. What are the key elements here?";

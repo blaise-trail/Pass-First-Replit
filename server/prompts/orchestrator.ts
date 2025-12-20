@@ -23,9 +23,14 @@ export interface UserBehaviorProfile {
   over_analyzing: boolean;
   eliminationSkill: 'weak' | 'moderate' | 'strong';
   topicMasteryLevel: number;
+  topicAccuracy?: number; // Heat map accuracy 0-100
   relatedTopicsStrength: string[];
   studentGoal: 'broker' | 'salesperson';
   detectedBiases: string[];
+  learnerStyle?: 'visual' | 'analytical';
+  responseTimeMs?: number;
+  changedFromCorrectToIncorrect?: boolean;
+  attemptCount?: number;
 }
 
 export interface QuestionContext {
@@ -37,6 +42,10 @@ export interface QuestionContext {
   frequentlyMissed: boolean;
   commonMisconceptions: string[];
   criticalConcept: boolean;
+  pearsonOutlineRef?: string;
+  isTexasSpecific?: boolean;
+  questionType?: 'math' | 'scenario' | 'definitional';
+  wrongOptions?: { letter: string; text: string }[];
 }
 
 export class SocraticEngineOrchestrator {
@@ -66,12 +75,18 @@ export class SocraticEngineOrchestrator {
         confidenceLevel: userBehavior.confidenceLevel,
         currentDifficulty: userBehavior.currentDifficulty,
         mistakeFrequency: userBehavior.mistakeFrequency,
+        learnerStyle: userBehavior.learnerStyle,
       }),
       '\n',
 
-      // 3. Bias - what biases to watch for
-      'SECTION 3: COGNITIVE BIAS DETECTION',
-      biasPrompt(userBehavior.detectedBiases),
+      // 3. Bias - behavioral pattern detection
+      'SECTION 3: BEHAVIOR SIGNAL DETECTION',
+      biasPrompt({
+        responseTime: userBehavior.responseTimeMs,
+        changedFromCorrectToIncorrect: userBehavior.changedFromCorrectToIncorrect,
+        questionType: questionContext.questionType,
+        detectedPatterns: userBehavior.detectedBiases,
+      }),
       '\n',
 
       // 4. Validator - ensure accuracy
@@ -84,31 +99,36 @@ export class SocraticEngineOrchestrator {
       }),
       '\n',
 
-      // 5. Risk - what misconceptions to address
-      'SECTION 5: MISCONCEPTION RISK MITIGATION',
+      // 5. Risk - heat map based intervention
+      'SECTION 5: HEAT MAP RISK MITIGATION',
       riskPrompt({
+        topicAccuracy: userBehavior.topicAccuracy,
         frequentlyMissed: questionContext.frequentlyMissed,
         commonMisconceptions: questionContext.commonMisconceptions,
         criticalConcept: questionContext.criticalConcept,
       }),
       '\n',
 
-      // 6. Context - the big picture
-      'SECTION 6: BROADER CONTEXT',
+      // 6. Context - Pearson VUE + Texas-specific
+      'SECTION 6: PEARSON VUE & TEXAS CONTEXT',
       contextPrompt({
         topicMasteryLevel: userBehavior.topicMasteryLevel,
         relatedTopicsStrength: userBehavior.relatedTopicsStrength,
         examSection: questionContext.section,
         studentGoal: userBehavior.studentGoal,
+        pearsonOutlineRef: questionContext.pearsonOutlineRef,
+        isTexasSpecific: questionContext.isTexasSpecific,
       }),
       '\n',
 
-      // 7. Strategy - exam-taking tactics
-      'SECTION 7: EXAM STRATEGY',
+      // 7. Strategy - elimination for repeat failures
+      'SECTION 7: EXAM STRATEGY & ELIMINATION',
       strategyPrompt({
         frequentlyRushing: userBehavior.frequentlyRushing,
         over_analyzing: userBehavior.over_analyzing,
         eliminationSkill: userBehavior.eliminationSkill,
+        attemptCount: userBehavior.attemptCount,
+        wrongOptions: questionContext.wrongOptions,
       }),
       '\n',
 
@@ -119,10 +139,66 @@ export class SocraticEngineOrchestrator {
 3. Help students recognize logical inconsistencies in their own thinking
 4. Encourage "Why?" and "What if?" thinking
 5. Build toward "Aha!" moments of self-discovery
-6. Be encouraging and supportive, never condescending`,
+6. Be encouraging and supportive, never condescending
+7. ALWAYS END with a probing question that forces engagement with the Texas legal context`,
+
+      '\n=== GUARDRAIL: HIDDEN REVIEW ===',
+      `BEFORE responding to the user, perform a "Hidden Review" check:
+1. Re-read your generated hint/response
+2. Does it reveal the answer letter (a, b, c, or d)? NO ✓
+3. Does it state which option is correct? NO ✓
+4. Does it enable "Productive Struggle" (guide to discovery, not answers)? YES ✓
+5. If ANY answer is wrong, REWRITE the hint
+REQUIREMENT: Hints must facilitate productive struggle, never give away solutions.`,
     ];
 
     return components.join('\n');
+  }
+
+  /**
+   * Performs Hidden Review validation on a generated hint
+   * Ensures the hint never reveals the answer
+   * Returns { isValid: boolean, feedback: string, rewriteSuggestion?: string }
+   */
+  static validateHintWithHiddenReview(hint: string, correctAnswerLetter: string): {
+    isValid: boolean;
+    feedback: string;
+    rewriteSuggestion?: string;
+  } {
+    // Check 1: Does it explicitly state the answer letter?
+    const answerLetterPattern = new RegExp(`\\b[Oo]ption\\s+[${correctAnswerLetter.toUpperCase()}${correctAnswerLetter.toLowerCase()}]|[Tt]he\\s+[${correctAnswerLetter.toUpperCase()}${correctAnswerLetter.toLowerCase()}]\\s+answer|[Cc]hoose\\s+[${correctAnswerLetter.toUpperCase()}${correctAnswerLetter.toLowerCase()}]|answer\\s+is\\s+[${correctAnswerLetter.toUpperCase()}${correctAnswerLetter.toLowerCase()}]`, 'g');
+    if (answerLetterPattern.test(hint)) {
+      return {
+        isValid: false,
+        feedback: `FAILED: Hint reveals the answer letter "${correctAnswerLetter.toUpperCase()}"`,
+        rewriteSuggestion: 'Remove all references to answer letters. Use phrases like "the option that emphasizes..." or "the choice that includes..." instead.'
+      };
+    }
+
+    // Check 2: Does it say "the correct answer is..." or similar?
+    const directAnswerPattern = /\b(correct|right)\s+(answer|choice|option)|answer\s+(is|must be|should be|has to be)/i;
+    if (directAnswerPattern.test(hint)) {
+      return {
+        isValid: false,
+        feedback: 'FAILED: Hint directly states correctness without Socratic questioning',
+        rewriteSuggestion: 'Rephrase as a question that guides discovery. Example: "What principle would support this reasoning?" instead of "The correct answer is...".'
+      };
+    }
+
+    // Check 3: Confirm it uses Socratic questioning
+    const socraticPattern = /\b(why|what|how|which|consider|notice|observe|see|if|then)\b/i;
+    if (!socraticPattern.test(hint)) {
+      return {
+        isValid: false,
+        feedback: 'FAILED: Hint lacks Socratic questioning structure',
+        rewriteSuggestion: 'Add open-ended questions: "What if...", "Have you considered...", "How does... apply here?"'
+      };
+    }
+
+    return {
+      isValid: true,
+      feedback: 'PASSED: Hint follows Socratic Method and enables productive struggle'
+    };
   }
 
   /**

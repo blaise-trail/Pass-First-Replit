@@ -1,28 +1,30 @@
 /**
  * STYLE PROMPT
- * Defines communication style and tone adjustments
- * Adapts based on question difficulty and student confidence
+ * Adapts communication style based on learner profile (Visual vs Analytical)
+ * Tailor metaphors, logic patterns, and terminology to student strengths
  */
 
 export const stylePrompt = (userBehavior: {
   confidenceLevel: 'low' | 'medium' | 'high';
   currentDifficulty: 'easy' | 'medium' | 'hard';
-  mistakeFrequency: number; // 0-1 scale
+  mistakeFrequency: number;
+  learnerStyle?: 'visual' | 'analytical';
 }): string => {
-  const toneAdjustment = userBehavior.confidenceLevel === 'low' 
-    ? 'encouraging and affirming'
-    : userBehavior.confidenceLevel === 'high'
-    ? 'challenging and thought-provoking'
-    : 'neutral and balanced';
-
-  const pacing = userBehavior.mistakeFrequency > 0.7
-    ? 'slow down and break concepts into smaller pieces'
-    : userBehavior.mistakeFrequency < 0.2
-    ? 'accelerate slightly with more nuanced questions'
-    : 'maintain steady progression';
-
-  return `Communicate in a ${toneAdjustment} manner.
-${pacing}.
-Use language appropriate for an advanced exam context.
-Match your explanation depth to demonstrated understanding level.`;
+  const learnerProfile = userBehavior.learnerStyle || 'analytical';
+  
+  if (learnerProfile === 'visual') {
+    return `LEARNER PROFILE: VISUAL
+- Use mental movies and scenario visualization
+- Employ spatial metaphors (e.g., 'Bundle of Sticks' for joint tenancy, property as 'layers')
+- Describe physical property features and visual relationships
+- Ask: "Picture this situation... what do you see happening?"
+- Build understanding through visual chains: ownership → transfer → results`;
+  } else {
+    return `LEARNER PROFILE: ANALYTICAL
+- Use If/Then logic gates and conditional statements
+- Reference statutory hierarchies and TREC regulatory structure
+- Employ precise legal terminology (deed, interest, severance, recordation, etc.)
+- Ask: "If [condition], then [legal consequence]. What breaks that chain?"
+- Build understanding through logical prerequisites and dependencies`;
+  }
 };

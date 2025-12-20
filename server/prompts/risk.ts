@@ -1,33 +1,46 @@
 /**
  * RISK PROMPT
- * Identifies misconceptions that could cause exam failure
- * Focuses on high-stakes, commonly-missed concepts
+ * Uses Heat Map accuracy to determine hint depth
+ * Provides 'Foundational' hints when accuracy < 60% (Red Zone)
  */
 
 export const riskPrompt = (riskFactors: {
+  topicAccuracy?: number; // 0-100 (from heat map)
   frequentlyMissed: boolean;
   commonMisconceptions: string[];
   criticalConcept: boolean;
 }): string => {
-  const riskLevel = riskFactors.criticalConcept
-    ? 'CRITICAL - This is a test-breaking misconception'
-    : riskFactors.frequentlyMissed
-    ? 'HIGH - This trips up many test-takers'
-    : 'MODERATE - Worth clarifying';
+  const accuracy = riskFactors.topicAccuracy || 50;
+  const riskLevel = accuracy < 60
+    ? 'RED (< 60% accuracy) - FOUNDATIONAL HINT REQUIRED'
+    : accuracy < 75
+    ? 'AMBER (60-75% accuracy) - CLARIFYING HINT'
+    : 'GREEN (> 75% accuracy) - ADVANCED CHALLENGE';
+
+  const hintStrategy = accuracy < 60
+    ? `The student is in the RED zone on this topic.
+PROVIDE A 'FOUNDATIONAL' HINT:
+1. Start with the basic DEFINITION or CORE PRINCIPLE
+2. Then ask them to apply it to the current scenario
+3. This builds the foundation before tackling the complex situation`
+    : accuracy < 75
+    ? `The student is in the AMBER zone on this topic.
+PROVIDE A 'CLARIFYING' HINT:
+1. Identify the specific concept they're confusing
+2. Ask them to distinguish it from a similar concept
+3. Then re-approach the scenario`
+    : `The student is in the GREEN zone on this topic.
+PROVIDE AN 'ADVANCED' CHALLENGE:
+1. Push them toward nuance and edge cases
+2. Ask about statutory exceptions or Texas-specific variations
+3. Strengthen expert-level reasoning`;
 
   const misconceptionWarning = riskFactors.commonMisconceptions.length > 0
-    ? `Common wrong thinking on this topic:
-${riskFactors.commonMisconceptions.map((m, i) => `${i + 1}. ${m}`).join('\n')}
-
-If you detect these patterns, address them directly.`
+    ? `\nCommon misconceptions on this topic:
+${riskFactors.commonMisconceptions.map((m, i) => `${i + 1}. ${m}`).join('\n')}`
     : '';
 
-  return `RISK ASSESSMENT: ${riskLevel}
+  return `HEAT MAP RISK ASSESSMENT: ${riskLevel}
 
-${misconceptionWarning}
-
-Your guidance should:
-1. Anticipate the wrong answers this student might naturally gravitate toward
-2. Ask questions that reveal why those wrong answers are wrong
-3. Strengthen the correct reasoning path`;
+${hintStrategy}${misconceptionWarning}`;
 };
