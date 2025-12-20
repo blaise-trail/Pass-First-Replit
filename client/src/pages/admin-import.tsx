@@ -30,17 +30,21 @@ export default function AdminImport() {
   const [jsonData, setJsonData] = useState<any[] | null>(null);
   const [validationResults, setValidationResults] = useState<ImportRow[]>([]);
   const [stage, setStage] = useState<"upload" | "preview" | "importing">("upload");
+  const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const validateMutation = useMutation({
     mutationFn: async (data: any[]) => {
-      const response = await apiRequest("/api/admin/validate", {
-        method: "POST",
-        body: JSON.stringify({ questions: data }),
-      });
-      return response.json();
+      try {
+        const response = await apiRequest("POST", "/api/admin/validate", { questions: data });
+        return response.json();
+      } catch (err: any) {
+        console.error("Validation error:", err);
+        throw err;
+      }
     },
     onSuccess: (result) => {
+      setError(null);
       const rows = result.validatedRows.map((row: any, idx: number) => ({
         rowIndex: idx,
         id: row.id || "",
@@ -54,25 +58,38 @@ export default function AdminImport() {
       setValidationResults(rows);
       setStage("preview");
     },
+    onError: (error: any) => {
+      const errorMsg = error?.message || "Validation failed";
+      setError(errorMsg);
+      console.error("Mutation error:", error);
+      alert(`❌ Validation error: ${errorMsg}`);
+    },
   });
 
   const importMutation = useMutation({
     mutationFn: async () => {
-      const validRows = validationResults.filter((r) => r.isValid);
-      const response = await apiRequest("/api/admin/import", {
-        method: "POST",
-        body: JSON.stringify({ questions: validRows.map((r) => jsonData![r.rowIndex]) }),
-      });
-      return response.json();
+      try {
+        const validRows = validationResults.filter((r) => r.isValid);
+        const questionsToImport = validRows.map((r) => jsonData![r.rowIndex]);
+        const response = await apiRequest("POST", "/api/admin/import", { questions: questionsToImport });
+        return response.json();
+      } catch (err: any) {
+        console.error("Import error:", err);
+        throw err;
+      }
     },
     onSuccess: () => {
       setStage("upload");
       setJsonData(null);
       setValidationResults([]);
+      setError(null);
       alert("✅ Import successful! Heat map updated.");
     },
     onError: (error: any) => {
-      alert(`❌ Import failed: ${error.message}`);
+      const errorMsg = error?.message || "Import failed";
+      setError(errorMsg);
+      console.error("Import mutation error:", error);
+      alert(`❌ Import failed: ${errorMsg}`);
     },
   });
 
@@ -114,10 +131,19 @@ export default function AdminImport() {
       try {
         const data = JSON.parse(event.target?.result as string);
         const questions = Array.isArray(data) ? data : data.questions || [];
+        
+        if (questions.length === 0) {
+          alert("No questions found in JSON file");
+          return;
+        }
+
         setJsonData(questions);
+        setError(null);
         validateMutation.mutate(questions);
-      } catch (err) {
-        alert("Invalid JSON file");
+      } catch (err: any) {
+        const errorMsg = err?.message || "Invalid JSON file";
+        setError(errorMsg);
+        alert(`❌ ${errorMsg}`);
       }
     };
     reader.readAsText(file);
@@ -137,6 +163,13 @@ export default function AdminImport() {
             Batch import and validate questions before syncing to the database
           </p>
         </div>
+
+        {/* Error Display */}
+        {error && (
+          <Card className="mb-6 p-4 bg-red-50 border border-red-200 rounded-2xl">
+            <p className="text-red-900 font-semibold">{error}</p>
+          </Card>
+        )}
 
         {/* Stage Indicator */}
         <div className="flex gap-4 mb-8">
@@ -211,14 +244,22 @@ export default function AdminImport() {
                 data-testid="input-json-file"
               />
               <p className="text-xs text-gray-400 mt-4">
-                Supports JSON arrays with fields: id, question_text, correct_answer, explanation, topic
+                Supports JSON arrays with fields: id, question_text, correct_answer, explanation, topic, option_a, option_b, option_c, option_d
               </p>
             </div>
           </div>
         )}
 
+        {/* Loading State */}
+        {validateMutation.isPending && (
+          <div className="flex flex-col items-center justify-center gap-4 p-12">
+            <Loader2 className="w-12 h-12 text-[#00D084] animate-spin" />
+            <p className="text-gray-600 font-semibold">Validating questions...</p>
+          </div>
+        )}
+
         {/* Preview Stage */}
-        {stage === "preview" && jsonData && (
+        {stage === "preview" && jsonData && !validateMutation.isPending && (
           <div className="space-y-6">
             {/* Summary Stats */}
             <div className="grid grid-cols-3 gap-4">
@@ -294,7 +335,7 @@ export default function AdminImport() {
             {validationResults.some((r) => !r.isValid) && (
               <Card className="p-4 rounded-2xl bg-red-50 border border-red-200">
                 <h3 className="font-semibold text-red-900 mb-3">Validation Issues</h3>
-                <div className="space-y-2">
+                <div className="space-y-2 max-h-64 overflow-y-auto">
                   {validationResults
                     .filter((r) => !r.isValid)
                     .map((row) => (
@@ -314,6 +355,7 @@ export default function AdminImport() {
                   setStage("upload");
                   setJsonData(null);
                   setValidationResults([]);
+                  setError(null);
                 }}
                 data-testid="button-upload-another"
               >
