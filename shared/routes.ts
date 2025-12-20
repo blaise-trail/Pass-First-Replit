@@ -88,6 +88,8 @@ export const api = {
         userId: z.number(),
         message: z.string(),
         context: z.string().optional(), // Question ID or topic
+        userProfile: z.record(z.unknown()).optional(), // UserBehaviorProfile from Orchestrator
+        questionContext: z.record(z.unknown()).optional(), // QuestionContext from Orchestrator
       }),
       responses: {
         200: z.object({

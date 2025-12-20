@@ -10,10 +10,17 @@ import { motion, AnimatePresence } from "framer-motion";
 
 interface SocraticDrawerProps {
   userId?: number;
-  questionContext?: string; // Current question being worked on
+  questionContext?: string; // Current question text + options
+  userProfile?: Record<string, any>; // UserBehaviorProfile for orchestrator
+  fullQuestionContext?: Record<string, any>; // QuestionContext for orchestrator
 }
 
-export function SocraticDrawer({ userId, questionContext }: SocraticDrawerProps) {
+export function SocraticDrawer({ 
+  userId, 
+  questionContext,
+  userProfile,
+  fullQuestionContext 
+}: SocraticDrawerProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<{ role: 'user' | 'ai'; text: string }[]>([
@@ -37,7 +44,13 @@ export function SocraticDrawer({ userId, questionContext }: SocraticDrawerProps)
     setInput("");
 
     sendMessage(
-      { userId, message: userMsg, context: questionContext },
+      { 
+        userId, 
+        message: userMsg, 
+        context: questionContext,
+        userProfile, // Send behavioral profile to orchestrator
+        questionContext: fullQuestionContext, // Send question details to orchestrator
+      },
       {
         onSuccess: (data) => {
           setMessages(prev => [...prev, { role: 'ai', text: data.response }]);

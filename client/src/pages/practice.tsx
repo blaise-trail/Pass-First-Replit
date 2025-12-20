@@ -16,6 +16,7 @@ export default function Practice() {
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [showExplanation, setShowExplanation] = useState(false);
   const [answered, setAnswered] = useState(false);
+  const [attemptCount, setAttemptCount] = useState(0);
 
   useEffect(() => {
     const stored = localStorage.getItem("passfirst_user");
@@ -73,11 +74,13 @@ export default function Practice() {
       setSelectedAnswer(null);
       setShowExplanation(false);
       setAnswered(false);
+      setAttemptCount(0);
     }
   };
 
   const handleSubmit = () => {
     if (!selectedAnswer) return;
+    setAttemptCount(attemptCount + 1);
     setAnswered(true);
     setShowExplanation(true);
   };
@@ -222,10 +225,46 @@ export default function Practice() {
           </div>
         </motion.div>
 
-        {/* Socratic Drawer with question context */}
+        {/* Socratic Drawer with rich question context and user profile */}
         <SocraticDrawer 
           userId={user?.id} 
           questionContext={`Question: ${question.questionText}\n\nOptions:\nA) ${question.options.a}\nB) ${question.options.b}\nC) ${question.options.c}\nD) ${question.options.d}\n\nTopic: ${question.topic} (${question.section}.${question.subsection})`}
+          userProfile={{
+            sessionCount: user?.sessionCount || 1,
+            averageResponseTime: 5000,
+            preferredPaceLevel: 'moderate' as const,
+            confidenceLevel: selectedAnswer ? (isCorrect ? 'high' : 'medium') : 'medium',
+            currentDifficulty: (question.difficulty as any) || 'medium',
+            mistakeFrequency: attemptCount > 0 ? 0.5 : 0,
+            frequentlyRushing: false,
+            over_analyzing: false,
+            eliminationSkill: 'moderate' as const,
+            topicMasteryLevel: 50,
+            topicAccuracy: 50,
+            relatedTopicsStrength: [],
+            studentGoal: (user?.goal as any) || 'salesperson',
+            detectedBiases: [],
+            learnerStyle: 'analytical' as const,
+            responseTimeMs: 5000,
+            changedFromCorrectToIncorrect: selectedAnswer && selectedAnswer !== question.correctAnswer && attemptCount > 1,
+            attemptCount,
+          }}
+          fullQuestionContext={{
+            section: question.section,
+            subsection: question.subsection,
+            correctAnswer: question.correctAnswer,
+            examWeight: 0.5,
+            topic: question.topic,
+            frequentlyMissed: false,
+            commonMisconceptions: [],
+            criticalConcept: false,
+            pearsonOutlineRef: `${question.section}.${question.subsection}`,
+            isTexasSpecific: true,
+            questionType: 'scenario' as const,
+            wrongOptions: answerOptions
+              .filter(opt => opt.key !== question.correctAnswer)
+              .map(opt => ({ letter: opt.label, text: opt.text })),
+          }}
         />
       </div>
     </div>
