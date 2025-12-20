@@ -1,0 +1,333 @@
+import { useState } from "react";
+import { useLocation } from "wouter";
+import { useMutation } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Upload, Check, AlertCircle, Loader2 } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
+
+interface ValidationResult {
+  isValid: boolean;
+  errors: string[];
+  warnings: string[];
+  data: any;
+}
+
+interface ImportRow {
+  rowIndex: number;
+  id: string;
+  question_text: string;
+  correct_answer: string;
+  explanation: string;
+  topic: string;
+  isValid: boolean;
+  errors: string[];
+}
+
+export default function AdminImport() {
+  const [, setLocation] = useLocation();
+  const [dragActive, setDragActive] = useState(false);
+  const [jsonData, setJsonData] = useState<any[] | null>(null);
+  const [validationResults, setValidationResults] = useState<ImportRow[]>([]);
+  const [stage, setStage] = useState<"upload" | "preview" | "importing">("upload");
+
+  const validateMutation = useMutation({
+    mutationFn: async (data: any[]) => {
+      const response = await apiRequest("/api/admin/validate", {
+        method: "POST",
+        body: JSON.stringify({ questions: data }),
+      });
+      return response.json();
+    },
+    onSuccess: (result) => {
+      const rows = result.validatedRows.map((row: any, idx: number) => ({
+        rowIndex: idx,
+        id: row.id || "",
+        question_text: row.question_text || "",
+        correct_answer: row.correct_answer || "",
+        explanation: row.explanation || "",
+        topic: row.topic || "",
+        isValid: row.isValid,
+        errors: row.errors || [],
+      }));
+      setValidationResults(rows);
+      setStage("preview");
+    },
+  });
+
+  const importMutation = useMutation({
+    mutationFn: async () => {
+      const validRows = validationResults.filter((r) => r.isValid);
+      const response = await apiRequest("/api/admin/import", {
+        method: "POST",
+        body: JSON.stringify({ questions: validRows.map((r) => jsonData![r.rowIndex]) }),
+      });
+      return response.json();
+    },
+    onSuccess: () => {
+      setStage("upload");
+      setJsonData(null);
+      setValidationResults([]);
+      alert("✅ Import successful! Heat map updated.");
+    },
+    onError: (error: any) => {
+      alert(`❌ Import failed: ${error.message}`);
+    },
+  });
+
+  const handleDrag = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.type === "dragenter" || e.type === "dragover") {
+      setDragActive(true);
+    } else if (e.type === "dragleave") {
+      setDragActive(false);
+    }
+  };
+
+  const handleDrop = (e: React.DragEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDragActive(false);
+
+    const files = e.dataTransfer.files;
+    if (files && files[0]) {
+      handleFile(files[0]);
+    }
+  };
+
+  const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      handleFile(e.target.files[0]);
+    }
+  };
+
+  const handleFile = (file: File) => {
+    if (!file.name.endsWith(".json")) {
+      alert("Please upload a JSON file");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (event) => {
+      try {
+        const data = JSON.parse(event.target?.result as string);
+        const questions = Array.isArray(data) ? data : data.questions || [];
+        setJsonData(questions);
+        validateMutation.mutate(questions);
+      } catch (err) {
+        alert("Invalid JSON file");
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F9F9F9] p-6">
+      <div className="max-w-6xl mx-auto">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-4xl font-bold text-[#121417] mb-2">Admin Question Manager</h1>
+          <p className="text-gray-500">
+            Batch import and validate questions before syncing to the database
+          </p>
+        </div>
+
+        {/* Stage Indicator */}
+        <div className="flex gap-4 mb-8">
+          <div
+            className={`flex items-center gap-2 px-4 py-2 rounded-full ${
+              stage === "upload"
+                ? "bg-[#00D084] text-white"
+                : "bg-gray-200 text-gray-600"
+            }`}
+          >
+            <Upload className="w-4 h-4" />
+            <span className="font-semibold">Upload</span>
+          </div>
+          <div
+            className={`flex items-center gap-2 px-4 py-2 rounded-full ${
+              stage === "preview"
+                ? "bg-[#00D084] text-white"
+                : "bg-gray-200 text-gray-600"
+            }`}
+          >
+            <AlertCircle className="w-4 h-4" />
+            <span className="font-semibold">Preview</span>
+          </div>
+          <div
+            className={`flex items-center gap-2 px-4 py-2 rounded-full ${
+              stage === "importing"
+                ? "bg-[#00D084] text-white"
+                : "bg-gray-200 text-gray-600"
+            }`}
+          >
+            <Check className="w-4 h-4" />
+            <span className="font-semibold">Importing</span>
+          </div>
+        </div>
+
+        {/* Upload Stage */}
+        {stage === "upload" && (
+          <Card className="p-12 rounded-3xl border-2 border-dashed border-gray-300 hover:border-[#00D084] transition cursor-pointer"
+            onDragEnter={handleDrag}
+            onDragLeave={handleDrag}
+            onDragOver={handleDrag}
+            onDrop={handleDrop}
+          >
+            <div className="flex flex-col items-center gap-4">
+              <Upload className="w-12 h-12 text-gray-400" />
+              <div className="text-center">
+                <p className="text-lg font-semibold text-[#121417] mb-1">
+                  Drag and drop your JSON file
+                </p>
+                <p className="text-gray-500 mb-4">or click to browse</p>
+              </div>
+              <label className="cursor-pointer">
+                <input
+                  type="file"
+                  accept=".json"
+                  onChange={handleFileInput}
+                  className="hidden"
+                  data-testid="input-json-file"
+                />
+                <Button variant="default" className="rounded-full px-8" data-testid="button-browse-files">
+                  Select File
+                </Button>
+              </label>
+              <p className="text-xs text-gray-400 mt-4">
+                Supports JSON arrays with fields: id, question_text, correct_answer, explanation, topic
+              </p>
+            </div>
+          </Card>
+        )}
+
+        {/* Preview Stage */}
+        {stage === "preview" && jsonData && (
+          <div className="space-y-6">
+            {/* Summary Stats */}
+            <div className="grid grid-cols-3 gap-4">
+              <Card className="p-4 rounded-2xl">
+                <p className="text-gray-500 text-sm mb-1">Total Questions</p>
+                <p className="text-3xl font-bold text-[#121417]">{jsonData.length}</p>
+              </Card>
+              <Card className="p-4 rounded-2xl">
+                <p className="text-gray-500 text-sm mb-1">Valid</p>
+                <p className="text-3xl font-bold text-green-600">
+                  {validationResults.filter((r) => r.isValid).length}
+                </p>
+              </Card>
+              <Card className="p-4 rounded-2xl">
+                <p className="text-gray-500 text-sm mb-1">Issues</p>
+                <p className="text-3xl font-bold text-red-600">
+                  {validationResults.filter((r) => !r.isValid).length}
+                </p>
+              </Card>
+            </div>
+
+            {/* Validation Table */}
+            <Card className="rounded-2xl overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b bg-gray-50">
+                      <th className="px-4 py-3 text-left font-semibold text-gray-700">Row</th>
+                      <th className="px-4 py-3 text-left font-semibold text-gray-700">ID</th>
+                      <th className="px-4 py-3 text-left font-semibold text-gray-700">Question</th>
+                      <th className="px-4 py-3 text-left font-semibold text-gray-700">Topic</th>
+                      <th className="px-4 py-3 text-left font-semibold text-gray-700">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {validationResults.map((row) => (
+                      <tr
+                        key={row.rowIndex}
+                        className="border-b hover:bg-gray-50"
+                        data-testid={`row-validation-${row.rowIndex}`}
+                      >
+                        <td className="px-4 py-3 text-gray-700">{row.rowIndex + 1}</td>
+                        <td className="px-4 py-3 font-mono text-xs text-gray-600">
+                          {row.id}
+                        </td>
+                        <td className="px-4 py-3 text-gray-700 max-w-xs truncate">
+                          {row.question_text.substring(0, 50)}...
+                        </td>
+                        <td className="px-4 py-3 text-gray-700">{row.topic}</td>
+                        <td className="px-4 py-3">
+                          {row.isValid ? (
+                            <div className="flex items-center gap-2">
+                              <Check className="w-4 h-4 text-green-600" />
+                              <span className="text-green-600">Valid</span>
+                            </div>
+                          ) : (
+                            <div className="flex items-center gap-2">
+                              <AlertCircle className="w-4 h-4 text-red-600" />
+                              <span className="text-red-600 text-xs">
+                                {row.errors.length} issue{row.errors.length > 1 ? "s" : ""}
+                              </span>
+                            </div>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+
+            {/* Error Details */}
+            {validationResults.some((r) => !r.isValid) && (
+              <Card className="p-4 rounded-2xl bg-red-50 border border-red-200">
+                <h3 className="font-semibold text-red-900 mb-3">Validation Issues</h3>
+                <div className="space-y-2">
+                  {validationResults
+                    .filter((r) => !r.isValid)
+                    .map((row) => (
+                      <div key={row.rowIndex} className="text-sm text-red-800">
+                        <strong>Row {row.rowIndex + 1}:</strong> {row.errors.join(", ")}
+                      </div>
+                    ))}
+                </div>
+              </Card>
+            )}
+
+            {/* Action Buttons */}
+            <div className="flex gap-4">
+              <Button
+                variant="outline"
+                onClick={() => {
+                  setStage("upload");
+                  setJsonData(null);
+                  setValidationResults([]);
+                }}
+                data-testid="button-upload-another"
+              >
+                Upload Another
+              </Button>
+              <Button
+                onClick={() => importMutation.mutate()}
+                disabled={
+                  validationResults.filter((r) => r.isValid).length === 0 ||
+                  importMutation.isPending
+                }
+                data-testid="button-sync-database"
+              >
+                {importMutation.isPending ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                    Syncing...
+                  </>
+                ) : (
+                  <>
+                    <Check className="w-4 h-4 mr-2" />
+                    Sync {validationResults.filter((r) => r.isValid).length} Valid Questions
+                  </>
+                )}
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

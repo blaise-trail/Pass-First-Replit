@@ -7,6 +7,7 @@ import fs from "fs/promises";
 import path from "path";
 import { OpenAI } from "openai";
 import { SocraticEngineOrchestrator, type UserBehaviorProfile, type QuestionContext } from "./prompts/orchestrator";
+import { validateQuestionBatch, detectMathInvolved } from "./utils/admin-utils";
 
 // Initialize OpenAI client using Replit AI Integrations
 let openai: OpenAI | null = null;
@@ -147,6 +148,96 @@ export async function registerRoutes(
       heatMap,
       masteredCount: masteryData.filter(m => (m.score || 0) > 90).length,
     });
+  });
+
+  // === ADMIN ROUTES ===
+
+  // Admin: Validate questions before import
+  app.post("/api/admin/validate", async (req, res) => {
+    try {
+      const { questions } = req.body;
+      if (!Array.isArray(questions)) {
+        return res.status(400).json({ message: "Expected questions array" });
+      }
+
+      const { validatedRows, validCount, invalidCount } = validateQuestionBatch(questions);
+
+      res.json({
+        validatedRows,
+        validCount,
+        invalidCount,
+        totalRows: questions.length,
+      });
+    } catch (err) {
+      console.error("Admin validation error:", err);
+      res.status(500).json({ message: "Validation error" });
+    }
+  });
+
+  // Admin: Bulk import questions
+  app.post("/api/admin/import", async (req, res) => {
+    try {
+      const { questions } = req.body;
+      if (!Array.isArray(questions)) {
+        return res.status(400).json({ message: "Expected questions array" });
+      }
+
+      let insertedCount = 0;
+
+      // Bulk insert in chunks
+      const chunkSize = 50;
+      for (let i = 0; i < questions.length; i += chunkSize) {
+        const chunk = questions.slice(i, i + chunkSize);
+        const insertData = chunk.map((q: any) => ({
+          sourceId: q.id,
+          section: q.section || '',
+          subsection: q.subsection || '',
+          topic: q.topic,
+          subtopic: q.subtopic || '',
+          questionText: q.question_text,
+          options: {
+            a: q.option_a,
+            b: q.option_b,
+            c: q.option_c,
+            d: q.option_d,
+          },
+          correctAnswer: q.correct_answer,
+          explanation: q.explanation,
+          cognitiveLevel: q.cognitive_level || 'knowledge',
+          difficulty: q.difficulty || 'medium',
+        }));
+
+        await storage.seedQuestions(insertData);
+        insertedCount += insertData.length;
+      }
+
+      // Recalculate heat map for all topics
+      const allQuestions = await storage.getQuestions(undefined, 10000);
+      const topicCounts: Record<string, { correct: number; total: number }> = {};
+
+      allQuestions.forEach((q) => {
+        if (!topicCounts[q.topic]) {
+          topicCounts[q.topic] = { correct: 0, total: 0 };
+        }
+        topicCounts[q.topic].total += 1;
+      });
+
+      // Update mastery for user 1 (default user) with new scores
+      for (const [topic, counts] of Object.entries(topicCounts)) {
+        const score = counts.total > 0 ? Math.round((counts.correct / counts.total) * 100) : 50;
+        await storage.updateMastery(1, topic, Math.min(score, 85)); // Cap at 85 for new imports
+      }
+
+      console.log(`✓ Imported ${insertedCount} questions and updated heat map`);
+
+      res.json({
+        insertedCount,
+        message: `Successfully imported ${insertedCount} questions and updated heat map`,
+      });
+    } catch (err) {
+      console.error("Admin import error:", err);
+      res.status(500).json({ message: "Import error" });
+    }
   });
 
   // Socratic Chat with Advanced Engine
