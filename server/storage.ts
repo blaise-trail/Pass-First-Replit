@@ -70,7 +70,29 @@ export class DatabaseStorage implements IStorage {
 
   async seedQuestions(qs: InsertQuestion[]): Promise<void> {
     if (qs.length === 0) return;
-    await db.insert(questions).values(qs).onConflictDoNothing();
+    // UPSERT in chunks: Insert with conflict handling
+    // If sourceId exists, update the question; otherwise insert new
+    const chunkSize = 50;
+    for (let i = 0; i < qs.length; i += chunkSize) {
+      const chunk = qs.slice(i, i + chunkSize);
+      await db.insert(questions).values(chunk).onConflictDoUpdate({
+        target: questions.sourceId,
+        set: {
+          section: questions.section,
+          subsection: questions.subsection,
+          courseType: questions.courseType,
+          topic: questions.topic,
+          subtopic: questions.subtopic,
+          questionText: questions.questionText,
+          options: questions.options,
+          correctAnswer: questions.correctAnswer,
+          explanation: questions.explanation,
+          cognitiveLevel: questions.cognitiveLevel,
+          difficulty: questions.difficulty,
+          caseStudy: questions.caseStudy,
+        },
+      });
+    }
   }
 
   async getMastery(userId: number): Promise<Mastery[]> {

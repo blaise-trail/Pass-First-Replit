@@ -18,7 +18,7 @@ export const users = pgTable("users", {
 
 export const questions = pgTable("questions", {
   id: serial("id").primaryKey(),
-  sourceId: text("source_id"), // e.g., 'nat_166'
+  sourceId: text("source_id").unique(), // e.g., 'nat_166' - UNIQUE to prevent duplicates
   section: text("section"), // e.g., 'II' (Pearson Section)
   subsection: text("subsection"), // e.g., 'A'
   courseType: text("course_type"), // 'national' | 'state'
