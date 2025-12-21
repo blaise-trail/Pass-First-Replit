@@ -4,7 +4,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Upload, Check, AlertCircle, Loader2, Database } from "lucide-react";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 
 interface ValidationResult {
   isValid: boolean;
@@ -88,6 +88,8 @@ export default function AdminImport() {
       }
     },
     onSuccess: () => {
+      // Invalidate stats cache to trigger real-time refresh
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/stats"] });
       setStage("upload");
       setJsonData(null);
       setValidationResults([]);
