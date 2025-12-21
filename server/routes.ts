@@ -174,6 +174,17 @@ export async function registerRoutes(
     }
   });
 
+  // Admin: Get question statistics
+  app.get("/api/admin/stats", async (req, res) => {
+    try {
+      const stats = await storage.getQuestionStats();
+      res.json(stats);
+    } catch (err) {
+      console.error("Error fetching stats:", err);
+      res.status(500).json({ message: "Failed to fetch statistics" });
+    }
+  });
+
   // Admin: Bulk import questions
   app.post("/api/admin/import", async (req, res) => {
     try {
@@ -192,6 +203,7 @@ export async function registerRoutes(
           sourceId: q.id,
           section: q.section || '',
           subsection: q.subsection || '',
+          courseType: q.course_type || 'national',
           topic: q.topic,
           subtopic: q.subtopic || '',
           questionText: q.question_text,
@@ -205,6 +217,7 @@ export async function registerRoutes(
           explanation: q.explanation,
           cognitiveLevel: q.cognitive_level || 'knowledge',
           difficulty: q.difficulty || 'medium',
+          caseStudy: q.case_study || false,
         }));
 
         await storage.seedQuestions(insertData);

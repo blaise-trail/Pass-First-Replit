@@ -1,9 +1,9 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useLocation } from "wouter";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Upload, Check, AlertCircle, Loader2 } from "lucide-react";
+import { Upload, Check, AlertCircle, Loader2, Database } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 
 interface ValidationResult {
@@ -32,6 +32,15 @@ export default function AdminImport() {
   const [stage, setStage] = useState<"upload" | "preview" | "importing">("upload");
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Fetch database statistics
+  const { data: stats, isLoading: isLoadingStats } = useQuery({
+    queryKey: ["/api/admin/stats"],
+    queryFn: async () => {
+      const response = await apiRequest("GET", "/api/admin/stats");
+      return response.json();
+    },
+  });
 
   const validateMutation = useMutation({
     mutationFn: async (data: any[]) => {
@@ -163,6 +172,75 @@ export default function AdminImport() {
             Batch import and validate questions before syncing to the database
           </p>
         </div>
+
+        {/* Current Database Statistics */}
+        {!isLoadingStats && stats && (
+          <div className="mb-8">
+            <div className="flex items-center gap-2 mb-4">
+              <Database className="w-5 h-5 text-[#121417]" />
+              <h2 className="text-xl font-bold text-[#121417]">Current Database Statistics</h2>
+            </div>
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+              {/* Total Questions Card */}
+              <Card className="p-4 rounded-2xl bg-white hover:shadow-sm transition" data-testid="stat-card-total">
+                <p className="text-gray-500 text-sm mb-2">Total Questions</p>
+                <p className="text-3xl font-bold text-[#121417]">{stats.total}</p>
+                <p className="text-xs text-gray-400 mt-2">Goal: 2,015</p>
+              </Card>
+
+              {/* Progress Toward Goal Card */}
+              <Card className="p-4 rounded-2xl bg-blue-50 border border-blue-100 hover:shadow-sm transition" data-testid="stat-card-progress">
+                <p className="text-gray-500 text-sm mb-2">Progress</p>
+                <p className="text-3xl font-bold text-blue-600">
+                  {Math.round((stats.total / 2015) * 100)}%
+                </p>
+                <p className="text-xs text-blue-600 mt-2">{2015 - stats.total} remaining</p>
+              </Card>
+
+              {/* National Questions Card */}
+              <Card className="p-4 rounded-2xl bg-green-50 border border-green-100 hover:shadow-sm transition" data-testid="stat-card-national">
+                <p className="text-gray-500 text-sm mb-2">National</p>
+                <p className="text-3xl font-bold text-green-600">{stats.byCourseType.national || 0}</p>
+                <p className="text-xs text-gray-400 mt-2">questions</p>
+              </Card>
+
+              {/* State Questions Card */}
+              <Card className="p-4 rounded-2xl bg-purple-50 border border-purple-100 hover:shadow-sm transition" data-testid="stat-card-state">
+                <p className="text-gray-500 text-sm mb-2">State</p>
+                <p className="text-3xl font-bold text-purple-600">{stats.byCourseType.state || 0}</p>
+                <p className="text-xs text-gray-400 mt-2">questions</p>
+              </Card>
+
+              {/* Case Studies Card */}
+              <Card className="p-4 rounded-2xl bg-orange-50 border border-orange-100 hover:shadow-sm transition" data-testid="stat-card-case-studies">
+                <p className="text-gray-500 text-sm mb-2">Case Studies</p>
+                <p className="text-3xl font-bold text-orange-600">{stats.caseStudyCount || 0}</p>
+                <p className="text-xs text-gray-400 mt-2">flagged</p>
+              </Card>
+            </div>
+
+            {/* Section Breakdown */}
+            {Object.keys(stats.bySection).length > 0 && (
+              <div className="mt-4 p-4 bg-gray-50 rounded-2xl">
+                <p className="text-sm font-semibold text-gray-700 mb-3">Questions by Section</p>
+                <div className="grid grid-cols-4 gap-2 md:grid-cols-8">
+                  {Object.entries(stats.bySection)
+                    .sort((a, b) => String(a[0]).localeCompare(String(b[0])))
+                    .map(([section, count]) => (
+                      <div
+                        key={section}
+                        className="p-2 bg-white rounded-lg border border-gray-200 text-center"
+                        data-testid={`section-badge-${section}`}
+                      >
+                        <p className="text-xs font-semibold text-gray-700">Section {section}</p>
+                        <p className="text-lg font-bold text-[#121417]">{count}</p>
+                      </div>
+                    ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Error Display */}
         {error && (

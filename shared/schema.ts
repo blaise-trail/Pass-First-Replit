@@ -21,6 +21,7 @@ export const questions = pgTable("questions", {
   sourceId: text("source_id"), // e.g., 'nat_166'
   section: text("section"), // e.g., 'II' (Pearson Section)
   subsection: text("subsection"), // e.g., 'A'
+  courseType: text("course_type"), // 'national' | 'state'
   topic: text("topic"),
   subtopic: text("subtopic"),
   questionText: text("question_text").notNull(),
@@ -29,6 +30,7 @@ export const questions = pgTable("questions", {
   explanation: text("explanation"),
   cognitiveLevel: text("cognitive_level"), // 'knowledge', 'application', 'analysis'
   difficulty: text("difficulty"),
+  caseStudy: boolean("case_study").default(false),
 });
 
 export const mastery = pgTable("mastery", {

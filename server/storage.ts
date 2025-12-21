@@ -18,6 +18,7 @@ export interface IStorage {
   getQuestion(id: number): Promise<Question | undefined>;
   createQuestion(question: InsertQuestion): Promise<Question>;
   seedQuestions(questions: InsertQuestion[]): Promise<void>;
+  getQuestionStats(): Promise<any>;
 
   // Mastery
   getMastery(userId: number): Promise<Mastery[]>;
@@ -105,6 +106,34 @@ export class DatabaseStorage implements IStorage {
     return await db.select().from(chatHistory)
       .where(eq(chatHistory.userId, userId))
       .orderBy(chatHistory.timestamp);
+  }
+
+  async getQuestionStats() {
+    const allQuestions = await db.select().from(questions);
+    
+    const stats = {
+      total: allQuestions.length,
+      byCourseType: {} as Record<string, number>,
+      bySection: {} as Record<string, number>,
+      caseStudyCount: 0,
+    };
+
+    allQuestions.forEach((q) => {
+      // Count by course type
+      const courseType = q.courseType || 'unknown';
+      stats.byCourseType[courseType] = (stats.byCourseType[courseType] || 0) + 1;
+
+      // Count by section
+      const section = q.section || 'unknown';
+      stats.bySection[section] = (stats.bySection[section] || 0) + 1;
+
+      // Count case studies
+      if (q.caseStudy) {
+        stats.caseStudyCount++;
+      }
+    });
+
+    return stats;
   }
 }
 
