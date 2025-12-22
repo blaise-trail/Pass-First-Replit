@@ -221,16 +221,16 @@ export default function AdminImport() {
               <Card className="p-4 rounded-2xl bg-white hover:shadow-sm transition" data-testid="stat-card-total">
                 <p className="text-gray-500 text-sm mb-2">Total Questions</p>
                 <p className="text-3xl font-bold text-[#121417]">{stats.total}</p>
-                <p className="text-xs text-gray-400 mt-2">Goal: 2,015</p>
+                <p className="text-xs text-gray-400 mt-2">Complete</p>
               </Card>
 
               {/* Progress Toward Goal Card */}
               <Card className="p-4 rounded-2xl bg-blue-50 border border-blue-100 hover:shadow-sm transition" data-testid="stat-card-progress">
                 <p className="text-gray-500 text-sm mb-2">Progress</p>
                 <p className="text-3xl font-bold text-blue-600">
-                  {Math.round((stats.total / 2015) * 100)}%
+                  {Math.round((stats.total / 1870) * 100)}%
                 </p>
-                <p className="text-xs text-blue-600 mt-2">{2015 - stats.total} remaining</p>
+                <p className="text-xs text-blue-600 mt-2">1,870 total</p>
               </Card>
 
               {/* National Questions Card */}
