@@ -122,7 +122,27 @@ A Harvard-style Socratic AI mentor platform guiding students through exam prepar
 
 ## Recent Work
 
-### Current Session - Mastery Engine Finalization
+### Current Session - Mastery State & Mentor Sync
+1. ✅ **Immediate Sync Logic**:
+   - Both daily-challenge.tsx and challenge.tsx invalidate `/api/mastery/grouped` cache on Continue click
+   - Dashboard trueMasteredQuestionCount updates instantly when returning from sessions
+   
+2. ✅ **Mentor's 'Sundar Standard'**:
+   - System prompt enforces EXACTLY 2 sentences
+   - Sentence 1: Contrast wrong choice vs correct legal fact
+   - Sentence 2: Ask one direct question
+   - No filler: "I understand", "Keep practicing", "That's interesting" all banned
+   
+3. ✅ **Mastery Update Fallback**:
+   - When newlyMasteredCount = 0, shows: "You're building your streak! Get these right one more time to master them."
+   - Uses Slate background with Navy text and Target icon
+   
+4. ✅ **Styling Finality**:
+   - Continue button: Navy (#1E3A5F)
+   - Weakest Area card: bg-[#F1F5F9] (Slate) with text-[#1E3A5F] (Navy)
+   - Progress indicators: Fresh Green (#28A745) for completed steps
+
+### Previous Session - Mastery Engine Finalization
 1. ✅ **PART 1: Modular Cascade System** (gemini-mentor.ts):
    - Rebuilt AI with 3-block "Lego" architecture:
      - Block 1 (Fact): Uses question.explanation from database as source of truth
