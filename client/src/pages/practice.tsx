@@ -39,72 +39,7 @@ export default function Practice() {
     enabled: !!username,
   });
 
-  // Filter questions based on study track and license type
-  const questions = allQuestions.filter(q => {
-    // Filter by license type: Salesperson can't see Section VII (Case Studies)
-    if (user?.track === 'salesperson' && q.section === 'VII') {
-      return false;
-    }
-    
-    // Filter by study track
-    if (user?.studyTrack === 'national_only') {
-      // Only National questions
-      return q.courseType === 'national';
-    }
-    if (user?.studyTrack === 'state_only') {
-      // Only State questions
-      return q.courseType === 'state';
-    }
-    // Full exam shows everything (minus Section VII if salesperson)
-    return true;
-  });
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F9F9F9]">
-        <div className="flex flex-col items-center gap-4">
-          <div className="w-16 h-16 border-4 border-[#121417] border-t-[#00D084] rounded-full animate-spin" />
-          <p className="text-gray-500 font-display text-lg">Loading questions...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (questions.length === 0) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F9F9F9]">
-        <Card className="p-8 text-center max-w-md">
-          <h2 className="text-2xl font-display font-bold mb-4">No questions available</h2>
-          <p className="text-gray-500 mb-6">Questions are being seeded. Please try again in a moment.</p>
-          <Button onClick={() => setLocation("/")} variant="default">
-            Return to Dashboard
-          </Button>
-        </Card>
-      </div>
-    );
-  }
-
-  const question = questions[currentIndex];
-  const options = question.options as QuestionOptions;
-  const isCorrect = selectedAnswer === question.correctAnswer;
-  const answerOptions = [
-    { key: 'a', label: 'A', text: options.a },
-    { key: 'b', label: 'B', text: options.b },
-    { key: 'c', label: 'C', text: options.c },
-    { key: 'd', label: 'D', text: options.d },
-  ];
-
-  const handleNext = () => {
-    if (currentIndex < questions.length - 1) {
-      setCurrentIndex(currentIndex + 1);
-      setSelectedAnswer(null);
-      setShowExplanation(false);
-      setAnswered(false);
-      setAttemptCount(0);
-    }
-  };
-
-  // Mutation to record question attempt
+  // Mutation to record question attempt - must be before any conditional returns
   const recordAttempt = useMutation({
     mutationFn: async (data: { 
       userId: number; 
@@ -137,6 +72,71 @@ export default function Practice() {
       socraticDrawerRef.current?.open(data.prompt);
     },
   });
+
+  // Filter questions based on study track and license type
+  const questions = allQuestions.filter(q => {
+    // Filter by license type: Salesperson can't see Section VII (Case Studies)
+    if (user?.track === 'salesperson' && q.section === 'VII') {
+      return false;
+    }
+    
+    // Filter by study track
+    if (user?.studyTrack === 'national_only') {
+      return q.courseType === 'national';
+    }
+    if (user?.studyTrack === 'state_only') {
+      return q.courseType === 'state';
+    }
+    return true;
+  });
+
+  // Derived values - safe to compute even with empty questions array
+  const question = questions[currentIndex];
+  const options = question?.options as QuestionOptions | undefined;
+  const isCorrect = selectedAnswer === question?.correctAnswer;
+  const answerOptions = options ? [
+    { key: 'a', label: 'A', text: options.a },
+    { key: 'b', label: 'B', text: options.b },
+    { key: 'c', label: 'C', text: options.c },
+    { key: 'd', label: 'D', text: options.d },
+  ] : [];
+
+  const handleNext = () => {
+    if (currentIndex < questions.length - 1) {
+      setCurrentIndex(currentIndex + 1);
+      setSelectedAnswer(null);
+      setShowExplanation(false);
+      setAnswered(false);
+      setAttemptCount(0);
+    }
+  };
+
+  // Loading state - after all hooks
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#F9F9F9]">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-16 h-16 border-4 border-[#121417] border-t-[#00D084] rounded-full animate-spin" />
+          <p className="text-gray-500 font-display text-lg">Loading questions...</p>
+        </div>
+      </div>
+    );
+  }
+
+  // No questions state - after all hooks
+  if (questions.length === 0 || !question) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#F9F9F9]">
+        <Card className="p-8 text-center max-w-md">
+          <h2 className="text-2xl font-display font-bold mb-4">No questions available</h2>
+          <p className="text-gray-500 mb-6">Questions are being seeded. Please try again in a moment.</p>
+          <Button onClick={() => setLocation("/")} variant="default">
+            Return to Dashboard
+          </Button>
+        </Card>
+      </div>
+    );
+  }
 
   const handleSubmit = () => {
     if (!selectedAnswer || !user) return;
