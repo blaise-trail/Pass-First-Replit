@@ -89,21 +89,48 @@ export async function registerRoutes(
   });
 
   // PATCH endpoint for partial user updates (e.g., exam date)
+  const patchUserSchema = z.object({
+    examDate: z.string().optional().refine(
+      (val) => !val || !isNaN(Date.parse(val)),
+      { message: "Invalid date format" }
+    ),
+    displayName: z.string().optional(),
+    track: z.enum(["salesperson", "broker"]).optional(),
+    studyTrack: z.enum(["national_only", "state_only", "full_exam"]).optional(),
+    learningStyle: z.string().optional(),
+  });
+
   app.patch("/api/users/:id", async (req, res) => {
     try {
       const id = Number(req.params.id);
-      const updates: Record<string, unknown> = {};
-      
-      // Handle examDate update
-      if (req.body.examDate) {
-        updates.examDate = new Date(req.body.examDate);
+      if (isNaN(id) || id <= 0) {
+        return res.status(400).json({ message: "Invalid user ID" });
       }
       
-      // Handle other partial updates
-      if (req.body.displayName) updates.displayName = req.body.displayName;
-      if (req.body.track) updates.track = req.body.track;
-      if (req.body.studyTrack) updates.studyTrack = req.body.studyTrack;
-      if (req.body.learningStyle) updates.learningStyle = req.body.learningStyle;
+      const parsed = patchUserSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ 
+          message: parsed.error.errors[0]?.message || "Invalid input",
+          field: parsed.error.errors[0]?.path.join('.')
+        });
+      }
+      
+      const updates: Record<string, unknown> = {};
+      
+      // Handle examDate update (convert to Date object)
+      if (parsed.data.examDate) {
+        updates.examDate = new Date(parsed.data.examDate);
+      }
+      
+      // Handle other validated updates
+      if (parsed.data.displayName !== undefined) updates.displayName = parsed.data.displayName;
+      if (parsed.data.track !== undefined) updates.track = parsed.data.track;
+      if (parsed.data.studyTrack !== undefined) updates.studyTrack = parsed.data.studyTrack;
+      if (parsed.data.learningStyle !== undefined) updates.learningStyle = parsed.data.learningStyle;
+      
+      if (Object.keys(updates).length === 0) {
+        return res.status(400).json({ message: "No valid fields to update" });
+      }
       
       const user = await storage.updateUser(id, updates);
       res.json(user);

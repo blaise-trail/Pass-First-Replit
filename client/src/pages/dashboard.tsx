@@ -428,11 +428,23 @@ export default function Dashboard() {
                       />
                       <Button 
                         size="sm" 
-                        onClick={() => updateExamDate.mutate(selectedExamDate)}
-                        disabled={!selectedExamDate || updateExamDate.isPending}
+                        onClick={() => {
+                          if (user?.id && selectedExamDate) {
+                            updateExamDate.mutate(selectedExamDate);
+                          }
+                        }}
+                        disabled={!selectedExamDate || !user?.id || updateExamDate.isPending}
                         data-testid="button-save-exam-date"
                       >
-                        Save
+                        {updateExamDate.isPending ? "..." : "Save"}
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => setShowExamDatePicker(false)}
+                        data-testid="button-cancel-exam-date"
+                      >
+                        Cancel
                       </Button>
                     </div>
                   ) : (

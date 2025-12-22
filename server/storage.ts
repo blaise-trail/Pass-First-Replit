@@ -622,7 +622,8 @@ export class DatabaseStorage implements IStorage {
         eq(spacedRepetition.userId, userId),
         gte(spacedRepetition.consecutiveCorrect, 2)
       ));
-    return result[0]?.count || 0;
+    // Coerce to number since SQL count() may return string in some drivers
+    return Number(result[0]?.count) || 0;
   }
 }
 
