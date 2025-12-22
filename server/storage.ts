@@ -137,6 +137,7 @@ export class DatabaseStorage implements IStorage {
       total: allQuestions.length,
       byCourseType: {} as Record<string, number>,
       bySection: {} as Record<string, number>,
+      bySectionAndCourseType: {} as Record<string, Record<string, number>>,
       caseStudyCount: 0,
     };
 
@@ -148,6 +149,12 @@ export class DatabaseStorage implements IStorage {
       // Count by section
       const section = q.section || 'unknown';
       stats.bySection[section] = (stats.bySection[section] || 0) + 1;
+
+      // Count by section and course type
+      if (!stats.bySectionAndCourseType[section]) {
+        stats.bySectionAndCourseType[section] = {};
+      }
+      stats.bySectionAndCourseType[section][courseType] = (stats.bySectionAndCourseType[section][courseType] || 0) + 1;
 
       // Count case studies
       if (q.caseStudy) {

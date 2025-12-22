@@ -257,21 +257,45 @@ export default function AdminImport() {
 
             {/* Section Breakdown */}
             {Object.keys(stats.bySection).length > 0 && (
-              <div className="mt-4 p-4 bg-gray-50 rounded-2xl">
-                <p className="text-sm font-semibold text-gray-700 mb-3">Questions by Section</p>
-                <div className="grid grid-cols-4 gap-2 md:grid-cols-8">
-                  {Object.entries(stats.bySection)
-                    .sort((a, b) => String(a[0]).localeCompare(String(b[0])))
-                    .map(([section, count]) => (
-                      <div
-                        key={section}
-                        className="p-2 bg-white rounded-lg border border-gray-200 text-center"
-                        data-testid={`section-badge-${section}`}
-                      >
-                        <p className="text-xs font-semibold text-gray-700">Section {section}</p>
-                        <p className="text-lg font-bold text-[#121417]">{count}</p>
-                      </div>
-                    ))}
+              <div className="mt-4 space-y-4">
+                {/* National Sections */}
+                <div className="p-4 bg-green-50 rounded-2xl border border-green-100">
+                  <p className="text-sm font-semibold text-green-900 mb-3">National Sections (I-VIII)</p>
+                  <div className="grid grid-cols-4 gap-2 md:grid-cols-8">
+                    {['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'].map((section) => {
+                      const count = stats.bySectionAndCourseType?.[section]?.national || 0;
+                      return (
+                        <div
+                          key={section}
+                          className="p-2 bg-white rounded-lg border border-green-200 text-center"
+                          data-testid={`section-badge-national-${section}`}
+                        >
+                          <p className="text-xs font-semibold text-gray-700">Section {section}</p>
+                          <p className="text-lg font-bold text-green-600">{count}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Texas Sections */}
+                <div className="p-4 bg-purple-50 rounded-2xl border border-purple-100">
+                  <p className="text-sm font-semibold text-purple-900 mb-3">Texas Sections (I-VII)</p>
+                  <div className="grid grid-cols-4 gap-2 md:grid-cols-8">
+                    {['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'].map((section) => {
+                      const count = stats.bySectionAndCourseType?.[section]?.state || 0;
+                      return (
+                        <div
+                          key={`tx-${section}`}
+                          className="p-2 bg-white rounded-lg border border-purple-200 text-center"
+                          data-testid={`section-badge-texas-${section}`}
+                        >
+                          <p className="text-xs font-semibold text-gray-700">TX {section}</p>
+                          <p className="text-lg font-bold text-purple-600">{count}</p>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             )}
