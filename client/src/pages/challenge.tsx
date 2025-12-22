@@ -10,6 +10,24 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import confetti from "canvas-confetti";
 
+const SECTION_TITLES: Record<string, string> = {
+  "I": "National I: Real Property Characteristics & Legal Descriptions",
+  "II": "National II: Forms of Ownership & Transfer of Title",
+  "III": "National III: Property Value & Appraisal",
+  "IV": "National IV: Real Estate Contracts & Agency",
+  "V": "National V: Real Estate Practice",
+  "VI": "National VI: Property Disclosures & Environmental Issues",
+  "VII": "National VII: Financing & Settlement",
+  "VIII": "National VIII: Real Estate Math Calculations",
+  "TX-I": "Texas I: Commission Duties & Powers",
+  "TX-II": "Texas II: Licensing Requirements",
+  "TX-III": "Texas III: Enforcing the License Act",
+  "TX-IV": "Texas IV: Agency Relationships",
+  "TX-V": "Texas V: Contract Forms & Addenda",
+  "TX-VI": "Texas VI: Special Topics",
+  "TX-VII": "Texas VII: Broker Responsibilities",
+};
+
 type ChallengeQuestion = {
   id: number;
   questionText: string;
@@ -242,7 +260,7 @@ export default function Challenge() {
                   transition={{ delay: 0.6 }}
                   className="text-accent font-semibold text-lg mb-2"
                 >
-                  Section {section} - Mastered
+                  {SECTION_TITLES[section] || `Section ${section}`} - Mastered
                 </motion.p>
               </>
             ) : (
@@ -316,9 +334,9 @@ export default function Challenge() {
         </div>
 
         <div className="bento-card p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-lg font-bold font-display">Section {section}</span>
-            <span className="text-sm text-gray-500">
+          <div className="flex items-center justify-between gap-4">
+            <span className="text-lg font-bold font-display">{SECTION_TITLES[section] || `Section ${section}`}</span>
+            <span className="text-sm text-muted-foreground whitespace-nowrap">
               Question {currentIndex + 1} of {totalQuestions}
             </span>
           </div>

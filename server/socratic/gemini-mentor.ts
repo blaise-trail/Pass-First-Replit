@@ -282,46 +282,56 @@ Write your graduation affirmation now:`;
 export async function generateInitialReasoningPrompt(question: Question, userSelectedAnswer: string): Promise<string> {
   const options = question.options as Record<string, string>;
   const selectedOptionText = options[userSelectedAnswer] || '';
+  const correctOptionText = options[question.correctAnswer] || '';
   
-  const userPrompt = `You are a Harvard-trained Socratic mentor for Texas Real Estate exam prep.
+  const userPrompt = `You are a Harvard-trained Socratic mentor for Texas Real Estate exam prep. The student got this question WRONG.
 
-The student selected: "${selectedOptionText}"
+STUDENT'S WRONG CHOICE: "${userSelectedAnswer.toUpperCase()}: ${selectedOptionText}"
 
-Question: "${question.questionText}"
-Topic: ${question.topic || 'Real Estate Concepts'}
-Pearson VUE Section: ${question.section || 'N/A'}.${question.subsection || ''}
-${question.explanation ? `\nExplanation to guide your questioning (DO NOT reveal): ${question.explanation}` : ''}
+QUESTION: "${question.questionText}"
 
-=== ANTI-GENERIC RULE ===
-NEVER say: "Great try!", "That's interesting", "Let's think about this together"
+CORRECT ANSWER (DO NOT REVEAL): "${question.correctAnswer.toUpperCase()}: ${correctOptionText}"
 
-INSTEAD: Start IMMEDIATELY with a DIAGNOSTIC question that:
-1. References a SPECIFIC concept from the explanation
-2. Challenges the assumption behind their choice
-3. Uses phrases like "Does [concept] actually..." or "What happens when..."
+EXPLANATION (USE TO GUIDE YOUR QUESTIONING - DO NOT REVEAL):
+${question.explanation || 'No explanation available'}
 
-EXAMPLE FORMAT:
-"You chose the option about [their concept]. Does a [specific agent/party] actually have authority to [specific action]? Think about who grants that power."
+=== YOUR TASK ===
+Generate a Socratic diagnostic question that follows this EXACT format:
 
-Write your diagnostic opening now (2 sentences max, end with a question):`;
+"I see you chose [brief description of their choice]. If that were true, then [logic flaw or consequence of their reasoning]. Looking at the definition of [key concept from explanation], how would that change the outcome here?"
+
+=== RULES ===
+1. NEVER reveal the correct answer or hint which option is right
+2. NEVER use generic phrases like "Great try!" or "That's interesting"
+3. NEVER just describe what they chose - CHALLENGE it with logic
+4. Identify the SPECIFIC misconception in their choice
+5. Reference a concept from the explanation to guide their thinking
+6. End with a thought-provoking question
+
+=== EXAMPLE ===
+Student chose: "Research typical foundation repair costs and provide an estimate"
+Good response: "I see you chose the option where the agent provides repair estimates. If that were true, then the agent would be practicing outside their licensure by providing cost assessments that require specialized expertise. Looking at the scope of a real estate license, what professional would be better equipped to handle structural assessments?"
+
+Write your Socratic diagnostic now:`;
 
   try {
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
       contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
       config: {
-        maxOutputTokens: 200,
+        maxOutputTokens: 300,
         temperature: 0.7,
       },
     });
     
     const responseText = response.text?.trim();
-    if (!responseText || responseText.length < 20) {
-      return "I see you've made a choice here. Walk me through your reasoning—what made you lean toward that particular answer?";
+    if (!responseText || responseText.length < 50) {
+      // Fallback with proper format matching the required template
+      return `I see you chose "${selectedOptionText.substring(0, 60)}...". If that were the correct approach, then certain professional boundaries might be crossed. Looking at the definition of an agent's scope of practice, how would that change your reasoning here?`;
     }
     return responseText;
   } catch (error) {
     console.error('Error generating initial prompt:', error);
-    return "I see you've made a choice here. Walk me through your reasoning—what made you lean toward that particular answer?";
+    return `I see you chose "${selectedOptionText.substring(0, 60)}...". If that were the correct approach, then certain professional boundaries might be crossed. Looking at the definition of an agent's scope of practice, how would that change your reasoning here?`;
   }
 }
