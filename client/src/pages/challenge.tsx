@@ -387,7 +387,7 @@ export default function Challenge() {
           className="bento-card p-8"
         >
           <div className="mb-4">
-            <span className="text-xs font-bold uppercase text-red-500 bg-red-50 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold uppercase text-[#1E3A5F] bg-slate-100 dark:bg-slate-800 dark:text-slate-200 px-3 py-1 rounded-full">
               Hard
             </span>
           </div>

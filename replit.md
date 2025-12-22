@@ -122,25 +122,38 @@ A Harvard-style Socratic AI mentor platform guiding students through exam prepar
 
 ## Recent Work
 
-### Current Session - Nuclear Logic Reset
+### Current Session - Mastery Engine Finalization
+1. ✅ **PART 1: Modular Cascade System** (gemini-mentor.ts):
+   - Rebuilt AI with 3-block "Lego" architecture:
+     - Block 1 (Fact): Uses question.explanation from database as source of truth
+     - Block 2 (Logical Error Analysis): Identifies specific confusion between wrong and correct answers
+     - Block 3 (Socratic Guardrail): Instructions for 2-sentence response format
+   - Console logging shows "MODULAR CASCADE - ASSEMBLED PROMPT" with full payload
+   - 40-word limit enforced via `enforceWordLimit()` function post-processing
+   
+2. ✅ **PART 2: Challenge Protocols**:
+   - Daily Challenge: Ends at exactly 5 questions via `/api/challenge/daily/:userId`
+   - Mastery Challenge: Ends at exactly 10 hard questions via `/api/mastery/challenge/:section`
+   - Report Card: Shows "You mastered [X] new questions!" using becameMastered flag from API
+   - Both daily-challenge.tsx and challenge.tsx track newlyMasteredCount in real-time
+   
+3. ✅ **PART 3: UI Cleanup** - All Pink/Magenta Removed:
+   - At Risk badge: bg-[#1E3A5F]/10 text-[#1E3A5F] (was red-500)
+   - Progress bars: [&>div]:bg-[#1E3A5F] for at-risk sections (was red-500)
+   - Subsection cards: border-[#1E3A5F]/30 bg-slate-100/50 (was border-red-200)
+   - Hard badge: text-[#1E3A5F] bg-slate-100 (was red-500)
+   - Wrong answer states: border-[#1E3A5F] bg-slate-100 (was red-500)
+
+### Previous Session - Nuclear Logic Reset
 1. ✅ **Socratic Mentor Fix** (gemini-mentor.ts):
    - Added specific fallback using actual wrongAnswerText instead of generic script
-   - Fallback now says: `Choosing "${wrongAnswerText}" crosses a professional boundary...`
    
 2. ✅ **Challenge Limits Fix**:
    - Created `/api/challenge/daily/:userId` endpoint returning exactly 5 random questions
    - Created new `daily-challenge.tsx` page with 5-question flow
-   - Updated dashboard Daily Challenge button to link to `/daily`
-   - Mastery Challenge correctly limits to 10 hard questions
    
-3. ✅ **Summary Report Card** (real newlyMasteredCount):
-   - Updated `/api/mastery/attempt` to call `updateSpacedRepetitionAndCheckMastery`
-   - Returns `becameMastered: true` when consecutive_correct goes 1→2
-   - Both daily-challenge.tsx and challenge.tsx now track and display real counts
-   
-4. ✅ **Activity Sparkline** (database connected):
+3. ✅ **Activity Sparkline** (database connected):
    - Added `getLast7DaysActivity(userId)` method to storage
-   - Added `/api/activity/last-7-days/:userId` endpoint
    - Dashboard sparkline now fetches real data from question_attempts table
 
 ### Previous Session - Socratic Mentor & UI Polish

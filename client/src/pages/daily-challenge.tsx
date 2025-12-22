@@ -291,7 +291,7 @@ export default function DailyChallenge() {
                 if (option.key === selectedAnswer) {
                   optionClass += isCorrect 
                     ? "border-[#28A745] bg-[#28A745]/10" 
-                    : "border-red-500 bg-red-50";
+                    : "border-[#1E3A5F] bg-slate-100 dark:bg-slate-800";
                 } else {
                   optionClass += "border-gray-200 opacity-50";
                 }
@@ -315,7 +315,7 @@ export default function DailyChallenge() {
                       isCorrect ? (
                         <CheckCircle className="w-5 h-5 text-[#28A745] ml-auto" />
                       ) : (
-                        <XCircle className="w-5 h-5 text-red-500 ml-auto" />
+                        <XCircle className="w-5 h-5 text-[#1E3A5F] dark:text-slate-300 ml-auto" />
                       )
                     )}
                   </div>

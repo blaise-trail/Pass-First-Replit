@@ -9,16 +9,24 @@ const ai = new GoogleGenAI({
   },
 });
 
-// === HARD-CODED SYSTEM PROMPT (COLD + INSTRUCTIONAL DEPTH) ===
-const BLUNT_TUTOR_SYSTEM_PROMPT = `You are a blunt, elite Real Estate Tutor. Do not greet the student. Do not use filler words.
+// === MODULAR CASCADE SYSTEM (3 LEGO BLOCKS) ===
+// Block 1 (Fact): Uses the explanation field from the question JSON
+// Block 2 (Analysis): Identifies the logical error between user's choice and correct answer
+// Block 3 (Socratic Guardrail): Asks a leading question without giving away the answer
 
-INSTRUCTION: In 1-2 complete sentences, explain the specific legal or professional boundary crossed by the user's choice. Do not just name the concept; explain the consequence (e.g., "Giving a specific repair estimate creates a liability that exceeds a licensee's expertise").
+const MODULAR_SYSTEM_PROMPT = `You are a blunt, elite Real Estate Tutor. No greetings. No filler words. No generic praise.
 
-SOCRATIC QUESTION: Follow up with one question that forces the student to identify the correct professional standard.
+Your response MUST follow this exact structure:
 
-FORMAT: Never use fragments. Always provide a complete logical thought.
+1. ANALYSIS (1 sentence): Identify the specific logical error in the student's thinking. What concept did they confuse with what?
 
-CONSTRAINT: Keep the total response between 30 and 50 words. Do not exceed 50 words, but do not drop below 25.`;
+2. SOCRATIC QUESTION (1 sentence): Ask a targeted question that guides them toward the correct principle WITHOUT revealing the answer.
+
+STRICT RULES:
+- Never say "Great try", "Interesting", "I see" or any encouragement
+- Never reveal the correct answer directly
+- Total response must be under 40 words
+- Use complete sentences only`;
 
 export interface SocraticMentorRequest {
   question: Question;
@@ -26,13 +34,13 @@ export interface SocraticMentorRequest {
   isCorrect: boolean;
   userMessage?: string;
   conversationHistory?: { role: 'user' | 'model'; text: string }[];
-  isNewSession?: boolean; // Flag to clear history for new challenge sessions
+  isNewSession?: boolean;
 }
 
 export interface SocraticMentorResponse {
   response: string;
   isFirstPrompt: boolean;
-  testLog?: string; // Debug log showing what was sent to Gemini
+  testLog?: string;
 }
 
 // === EXTRACT EXPLICIT ANSWER TEXTS ===
@@ -42,6 +50,7 @@ function extractAnswerTexts(question: Question, userSelectedAnswer: string): {
   correctAnswerText: string;
   wrongAnswerLetter: string;
   correctAnswerLetter: string;
+  explanation: string;
 } {
   const options = question.options as Record<string, string>;
   const wrongAnswerLetter = userSelectedAnswer.toLowerCase();
@@ -53,30 +62,69 @@ function extractAnswerTexts(question: Question, userSelectedAnswer: string): {
     correctAnswerText: options[correctAnswerLetter] || '',
     wrongAnswerLetter: wrongAnswerLetter.toUpperCase(),
     correctAnswerLetter: correctAnswerLetter.toUpperCase(),
+    explanation: question.explanation || '',
   };
 }
 
-// === BUILD USER MESSAGE WITH EXPLICIT DATA ===
-function buildExplicitUserMessage(
+// === MODULAR CASCADE: Build the 3-Block Assembled Prompt ===
+function buildModularCascadePrompt(
   questionText: string,
   wrongAnswerText: string,
   correctAnswerText: string,
-  wrongAnswerLetter: string
+  wrongAnswerLetter: string,
+  explanation: string
 ): string {
-  // Fallback when wrong answer text is missing (per spec: exact placeholder format)
-  if (!wrongAnswerText || wrongAnswerText.trim() === '') {
-    return `The student answered incorrectly on this question:
+  // Block 1 (Fact): The explanation from the question JSON - source of truth
+  const block1 = `[BLOCK 1 - FACT]
+AUTHORITATIVE EXPLANATION: ${explanation || "The correct answer follows a specific legal or professional standard that the student's choice violates."}`;
+
+  // Block 2 (Analysis): Identify the SPECIFIC LOGICAL ERROR between wrong and correct
+  const block2 = `[BLOCK 2 - LOGICAL ERROR ANALYSIS]
 QUESTION: "${questionText}"
-Explain the difference between [${correctAnswerText}] and [Wrong Concept].`;
-  }
-
-  return `QUESTION: "${questionText}"
-
-STUDENT'S WRONG ANSWER (${wrongAnswerLetter}): "${wrongAnswerText}"
-
+STUDENT CHOSE (${wrongAnswerLetter}): "${wrongAnswerText}"
 CORRECT ANSWER: "${correctAnswerText}"
+LOGICAL ERROR: The student confused "${wrongAnswerText.substring(0, 50)}..." with the correct concept. Identify what legal/professional principle distinguishes these two choices.`;
 
-The student chose the wrong answer. Follow your instructions exactly.`;
+  // Block 3 (Socratic Guardrail): Instructions for the AI with strict word limit
+  const block3 = `[BLOCK 3 - SOCRATIC GUARDRAIL]
+YOUR TASK:
+1. In ONE sentence, explain the specific logical error (what boundary/principle did they cross?)
+2. In ONE sentence, ask a Socratic question that guides them to discover the correct principle.
+STRICT LIMIT: Maximum 40 words total. Do NOT reveal the correct answer.`;
+
+  return `${block1}
+
+${block2}
+
+${block3}`;
+}
+
+// === ENFORCE 40-WORD LIMIT ===
+function enforceWordLimit(text: string, maxWords: number = 40): string {
+  const words = text.split(/\s+/).filter(w => w.length > 0);
+  if (words.length <= maxWords) return text;
+  
+  // Find the last sentence that fits within the limit
+  const sentences = text.match(/[^.!?]+[.!?]+/g) || [text];
+  let result = '';
+  let wordCount = 0;
+  
+  for (const sentence of sentences) {
+    const sentenceWords = sentence.split(/\s+/).filter(w => w.length > 0);
+    if (wordCount + sentenceWords.length <= maxWords) {
+      result += sentence;
+      wordCount += sentenceWords.length;
+    } else {
+      break;
+    }
+  }
+  
+  // If we couldn't fit any complete sentence, just truncate
+  if (!result.trim()) {
+    result = words.slice(0, maxWords).join(' ') + '...';
+  }
+  
+  return result.trim();
 }
 
 export async function generateSocraticResponse(request: SocraticMentorRequest): Promise<SocraticMentorResponse> {
@@ -86,31 +134,24 @@ export async function generateSocraticResponse(request: SocraticMentorRequest): 
   const effectiveHistory = isNewSession ? [] : (conversationHistory || []);
   const isFirstPrompt = effectiveHistory.length === 0;
   
-  // Extract explicit answer texts
-  const { questionText, wrongAnswerText, correctAnswerText, wrongAnswerLetter, correctAnswerLetter } = 
+  // Extract explicit answer texts including explanation
+  const { questionText, wrongAnswerText, correctAnswerText, wrongAnswerLetter, correctAnswerLetter, explanation } = 
     extractAnswerTexts(question, userSelectedAnswer);
   
-  // Build the user message with explicit data
-  let currentMessage: string;
+  // === MODULAR CASCADE: Build 3 SEPARATE blocks ===
+  // Block 1 (Fact): The authoritative explanation from the database
+  const block1Fact = `AUTHORITATIVE FACT: ${explanation || "The correct answer follows a specific legal or professional standard."}`;
   
-  if (isFirstPrompt && !isCorrect) {
-    currentMessage = buildExplicitUserMessage(questionText, wrongAnswerText, correctAnswerText, wrongAnswerLetter);
-  } else if (userMessage) {
-    // Follow-up conversation - include context
-    currentMessage = `CONTEXT - Question: "${questionText}"
-Student's wrong answer was: "${wrongAnswerText}"
-Correct answer is: "${correctAnswerText}"
+  // Block 2 (Logical Error Analysis): What the student confused
+  const block2Analysis = `LOGICAL ERROR ANALYSIS:
+Question: "${questionText}"
+Student chose (${wrongAnswerLetter}): "${wrongAnswerText}"
+Correct answer: "${correctAnswerText}"
+The student confused this choice with the correct legal principle. What specific boundary distinguishes them?`;
 
-STUDENT'S FOLLOW-UP: ${userMessage}`;
-  } else {
-    currentMessage = `CONTEXT - Question: "${questionText}"
-Student's wrong answer was: "${wrongAnswerText}"
-Correct answer is: "${correctAnswerText}"
-
-Help the student understand their mistake.`;
-  }
+  // Block 3 is embedded in the system instruction (MODULAR_SYSTEM_PROMPT)
   
-  // Build messages array
+  // Build messages array with SEPARATE parts for each block
   const messages: { role: 'user' | 'model'; parts: { text: string }[] }[] = [];
   
   // Add conversation history (if not a new session)
@@ -121,34 +162,85 @@ Help the student understand their mistake.`;
     });
   }
   
-  // Add current message
-  messages.push({
-    role: 'user',
-    parts: [{ text: currentMessage }],
-  });
+  if (isFirstPrompt && !isCorrect) {
+    // MODULAR CASCADE: Each block is a SEPARATE message in the contents array
+    // Block 1 (Fact) - First user message
+    messages.push({
+      role: 'user',
+      parts: [{ text: `[BLOCK 1 - FACT]\n${block1Fact}` }],
+    });
+    // Model acknowledgment (required for multi-turn)
+    messages.push({
+      role: 'model',
+      parts: [{ text: 'I understand the authoritative fact. Proceeding to analysis.' }],
+    });
+    // Block 2 (Analysis) - Second user message
+    messages.push({
+      role: 'user',
+      parts: [{ text: `[BLOCK 2 - ANALYSIS]\n${block2Analysis}` }],
+    });
+    // Model acknowledgment
+    messages.push({
+      role: 'model',
+      parts: [{ text: 'I see the logical error. Ready for task.' }],
+    });
+    // Block 3 (Task) - Third user message (guardrail is also in system instruction)
+    messages.push({
+      role: 'user',
+      parts: [{ text: `[BLOCK 3 - TASK]\nUsing the FACT and ANALYSIS above, identify the logical error in ONE sentence. Then ask ONE Socratic question. Maximum 40 words total.` }],
+    });
+  } else if (userMessage) {
+    // Follow-up conversation - simpler structure
+    messages.push({
+      role: 'user',
+      parts: [{ text: `[CONTEXT]\n${block1Fact}` }],
+    });
+    messages.push({
+      role: 'model',
+      parts: [{ text: 'Context received.' }],
+    });
+    messages.push({
+      role: 'user',
+      parts: [{ text: `[STUDENT'S FOLLOW-UP]\n${userMessage}\n\n[TASK] Respond using the context. Maximum 40 words.` }],
+    });
+  } else {
+    // Default cascade structure
+    messages.push({
+      role: 'user',
+      parts: [{ text: `[BLOCK 1 - FACT]\n${block1Fact}` }],
+    });
+    messages.push({
+      role: 'model',
+      parts: [{ text: 'Fact received.' }],
+    });
+    messages.push({
+      role: 'user',
+      parts: [{ text: `[BLOCK 2 - ANALYSIS]\n${block2Analysis}\n\n[TASK] Identify the logical error and ask ONE Socratic question. Maximum 40 words.` }],
+    });
+  }
   
-  // === TEST LOG - EXACT PAYLOAD SENT TO GEMINI ===
+  // === ASSEMBLED PROMPT LOG (Modular Cascade) ===
   const testLog = `
-=== GEMINI MENTOR TEST LOG ===
-Timestamp: ${new Date().toISOString()}
-Is New Session: ${isNewSession || false}
-Is First Prompt: ${isFirstPrompt}
-Conversation History Length: ${effectiveHistory.length}
-
---- SYSTEM PROMPT (HARD-CODED) ---
-${BLUNT_TUTOR_SYSTEM_PROMPT}
-
---- USER MESSAGE SENT ---
-${currentMessage}
-
---- EXTRACTED DATA ---
-Question Text: "${questionText}"
-Wrong Answer (${wrongAnswerLetter}): "${wrongAnswerText}"
-Correct Answer (${correctAnswerLetter}): "${correctAnswerText}"
-=== END TEST LOG ===
+╔═══════════════════════════════════════════════════════════════╗
+║           MODULAR CASCADE - ASSEMBLED PROMPT                  ║
+╠═══════════════════════════════════════════════════════════════╣
+║ Timestamp: ${new Date().toISOString()}
+║ Is New Session: ${isNewSession || false}
+║ Is First Prompt: ${isFirstPrompt}
+║ History Length: ${effectiveHistory.length}
+╠═══════════════════════════════════════════════════════════════╣
+║ BLOCK 1 (FACT):
+${block1Fact}
+╠═══════════════════════════════════════════════════════════════╣
+║ BLOCK 2 (ANALYSIS):
+${block2Analysis}
+╠═══════════════════════════════════════════════════════════════╣
+║ BLOCK 3 (SOCRATIC GUARDRAIL):
+${MODULAR_SYSTEM_PROMPT}
+╚═══════════════════════════════════════════════════════════════╝
 `;
   
-  // Log to server console for verification
+  // Log the assembled prompt to console
   console.log(testLog);
   
   try {
@@ -156,15 +248,15 @@ Correct Answer (${correctAnswerLetter}): "${correctAnswerText}"
       model: "gemini-2.5-flash",
       contents: messages,
       config: {
-        systemInstruction: BLUNT_TUTOR_SYSTEM_PROMPT,
-        maxOutputTokens: 100, // Keep responses short
-        temperature: 0.5, // More deterministic
+        systemInstruction: MODULAR_SYSTEM_PROMPT,
+        maxOutputTokens: 80, // Enforce 40-word limit
+        temperature: 0.4, // More deterministic
       },
     });
     
     // Build a specific fallback using the actual wrong answer text
     const specificFallback = wrongAnswerText 
-      ? `Choosing "${wrongAnswerText}" crosses a professional boundary. What is the correct standard here?`
+      ? `Choosing "${wrongAnswerText}" suggests confusion about legal boundaries. What distinguishes this from the correct professional standard?`
       : "Your choice reflects a misunderstanding. What specific legal requirement applies here?";
     
     let responseText = response.text || specificFallback;
@@ -187,10 +279,13 @@ Correct Answer (${correctAnswerLetter}): "${correctAnswerText}"
       responseText = responseText.charAt(0).toUpperCase() + responseText.slice(1);
     }
     
+    // Enforce 40-word limit
+    responseText = enforceWordLimit(responseText, 40);
+    
     return {
       response: responseText,
       isFirstPrompt,
-      testLog, // Include test log for debugging
+      testLog,
     };
   } catch (error) {
     console.error('Error generating Socratic response:', error);
@@ -199,35 +294,48 @@ Correct Answer (${correctAnswerLetter}): "${correctAnswerText}"
 }
 
 export async function generateInitialReasoningPrompt(question: Question, userSelectedAnswer: string): Promise<string> {
-  const { questionText, wrongAnswerText, correctAnswerText, wrongAnswerLetter, correctAnswerLetter } = 
+  const { questionText, wrongAnswerText, correctAnswerText, wrongAnswerLetter, correctAnswerLetter, explanation } = 
     extractAnswerTexts(question, userSelectedAnswer);
   
-  // Fallback when wrong answer text is missing (per spec: exact bracketed format)
-  const userMessage = wrongAnswerText 
-    ? buildExplicitUserMessage(questionText, wrongAnswerText, correctAnswerText, wrongAnswerLetter)
-    : `The student answered incorrectly. QUESTION: "${questionText}" Explain the difference between [${correctAnswerText}] and [Wrong Concept].`;
+  // === MODULAR CASCADE: Build 3 SEPARATE blocks ===
+  const block1Fact = `AUTHORITATIVE FACT: ${explanation || "The correct answer follows a specific legal or professional standard."}`;
+  const block2Analysis = `LOGICAL ERROR ANALYSIS:
+Question: "${questionText}"
+Student chose (${wrongAnswerLetter}): "${wrongAnswerText}"
+Correct answer: "${correctAnswerText}"
+The student confused this choice with the correct legal principle.`;
+
+  // Build multi-turn messages for modular cascade
+  const messages: { role: 'user' | 'model'; parts: { text: string }[] }[] = [
+    { role: 'user', parts: [{ text: `[BLOCK 1 - FACT]\n${block1Fact}` }] },
+    { role: 'model', parts: [{ text: 'Fact received.' }] },
+    { role: 'user', parts: [{ text: `[BLOCK 2 - ANALYSIS]\n${block2Analysis}\n\n[TASK] Identify the logical error and ask ONE Socratic question. Maximum 40 words.` }] },
+  ];
   
-  // === TEST LOG ===
+  // === ASSEMBLED PROMPT LOG ===
   const testLog = `
-=== INITIAL PROMPT TEST LOG ===
-Timestamp: ${new Date().toISOString()}
-Question Text: "${questionText}"
-Wrong Answer (${wrongAnswerLetter}): "${wrongAnswerText}"
-Correct Answer (${correctAnswerLetter}): "${correctAnswerText}"
-System Prompt: ${BLUNT_TUTOR_SYSTEM_PROMPT}
-User Message: ${userMessage}
-=== END TEST LOG ===
+╔═══════════════════════════════════════════════════════════════╗
+║      INITIAL PROMPT - MODULAR CASCADE                         ║
+╠═══════════════════════════════════════════════════════════════╣
+║ Timestamp: ${new Date().toISOString()}
+║ Question: "${questionText.substring(0, 50)}..."
+║ Wrong (${wrongAnswerLetter}): "${wrongAnswerText.substring(0, 40)}..."
+║ Correct: "${correctAnswerText.substring(0, 40)}..."
+╠═══════════════════════════════════════════════════════════════╣
+║ BLOCK 1 (FACT): ${block1Fact.substring(0, 100)}...
+║ BLOCK 2 (ANALYSIS): ${block2Analysis.substring(0, 100)}...
+╚═══════════════════════════════════════════════════════════════╝
 `;
   console.log(testLog);
 
   try {
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
-      contents: [{ role: 'user', parts: [{ text: userMessage }] }],
+      contents: messages,
       config: {
-        systemInstruction: BLUNT_TUTOR_SYSTEM_PROMPT,
-        maxOutputTokens: 100,
-        temperature: 0.5,
+        systemInstruction: MODULAR_SYSTEM_PROMPT,
+        maxOutputTokens: 80,
+        temperature: 0.4,
       },
     });
     
@@ -250,6 +358,9 @@ User Message: ${userMessage}
     if (responseText.length > 0) {
       responseText = responseText.charAt(0).toUpperCase() + responseText.slice(1);
     }
+    
+    // Enforce 40-word limit
+    responseText = enforceWordLimit(responseText, 40);
     
     return responseText;
   } catch (error) {

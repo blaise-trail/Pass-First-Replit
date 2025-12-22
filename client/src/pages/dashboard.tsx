@@ -287,7 +287,7 @@ export default function Dashboard() {
     if (score >= 90) return "bg-[#DB8B0D]"; // Gold - Mastered
     if (score >= 75) return "bg-[#A8E6CF]"; // Mint - Proficient
     if (score >= 60) return "bg-amber-500"; // Developing
-    return "bg-red-500"; // Needs work
+    return "bg-[#1E3A5F]"; // Navy - Needs work
   };
 
   const getStatusBadge = (section: GroupedSection) => {
@@ -301,7 +301,7 @@ export default function Dashboard() {
     }
     if (section.isAtRisk) {
       return (
-        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-red-500/10 text-red-600 dark:text-red-400 rounded-full text-xs font-semibold">
+        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-[#1E3A5F]/10 text-[#1E3A5F] dark:text-slate-300 rounded-full text-xs font-semibold">
           <AlertTriangle className="w-3.5 h-3.5" />
           At Risk
         </div>
@@ -783,7 +783,7 @@ function SectionCard({
                           key={sub.code}
                           className={`p-3 rounded-xl border ${
                             sub.isAtRisk 
-                              ? 'border-red-200 bg-red-50/50 dark:border-red-900 dark:bg-red-950/20' 
+                              ? 'border-[#1E3A5F]/30 bg-slate-100/50 dark:border-slate-700 dark:bg-slate-800/30' 
                               : 'border-border/50 bg-muted/30'
                           }`}
                           data-testid={`subsection-${section.code}-${sub.code}`}
@@ -801,7 +801,7 @@ function SectionCard({
                               sub.score >= 90 ? 'text-[#DB8B0D]' :
                               sub.score >= 75 ? 'text-emerald-700 dark:text-emerald-400' :
                               sub.score >= 60 ? 'text-amber-600 dark:text-amber-400' :
-                              sub.score > 0 ? 'text-red-600 dark:text-red-400' :
+                              sub.score > 0 ? 'text-[#1E3A5F] dark:text-slate-300' :
                               'text-muted-foreground'
                             }`}>
                               {sub.score > 0 ? `${sub.score}%` : 'New'}
@@ -811,7 +811,7 @@ function SectionCard({
                             <Progress 
                               value={sub.score} 
                               className={`h-1.5 flex-1 ${
-                                sub.isAtRisk ? '[&>div]:bg-red-500' : '[&>div]:bg-[#A8E6CF]'
+                                sub.isAtRisk ? '[&>div]:bg-[#1E3A5F]' : '[&>div]:bg-[#A8E6CF]'
                               }`}
                             />
                             <span className="text-xs text-muted-foreground">
