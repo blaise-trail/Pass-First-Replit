@@ -2,17 +2,90 @@ import { useEffect, useState } from "react";
 import { useLocation, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useUser } from "@/hooks/use-users";
-import { useMastery } from "@/hooks/use-mastery";
 import { SocraticDrawer } from "@/components/SocraticDrawer";
-import { ReadinessGauge } from "@/components/ReadinessGauge";
-import { HeatMap } from "@/components/HeatMap";
 import { Button } from "@/components/ui/button";
-import { Trophy, Calendar, ArrowRight, BookOpen, Brain, Zap, Award, Target } from "lucide-react";
-import { motion } from "framer-motion";
+import { Card } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { 
+  Collapsible, 
+  CollapsibleContent, 
+  CollapsibleTrigger 
+} from "@/components/ui/collapsible";
+import { 
+  Trophy, 
+  ArrowRight, 
+  Target, 
+  Zap,
+  ChevronDown,
+  Award,
+  AlertTriangle,
+  CheckCircle2,
+  Clock
+} from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+
+// Section display names
+const SECTION_NAMES: Record<string, string> = {
+  "I": "Real Property Characteristics & Legal Descriptions",
+  "II": "Forms of Ownership & Transfer of Title",
+  "III": "Property Value & Appraisal",
+  "IV": "Real Estate Contracts & Agency",
+  "V": "Real Estate Practice",
+  "VI": "Property Disclosures & Environmental Issues",
+  "VII": "Financing & Settlement",
+  "VIII": "Real Estate Math Calculations",
+};
+
+const TEXAS_SECTION_NAMES: Record<string, string> = {
+  "I": "Commission Duties & Powers",
+  "II": "Licensing Requirements",
+  "III": "Standards of Conduct",
+  "IV": "Agency & Brokerage",
+  "V": "Contract Forms & Addenda",
+  "VI": "Special Topics",
+  "VII": "Broker Responsibilities",
+};
+
+const SUBSECTION_NAMES: Record<string, string> = {
+  "A": "Fundamentals",
+  "B": "Core Concepts", 
+  "C": "Applications",
+  "D": "Advanced Topics",
+  "E": "Specialized Areas",
+  "F": "Procedures",
+  "G": "Calculations",
+  "General": "General Topics",
+};
+
+interface GroupedSection {
+  code: string;
+  displayCode: string;
+  score: number;
+  status: string;
+  hasBadge: boolean;
+  isAtRisk: boolean;
+  isMastered: boolean;
+  isTexas: boolean;
+  subsections: {
+    code: string;
+    score: number;
+    isAtRisk: boolean;
+    questionCount: number;
+  }[];
+}
+
+interface GroupedMasteryData {
+  sections: GroupedSection[];
+  totalBadges: number;
+  masteredCount: number;
+  atRiskCount: number;
+  weakestSection: { code: string; score: number } | null;
+}
 
 export default function Dashboard() {
   const [username, setUsername] = useState<string | null>(null);
   const [, setLocation] = useLocation();
+  const [openSections, setOpenSections] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     const stored = localStorage.getItem("passfirst_user");
@@ -24,310 +97,455 @@ export default function Dashboard() {
   }, [setLocation]);
 
   const { data: user, isLoading: userLoading } = useUser(username || "");
-  const { data: mastery, isLoading: masteryLoading } = useMastery(user?.id);
   
-  // Fetch mastery badges
-  const { data: badgesData } = useQuery<{ badges: { section: string; earnedAt: string }[] }>({
-    queryKey: ["/api/mastery/badges", user?.id],
+  // Fetch grouped mastery data for accordion
+  const { data: groupedData, isLoading: masteryLoading } = useQuery<GroupedMasteryData>({
+    queryKey: ["/api/mastery/grouped", user?.id],
     enabled: !!user?.id,
   });
 
-  // Fetch all mastery stats for challenge buttons
-  const { data: allMasteryData } = useQuery<{
-    sections: { section: string; score: number; status: string; hasBadge: boolean; isAtRisk: boolean; isMastered: boolean }[];
-    totalBadges: number;
-    masteredCount: number;
-    atRiskCount: number;
-  }>({
-    queryKey: ["/api/mastery/all", user?.id],
-    enabled: !!user?.id,
-  });
+  const toggleSection = (code: string) => {
+    setOpenSections(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(code)) {
+        newSet.delete(code);
+      } else {
+        newSet.add(code);
+      }
+      return newSet;
+    });
+  };
 
   if (userLoading || masteryLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-16 h-16 border-4 border-primary border-t-accent rounded-full animate-spin" />
-          <p className="text-muted-foreground font-display text-lg animate-pulse">Loading your dashboard...</p>
+          <div className="w-16 h-16 border-4 border-[#1E3A5F] border-t-[#DB8B0D] rounded-full animate-spin" />
+          <p className="text-muted-foreground text-lg animate-pulse">Loading your dashboard...</p>
         </div>
       </div>
     );
   }
 
-  // Fallback mock data if API returns empty
-  const stats = mastery || {
-    readiness: 42,
-    masteredCount: 156,
-    heatMap: [
-      { section: "Ownership", score: 85, status: "green" },
-      { section: "Contracts", score: 60, status: "amber" },
-      { section: "Finance", score: 30, status: "red" },
-      { section: "Agency", score: 72, status: "green" },
-      { section: "Land Use", score: 45, status: "amber" },
-      { section: "Valuation", score: 20, status: "red" },
-    ]
+  const getSectionName = (section: GroupedSection) => {
+    if (section.isTexas) {
+      return TEXAS_SECTION_NAMES[section.code] || section.code;
+    }
+    return SECTION_NAMES[section.code] || section.code;
   };
 
-  // Filter heat map based on license type: Salesperson can't see Section VII
-  const filteredStats = {
-    ...stats,
-    heatMap: stats.heatMap.filter(item => {
-      if (user?.track === 'salesperson' && item.section === 'VII') {
-        return false;
-      }
-      return true;
-    })
+  const getStatusColor = (score: number) => {
+    if (score >= 90) return "bg-[#DB8B0D]"; // Gold - Mastered
+    if (score >= 75) return "bg-blue-500"; // Proficient
+    if (score >= 60) return "bg-amber-500"; // Developing
+    return "bg-red-500"; // Needs work
   };
+
+  const getStatusBadge = (section: GroupedSection) => {
+    if (section.hasBadge) {
+      return (
+        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-[#DB8B0D]/10 text-[#DB8B0D] rounded-full text-xs font-semibold">
+          <Trophy className="w-3.5 h-3.5" />
+          Mastered
+        </div>
+      );
+    }
+    if (section.isAtRisk) {
+      return (
+        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-red-500/10 text-red-600 dark:text-red-400 rounded-full text-xs font-semibold">
+          <AlertTriangle className="w-3.5 h-3.5" />
+          At Risk
+        </div>
+      );
+    }
+    if (section.score >= 75) {
+      return (
+        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-full text-xs font-semibold">
+          <CheckCircle2 className="w-3.5 h-3.5" />
+          Proficient
+        </div>
+      );
+    }
+    if (section.score > 0) {
+      return (
+        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-full text-xs font-semibold">
+          <Clock className="w-3.5 h-3.5" />
+          In Progress
+        </div>
+      );
+    }
+    return (
+      <div className="flex items-center gap-1.5 px-2.5 py-1 bg-muted text-muted-foreground rounded-full text-xs font-semibold">
+        Not Started
+      </div>
+    );
+  };
+
+  const nationalSections = groupedData?.sections.filter(s => !s.isTexas) || [];
+  const texasSections = groupedData?.sections.filter(s => s.isTexas) || [];
 
   return (
-    <div className="min-h-screen bg-background text-foreground p-4 sm:p-6 lg:p-8">
-      <div className="max-w-7xl mx-auto space-y-8">
+    <div className="min-h-screen bg-background text-foreground">
+      <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
         
         {/* Header */}
-        <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl md:text-4xl font-display font-bold">
-              Welcome back, <span className="text-muted-foreground">{user?.displayName || username}</span>
+            <h1 className="text-2xl sm:text-3xl font-bold text-[#1E3A5F] dark:text-slate-100">
+              Welcome back, {user?.displayName || username}
             </h1>
             <p className="text-muted-foreground mt-1">
-              Your exam is in <span className="text-foreground font-semibold">14 days</span>. You're on track.
+              {groupedData?.masteredCount || 0} sections mastered, {groupedData?.atRiskCount || 0} need attention
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <div className="px-4 py-2 bg-card rounded-full border border-border text-sm font-medium flex items-center gap-2 shadow-sm">
-              <Zap className="w-4 h-4 text-accent fill-current" />
-              <span>Streak: 5 days</span>
-            </div>
-            <div className="h-10 w-10 bg-primary rounded-full text-primary-foreground flex items-center justify-center font-display font-bold">
-              {(username || "U")[0].toUpperCase()}
+            <div className="px-4 py-2 bg-card border border-border rounded-full text-sm font-medium flex items-center gap-2">
+              <Zap className="w-4 h-4 text-[#DB8B0D] fill-current" />
+              <span>5 day streak</span>
             </div>
           </div>
         </header>
 
-        {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 auto-rows-[minmax(180px,auto)]">
+        {/* Big 3 Quick Actions */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           
-          {/* Tile 1: Readiness Gauge (Large) */}
-          <motion.div 
+          {/* Daily Challenge */}
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bento-card md:col-span-1 lg:col-span-1 row-span-2 p-6 flex flex-col items-center justify-between relative overflow-hidden"
+            transition={{ delay: 0 }}
           >
-            <h3 className="text-lg font-bold font-display w-full">Readiness</h3>
-            <div className="flex-1 w-full flex items-center justify-center">
-              <ReadinessGauge score={stats.readiness} />
-            </div>
-            <Button variant="outline" className="w-full mt-4 rounded-xl">View Details</Button>
+            <Card className="p-6 rounded-2xl border-2 border-transparent hover:border-[#DB8B0D]/30 transition-colors h-full">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-3 bg-[#1E3A5F] rounded-xl">
+                  <Zap className="w-5 h-5 text-[#DB8B0D]" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-[#1E3A5F] dark:text-slate-100">Daily Challenge</h3>
+                  <p className="text-xs text-muted-foreground">5 quick questions</p>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground mb-4">
+                Build your streak with a quick 5-question session.
+              </p>
+              <Link href="/practice">
+                <Button 
+                  className="w-full rounded-xl bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white"
+                  data-testid="button-daily-challenge"
+                >
+                  Start <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
+            </Card>
           </motion.div>
 
-          {/* Tile 2: AI Morning Briefing (Wide) - Navy with Gold accents */}
-          <motion.div 
+          {/* Mastery Challenge */}
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="md:col-span-2 lg:col-span-2 p-6 md:p-8 bg-primary rounded-[24px] border border-primary shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-center relative overflow-hidden group"
           >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-accent rounded-full blur-[80px] opacity-20 group-hover:opacity-30 transition-opacity duration-700" />
-            <div className="relative z-10">
-              <div className="flex items-center gap-2 text-accent mb-3">
-                <Brain className="w-5 h-5" />
-                <span className="text-xs font-bold tracking-wider uppercase">AI Morning Brief</span>
+            <Card className="p-6 rounded-2xl border-2 border-transparent hover:border-[#DB8B0D]/30 transition-colors h-full">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-3 bg-[#DB8B0D] rounded-xl">
+                  <Award className="w-5 h-5 text-white" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-[#1E3A5F] dark:text-slate-100">Mastery Challenge</h3>
+                  <p className="text-xs text-muted-foreground">10 hard questions</p>
+                </div>
               </div>
-              <h3 className="text-lg md:text-xl font-display font-bold leading-relaxed mb-4 text-white">
-                Focus on <span className="text-accent">Real Estate Finance</span> today. You've missed 3 questions on mortgages recently.
-              </h3>
-              <Link href="/practice">
-                <Button className="bg-white text-primary hover:bg-white/90 border-none rounded-xl px-6" data-testid="button-start-focused-session">
-                  Start Focused Session <ArrowRight className="w-4 h-4 ml-2" />
+              <p className="text-sm text-muted-foreground mb-4">
+                Score 80% to earn a badge. Hard mode only.
+              </p>
+              <Link href="/challenge/I">
+                <Button 
+                  className="w-full rounded-xl bg-[#DB8B0D] hover:bg-[#DB8B0D]/90 text-white"
+                  data-testid="button-mastery-challenge"
+                >
+                  Challenge <Trophy className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
-            </div>
+            </Card>
           </motion.div>
 
-          {/* Tile 3: Knowledge Portfolio (Stats) */}
-          <motion.div 
+          {/* Weakest Area */}
+          <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="bento-card md:col-span-1 lg:col-span-1 p-6 flex flex-col gap-4"
           >
-            <h3 className="text-lg font-bold font-display">Portfolio</h3>
-            <div className="space-y-4">
-              <div className="flex items-center gap-4">
-                <div className="p-3 bg-yellow-50 rounded-xl">
-                  <Trophy className="w-6 h-6 text-yellow-500" />
+            <Card className="p-6 rounded-2xl border-2 border-red-500/20 bg-red-50/50 dark:bg-red-950/10 h-full">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="p-3 bg-red-500 rounded-xl">
+                  <Target className="w-5 h-5 text-white" />
                 </div>
                 <div>
-                  <div className="text-2xl font-bold font-display" data-testid="text-badge-count">
-                    {badgesData?.badges?.length || 0}
-                  </div>
-                  <div className="text-xs text-gray-400 font-medium uppercase">Mastery Badges</div>
+                  <h3 className="font-bold text-[#1E3A5F] dark:text-slate-100">Weakest Area</h3>
+                  <p className="text-xs text-muted-foreground">AI-detected gap</p>
                 </div>
               </div>
-              <div className="h-px bg-gray-100" />
-              <div className="flex items-center gap-4">
-                <div className="p-3 bg-gray-50 rounded-xl">
-                  <BookOpen className="w-6 h-6 text-gray-500" />
-                </div>
-                <div>
-                  <div className="text-2xl font-bold font-display">{allMasteryData?.masteredCount || stats.masteredCount}</div>
-                  <div className="text-xs text-gray-400 font-medium uppercase">Sections Mastered</div>
-                </div>
-              </div>
-              {(allMasteryData?.atRiskCount || 0) > 0 && (
+              {groupedData?.weakestSection ? (
                 <>
-                  <div className="h-px bg-gray-100" />
-                  <div className="flex items-center gap-4">
-                    <div className="p-3 bg-red-50 rounded-xl">
-                      <Target className="w-6 h-6 text-red-500" />
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold font-display text-red-500" data-testid="text-at-risk-count">
-                        {allMasteryData?.atRiskCount || 0}
-                      </div>
-                      <div className="text-xs text-gray-400 font-medium uppercase">At Risk</div>
-                    </div>
-                  </div>
+                  <p className="text-sm text-muted-foreground mb-4">
+                    Section {groupedData.weakestSection.code} needs work at {groupedData.weakestSection.score}%.
+                  </p>
+                  <Link href={`/practice?section=${groupedData.weakestSection.code}`}>
+                    <Button 
+                      variant="destructive"
+                      className="w-full rounded-xl"
+                      data-testid="button-fix-weakness"
+                    >
+                      Fix Now <ArrowRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </Link>
                 </>
+              ) : (
+                <p className="text-sm text-muted-foreground">
+                  No weak areas detected yet. Complete some practice to get AI insights.
+                </p>
               )}
-            </div>
+            </Card>
           </motion.div>
+        </div>
 
-          {/* Tile 4: Risk Heat Map (Wide) */}
-          <motion.div 
+        {/* National Sections Accordion */}
+        {nationalSections.length > 0 && (
+          <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="bento-card md:col-span-2 lg:col-span-2 p-6"
           >
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-lg font-bold font-display">Topic Heat Map</h3>
-              <div className="flex flex-wrap gap-2 text-xs font-medium">
-                <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-accent" /> Mastered</span>
-                <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-blue-500" /> Proficient</span>
-                <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-amber-500" /> Developing</span>
-                <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-destructive" /> Needs Work</span>
-              </div>
+            <h2 className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100 mb-4 flex items-center gap-2">
+              <div className="w-1 h-6 bg-[#1E3A5F] rounded-full" />
+              National Exam Sections
+            </h2>
+            <div className="space-y-3">
+              {nationalSections.map((section, idx) => (
+                <SectionCard
+                  key={section.code}
+                  section={section}
+                  isOpen={openSections.has(section.code)}
+                  onToggle={() => toggleSection(section.code)}
+                  getSectionName={getSectionName}
+                  getStatusColor={getStatusColor}
+                  getStatusBadge={getStatusBadge}
+                  index={idx}
+                />
+              ))}
             </div>
-            {/* @ts-ignore - casting for mock/real data mismatch simplicity */}
-            <HeatMap data={filteredStats.heatMap.filter(item => {
-              // Filter based on study track
-              if (user?.studyTrack === 'national_only') {
-                // Only show Sections I-VIII
-                return /^[I-VIII]{1,4}$/.test(item.section);
-              }
-              if (user?.studyTrack === 'state_only') {
-                // Only show Texas state sections
-                return item.section && item.section.toLowerCase().includes('texas');
-              }
-              // Full exam shows everything
-              return true;
-            })} />
-          </motion.div>
+          </motion.section>
+        )}
 
-          {/* Tile 5: Broker Case Study (Conditional) */}
-          {user?.track === 'broker' && (
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="bento-card md:col-span-1 lg:col-span-1 p-6 bg-secondary border-dashed border-2 border-border flex flex-col justify-center items-center text-center gap-4"
-            >
-              <div className="w-12 h-12 bg-card rounded-xl shadow-sm flex items-center justify-center">
-                <Briefcase className="w-6 h-6 text-primary" />
-              </div>
-              <div>
-                <h3 className="font-bold font-display">Broker Case Study</h3>
-                <p className="text-sm text-gray-500 mt-1">Unlock this week's complex scenario.</p>
-              </div>
-              <Button variant="outline" className="w-full bg-white rounded-xl">Unlock</Button>
-            </motion.div>
-          )}
-
-          {/* Tile 6: Quick Practice */}
-          <motion.div 
+        {/* Texas Sections Accordion */}
+        {texasSections.length > 0 && (
+          <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5 }}
-            className="bento-card md:col-span-1 lg:col-span-1 p-6 flex flex-col justify-between"
+            transition={{ delay: 0.4 }}
           >
-             <h3 className="text-lg font-bold font-display">Quick Practice</h3>
-             <p className="text-sm text-gray-500">5 min rapid fire session.</p>
-             <Link href="/practice">
-               <Button className="w-full rounded-xl" variant="premium" data-testid="button-quick-practice">
-                 Start
-               </Button>
-             </Link>
-          </motion.div>
-
-          {/* Tile 7: Mastery Challenge */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6 }}
-            className="bento-card md:col-span-1 lg:col-span-2 p-6"
-          >
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-lg font-bold font-display flex items-center gap-2">
-                <Award className="w-5 h-5 text-accent" />
-                Mastery Challenge
-              </h3>
-              <span className="text-xs font-medium text-gray-500 uppercase">10 Hard Questions</span>
+            <h2 className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100 mb-4 flex items-center gap-2">
+              <div className="w-1 h-6 bg-[#DB8B0D] rounded-full" />
+              Texas State Sections
+            </h2>
+            <div className="space-y-3">
+              {texasSections.map((section, idx) => (
+                <SectionCard
+                  key={`TX-${section.code}`}
+                  section={section}
+                  isOpen={openSections.has(`TX-${section.code}`)}
+                  onToggle={() => toggleSection(`TX-${section.code}`)}
+                  getSectionName={getSectionName}
+                  getStatusColor={getStatusColor}
+                  getStatusBadge={getStatusBadge}
+                  index={idx}
+                />
+              ))}
             </div>
-            <p className="text-sm text-gray-500 mb-4">
-              Score 80% or higher on a section challenge to earn a Mastery Badge. Only hard difficulty questions.
+          </motion.section>
+        )}
+
+        {/* Empty State */}
+        {(!groupedData?.sections || groupedData.sections.length === 0) && (
+          <Card className="p-12 rounded-2xl text-center">
+            <div className="w-16 h-16 bg-[#1E3A5F]/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <Target className="w-8 h-8 text-[#1E3A5F]" />
+            </div>
+            <h3 className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100 mb-2">
+              Ready to Begin?
+            </h3>
+            <p className="text-muted-foreground mb-6 max-w-sm mx-auto">
+              Start practicing to see your progress across all exam sections.
             </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              {['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'].filter(s => {
-                // Filter Section VII for salesperson
-                if (user?.track === 'salesperson' && s === 'VII') return false;
-                return true;
-              }).slice(0, 4).map((section) => {
-                const sectionData = allMasteryData?.sections?.find(s => s.section === section);
-                const hasBadge = sectionData?.hasBadge || false;
-                const isAtRisk = sectionData?.isAtRisk || false;
-                
-                return (
-                  <Link key={section} href={`/challenge/${section}`}>
-                    <Button 
-                      variant={hasBadge ? "default" : isAtRisk ? "destructive" : "outline"}
-                      className={`w-full rounded-xl relative ${hasBadge ? 'bg-accent hover:bg-accent/90' : ''}`}
-                      data-testid={`button-challenge-${section}`}
-                    >
-                      {hasBadge && <Trophy className="w-4 h-4 mr-1" />}
-                      Section {section}
-                    </Button>
-                  </Link>
-                );
-              })}
-            </div>
-          </motion.div>
-
-        </div>
+            <Link href="/practice">
+              <Button className="rounded-xl bg-[#1E3A5F] hover:bg-[#1E3A5F]/90">
+                Start Practice <ArrowRight className="w-4 h-4 ml-2" />
+              </Button>
+            </Link>
+          </Card>
+        )}
       </div>
 
-      <SocraticDrawer userId={user?.id} studyTrack={user?.studyTrack} />
+      <SocraticDrawer userId={user?.id} studyTrack={user?.studyTrack || undefined} />
     </div>
   );
 }
 
-// Simple icon component for Broker tile
-function Briefcase(props: any) {
+// Section Card Component
+function SectionCard({
+  section,
+  isOpen,
+  onToggle,
+  getSectionName,
+  getStatusColor,
+  getStatusBadge,
+  index,
+}: {
+  section: GroupedSection;
+  isOpen: boolean;
+  onToggle: () => void;
+  getSectionName: (s: GroupedSection) => string;
+  getStatusColor: (score: number) => string;
+  getStatusBadge: (s: GroupedSection) => JSX.Element;
+  index: number;
+}) {
   return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.05 }}
     >
-      <rect width="20" height="14" x="2" y="7" rx="2" ry="2" />
-      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-    </svg>
+      <Collapsible open={isOpen} onOpenChange={onToggle}>
+        <Card className="rounded-2xl overflow-hidden">
+          <CollapsibleTrigger asChild>
+            <button 
+              className="w-full p-5 flex items-center justify-between gap-4 text-left hover-elevate active-elevate-2"
+              data-testid={`button-section-${section.displayCode}`}
+            >
+              <div className="flex items-center gap-4 flex-1 min-w-0">
+                {/* Section Number Badge */}
+                <div className="flex-shrink-0 w-12 h-12 bg-[#1E3A5F] rounded-xl flex items-center justify-center">
+                  <span className="text-white font-bold text-sm">
+                    {section.displayCode}
+                  </span>
+                </div>
+                
+                {/* Section Info */}
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-semibold text-[#1E3A5F] dark:text-slate-100 truncate">
+                    {getSectionName(section)}
+                  </h3>
+                  <div className="flex items-center gap-3 mt-1">
+                    <span className="text-sm text-muted-foreground">
+                      {section.subsections.length} topics
+                    </span>
+                    {getStatusBadge(section)}
+                  </div>
+                </div>
+              </div>
+
+              {/* Progress and Arrow */}
+              <div className="flex items-center gap-4 flex-shrink-0">
+                <div className="hidden sm:flex items-center gap-3 w-32">
+                  <Progress 
+                    value={section.score} 
+                    className="h-2 bg-muted"
+                  />
+                  <span className="text-sm font-semibold text-[#1E3A5F] dark:text-slate-100 w-10 text-right">
+                    {section.score}%
+                  </span>
+                </div>
+                <ChevronDown 
+                  className={`w-5 h-5 text-muted-foreground transition-transform duration-200 ${
+                    isOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </div>
+            </button>
+          </CollapsibleTrigger>
+
+          <AnimatePresence>
+            {isOpen && (
+              <CollapsibleContent forceMount>
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="overflow-hidden"
+                >
+                  <div className="px-5 pb-5 pt-2 border-t border-border/50">
+                    {/* Mobile progress bar */}
+                    <div className="sm:hidden flex items-center gap-3 mb-4">
+                      <Progress 
+                        value={section.score} 
+                        className="h-2 bg-muted flex-1"
+                      />
+                      <span className="text-sm font-semibold text-[#1E3A5F] dark:text-slate-100">
+                        {section.score}%
+                      </span>
+                    </div>
+
+                    {/* Subsections Grid */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {section.subsections.map((sub) => (
+                        <div
+                          key={sub.code}
+                          className={`p-3 rounded-xl border ${
+                            sub.isAtRisk 
+                              ? 'border-red-200 bg-red-50/50 dark:border-red-900 dark:bg-red-950/20' 
+                              : 'border-border/50 bg-muted/30'
+                          }`}
+                          data-testid={`subsection-${section.code}-${sub.code}`}
+                        >
+                          <div className="flex items-center justify-between gap-2 mb-2">
+                            <span className="text-sm font-medium text-[#1E3A5F] dark:text-slate-200">
+                              {section.code}.{sub.code}
+                            </span>
+                            <span className={`text-xs font-semibold ${
+                              sub.score >= 90 ? 'text-[#DB8B0D]' :
+                              sub.score >= 75 ? 'text-blue-600 dark:text-blue-400' :
+                              sub.score >= 60 ? 'text-amber-600 dark:text-amber-400' :
+                              sub.score > 0 ? 'text-red-600 dark:text-red-400' :
+                              'text-muted-foreground'
+                            }`}>
+                              {sub.score > 0 ? `${sub.score}%` : 'New'}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Progress 
+                              value={sub.score} 
+                              className={`h-1.5 flex-1 ${
+                                sub.isAtRisk ? '[&>div]:bg-red-500' : '[&>div]:bg-[#DB8B0D]'
+                              }`}
+                            />
+                            <span className="text-xs text-muted-foreground">
+                              {sub.questionCount} Q
+                            </span>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* Challenge Button */}
+                    <div className="mt-4 pt-4 border-t border-border/50 flex justify-end">
+                      <Link href={`/challenge/${section.code}`}>
+                        <Button 
+                          variant="outline" 
+                          className="rounded-xl"
+                          data-testid={`button-challenge-section-${section.code}`}
+                        >
+                          Take Challenge <Award className="w-4 h-4 ml-2" />
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
+                </motion.div>
+              </CollapsibleContent>
+            )}
+          </AnimatePresence>
+        </Card>
+      </Collapsible>
+    </motion.div>
   );
 }

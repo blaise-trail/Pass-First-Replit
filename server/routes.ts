@@ -677,6 +677,126 @@ export async function registerRoutes(
     }
   });
 
+  // Get grouped mastery data for accordion dashboard
+  app.get("/api/mastery/grouped/:userId", async (req, res) => {
+    try {
+      const userId = Number(req.params.userId);
+      const user = await storage.getUser(userId);
+      const badges = await storage.getMasteryBadges(userId);
+      const badgeSections = new Set(badges.map(b => b.section));
+
+      const allQuestions = await storage.getQuestions(undefined, 10000);
+      
+      // Group questions by section, then by subsection
+      // Key format: "national:I" or "texas:I" to separate national from texas sections
+      const sectionMap = new Map<string, Map<string, { count: number; courseType: string }>>();
+      
+      allQuestions.forEach(q => {
+        if (!q.section) return;
+        
+        // Determine if this is a Texas (state) question
+        const isTexas = q.courseType === 'state' || q.section.toLowerCase() === 'state';
+        
+        // Filter based on study track
+        if (user?.studyTrack === 'national_only' && isTexas) return;
+        if (user?.studyTrack === 'state_only' && !isTexas) return;
+        
+        // Parse section and subsection
+        let sectionCode = q.section;
+        let subsectionCode = q.subsection || 'General';
+        
+        // Handle "state" section: extract actual section from subsection
+        // e.g., section="state", subsection="I.A" → sectionCode="I", subsectionCode="A"
+        if (q.section.toLowerCase() === 'state' && q.subsection && q.subsection.includes('.')) {
+          const parts = q.subsection.split('.');
+          sectionCode = parts[0]; // e.g., "I"
+          subsectionCode = parts.slice(1).join('.') || 'General'; // e.g., "A"
+        }
+        
+        // Filter Section VII for salesperson track
+        if (user?.track === 'salesperson' && sectionCode === 'VII') return;
+        
+        // Create unique key combining type + section
+        const mapKey = isTexas ? `texas:${sectionCode}` : `national:${sectionCode}`;
+        
+        if (!sectionMap.has(mapKey)) {
+          sectionMap.set(mapKey, new Map());
+        }
+        const subsectionMap = sectionMap.get(mapKey)!;
+        if (!subsectionMap.has(subsectionCode)) {
+          subsectionMap.set(subsectionCode, { count: 0, courseType: isTexas ? 'state' : 'national' });
+        }
+        subsectionMap.get(subsectionCode)!.count++;
+      });
+
+      // Calculate mastery for each section and subsection
+      const sections = [];
+      const sectionEntries = Array.from(sectionMap.entries());
+      for (const [mapKey, subsectionMap] of sectionEntries) {
+        // Parse mapKey: "national:I" or "texas:I"
+        const [type, sectionCode] = mapKey.split(':');
+        const isTexas = type === 'texas';
+        
+        const sectionMastery = await storage.calculateSectionMastery(userId, sectionCode);
+        
+        const subsections = [];
+        const subsectionEntries = Array.from(subsectionMap.entries());
+        for (const [subsection, data] of subsectionEntries) {
+          const subMastery = await storage.calculateSubsectionMastery(userId, sectionCode, subsection);
+          subsections.push({
+            code: subsection,
+            score: subMastery.score,
+            isAtRisk: subMastery.isAtRisk,
+            questionCount: data.count,
+          });
+        }
+        
+        sections.push({
+          code: sectionCode,
+          displayCode: isTexas ? `TX-${sectionCode}` : sectionCode,
+          score: sectionMastery.score,
+          status: sectionMastery.status,
+          hasBadge: badgeSections.has(sectionCode),
+          isAtRisk: sectionMastery.score < 65 && sectionMastery.score > 0,
+          isMastered: sectionMastery.status === 'mastered',
+          subsections: subsections.sort((a, b) => a.code.localeCompare(b.code)),
+          isTexas,
+        });
+      }
+
+      // Sort sections: National I-VIII first, then Texas I-VII
+      const sectionOrder = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+      sections.sort((a, b) => {
+        if (a.isTexas !== b.isTexas) return a.isTexas ? 1 : -1;
+        return sectionOrder.indexOf(a.code) - sectionOrder.indexOf(b.code);
+      });
+
+      // Find weakest area (lowest non-zero score)
+      let weakestSection = null;
+      let lowestScore = 100;
+      for (const section of sections) {
+        if (section.score > 0 && section.score < lowestScore) {
+          lowestScore = section.score;
+          weakestSection = section;
+        }
+      }
+
+      res.json({
+        sections,
+        totalBadges: badges.length,
+        masteredCount: sections.filter(s => s.isMastered).length,
+        atRiskCount: sections.filter(s => s.isAtRisk).length,
+        weakestSection: weakestSection ? {
+          code: weakestSection.displayCode,
+          score: weakestSection.score,
+        } : null,
+      });
+    } catch (err) {
+      console.error("Error getting grouped mastery:", err);
+      res.status(500).json({ message: "Failed to get grouped mastery data" });
+    }
+  });
+
   // Get track-based mastery (National 8 sections vs Texas 7 sections)
   app.get("/api/mastery/track/:userId", async (req, res) => {
     try {
