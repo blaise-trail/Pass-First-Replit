@@ -46,15 +46,126 @@ const TEXAS_SECTION_NAMES: Record<string, string> = {
   "VII": "Broker Responsibilities",
 };
 
-const SUBSECTION_NAMES: Record<string, string> = {
-  "A": "Fundamentals",
-  "B": "Core Concepts", 
-  "C": "Applications",
-  "D": "Advanced Topics",
-  "E": "Specialized Areas",
-  "F": "Procedures",
-  "G": "Calculations",
-  "General": "General Topics",
+// Full subsection titles mapped by section.subsection
+const SUBSECTION_TITLES: Record<string, Record<string, string>> = {
+  "I": {
+    "A": "Types of Real Estate Ownership",
+    "B": "Land Characteristics & Legal Descriptions",
+    "C": "Encumbrances, Liens & Easements",
+    "D": "Property Rights & Limitations",
+  },
+  "II": {
+    "A": "Forms of Property Ownership",
+    "B": "Transfer of Title & Deeds",
+    "C": "Title Insurance & Recording",
+  },
+  "III": {
+    "A": "Appraisal Methods & Concepts",
+    "B": "Comparative Market Analysis",
+    "C": "Property Valuation Factors",
+    "D": "Investment Property Analysis",
+    "E": "Market Conditions & Trends",
+    "F": "Appraisal Report Requirements",
+  },
+  "IV": {
+    "A": "Contract Fundamentals",
+    "B": "Purchase & Sale Agreements",
+    "C": "Listing Agreements",
+    "D": "Agency Relationships",
+    "E": "Fiduciary Duties",
+    "F": "Disclosure Requirements",
+    "G": "Contract Termination",
+  },
+  "V": {
+    "A": "Brokerage Operations",
+    "B": "Fair Housing Laws",
+    "B.1": "Protected Classes",
+    "B.2": "Prohibited Practices",
+    "C": "Marketing & Advertising",
+    "D": "Property Management",
+  },
+  "VI": {
+    "A": "Property Condition Disclosures",
+    "B": "Environmental Hazards",
+    "C": "Lead-Based Paint",
+    "D": "Asbestos & Radon",
+    "E": "Mold & Water Damage",
+    "F": "Underground Storage Tanks",
+    "G": "Wetlands & Flood Zones",
+    "H": "Waste Disposal Sites",
+    "I": "Contaminated Properties",
+    "J": "Environmental Assessments",
+    "K": "Liability & Remediation",
+  },
+  "VII": {
+    "A": "Mortgage Types & Terms",
+    "B": "Loan Qualification",
+    "C": "Settlement Procedures",
+    "D": "Closing Costs",
+    "E": "RESPA & TILA",
+    "F": "Title & Escrow",
+    "G": "Prorations & Calculations",
+  },
+  "VIII": {
+    "A": "Commission Calculations",
+    "B": "Property Tax Calculations",
+    "C": "Mortgage Payment Calculations",
+    "D": "Proration Calculations",
+    "E": "Area & Volume Calculations",
+    "F": "Percentage & Ratio Problems",
+    "G": "Investment Return Calculations",
+  },
+};
+
+// Texas-specific subsection titles
+const TEXAS_SUBSECTION_TITLES: Record<string, Record<string, string>> = {
+  "I": {
+    "A": "TREC Powers & Authority",
+    "B": "Commission Organization",
+    "C": "Rulemaking & Enforcement",
+  },
+  "II": {
+    "A": "License Application Process",
+    "B": "Education Requirements",
+    "C": "Continuing Education",
+  },
+  "III": {
+    "A": "TREC Standards of Conduct",
+    "B": "Prohibited Practices",
+    "C": "Disciplinary Actions",
+  },
+  "IV": {
+    "A": "Agency Disclosure Requirements",
+    "B": "Intermediary Relationships",
+    "C": "Broker-Agent Relationships",
+    "D": "Property Management",
+    "E": "Team Structures",
+    "F": "Commission Disputes",
+    "G": "Termination of Agency",
+  },
+  "V": {
+    "A": "TREC Contract Forms",
+    "B": "Addenda & Amendments",
+    "C": "Special Provisions",
+  },
+  "VI": {
+    "A": "Seller Disclosure Requirements",
+    "B": "Property Inspections",
+    "C": "Water Rights",
+    "D": "Mineral Rights",
+    "E": "Homestead Exemptions",
+    "F": "Community Property",
+    "G": "Probate & Estates",
+    "H": "Tax Considerations",
+    "I": "Insurance Requirements",
+    "J": "HOA & Subdivisions",
+    "K": "New Construction",
+  },
+  "VII": {
+    "A": "Broker Supervision",
+    "B": "Record Keeping",
+    "C": "Trust Account Management",
+  },
 };
 
 interface GroupedSection {
@@ -136,7 +247,7 @@ export default function Dashboard() {
 
   const getStatusColor = (score: number) => {
     if (score >= 90) return "bg-[#DB8B0D]"; // Gold - Mastered
-    if (score >= 75) return "bg-blue-500"; // Proficient
+    if (score >= 75) return "bg-[#A8E6CF]"; // Mint - Proficient
     if (score >= 60) return "bg-amber-500"; // Developing
     return "bg-red-500"; // Needs work
   };
@@ -160,7 +271,7 @@ export default function Dashboard() {
     }
     if (section.score >= 75) {
       return (
-        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-full text-xs font-semibold">
+        <div className="flex items-center gap-1.5 px-2.5 py-1 bg-[#A8E6CF]/30 text-emerald-800 dark:text-emerald-400 rounded-full text-xs font-semibold">
           <CheckCircle2 className="w-3.5 h-3.5" />
           Proficient
         </div>
@@ -184,27 +295,64 @@ export default function Dashboard() {
   const nationalSections = groupedData?.sections.filter(s => !s.isTexas) || [];
   const texasSections = groupedData?.sections.filter(s => s.isTexas) || [];
 
+  // Calculate overall readiness (average of all section scores)
+  const overallReadiness = groupedData?.sections && groupedData.sections.length > 0
+    ? Math.round(groupedData.sections.reduce((sum, s) => sum + s.score, 0) / groupedData.sections.length)
+    : 0;
+
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen bg-[#F9FAFB] dark:bg-background text-foreground">
       <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
         
-        {/* Header */}
-        <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-          <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#1E3A5F] dark:text-slate-100">
-              Welcome back, {user?.displayName || username}
-            </h1>
-            <p className="text-muted-foreground mt-1">
-              {groupedData?.masteredCount || 0} sections mastered, {groupedData?.atRiskCount || 0} need attention
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
-            <div className="px-4 py-2 bg-card border border-border rounded-full text-sm font-medium flex items-center gap-2">
-              <Zap className="w-4 h-4 text-[#DB8B0D] fill-current" />
-              <span>5 day streak</span>
+        {/* Readiness Hero Section */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="flex flex-col items-center py-8"
+        >
+          {/* Circular Progress Ring */}
+          <div className="relative w-40 h-40 mb-4">
+            <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+              {/* Background circle */}
+              <circle
+                cx="50"
+                cy="50"
+                r="42"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="4"
+                className="text-muted/20"
+              />
+              {/* Progress circle */}
+              <circle
+                cx="50"
+                cy="50"
+                r="42"
+                fill="none"
+                stroke="#DB8B0D"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeDasharray={`${overallReadiness * 2.64} 264`}
+                className="transition-all duration-1000 ease-out"
+              />
+            </svg>
+            {/* Center text */}
+            <div className="absolute inset-0 flex flex-col items-center justify-center">
+              <span className="text-4xl font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-readiness-percent">
+                {overallReadiness}%
+              </span>
+              <span className="text-sm text-muted-foreground">Exam Readiness</span>
             </div>
           </div>
-        </header>
+          
+          {/* Welcome text */}
+          <h1 className="text-2xl sm:text-3xl font-bold text-[#1E3A5F] dark:text-slate-100 text-center">
+            Welcome back, {user?.displayName || username}
+          </h1>
+          <p className="text-muted-foreground mt-1 text-center">
+            {groupedData?.masteredCount || 0} sections mastered, {groupedData?.atRiskCount || 0} need attention
+          </p>
+        </motion.div>
 
         {/* Big 3 Quick Actions */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -214,8 +362,9 @@ export default function Dashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0 }}
+            className="h-full"
           >
-            <Card className="p-6 rounded-2xl border-2 border-transparent hover:border-[#DB8B0D]/30 transition-colors h-full">
+            <Card className="p-6 rounded-2xl border-2 border-transparent hover:border-[#DB8B0D]/30 transition-colors h-full flex flex-col">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-3 bg-[#1E3A5F] rounded-xl">
                   <Zap className="w-5 h-5 text-[#DB8B0D]" />
@@ -225,10 +374,10 @@ export default function Dashboard() {
                   <p className="text-xs text-muted-foreground">5 quick questions</p>
                 </div>
               </div>
-              <p className="text-sm text-muted-foreground mb-4">
+              <p className="text-sm text-muted-foreground flex-1">
                 Build your streak with a quick 5-question session.
               </p>
-              <Link href="/practice">
+              <Link href="/practice" className="mt-4">
                 <Button 
                   className="w-full rounded-xl bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white"
                   data-testid="button-daily-challenge"
@@ -244,8 +393,9 @@ export default function Dashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
+            className="h-full"
           >
-            <Card className="p-6 rounded-2xl border-2 border-transparent hover:border-[#DB8B0D]/30 transition-colors h-full">
+            <Card className="p-6 rounded-2xl border-2 border-transparent hover:border-[#DB8B0D]/30 transition-colors h-full flex flex-col">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-3 bg-[#DB8B0D] rounded-xl">
                   <Award className="w-5 h-5 text-white" />
@@ -255,10 +405,10 @@ export default function Dashboard() {
                   <p className="text-xs text-muted-foreground">10 hard questions</p>
                 </div>
               </div>
-              <p className="text-sm text-muted-foreground mb-4">
+              <p className="text-sm text-muted-foreground flex-1">
                 Score 80% to earn a badge. Hard mode only.
               </p>
-              <Link href="/challenge/I">
+              <Link href="/challenge/I" className="mt-4">
                 <Button 
                   className="w-full rounded-xl bg-[#DB8B0D] hover:bg-[#DB8B0D]/90 text-white"
                   data-testid="button-mastery-challenge"
@@ -274,8 +424,9 @@ export default function Dashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
+            className="h-full"
           >
-            <Card className="p-6 rounded-2xl border-2 border-red-500/20 bg-red-50/50 dark:bg-red-950/10 h-full">
+            <Card className="p-6 rounded-2xl border-2 border-red-500/20 bg-red-50/50 dark:bg-red-950/10 h-full flex flex-col">
               <div className="flex items-center gap-3 mb-4">
                 <div className="p-3 bg-red-500 rounded-xl">
                   <Target className="w-5 h-5 text-white" />
@@ -287,10 +438,10 @@ export default function Dashboard() {
               </div>
               {groupedData?.weakestSection ? (
                 <>
-                  <p className="text-sm text-muted-foreground mb-4">
-                    Section {groupedData.weakestSection.code} needs work at {groupedData.weakestSection.score}%.
+                  <p className="text-sm text-muted-foreground flex-1">
+                    Section {groupedData.weakestSection.code}: {SECTION_NAMES[groupedData.weakestSection.code] || 'Unknown'} needs work at {groupedData.weakestSection.score}%.
                   </p>
-                  <Link href={`/practice?section=${groupedData.weakestSection.code}`}>
+                  <Link href={`/practice?section=${groupedData.weakestSection.code}`} className="mt-4">
                     <Button 
                       variant="destructive"
                       className="w-full rounded-xl"
@@ -301,7 +452,7 @@ export default function Dashboard() {
                   </Link>
                 </>
               ) : (
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-muted-foreground flex-1">
                   No weak areas detected yet. Complete some practice to get AI insights.
                 </p>
               )}
@@ -392,6 +543,12 @@ export default function Dashboard() {
 }
 
 // Section Card Component
+// Helper to get subsection title
+function getSubsectionTitle(sectionCode: string, subsectionCode: string, isTexas: boolean): string {
+  const titles = isTexas ? TEXAS_SUBSECTION_TITLES : SUBSECTION_TITLES;
+  return titles[sectionCode]?.[subsectionCode] || subsectionCode;
+}
+
 function SectionCard({
   section,
   isOpen,
@@ -449,7 +606,7 @@ function SectionCard({
                 <div className="hidden sm:flex items-center gap-3 w-32">
                   <Progress 
                     value={section.score} 
-                    className="h-2 bg-muted"
+                    className="h-2 bg-muted [&>div]:bg-[#A8E6CF]"
                   />
                   <span className="text-sm font-semibold text-[#1E3A5F] dark:text-slate-100 w-10 text-right">
                     {section.score}%
@@ -479,7 +636,7 @@ function SectionCard({
                     <div className="sm:hidden flex items-center gap-3 mb-4">
                       <Progress 
                         value={section.score} 
-                        className="h-2 bg-muted flex-1"
+                        className="h-2 bg-muted flex-1 [&>div]:bg-[#A8E6CF]"
                       />
                       <span className="text-sm font-semibold text-[#1E3A5F] dark:text-slate-100">
                         {section.score}%
@@ -498,13 +655,18 @@ function SectionCard({
                           }`}
                           data-testid={`subsection-${section.code}-${sub.code}`}
                         >
-                          <div className="flex items-center justify-between gap-2 mb-2">
-                            <span className="text-sm font-medium text-[#1E3A5F] dark:text-slate-200">
-                              {section.code}.{sub.code}
-                            </span>
-                            <span className={`text-xs font-semibold ${
+                          <div className="flex items-start justify-between gap-2 mb-2">
+                            <div className="flex-1 min-w-0">
+                              <span className="text-xs font-medium text-muted-foreground">
+                                {section.displayCode}.{sub.code}
+                              </span>
+                              <p className="text-sm font-medium text-[#1E3A5F] dark:text-slate-200 truncate">
+                                {getSubsectionTitle(section.code, sub.code, section.isTexas)}
+                              </p>
+                            </div>
+                            <span className={`text-xs font-semibold flex-shrink-0 ${
                               sub.score >= 90 ? 'text-[#DB8B0D]' :
-                              sub.score >= 75 ? 'text-blue-600 dark:text-blue-400' :
+                              sub.score >= 75 ? 'text-emerald-700 dark:text-emerald-400' :
                               sub.score >= 60 ? 'text-amber-600 dark:text-amber-400' :
                               sub.score > 0 ? 'text-red-600 dark:text-red-400' :
                               'text-muted-foreground'
@@ -516,7 +678,7 @@ function SectionCard({
                             <Progress 
                               value={sub.score} 
                               className={`h-1.5 flex-1 ${
-                                sub.isAtRisk ? '[&>div]:bg-red-500' : '[&>div]:bg-[#DB8B0D]'
+                                sub.isAtRisk ? '[&>div]:bg-red-500' : '[&>div]:bg-[#A8E6CF]'
                               }`}
                             />
                             <span className="text-xs text-muted-foreground">
