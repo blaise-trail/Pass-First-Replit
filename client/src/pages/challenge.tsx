@@ -56,8 +56,8 @@ export default function Challenge() {
   const { data: user } = useUser(username || "");
 
   const { data: challengeData, isLoading, error } = useQuery<ChallengeData>({
-    queryKey: ["/api/mastery/challenge", section],
-    enabled: !!username,
+    queryKey: ["/api/mastery/challenge", section, user?.id],
+    enabled: !!username && !!user?.id,
   });
 
   const submitChallenge = useMutation({
@@ -77,9 +77,13 @@ export default function Challenge() {
     onSuccess: (data) => {
       setChallengeResult(data);
       setShowResults(true);
-      queryClient.invalidateQueries({ queryKey: ["/api/mastery"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/mastery/badges"] });
-      queryClient.invalidateQueries({ queryKey: ["/api/mastery/all"] });
+      // Invalidate all mastery-related caches with proper keys
+      if (user) {
+        queryClient.invalidateQueries({ queryKey: ["/api/mastery"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/mastery/badges", user.id] });
+        queryClient.invalidateQueries({ queryKey: ["/api/mastery/all", user.id] });
+        queryClient.invalidateQueries({ queryKey: ["/api/mastery/challenge", section, user.id] });
+      }
       
       if (data.badgeEarned) {
         toast({
@@ -87,6 +91,13 @@ export default function Challenge() {
           description: `Congratulations! You've mastered Section ${section}!`,
         });
       }
+    },
+    onError: (error: Error) => {
+      toast({
+        title: "Challenge Error",
+        description: error.message || "Failed to submit challenge. Please try again.",
+        variant: "destructive",
+      });
     },
   });
 
@@ -217,7 +228,7 @@ export default function Challenge() {
                     setCurrentIndex(0);
                     setAnswers({});
                     setSelectedAnswer(null);
-                    queryClient.invalidateQueries({ queryKey: ["/api/mastery/challenge", section] });
+                    queryClient.invalidateQueries({ queryKey: ["/api/mastery/challenge", section, user?.id] });
                   }}
                   data-testid="button-retry-challenge"
                 >

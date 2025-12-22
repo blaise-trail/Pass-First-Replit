@@ -117,8 +117,12 @@ export default function Practice() {
       });
     },
     onSuccess: () => {
-      // Invalidate mastery cache to update dashboard
-      queryClient.invalidateQueries({ queryKey: ["/api/mastery"] });
+      // Invalidate all mastery-related caches to update dashboard in real-time
+      if (user) {
+        queryClient.invalidateQueries({ queryKey: ["/api/mastery"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/mastery/badges", user.id] });
+        queryClient.invalidateQueries({ queryKey: ["/api/mastery/all", user.id] });
+      }
     },
   });
 
