@@ -119,11 +119,11 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
   return (
     <Sheet open={isOpen} onOpenChange={handleOpenChange}>
       <SheetContent 
-        className="w-full sm:w-[440px] border-l border-border/20 bg-background p-0 flex flex-col shadow-2xl rounded-l-3xl"
+        className="w-full sm:w-[480px] border-0 bg-background p-0 flex flex-col shadow-2xl rounded-l-[40px]"
         data-testid="socratic-drawer"
         hideDefaultClose
       >
-        <SheetHeader className="px-6 py-4 border-b border-border/30 bg-[#1E3A5F] flex flex-row items-center justify-between rounded-tl-3xl">
+        <SheetHeader className="px-10 py-6 bg-[#1E3A5F] flex flex-row items-center justify-between rounded-tl-[40px]">
           <SheetTitle className="flex items-center gap-3 font-sans text-base font-medium text-white tracking-tight">
             <Sparkles className="h-4 w-4 text-[#DB8B0D]" />
             Socratic Mentor
@@ -141,8 +141,8 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
           </SheetClose>
         </SheetHeader>
         
-        <ScrollArea className="flex-1 px-6 py-6" ref={scrollRef}>
-          <div className="space-y-5">
+        <ScrollArea className="flex-1 px-10 py-8" ref={scrollRef}>
+          <div className="space-y-6">
             {messages.map((msg, i) => (
               <motion.div 
                 key={i}
@@ -182,23 +182,23 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
           </div>
         </ScrollArea>
 
-        <div className="px-5 py-4 border-t border-border/30 bg-background">
+        <div className="px-10 py-6 bg-background rounded-bl-[40px]">
           <form 
             onSubmit={(e) => { e.preventDefault(); handleSend(); }}
-            className="flex gap-3 items-center"
+            className="flex gap-4 items-center"
           >
             <Input 
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask a question..."
-              className="flex-1 h-11 rounded-xl border-border/50 bg-muted/50 text-[15px] font-sans placeholder:text-muted-foreground/60 focus-visible:ring-[#DB8B0D]/30"
+              className="flex-1 h-12 rounded-2xl border-border/30 bg-muted/30 text-[15px] font-sans placeholder:text-muted-foreground/50 focus-visible:ring-[#DB8B0D]/30"
               disabled={sendMessage.isPending || !userId}
               data-testid="input-socratic-message"
             />
             <Button 
               type="submit" 
               size="icon" 
-              className="h-11 w-11 rounded-xl bg-[#DB8B0D] hover:bg-[#c47d0c] text-white shadow-sm"
+              className="h-12 w-12 rounded-2xl bg-[#DB8B0D] hover:bg-[#c47d0c] text-white shadow-md"
               disabled={sendMessage.isPending || !input.trim() || !userId}
               data-testid="button-send-socratic"
             >
