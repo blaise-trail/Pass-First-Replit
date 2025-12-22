@@ -42,6 +42,8 @@ export interface IStorage {
   // Mastery Calculation
   calculateSectionMastery(userId: number, section: string): Promise<{ score: number; status: 'mastered' | 'at_risk' | 'in_progress' }>;
   calculateSubsectionMastery(userId: number, section: string, subsection: string): Promise<{ score: number; isAtRisk: boolean }>;
+  getChallengeQuestionsFiltered(section: string, courseType?: string, limit?: number): Promise<Question[]>;
+  calculateTrackMastery(userId: number, studyTrack: string): Promise<{ sections: { section: string; score: number; status: string; courseType: string }[]; overallScore: number }>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -61,7 +63,7 @@ export class DatabaseStorage implements IStorage {
   }
 
   async updateUser(id: number, updates: Partial<InsertUser>): Promise<User> {
-    const [updated] = await db.update(users).set(updates).where(eq(users.id, id).returning());
+    const [updated] = await db.update(users).set(updates).where(eq(users.id, id)).returning();
     return updated;
   }
 
@@ -288,8 +290,86 @@ export class DatabaseStorage implements IStorage {
     const correctCount = attempts.filter(a => a.isCorrect).length;
     const score = Math.round((correctCount / attempts.length) * 100);
     
-    // At-risk if score < 60%
-    return { score, isAtRisk: score < 60 };
+    // At-risk if score < 65% (per user requirement)
+    return { score, isAtRisk: score < 65 };
+  }
+
+  // Get challenge questions filtered by course type (national/state)
+  // STRICT: Only returns HARD difficulty questions - does NOT fall back to medium
+  async getChallengeQuestionsFiltered(section: string, courseType?: string, limit: number = 10): Promise<Question[]> {
+    // Build base query for HARD difficulty questions ONLY from this section
+    let hardQuestions: Question[];
+    
+    if (courseType) {
+      hardQuestions = await db.select().from(questions)
+        .where(and(
+          eq(questions.section, section),
+          eq(questions.difficulty, 'hard'),
+          eq(questions.courseType, courseType)
+        ));
+    } else {
+      hardQuestions = await db.select().from(questions)
+        .where(and(
+          eq(questions.section, section),
+          eq(questions.difficulty, 'hard')
+        ));
+    }
+    
+    // STRICT: If not enough hard questions, return empty array (caller must handle)
+    // Do NOT fall back to medium difficulty
+    if (hardQuestions.length < limit) {
+      // Return what we have - caller will check if sufficient
+      return hardQuestions;
+    }
+    
+    // Shuffle and take limit
+    const shuffled = hardQuestions.sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, limit);
+  }
+
+  // Calculate mastery separately for National (8 sections) vs Texas (7 sections)
+  async calculateTrackMastery(userId: number, studyTrack: string): Promise<{
+    sections: { section: string; score: number; status: string; courseType: string }[];
+    overallScore: number;
+  }> {
+    // National sections: I through VIII
+    const nationalSections = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
+    // Texas state sections (different numbering)
+    const texasSections = ['TX-I', 'TX-II', 'TX-III', 'TX-IV', 'TX-V', 'TX-VI', 'TX-VII'];
+    
+    let sectionsToCheck: string[] = [];
+    
+    if (studyTrack === 'national_only') {
+      sectionsToCheck = nationalSections;
+    } else if (studyTrack === 'state_only') {
+      sectionsToCheck = texasSections;
+    } else {
+      // Full exam includes both
+      sectionsToCheck = [...nationalSections, ...texasSections];
+    }
+    
+    const sectionResults = await Promise.all(
+      sectionsToCheck.map(async (section) => {
+        const mastery = await this.calculateSectionMastery(userId, section);
+        const courseType = section.startsWith('TX') ? 'state' : 'national';
+        return {
+          section,
+          score: mastery.score,
+          status: mastery.status,
+          courseType,
+        };
+      })
+    );
+    
+    const totalScore = sectionResults.reduce((sum, s) => sum + s.score, 0);
+    const overallScore = sectionResults.length > 0 
+      ? Math.round(totalScore / sectionResults.length) 
+      : 0;
+    
+    return {
+      sections: sectionResults,
+      overallScore,
+    };
   }
 }
 

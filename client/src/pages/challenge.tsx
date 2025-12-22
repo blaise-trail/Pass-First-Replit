@@ -55,8 +55,16 @@ export default function Challenge() {
 
   const { data: user } = useUser(username || "");
 
-  const { data: challengeData, isLoading, error } = useQuery<ChallengeData>({
+  const { data: challengeData, isLoading, error, refetch } = useQuery<ChallengeData>({
     queryKey: ["/api/mastery/challenge", section, user?.id],
+    queryFn: async () => {
+      const response = await fetch(`/api/mastery/challenge/${section}?userId=${user?.id}`);
+      if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || "Failed to load challenge");
+      }
+      return response.json();
+    },
     enabled: !!username && !!user?.id,
   });
 

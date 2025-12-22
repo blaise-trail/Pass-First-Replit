@@ -259,10 +259,11 @@ export async function registerRoutes(
       const topicCounts: Record<string, { correct: number; total: number }> = {};
 
       allQuestions.forEach((q) => {
-        if (!topicCounts[q.topic]) {
-          topicCounts[q.topic] = { correct: 0, total: 0 };
+        const topic = q.topic || 'unknown';
+        if (!topicCounts[topic]) {
+          topicCounts[topic] = { correct: 0, total: 0 };
         }
-        topicCounts[q.topic].total += 1;
+        topicCounts[topic].total += 1;
       });
 
       // Update mastery for user 1 (default user) with new scores
@@ -391,14 +392,41 @@ export async function registerRoutes(
   });
 
   // Get challenge questions for a section (10 hard questions)
+  // Supports filtering by user's track (broker vs salesperson) and study track (national/state)
   app.get("/api/mastery/challenge/:section", async (req, res) => {
     try {
       const { section } = req.params;
-      const questions = await storage.getChallengeQuestions(section, 10);
+      const userId = req.query.userId ? Number(req.query.userId) : undefined;
       
-      if (questions.length === 0) {
-        return res.status(404).json({ 
-          message: `No challenge questions available for section ${section}` 
+      // Get user to check track and study track
+      let user = null;
+      if (userId) {
+        user = await storage.getUser(userId);
+      }
+      
+      // Section VII (Broker Case Studies) is only available for brokers
+      if (section === 'VII' && user?.track === 'salesperson') {
+        return res.status(403).json({ 
+          message: 'Section VII challenges are only available for Broker track students.' 
+        });
+      }
+      
+      // Determine course type filter based on study track
+      let courseType: string | undefined;
+      if (user?.studyTrack === 'national_only') {
+        courseType = 'national';
+      } else if (user?.studyTrack === 'state_only') {
+        courseType = 'state';
+      }
+      
+      const questions = await storage.getChallengeQuestionsFiltered(section, courseType, 10);
+      
+      // STRICT: Require exactly 10 hard questions for a valid challenge
+      if (questions.length < 10) {
+        return res.status(422).json({ 
+          message: `Not enough hard questions available for section ${section}. Need 10, found ${questions.length}. Practice more to unlock the challenge!`,
+          availableCount: questions.length,
+          requiredCount: 10
         });
       }
 
@@ -526,24 +554,39 @@ export async function registerRoutes(
   app.get("/api/mastery/all/:userId", async (req, res) => {
     try {
       const userId = Number(req.params.userId);
-      const allMastery = await storage.getMastery(userId);
+      const user = await storage.getUser(userId);
       const badges = await storage.getMasteryBadges(userId);
       const badgeSections = new Set(badges.map(b => b.section));
 
-      // Get unique sections from questions
+      // Get unique sections from questions, filtered by user's study track
       const allQuestions = await storage.getQuestions(undefined, 10000);
-      const sections = [...new Set(allQuestions.map(q => q.section).filter(Boolean))];
+      const sectionsSet = new Set<string>();
+      
+      allQuestions.forEach(q => { 
+        if (!q.section) return;
+        
+        // Filter based on study track
+        if (user?.studyTrack === 'national_only' && q.courseType === 'state') return;
+        if (user?.studyTrack === 'state_only' && q.courseType === 'national') return;
+        
+        // Filter Section VII for salesperson track
+        if (user?.track === 'salesperson' && q.section === 'VII') return;
+        
+        sectionsSet.add(q.section); 
+      });
+      
+      const sections = Array.from(sectionsSet);
 
       const sectionStats = await Promise.all(
         sections.map(async (section) => {
-          const mastery = await storage.calculateSectionMastery(userId, section!);
+          const mastery = await storage.calculateSectionMastery(userId, section);
           return {
-            section: section!,
+            section,
             score: mastery.score,
             status: mastery.status,
-            hasBadge: badgeSections.has(section!),
-            // At-risk is any section with < 60%
-            isAtRisk: mastery.status === 'at_risk',
+            hasBadge: badgeSections.has(section),
+            // At-risk is any section with < 65% (updated threshold)
+            isAtRisk: mastery.score < 65 && mastery.score > 0,
             // Mastered is any section with >= 80%
             isMastered: mastery.status === 'mastered',
           };
@@ -559,6 +602,68 @@ export async function registerRoutes(
     } catch (err) {
       console.error("Error getting all mastery:", err);
       res.status(500).json({ message: "Failed to get mastery data" });
+    }
+  });
+
+  // Get at-risk subsections (< 65% success rate)
+  app.get("/api/mastery/at-risk/:userId", async (req, res) => {
+    try {
+      const userId = Number(req.params.userId);
+      const allQuestions = await storage.getQuestions(undefined, 10000);
+      
+      // Get unique section/subsection combinations
+      const subsections = new Map<string, { section: string; subsection: string }>();
+      allQuestions.forEach(q => {
+        if (q.section && q.subsection) {
+          const key = `${q.section}-${q.subsection}`;
+          subsections.set(key, { section: q.section, subsection: q.subsection });
+        }
+      });
+      
+      const atRiskList: { section: string; subsection: string; score: number; label: string }[] = [];
+      
+      const subsectionEntries = Array.from(subsections.entries());
+      for (const [key, { section, subsection }] of subsectionEntries) {
+        const result = await storage.calculateSubsectionMastery(userId, section, subsection);
+        if (result.isAtRisk && result.score > 0) {
+          atRiskList.push({
+            section,
+            subsection,
+            score: result.score,
+            label: `${section}.${subsection}`,
+          });
+        }
+      }
+      
+      res.json({
+        atRiskSubsections: atRiskList.sort((a, b) => a.score - b.score),
+        count: atRiskList.length,
+      });
+    } catch (err) {
+      console.error("Error getting at-risk subsections:", err);
+      res.status(500).json({ message: "Failed to get at-risk data" });
+    }
+  });
+
+  // Get track-based mastery (National 8 sections vs Texas 7 sections)
+  app.get("/api/mastery/track/:userId", async (req, res) => {
+    try {
+      const userId = Number(req.params.userId);
+      const user = await storage.getUser(userId);
+      
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+      
+      const trackMastery = await storage.calculateTrackMastery(userId, user.studyTrack || 'full_exam');
+      
+      res.json({
+        studyTrack: user.studyTrack,
+        ...trackMastery,
+      });
+    } catch (err) {
+      console.error("Error getting track mastery:", err);
+      res.status(500).json({ message: "Failed to get track mastery" });
     }
   });
 
