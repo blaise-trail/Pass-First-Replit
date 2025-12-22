@@ -162,7 +162,19 @@ export default function Dashboard() {
               </div>
             </div>
             {/* @ts-ignore - casting for mock/real data mismatch simplicity */}
-            <HeatMap data={stats.heatMap} />
+            <HeatMap data={stats.heatMap.filter(item => {
+              // Filter based on study track
+              if (user?.studyTrack === 'national_only') {
+                // Only show Sections I-VIII
+                return /^[I-VIII]{1,4}$/.test(item.section);
+              }
+              if (user?.studyTrack === 'state_only') {
+                // Only show Texas state sections
+                return item.section && item.section.toLowerCase().includes('texas');
+              }
+              // Full exam shows everything
+              return true;
+            })} />
           </motion.div>
 
           {/* Tile 5: Broker Case Study (Conditional) */}
@@ -203,7 +215,7 @@ export default function Dashboard() {
         </div>
       </div>
 
-      <SocraticDrawer userId={user?.id} />
+      <SocraticDrawer userId={user?.id} studyTrack={user?.studyTrack} />
     </div>
   );
 }

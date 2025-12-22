@@ -10,6 +10,7 @@ export const users = pgTable("users", {
   username: text("username").notNull().unique(),
   displayName: text("display_name"),
   track: text("track").default("salesperson"), // 'salesperson' | 'broker'
+  studyTrack: text("study_track").default("full_exam"), // 'full_exam' | 'national_only' | 'state_only'
   learningStyle: text("learning_style"), // 'analyst', 'visionary', 'rapid-fire'
   examDate: timestamp("exam_date"),
   baselineConfidence: jsonb("baseline_confidence"), // { law: 5, ethics: 8, ... }

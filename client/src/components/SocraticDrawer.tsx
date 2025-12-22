@@ -11,6 +11,7 @@ import { motion, AnimatePresence } from "framer-motion";
 interface SocraticDrawerProps {
   userId?: number;
   questionContext?: string; // Current question text + options
+  studyTrack?: string; // 'full_exam' | 'national_only' | 'state_only'
   userProfile?: Record<string, any>; // UserBehaviorProfile for orchestrator
   fullQuestionContext?: Record<string, any>; // QuestionContext for orchestrator
 }
@@ -18,6 +19,7 @@ interface SocraticDrawerProps {
 export function SocraticDrawer({ 
   userId, 
   questionContext,
+  studyTrack,
   userProfile,
   fullQuestionContext 
 }: SocraticDrawerProps) {
@@ -48,6 +50,7 @@ export function SocraticDrawer({
         userId, 
         message: userMsg, 
         context: questionContext,
+        studyTrack, // Pass study track so mentor knows which content student is taking
         userProfile, // Send behavioral profile to orchestrator
         questionContext: fullQuestionContext, // Send question details to orchestrator
       },

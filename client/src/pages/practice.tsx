@@ -30,9 +30,23 @@ export default function Practice() {
 
   const { data: user } = useUser(username || "");
 
-  const { data: questions = [], isLoading } = useQuery<Question[]>({
+  const { data: allQuestions = [], isLoading } = useQuery<Question[]>({
     queryKey: ["/api/questions"],
     enabled: !!username,
+  });
+
+  // Filter questions based on study track
+  const questions = allQuestions.filter(q => {
+    if (user?.studyTrack === 'national_only') {
+      // Only National questions
+      return q.courseType === 'national';
+    }
+    if (user?.studyTrack === 'state_only') {
+      // Only State questions
+      return q.courseType === 'state';
+    }
+    // Full exam shows everything
+    return true;
   });
 
   if (isLoading) {
@@ -230,6 +244,7 @@ export default function Practice() {
         <SocraticDrawer 
           userId={user?.id} 
           questionContext={`Question: ${question.questionText}\n\nOptions:\nA) ${question.options.a}\nB) ${question.options.b}\nC) ${question.options.c}\nD) ${question.options.d}\n\nTopic: ${formatSlug(question.topic)} (${question.section}.${question.subsection})`}
+          studyTrack={user?.studyTrack}
           userProfile={{
             sessionCount: user?.sessionCount || 1,
             averageResponseTime: 5000,

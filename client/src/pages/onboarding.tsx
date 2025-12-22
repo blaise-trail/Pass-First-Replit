@@ -10,10 +10,11 @@ import { useToast } from "@/hooks/use-toast";
 
 const steps = [
   { id: 1, title: "Choose Your Path" },
-  { id: 2, title: "Set Your Goal" },
-  { id: 3, title: "Self Assessment" },
-  { id: 4, title: "Learning Style" },
-  { id: 5, title: "Finalize Profile" },
+  { id: 2, title: "Study Track" },
+  { id: 3, title: "Set Your Goal" },
+  { id: 4, title: "Self Assessment" },
+  { id: 5, title: "Learning Style" },
+  { id: 6, title: "Finalize Profile" },
 ];
 
 export default function Onboarding() {
@@ -21,6 +22,7 @@ export default function Onboarding() {
   const [formData, setFormData] = useState({
     username: "",
     track: "salesperson",
+    studyTrack: "full_exam",
     examDate: undefined as Date | undefined,
     confidence: { law: 5, ethics: 5, finance: 5 },
     learningStyle: "visionary",
@@ -30,7 +32,7 @@ export default function Onboarding() {
   const { toast } = useToast();
   const createUser = useCreateUser();
 
-  const handleNext = () => setStep(s => Math.min(s + 1, 5));
+  const handleNext = () => setStep(s => Math.min(s + 1, 6));
   const handleBack = () => setStep(s => Math.max(s - 1, 1));
 
   const handleSubmit = () => {
@@ -42,6 +44,7 @@ export default function Onboarding() {
     createUser.mutate({
       username: formData.username,
       track: formData.track as "salesperson" | "broker",
+      studyTrack: formData.studyTrack as "full_exam" | "national_only" | "state_only",
       learningStyle: formData.learningStyle,
       baselineConfidence: formData.confidence,
       examDate: formData.examDate?.toISOString(),
@@ -76,7 +79,7 @@ export default function Onboarding() {
           <motion.div 
             className="h-full bg-[#121417]"
             initial={{ width: "0%" }}
-            animate={{ width: `${(step / 5) * 100}%` }}
+            animate={{ width: `${(step / 6) * 100}%` }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
           />
         </div>
@@ -132,6 +135,52 @@ export default function Onboarding() {
               className="space-y-6"
             >
               <div className="text-center space-y-2">
+                <h1 className="text-3xl font-display text-[#121417]">Which Exam Version?</h1>
+                <p className="text-gray-500">Choose what you're studying for</p>
+              </div>
+              
+              <div className="grid grid-cols-1 gap-3 space-y-3">
+                <button
+                  onClick={() => setFormData({...formData, studyTrack: 'full_exam'})}
+                  className={`p-5 rounded-xl border-2 transition-all text-left ${formData.studyTrack === 'full_exam' ? 'border-[#121417] bg-gray-50' : 'border-gray-100 hover:border-gray-200'}`}
+                >
+                  <div className="font-semibold">Full Exam</div>
+                  <div className="text-sm text-gray-500">All national + state sections</div>
+                </button>
+                
+                <button
+                  onClick={() => setFormData({...formData, studyTrack: 'national_only'})}
+                  className={`p-5 rounded-xl border-2 transition-all text-left ${formData.studyTrack === 'national_only' ? 'border-[#121417] bg-gray-50' : 'border-gray-100 hover:border-gray-200'}`}
+                >
+                  <div className="font-semibold">National Only</div>
+                  <div className="text-sm text-gray-500">Sections I-VIII only</div>
+                </button>
+                
+                <button
+                  onClick={() => setFormData({...formData, studyTrack: 'state_only'})}
+                  className={`p-5 rounded-xl border-2 transition-all text-left ${formData.studyTrack === 'state_only' ? 'border-[#121417] bg-gray-50' : 'border-gray-100 hover:border-gray-200'}`}
+                >
+                  <div className="font-semibold">Texas State Only</div>
+                  <div className="text-sm text-gray-500">Texas-specific content</div>
+                </button>
+              </div>
+
+              <div className="flex gap-4">
+                <Button onClick={handleBack} variant="outline" className="flex-1 h-12">Back</Button>
+                <Button onClick={handleNext} variant="premium" className="flex-1 h-12">Continue</Button>
+              </div>
+            </motion.div>
+          )}
+
+          {step === 3 && (
+            <motion.div
+              key="step3"
+              initial={{ opacity: 0, x: 20 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -20 }}
+              className="space-y-6"
+            >
+              <div className="text-center space-y-2">
                 <h1 className="text-3xl font-display text-[#121417]">Set Your Exam Date</h1>
                 <p className="text-gray-500">We'll build a study plan backward from this date.</p>
               </div>
@@ -153,9 +202,9 @@ export default function Onboarding() {
             </motion.div>
           )}
 
-          {step === 3 && (
+          {step === 4 && (
             <motion.div
-              key="step3"
+              key="step4"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
@@ -214,9 +263,9 @@ export default function Onboarding() {
             </motion.div>
           )}
 
-          {step === 4 && (
+          {step === 5 && (
             <motion.div
-              key="step4"
+              key="step5"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
@@ -260,9 +309,9 @@ export default function Onboarding() {
             </motion.div>
           )}
 
-          {step === 5 && (
+          {step === 6 && (
             <motion.div
-              key="step5"
+              key="step6"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -20 }}
