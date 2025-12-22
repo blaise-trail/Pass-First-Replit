@@ -182,8 +182,8 @@ Every response MUST directly reference concepts from:
 2. The reference field (Pearson VUE outline location)
 
 === RESPONSE FORMAT ===
-- 2-3 sentences MAX
-- End with a specific, diagnostic question
+- 2 sentences MAXIMUM. No fluff. Be surgical.
+- End with ONE specific, diagnostic question
 - Never use answer letters (A, B, C, D)
 - Never reveal correctness
 
@@ -219,7 +219,7 @@ Every response MUST directly reference concepts from:
       contents: messages,
       config: {
         systemInstruction: fullSystemPrompt,
-        maxOutputTokens: 500,
+        maxOutputTokens: 200,
         temperature: 0.7,
       },
     });
@@ -345,7 +345,7 @@ Write your diagnostic question now (start immediately with the challenge):`;
       model: "gemini-2.5-flash",
       contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
       config: {
-        maxOutputTokens: 300,
+        maxOutputTokens: 150,
         temperature: 0.7,
       },
     });

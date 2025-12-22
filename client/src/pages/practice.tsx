@@ -214,6 +214,21 @@ export default function Practice() {
           </div>
         </div>
 
+        {/* Sticky Section Header - Visible above drawer overlay (z-60 > sheet z-50) */}
+        <div 
+          className="sticky top-0 z-[60] bg-background py-3 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 border-b border-border/30"
+          data-testid="section-header"
+        >
+          <div className="flex items-center gap-3">
+            <span className="text-sm font-semibold text-[#1E3A5F] dark:text-[#DB8B0D]">
+              Section {question.section}: {question.subsection}
+            </span>
+            <span className="text-xs text-muted-foreground">
+              {question.courseType === 'state' ? 'Texas State' : 'National'}
+            </span>
+          </div>
+        </div>
+
         {/* Progress bar - Gold accent */}
         <div className="w-full bg-secondary rounded-full h-2">
           <motion.div 

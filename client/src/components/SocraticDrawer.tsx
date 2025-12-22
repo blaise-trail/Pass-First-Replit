@@ -119,11 +119,11 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
   return (
     <Sheet open={isOpen} onOpenChange={handleOpenChange}>
       <SheetContent 
-        className="w-full sm:w-[440px] border-l border-border/20 bg-background/95 backdrop-blur-md p-0 flex flex-col shadow-2xl"
+        className="w-full sm:w-[440px] border-l border-border/20 bg-background p-0 flex flex-col shadow-2xl rounded-l-3xl"
         data-testid="socratic-drawer"
         hideDefaultClose
       >
-        <SheetHeader className="px-6 py-4 border-b border-border/30 bg-[#1E3A5F] flex flex-row items-center justify-between">
+        <SheetHeader className="px-6 py-4 border-b border-border/30 bg-[#1E3A5F] flex flex-row items-center justify-between rounded-tl-3xl">
           <SheetTitle className="flex items-center gap-3 font-sans text-base font-medium text-white tracking-tight">
             <Sparkles className="h-4 w-4 text-[#DB8B0D]" />
             Socratic Mentor
@@ -154,11 +154,12 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
               >
                 <div 
                   className={`
-                    max-w-[88%] px-4 py-3 text-[15px] leading-relaxed font-sans
+                    max-w-[88%] px-4 py-3 text-[15px] font-sans
                     ${msg.role === 'user' 
                       ? 'bg-[#1E3A5F] text-white rounded-2xl rounded-br-md shadow-sm' 
                       : 'bg-stone-100 dark:bg-zinc-800 text-foreground rounded-2xl rounded-bl-md border border-stone-200 dark:border-zinc-700'}
                   `}
+                  style={{ lineHeight: '1.6' }}
                 >
                   {msg.text}
                 </div>
