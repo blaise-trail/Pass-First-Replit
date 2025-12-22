@@ -304,54 +304,99 @@ export default function Dashboard() {
     <div className="min-h-screen bg-[#F9FAFB] dark:bg-background text-foreground">
       <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
         
-        {/* Readiness Hero Section */}
+        {/* Hero Command Center */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="flex flex-col items-center py-8"
         >
-          {/* Circular Progress Ring */}
-          <div className="relative w-40 h-40 mb-4">
-            <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-              {/* Background circle */}
-              <circle
-                cx="50"
-                cy="50"
-                r="42"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="4"
-                className="text-muted/20"
-              />
-              {/* Progress circle */}
-              <circle
-                cx="50"
-                cy="50"
-                r="42"
-                fill="none"
-                stroke="#DB8B0D"
-                strokeWidth="4"
-                strokeLinecap="round"
-                strokeDasharray={`${overallReadiness * 2.64} 264`}
-                className="transition-all duration-1000 ease-out"
-              />
-            </svg>
-            {/* Center text */}
-            <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-4xl font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-readiness-percent">
-                {overallReadiness}%
-              </span>
-              <span className="text-sm text-muted-foreground">Exam Readiness</span>
+          <Card className="bg-slate-50 dark:bg-slate-900/50 rounded-3xl p-6 sm:p-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+              
+              {/* Left: Readiness Ring */}
+              <div className="flex flex-col items-center">
+                <div className="relative w-32 h-32">
+                  <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="42"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="6"
+                      className="text-muted/20"
+                    />
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="42"
+                      fill="none"
+                      stroke="#DB8B0D"
+                      strokeWidth="6"
+                      strokeLinecap="round"
+                      strokeDasharray={`${overallReadiness * 2.64} 264`}
+                      className="transition-all duration-1000 ease-out"
+                    />
+                  </svg>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center">
+                    <span className="text-3xl font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-readiness-percent">
+                      {overallReadiness}%
+                    </span>
+                    <span className="text-xs text-muted-foreground">Ready</span>
+                  </div>
+                </div>
+                <p className="text-sm font-medium text-[#1E3A5F] dark:text-slate-200 mt-2">
+                  Exam Readiness
+                </p>
+              </div>
+
+              {/* Center: Activity Sparkline */}
+              <div className="flex flex-col items-center">
+                <p className="text-sm font-medium text-[#1E3A5F] dark:text-slate-200 mb-3">Last 7 Days</p>
+                <div className="flex items-end gap-1 h-16">
+                  {[12, 8, 15, 22, 18, 25, 20].map((value, idx) => (
+                    <div
+                      key={idx}
+                      className="w-6 bg-[#A8E6CF] rounded-t-sm transition-all duration-300"
+                      style={{ height: `${(value / 25) * 100}%` }}
+                    />
+                  ))}
+                </div>
+                <p className="text-xs text-muted-foreground mt-2">Questions Answered</p>
+              </div>
+
+              {/* Right: Quick Stats */}
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-muted-foreground">Questions Mastered</span>
+                  <span className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-questions-mastered">
+                    {groupedData?.masteredCount || 0}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-muted-foreground">Current Streak</span>
+                  <span className="text-lg font-bold text-[#DB8B0D]" data-testid="text-current-streak">
+                    3 days
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-muted-foreground">Days to Exam</span>
+                  <span className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-days-to-exam">
+                    --
+                  </span>
+                </div>
+              </div>
             </div>
-          </div>
-          
-          {/* Welcome text */}
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#1E3A5F] dark:text-slate-100 text-center">
-            Welcome back, {user?.displayName || username}
-          </h1>
-          <p className="text-muted-foreground mt-1 text-center">
-            {groupedData?.masteredCount || 0} sections mastered, {groupedData?.atRiskCount || 0} need attention
-          </p>
+
+            {/* Welcome Banner */}
+            <div className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-700 text-center">
+              <h1 className="text-xl sm:text-2xl font-bold text-[#1E3A5F] dark:text-slate-100">
+                Welcome back, {user?.displayName || username}
+              </h1>
+              <p className="text-sm text-muted-foreground mt-1">
+                {groupedData?.masteredCount || 0} sections mastered, {groupedData?.atRiskCount || 0} need attention
+              </p>
+            </div>
+          </Card>
         </motion.div>
 
         {/* Big 3 Quick Actions */}
