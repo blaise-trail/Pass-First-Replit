@@ -148,8 +148,13 @@ export function normalizeSectionData(
     }
   }
   
-  // Normalize to uppercase Roman numerals
-  section = section.toUpperCase().trim();
+  // Normalize: only uppercase Roman numerals, keep "state"/"STATE" as-is for Texas questions
+  // For Texas course_type, "state" is the actual section name (not a placeholder)
+  if (isTexas && section.toLowerCase() === 'state') {
+    section = 'state'; // Keep lowercase for Texas "state" questions
+  } else {
+    section = section.toUpperCase().trim();
+  }
   subsection = subsection.toUpperCase().trim();
   
   const displayName = mapSubsectionName(section, subsection, courseType);
