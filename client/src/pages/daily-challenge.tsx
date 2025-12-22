@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SocraticDrawer, type SocraticDrawerHandle } from "@/components/SocraticDrawer";
 import { useUser } from "@/hooks/use-users";
-import { ArrowLeft, CheckCircle, XCircle, Target, Zap } from "lucide-react";
+import { ArrowLeft, CheckCircle, XCircle, Target, Zap, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -17,6 +17,24 @@ type DailyChallengeQuestion = {
   difficulty: string;
   section: string | null;
   subsection: string | null;
+  topic?: string;
+  subtopic?: string;
+};
+
+type SessionMistake = {
+  questionId: number;
+  topic: string;
+  subtopic?: string;
+  wrongAnswer: string;
+  correctAnswer: string;
+  timestamp: number;
+};
+
+type CognitiveDetection = {
+  type: 'anchoring_bias' | 'rushing' | 'repeated_error' | 'none';
+  anchoredNumber?: string;
+  repeatedConcept?: string;
+  timeSpent?: number;
 };
 
 type DailyChallengeData = {
@@ -38,6 +56,12 @@ export default function DailyChallenge() {
   const [correctAnswersCount, setCorrectAnswersCount] = useState(0);
   const [showResults, setShowResults] = useState(false);
   const [newlyMasteredCount, setNewlyMasteredCount] = useState(0);
+  
+  // Cognitive Layer: Track time spent and session mistakes
+  const [questionStartTime, setQuestionStartTime] = useState<number>(Date.now());
+  const [sessionMistakes, setSessionMistakes] = useState<SessionMistake[]>([]);
+  const [currentCognitiveDetection, setCurrentCognitiveDetection] = useState<CognitiveDetection | undefined>();
+  const [reinforcementMessage, setReinforcementMessage] = useState<string | null>(null);
 
   useEffect(() => {
     const stored = localStorage.getItem("passfirst_user");
@@ -87,12 +111,20 @@ export default function DailyChallenge() {
   });
 
   const getInitialPrompt = useMutation({
-    mutationFn: async (data: { questionId: number; selectedAnswer: string }) => {
+    mutationFn: async (data: { 
+      questionId: number; 
+      selectedAnswer: string;
+      timeSpent?: number;
+      sessionHistory?: SessionMistake[];
+    }) => {
       const response = await apiRequest("POST", "/api/socratic/initial-prompt", data);
       return response.json();
     },
     onSuccess: (data) => {
-      socraticDrawerRef.current?.open(data.prompt, true);
+      // Store cognitive detection for UI feedback
+      setCurrentCognitiveDetection(data.cognitiveDetection);
+      // Open drawer with cognitive alert for amber border
+      socraticDrawerRef.current?.open(data.prompt, true, data.cognitiveDetection);
     },
   });
 
@@ -145,6 +177,9 @@ export default function DailyChallenge() {
   const handleCheckAnswer = async () => {
     if (!selectedAnswer || !user || !question) return;
     
+    // Calculate time spent on this question
+    const timeSpent = Math.round((Date.now() - questionStartTime) / 1000);
+    
     const response = await fetch(`/api/questions/${question.id}`);
     const fullQuestion = await response.json();
     const correct = selectedAnswer.toLowerCase() === fullQuestion.correctAnswer.toLowerCase();
@@ -154,8 +189,38 @@ export default function DailyChallenge() {
     
     if (correct) {
       setCorrectAnswersCount(prev => prev + 1);
+      // Success State: 20% chance of reinforcement fact
+      try {
+        const reinforceResponse = await apiRequest("POST", "/api/socratic/reinforcement", { questionId: question.id });
+        const reinforceData = await reinforceResponse.json();
+        if (reinforceData.triggered && reinforceData.reinforcement) {
+          setReinforcementMessage(reinforceData.reinforcement);
+        } else {
+          setReinforcementMessage(null);
+        }
+      } catch (e) {
+        setReinforcementMessage(null);
+      }
     } else {
-      getInitialPrompt.mutate({ questionId: question.id, selectedAnswer });
+      // Track this mistake for session history (keep last 3)
+      const newMistake: SessionMistake = {
+        questionId: question.id,
+        topic: fullQuestion.topic || question.section || 'general',
+        subtopic: fullQuestion.subtopic,
+        wrongAnswer: selectedAnswer,
+        correctAnswer: fullQuestion.correctAnswer,
+        timestamp: Date.now(),
+      };
+      const updatedMistakes = [...sessionMistakes, newMistake].slice(-3);
+      setSessionMistakes(updatedMistakes);
+      
+      // Pass cognitive layer data to initial prompt
+      getInitialPrompt.mutate({ 
+        questionId: question.id, 
+        selectedAnswer,
+        timeSpent,
+        sessionHistory: sessionMistakes, // Pass prior mistakes (before this one)
+      });
     }
     
     recordAttempt.mutate({
@@ -176,6 +241,10 @@ export default function DailyChallenge() {
       setSelectedAnswer(answers[questions[currentIndex + 1]?.id] || null);
       setShowFeedback(false);
       setIsCorrect(false);
+      // Reset question timer for next question
+      setQuestionStartTime(Date.now());
+      setCurrentCognitiveDetection(undefined);
+      setReinforcementMessage(null);
     }
   };
 
@@ -341,6 +410,24 @@ export default function DailyChallenge() {
               );
             })}
           </div>
+
+          {/* Success State Celebration: Reinforcement Fact (20% of correct answers) */}
+          <AnimatePresence>
+            {showFeedback && isCorrect && reinforcementMessage && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                className="mt-4 p-4 bg-[#28A745]/10 border border-[#28A745]/30 rounded-xl"
+                data-testid="reinforcement-message"
+              >
+                <div className="flex items-start gap-3">
+                  <Sparkles className="w-5 h-5 text-[#28A745] mt-0.5 flex-shrink-0" />
+                  <p className="text-sm text-[#28A745] font-medium">{reinforcementMessage}</p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <div className="mt-6 flex justify-end gap-3">
             {!showFeedback ? (

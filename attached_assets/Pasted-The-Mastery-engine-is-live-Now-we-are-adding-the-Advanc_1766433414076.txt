@@ -1,0 +1,57 @@
+The Mastery engine is live. Now, we are adding the Advanced Cognitive Layer to the Socratic Mentor. Update the /api/chat logic with these modular instructions:
+
+1. The 'Bias Detector' Agent:
+
+
+
+When a user misses a math-based question, the Mentor must check for Anchoring Bias.
+
+Logic: If the user's wrong choice matches a number explicitly mentioned in the question text (but is mathematically incorrect), the Mentor must say: 'I notice you are anchoring to the [Number] mentioned in the prompt. Does that figure represent the sales price or the loan amount?'
+
+2. The 'Rushing' Detector:
+
+
+
+Monitor the time_spent on a question (if available in the payload).
+
+Logic: If a student misses a complex legal question in under 10 seconds, the Mentor must start the response with: 'Slow down. You are moving too fast through complex clauses. Re-read the difference between [Wrong Term] and [Right Term].'
+
+3. The 'Modular' Snap-Together:
+
+
+
+Ensure these 'Bias' blocks are snapped into the 2-sentence constraint.
+
+Sentence 1: The Bias/Rushing observation.
+
+Sentence 2: The Socratic question leading to the correct logic.
+
+4. UI Visual Feedback:
+
+
+
+When the Mentor detects a bias or rushing, highlight the Mentor's text box with a subtle Amber (#FFBF00) border instead of the usual neutral color to signal 'Caution' to the student.
+
+
+
+5. The "Persistent Memory" Logic:
+
+
+
+Ensure the /api/chat payload includes the session_history (the last 3 mistakes).
+
+Logic: If the student makes the same conceptual error twice (e.g., confusing "Joint Tenancy" with "Tenancy in Common") in the same session, the Mentor must change its tone: 'This is the second time this concept has tripped you up. Focus purely on the "Right of Survivorship"—who gets the property when a partner dies?'
+
+6. The "Success State" Celebration:
+
+
+
+When a user gets a question correct, don't just show a green check.
+
+Action: The Mentor should occasionally (20% of the time) provide a "Reinforcement Fact": 'Correct. Remember, in Texas, Community Property laws assume joint ownership unless proven otherwise. Ready for the next one?'
+
+7. The "Anti-Hallucination" Check:
+
+
+
+Action: If the explanation field in the JSON is empty or null, the Mentor must fallback to a high-authority Real Estate Database search (via Gemini's internal knowledge) rather than giving a generic "I don't know" response.

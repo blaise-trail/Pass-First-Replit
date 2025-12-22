@@ -22,6 +22,23 @@ Sentence 2: Ask one direct question.
 No fluff. No "I understand." No "Keep practicing." No "That's interesting."
 Under 40 words total.`;
 
+// === COGNITIVE LAYER TYPES ===
+export interface CognitiveDetection {
+  type: 'anchoring_bias' | 'rushing' | 'repeated_error' | 'none';
+  anchoredNumber?: string;
+  repeatedConcept?: string;
+  timeSpent?: number;
+}
+
+export interface SessionMistake {
+  questionId: number;
+  topic: string;
+  subtopic?: string;
+  wrongAnswer: string;
+  correctAnswer: string;
+  timestamp: number;
+}
+
 export interface SocraticMentorRequest {
   question: Question;
   userSelectedAnswer: string;
@@ -29,12 +46,16 @@ export interface SocraticMentorRequest {
   userMessage?: string;
   conversationHistory?: { role: 'user' | 'model'; text: string }[];
   isNewSession?: boolean;
+  timeSpent?: number; // Time in seconds to answer the question
+  sessionHistory?: SessionMistake[]; // Last 3 mistakes in session
 }
 
 export interface SocraticMentorResponse {
   response: string;
   isFirstPrompt: boolean;
   testLog?: string;
+  cognitiveDetection?: CognitiveDetection; // For UI amber border
+  isReinforcementFact?: boolean; // For correct answer celebrations
 }
 
 // === EXTRACT EXPLICIT ANSWER TEXTS ===
@@ -60,37 +81,95 @@ function extractAnswerTexts(question: Question, userSelectedAnswer: string): {
   };
 }
 
-// === MODULAR CASCADE: Build the 3-Block Assembled Prompt ===
-function buildModularCascadePrompt(
+// === COGNITIVE DETECTOR: ANCHORING BIAS ===
+function detectAnchoringBias(
   questionText: string,
   wrongAnswerText: string,
   correctAnswerText: string,
-  wrongAnswerLetter: string,
+  isMathQuestion: boolean
+): { detected: boolean; anchoredNumber?: string } {
+  if (!isMathQuestion) return { detected: false };
+  
+  // Extract numbers from the question text
+  const questionNumbers = questionText.match(/\$?[\d,]+(?:\.\d+)?%?/g) || [];
+  
+  // Extract numbers from the wrong answer
+  const wrongAnswerNumbers = wrongAnswerText.match(/\$?[\d,]+(?:\.\d+)?%?/g) || [];
+  
+  // Check if wrong answer contains a number that appears in the question
+  for (const wrongNum of wrongAnswerNumbers) {
+    const cleanWrongNum = wrongNum.replace(/[$,%]/g, '');
+    for (const qNum of questionNumbers) {
+      const cleanQNum = qNum.replace(/[$,%]/g, '');
+      if (cleanWrongNum === cleanQNum && cleanWrongNum.length > 2) {
+        // Verify this number is NOT in the correct answer (meaning it's a distractor)
+        const correctNumbers = correctAnswerText.match(/\$?[\d,]+(?:\.\d+)?%?/g) || [];
+        const isInCorrect = correctNumbers.some(c => c.replace(/[$,%]/g, '') === cleanWrongNum);
+        if (!isInCorrect) {
+          return { detected: true, anchoredNumber: qNum };
+        }
+      }
+    }
+  }
+  
+  return { detected: false };
+}
+
+// === COGNITIVE DETECTOR: RUSHING ===
+function detectRushing(timeSpent?: number, isComplexQuestion?: boolean): boolean {
+  if (timeSpent === undefined) return false;
+  // If complex question answered in under 10 seconds, they're rushing
+  return isComplexQuestion === true && timeSpent < 10;
+}
+
+// === COGNITIVE DETECTOR: REPEATED CONCEPTUAL ERROR ===
+function detectRepeatedError(
+  currentQuestion: Question,
+  sessionHistory: SessionMistake[]
+): { detected: boolean; repeatedConcept?: string; occurrences?: number } {
+  if (!sessionHistory || sessionHistory.length === 0) return { detected: false };
+  
+  // Check if they've missed the same topic/subtopic before in this session
+  const currentTopic = currentQuestion.topic?.toLowerCase() || '';
+  const currentSubtopic = currentQuestion.subtopic?.toLowerCase() || '';
+  
+  const priorMistakes = sessionHistory.filter(m => {
+    const pastTopic = m.topic?.toLowerCase() || '';
+    const pastSubtopic = m.subtopic?.toLowerCase() || '';
+    // Same topic OR same subtopic = conceptual pattern
+    return pastTopic === currentTopic || 
+           (currentSubtopic && pastSubtopic === currentSubtopic);
+  });
+  
+  if (priorMistakes.length >= 1) {
+    return { 
+      detected: true, 
+      repeatedConcept: currentQuestion.subtopic || currentQuestion.topic || 'this concept',
+      occurrences: priorMistakes.length + 1
+    };
+  }
+  
+  return { detected: false };
+}
+
+// === BUILD COGNITIVE-AWARE PROMPT ===
+function buildCognitivePrompt(
+  detection: CognitiveDetection,
+  wrongAnswerText: string,
+  correctAnswerText: string,
   explanation: string
 ): string {
-  // Block 1 (Fact): The explanation from the question JSON - source of truth
-  const block1 = `[BLOCK 1 - FACT]
-AUTHORITATIVE EXPLANATION: ${explanation || "The correct answer follows a specific legal or professional standard that the student's choice violates."}`;
-
-  // Block 2 (Analysis): Identify the SPECIFIC LOGICAL ERROR between wrong and correct
-  const block2 = `[BLOCK 2 - LOGICAL ERROR ANALYSIS]
-QUESTION: "${questionText}"
-STUDENT CHOSE (${wrongAnswerLetter}): "${wrongAnswerText}"
-CORRECT ANSWER: "${correctAnswerText}"
-LOGICAL ERROR: The student confused "${wrongAnswerText.substring(0, 50)}..." with the correct concept. Identify what legal/professional principle distinguishes these two choices.`;
-
-  // Block 3 (Socratic Guardrail): Instructions for the AI with strict word limit
-  const block3 = `[BLOCK 3 - SOCRATIC GUARDRAIL]
-YOUR TASK:
-1. In ONE sentence, explain the specific logical error (what boundary/principle did they cross?)
-2. In ONE sentence, ask a Socratic question that guides them to discover the correct principle.
-STRICT LIMIT: Maximum 40 words total. Do NOT reveal the correct answer.`;
-
-  return `${block1}
-
-${block2}
-
-${block3}`;
+  let cognitivePrefix = '';
+  
+  if (detection.type === 'anchoring_bias' && detection.anchoredNumber) {
+    cognitivePrefix = `CRITICAL OBSERVATION: The student anchored to ${detection.anchoredNumber} from the question prompt. This number is a distractor, not the calculated result. Your Sentence 1 MUST start with: "I notice you're anchoring to the ${detection.anchoredNumber} mentioned in the prompt. Does that figure represent the sales price or the calculated amount?"`;
+  } else if (detection.type === 'rushing') {
+    cognitivePrefix = `CRITICAL OBSERVATION: The student answered in under 10 seconds. They are rushing. Your Sentence 1 MUST start with: "Slow down. You're moving too fast through complex clauses. Re-read the difference between..."`;
+  } else if (detection.type === 'repeated_error' && detection.repeatedConcept) {
+    cognitivePrefix = `CRITICAL OBSERVATION: This is at least the second time the student has missed a ${detection.repeatedConcept} question this session. Your Sentence 1 MUST start with: "This is the second time this concept has tripped you up. Focus purely on..."`;
+  }
+  
+  return cognitivePrefix;
 }
 
 // === ENFORCE 40-WORD LIMIT ===
@@ -121,8 +200,93 @@ function enforceWordLimit(text: string, maxWords: number = 40): string {
   return result.trim();
 }
 
+// === GENERATE REINFORCEMENT FACT (20% of correct answers) ===
+async function generateReinforcementFact(question: Question): Promise<string | null> {
+  // Only trigger 20% of the time
+  if (Math.random() > 0.2) return null;
+  
+  const topic = question.topic || 'this concept';
+  const explanation = question.explanation || '';
+  
+  const prompt = `The student just answered a Texas Real Estate exam question correctly about "${topic}".
+
+Context: ${explanation.substring(0, 200)}
+
+Write ONE sentence (max 25 words) that:
+1. Starts with "Correct."
+2. Provides a memorable fact about this topic that will help on the exam
+3. Ends with "Ready for the next one?"
+
+Example format: "Correct. Remember, in Texas, [relevant fact]. Ready for the next one?"`;
+
+  try {
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      config: {
+        maxOutputTokens: 60,
+        temperature: 0.5,
+      },
+    });
+    
+    let text = response.text?.trim() || null;
+    if (text && !text.startsWith('Correct')) {
+      text = 'Correct. ' + text;
+    }
+    return text;
+  } catch (error) {
+    console.error('Error generating reinforcement fact:', error);
+    return `Correct. Remember this principle for the exam. Ready for the next one?`;
+  }
+}
+
+// === ANTI-HALLUCINATION: Fallback when explanation is empty ===
+async function generateFallbackExplanation(question: Question): Promise<string> {
+  const prompt = `You are a Texas Real Estate exam expert. A student missed this question:
+
+"${question.questionText}"
+
+The correct answer is: "${(question.options as Record<string, string>)[question.correctAnswer.toLowerCase()]}"
+
+Using your knowledge of Texas Real Estate law and the Pearson VUE exam outline, explain in 2 sentences (max 40 words) why this is the correct answer. Be specific and cite the legal principle involved.`;
+
+  try {
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      config: {
+        maxOutputTokens: 80,
+        temperature: 0.3,
+      },
+    });
+    
+    return response.text?.trim() || "The correct answer follows established Texas Real Estate law.";
+  } catch (error) {
+    console.error('Error generating fallback explanation:', error);
+    return "The correct answer follows established Texas Real Estate law.";
+  }
+}
+
 export async function generateSocraticResponse(request: SocraticMentorRequest): Promise<SocraticMentorResponse> {
-  const { question, userSelectedAnswer, isCorrect, userMessage, conversationHistory, isNewSession } = request;
+  const { question, userSelectedAnswer, isCorrect, userMessage, conversationHistory, isNewSession, timeSpent, sessionHistory } = request;
+  
+  // === SUCCESS STATE: Handle correct answers with occasional reinforcement ===
+  if (isCorrect) {
+    const reinforcement = await generateReinforcementFact(question);
+    if (reinforcement) {
+      return {
+        response: reinforcement,
+        isFirstPrompt: true,
+        isReinforcementFact: true,
+      };
+    }
+    // If no reinforcement (80% of time), return empty - caller handles green check
+    return {
+      response: '',
+      isFirstPrompt: true,
+      isReinforcementFact: false,
+    };
+  }
   
   // Session Memory Reset: If this is a new session, ignore conversation history
   const effectiveHistory = isNewSession ? [] : (conversationHistory || []);
@@ -132,9 +296,45 @@ export async function generateSocraticResponse(request: SocraticMentorRequest): 
   const { questionText, wrongAnswerText, correctAnswerText, wrongAnswerLetter, correctAnswerLetter, explanation } = 
     extractAnswerTexts(question, userSelectedAnswer);
   
+  // === ANTI-HALLUCINATION CHECK ===
+  let effectiveExplanation = explanation;
+  if (!explanation || explanation.trim().length < 10) {
+    console.log('Anti-Hallucination: Empty explanation, generating fallback...');
+    effectiveExplanation = await generateFallbackExplanation(question);
+  }
+  
+  // === COGNITIVE DETECTION ===
+  // Detect math questions by keywords since mathInvolved may not be in schema
+  const isMathQuestion = /\$|%|calculate|commission|price|amount|loan|interest|payment|rate|percentage|multiply|divide/i.test(questionText);
+  const isComplexQuestion = question.difficulty === 'hard' || 
+    question.cognitiveLevel === 'analysis' || 
+    question.cognitiveLevel === 'application';
+  
+  let cognitiveDetection: CognitiveDetection = { type: 'none' };
+  
+  // Check for anchoring bias (math questions)
+  const anchoringResult = detectAnchoringBias(questionText, wrongAnswerText, correctAnswerText, isMathQuestion);
+  if (anchoringResult.detected) {
+    cognitiveDetection = { type: 'anchoring_bias', anchoredNumber: anchoringResult.anchoredNumber };
+  }
+  // Check for rushing (under 10 seconds on complex questions)
+  else if (detectRushing(timeSpent, isComplexQuestion)) {
+    cognitiveDetection = { type: 'rushing', timeSpent };
+  }
+  // Check for repeated conceptual error
+  else if (sessionHistory && sessionHistory.length > 0) {
+    const repeatedResult = detectRepeatedError(question, sessionHistory);
+    if (repeatedResult.detected) {
+      cognitiveDetection = { type: 'repeated_error', repeatedConcept: repeatedResult.repeatedConcept };
+    }
+  }
+  
+  // Build cognitive-aware prefix if detection occurred
+  const cognitivePrefix = buildCognitivePrompt(cognitiveDetection, wrongAnswerText, correctAnswerText, effectiveExplanation);
+  
   // === MODULAR CASCADE: Build 3 SEPARATE blocks ===
-  // Block 1 (Fact): The authoritative explanation from the database
-  const block1Fact = `AUTHORITATIVE FACT: ${explanation || "The correct answer follows a specific legal or professional standard."}`;
+  // Block 1 (Fact): The authoritative explanation from the database (or fallback)
+  const block1Fact = `AUTHORITATIVE FACT: ${effectiveExplanation}`;
   
   // Block 2 (Logical Error Analysis): What the student confused
   const block2Analysis = `LOGICAL ERROR ANALYSIS:
@@ -143,8 +343,6 @@ Student chose (${wrongAnswerLetter}): "${wrongAnswerText}"
 Correct answer: "${correctAnswerText}"
 The student confused this choice with the correct legal principle. What specific boundary distinguishes them?`;
 
-  // Block 3 is embedded in the system instruction (MODULAR_SYSTEM_PROMPT)
-  
   // Build messages array with SEPARATE parts for each block
   const messages: { role: 'user' | 'model'; parts: { text: string }[] }[] = [];
   
@@ -156,7 +354,12 @@ The student confused this choice with the correct legal principle. What specific
     });
   }
   
-  if (isFirstPrompt && !isCorrect) {
+  // Prepend cognitive detection instructions if applicable
+  const systemPromptWithCognitive = cognitivePrefix 
+    ? `${cognitivePrefix}\n\n${MODULAR_SYSTEM_PROMPT}`
+    : MODULAR_SYSTEM_PROMPT;
+  
+  if (isFirstPrompt) {
     // MODULAR CASCADE: Each block is a SEPARATE message in the contents array
     // Block 1 (Fact) - First user message
     messages.push({
@@ -179,9 +382,12 @@ The student confused this choice with the correct legal principle. What specific
       parts: [{ text: 'I see the logical error. Ready for task.' }],
     });
     // Block 3 (Task) - Third user message (guardrail is also in system instruction)
+    const taskInstruction = cognitivePrefix 
+      ? `[BLOCK 3 - TASK]\n${cognitivePrefix}\n\nUsing the FACT and ANALYSIS above, respond in EXACTLY 2 sentences as instructed. Maximum 40 words total.`
+      : `[BLOCK 3 - TASK]\nUsing the FACT and ANALYSIS above, identify the logical error in ONE sentence. Then ask ONE Socratic question. Maximum 40 words total.`;
     messages.push({
       role: 'user',
-      parts: [{ text: `[BLOCK 3 - TASK]\nUsing the FACT and ANALYSIS above, identify the logical error in ONE sentence. Then ask ONE Socratic question. Maximum 40 words total.` }],
+      parts: [{ text: taskInstruction }],
     });
   } else if (userMessage) {
     // Follow-up conversation - simpler structure
@@ -222,6 +428,13 @@ The student confused this choice with the correct legal principle. What specific
 ║ Is New Session: ${isNewSession || false}
 ║ Is First Prompt: ${isFirstPrompt}
 ║ History Length: ${effectiveHistory.length}
+║ Time Spent: ${timeSpent !== undefined ? timeSpent + 's' : 'N/A'}
+║ Session Mistakes: ${sessionHistory?.length || 0}
+╠═══════════════════════════════════════════════════════════════╣
+║ COGNITIVE DETECTION: ${cognitiveDetection.type.toUpperCase()}
+${cognitiveDetection.type === 'anchoring_bias' ? `║ Anchored Number: ${cognitiveDetection.anchoredNumber}` : ''}
+${cognitiveDetection.type === 'rushing' ? `║ Time Spent: ${cognitiveDetection.timeSpent}s` : ''}
+${cognitiveDetection.type === 'repeated_error' ? `║ Repeated Concept: ${cognitiveDetection.repeatedConcept}` : ''}
 ╠═══════════════════════════════════════════════════════════════╣
 ║ BLOCK 1 (FACT):
 ${block1Fact}
@@ -230,7 +443,7 @@ ${block1Fact}
 ${block2Analysis}
 ╠═══════════════════════════════════════════════════════════════╣
 ║ BLOCK 3 (SOCRATIC GUARDRAIL):
-${MODULAR_SYSTEM_PROMPT}
+${systemPromptWithCognitive}
 ╚═══════════════════════════════════════════════════════════════╝
 `;
   
@@ -242,7 +455,7 @@ ${MODULAR_SYSTEM_PROMPT}
       model: "gemini-2.5-flash",
       contents: messages,
       config: {
-        systemInstruction: MODULAR_SYSTEM_PROMPT,
+        systemInstruction: systemPromptWithCognitive,
         maxOutputTokens: 80, // Enforce 40-word limit
         temperature: 0.4, // More deterministic
       },
@@ -280,6 +493,7 @@ ${MODULAR_SYSTEM_PROMPT}
       response: responseText,
       isFirstPrompt,
       testLog,
+      cognitiveDetection: cognitiveDetection.type !== 'none' ? cognitiveDetection : undefined,
     };
   } catch (error) {
     console.error('Error generating Socratic response:', error);
@@ -287,12 +501,51 @@ ${MODULAR_SYSTEM_PROMPT}
   }
 }
 
-export async function generateInitialReasoningPrompt(question: Question, userSelectedAnswer: string): Promise<string> {
+export async function generateInitialReasoningPrompt(question: Question, userSelectedAnswer: string, timeSpent?: number, sessionHistory?: SessionMistake[]): Promise<{ prompt: string; cognitiveDetection?: CognitiveDetection }> {
   const { questionText, wrongAnswerText, correctAnswerText, wrongAnswerLetter, correctAnswerLetter, explanation } = 
     extractAnswerTexts(question, userSelectedAnswer);
   
+  // === ANTI-HALLUCINATION CHECK ===
+  let effectiveExplanation = explanation;
+  if (!explanation || explanation.trim().length < 10) {
+    console.log('Anti-Hallucination: Empty explanation, generating fallback...');
+    effectiveExplanation = await generateFallbackExplanation(question);
+  }
+  
+  // === COGNITIVE DETECTION ===
+  // Detect math questions by keywords since mathInvolved may not be in schema
+  const isMathQuestion = /\$|%|calculate|commission|price|amount|loan|interest|payment|rate|percentage|multiply|divide/i.test(questionText);
+  const isComplexQuestion = question.difficulty === 'hard' || 
+    question.cognitiveLevel === 'analysis' || 
+    question.cognitiveLevel === 'application';
+  
+  let cognitiveDetection: CognitiveDetection = { type: 'none' };
+  
+  // Check for anchoring bias
+  const anchoringResult = detectAnchoringBias(questionText, wrongAnswerText, correctAnswerText, isMathQuestion);
+  if (anchoringResult.detected) {
+    cognitiveDetection = { type: 'anchoring_bias', anchoredNumber: anchoringResult.anchoredNumber };
+  }
+  // Check for rushing
+  else if (detectRushing(timeSpent, isComplexQuestion)) {
+    cognitiveDetection = { type: 'rushing', timeSpent };
+  }
+  // Check for repeated error
+  else if (sessionHistory && sessionHistory.length > 0) {
+    const repeatedResult = detectRepeatedError(question, sessionHistory);
+    if (repeatedResult.detected) {
+      cognitiveDetection = { type: 'repeated_error', repeatedConcept: repeatedResult.repeatedConcept };
+    }
+  }
+  
+  // Build cognitive-aware prefix
+  const cognitivePrefix = buildCognitivePrompt(cognitiveDetection, wrongAnswerText, correctAnswerText, effectiveExplanation);
+  const systemPromptWithCognitive = cognitivePrefix 
+    ? `${cognitivePrefix}\n\n${MODULAR_SYSTEM_PROMPT}`
+    : MODULAR_SYSTEM_PROMPT;
+  
   // === MODULAR CASCADE: Build 3 SEPARATE blocks ===
-  const block1Fact = `AUTHORITATIVE FACT: ${explanation || "The correct answer follows a specific legal or professional standard."}`;
+  const block1Fact = `AUTHORITATIVE FACT: ${effectiveExplanation}`;
   const block2Analysis = `LOGICAL ERROR ANALYSIS:
 Question: "${questionText}"
 Student chose (${wrongAnswerLetter}): "${wrongAnswerText}"
@@ -300,10 +553,14 @@ Correct answer: "${correctAnswerText}"
 The student confused this choice with the correct legal principle.`;
 
   // Build multi-turn messages for modular cascade
+  const taskInstruction = cognitivePrefix 
+    ? `[BLOCK 2 - ANALYSIS]\n${block2Analysis}\n\n${cognitivePrefix}\n\n[TASK] Respond in EXACTLY 2 sentences as instructed. Maximum 40 words.`
+    : `[BLOCK 2 - ANALYSIS]\n${block2Analysis}\n\n[TASK] Identify the logical error and ask ONE Socratic question. Maximum 40 words.`;
+    
   const messages: { role: 'user' | 'model'; parts: { text: string }[] }[] = [
     { role: 'user', parts: [{ text: `[BLOCK 1 - FACT]\n${block1Fact}` }] },
     { role: 'model', parts: [{ text: 'Fact received.' }] },
-    { role: 'user', parts: [{ text: `[BLOCK 2 - ANALYSIS]\n${block2Analysis}\n\n[TASK] Identify the logical error and ask ONE Socratic question. Maximum 40 words.` }] },
+    { role: 'user', parts: [{ text: taskInstruction }] },
   ];
   
   // === ASSEMBLED PROMPT LOG ===
@@ -315,6 +572,8 @@ The student confused this choice with the correct legal principle.`;
 ║ Question: "${questionText.substring(0, 50)}..."
 ║ Wrong (${wrongAnswerLetter}): "${wrongAnswerText.substring(0, 40)}..."
 ║ Correct: "${correctAnswerText.substring(0, 40)}..."
+║ Time Spent: ${timeSpent !== undefined ? timeSpent + 's' : 'N/A'}
+║ Cognitive Detection: ${cognitiveDetection.type.toUpperCase()}
 ╠═══════════════════════════════════════════════════════════════╣
 ║ BLOCK 1 (FACT): ${block1Fact.substring(0, 100)}...
 ║ BLOCK 2 (ANALYSIS): ${block2Analysis.substring(0, 100)}...
@@ -327,7 +586,7 @@ The student confused this choice with the correct legal principle.`;
       model: "gemini-2.5-flash",
       contents: messages,
       config: {
-        systemInstruction: MODULAR_SYSTEM_PROMPT,
+        systemInstruction: systemPromptWithCognitive,
         maxOutputTokens: 80,
         temperature: 0.4,
       },
@@ -335,7 +594,10 @@ The student confused this choice with the correct legal principle.`;
     
     let responseText = response.text?.trim();
     if (!responseText || responseText.length < 20) {
-      return `Your selection reflects a misunderstanding of this concept. What specific legal requirement distinguishes this from similar terms?`;
+      return { 
+        prompt: `Your selection reflects a misunderstanding of this concept. What specific legal requirement distinguishes this from similar terms?`,
+        cognitiveDetection: cognitiveDetection.type !== 'none' ? cognitiveDetection : undefined,
+      };
     }
     
     // Remove banned openers
@@ -356,10 +618,16 @@ The student confused this choice with the correct legal principle.`;
     // Enforce 40-word limit
     responseText = enforceWordLimit(responseText, 40);
     
-    return responseText;
+    return { 
+      prompt: responseText,
+      cognitiveDetection: cognitiveDetection.type !== 'none' ? cognitiveDetection : undefined,
+    };
   } catch (error) {
     console.error('Error generating initial prompt:', error);
-    return `Your answer involves a specific legal principle. What requirement must be met for that principle to apply?`;
+    return { 
+      prompt: `Your answer involves a specific legal principle. What requirement must be met for that principle to apply?`,
+      cognitiveDetection: cognitiveDetection.type !== 'none' ? cognitiveDetection : undefined,
+    };
   }
 }
 

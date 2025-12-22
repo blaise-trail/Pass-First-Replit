@@ -8,6 +8,13 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { motion } from "framer-motion";
 
+interface CognitiveDetection {
+  type: 'anchoring_bias' | 'rushing' | 'repeated_error' | 'none';
+  anchoredNumber?: string;
+  repeatedConcept?: string;
+  timeSpent?: number;
+}
+
 interface SocraticDrawerProps {
   userId?: number;
   questionId?: number;
@@ -17,10 +24,11 @@ interface SocraticDrawerProps {
   studyTrack?: string;
   userProfile?: Record<string, unknown>;
   onClose?: () => void;
+  cognitiveDetection?: CognitiveDetection; // For amber border visual feedback
 }
 
 export interface SocraticDrawerHandle {
-  open: (initialPrompt?: string, isNewSession?: boolean) => void;
+  open: (initialPrompt?: string, isNewSession?: boolean, cognitiveAlert?: CognitiveDetection) => void;
   close: () => void;
   resetSession: () => void; // Clears conversation history for new challenge sessions
 }
@@ -39,22 +47,31 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
   studyTrack,
   userProfile,
   onClose,
+  cognitiveDetection,
 }, ref) => {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [conversationHistory, setConversationHistory] = useState<{ role: 'user' | 'model'; text: string }[]>([]);
   const [isNewSessionFlag, setIsNewSessionFlag] = useState(false);
+  const [hasCognitiveAlert, setHasCognitiveAlert] = useState(false);
   
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useImperativeHandle(ref, () => ({
-    open: (initialPrompt?: string, isNewSession?: boolean) => {
+    open: (initialPrompt?: string, isNewSession?: boolean, cognitiveAlert?: CognitiveDetection) => {
       // If new session, clear conversation history first
       if (isNewSession) {
         setMessages([]);
         setConversationHistory([]);
         setIsNewSessionFlag(true);
+      }
+      
+      // Set cognitive alert for amber border
+      if (cognitiveAlert && cognitiveAlert.type !== 'none') {
+        setHasCognitiveAlert(true);
+      } else {
+        setHasCognitiveAlert(false);
       }
       
       if (initialPrompt) {
@@ -71,12 +88,14 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
     },
     close: () => {
       setIsOpen(false);
+      setHasCognitiveAlert(false);
     },
     resetSession: () => {
       // Called at start of new challenge/practice sessions
       setMessages([]);
       setConversationHistory([]);
       setIsNewSessionFlag(true);
+      setHasCognitiveAlert(false);
     },
   }));
 
@@ -142,7 +161,9 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
   return (
     <Sheet open={isOpen} onOpenChange={handleOpenChange}>
       <SheetContent 
-        className="w-full sm:w-[480px] border-0 bg-background p-0 flex flex-col shadow-2xl rounded-l-[40px]"
+        className={`w-full sm:w-[480px] border-0 bg-background p-0 flex flex-col shadow-2xl rounded-l-[40px] ${
+          hasCognitiveAlert ? 'ring-4 ring-[#FFBF00] ring-inset' : ''
+        }`}
         data-testid="socratic-drawer"
         hideDefaultClose
       >

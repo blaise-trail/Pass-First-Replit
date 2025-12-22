@@ -403,7 +403,7 @@ export async function registerRoutes(
   // Generate initial reasoning prompt when user gets wrong answer (auto-opens drawer)
   app.post("/api/socratic/initial-prompt", async (req, res) => {
     try {
-      const { questionId, selectedAnswer } = req.body;
+      const { questionId, selectedAnswer, timeSpent, sessionHistory } = req.body;
       
       if (!questionId || !selectedAnswer) {
         return res.status(400).json({ message: "questionId and selectedAnswer are required" });
@@ -414,12 +414,14 @@ export async function registerRoutes(
         return res.status(404).json({ message: "Question not found" });
       }
 
-      const initialPrompt = await generateInitialReasoningPrompt(question, selectedAnswer);
+      // Pass cognitive layer parameters (timeSpent, sessionHistory)
+      const result = await generateInitialReasoningPrompt(question, selectedAnswer, timeSpent, sessionHistory);
       
       res.json({ 
-        prompt: initialPrompt,
+        prompt: result.prompt,
         questionTopic: question.topic,
         section: question.section,
+        cognitiveDetection: result.cognitiveDetection, // For UI amber border
       });
     } catch (err) {
       console.error("Error generating initial prompt:", err);
@@ -453,6 +455,75 @@ export async function registerRoutes(
       res.json({ 
         praise: `Excellent reasoning. You've mastered the core logic of ${req.body.topicName}. You're ready for the next level.` 
       });
+    }
+  });
+
+  // Success State Celebration: 20% chance of reinforcement fact on correct answers
+  app.post("/api/socratic/reinforcement", async (req, res) => {
+    try {
+      const { questionId } = req.body;
+      
+      if (!questionId) {
+        return res.status(400).json({ message: "questionId is required" });
+      }
+
+      const question = await storage.getQuestion(questionId);
+      if (!question) {
+        return res.status(404).json({ message: "Question not found" });
+      }
+
+      // 20% chance of getting a reinforcement fact
+      if (Math.random() > 0.2) {
+        // 80% of the time, return no reinforcement
+        return res.json({ reinforcement: null, triggered: false });
+      }
+
+      // Generate reinforcement fact
+      const topic = question.topic || 'this concept';
+      const explanation = question.explanation || '';
+      
+      const { GoogleGenAI } = await import("@google/genai");
+      const ai = new GoogleGenAI({
+        apiKey: process.env.AI_INTEGRATIONS_GEMINI_API_KEY,
+        httpOptions: {
+          apiVersion: "",
+          baseUrl: process.env.AI_INTEGRATIONS_GEMINI_BASE_URL,
+        },
+      });
+
+      const prompt = `The student just answered a Texas Real Estate exam question correctly about "${topic}".
+
+Context: ${explanation.substring(0, 200)}
+
+Write ONE sentence (max 25 words) that:
+1. Starts with "Correct."
+2. Provides a memorable fact about this topic that will help on the exam
+3. Ends with "Ready for the next one?"
+
+Example format: "Correct. Remember, in Texas, [relevant fact]. Ready for the next one?"`;
+
+      const response = await ai.models.generateContent({
+        model: "gemini-2.5-flash",
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        config: {
+          maxOutputTokens: 60,
+          temperature: 0.5,
+        },
+      });
+      
+      let text = response.text?.trim() || `Correct. Remember this principle for the exam. Ready for the next one?`;
+      if (!text.startsWith('Correct')) {
+        text = 'Correct. ' + text;
+      }
+      
+      res.json({ 
+        reinforcement: text, 
+        triggered: true,
+        topic: question.topic,
+      });
+    } catch (err) {
+      console.error("Error generating reinforcement fact:", err);
+      res.json({ reinforcement: null, triggered: false });
     }
   });
 
