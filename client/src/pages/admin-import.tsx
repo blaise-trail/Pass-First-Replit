@@ -120,14 +120,48 @@ export default function AdminImport() {
     setDragActive(false);
 
     const files = e.dataTransfer.files;
-    if (files && files[0]) {
-      handleFile(files[0]);
+    if (files && files.length > 0) {
+      handleMultipleFiles(Array.from(files));
     }
   };
 
   const handleFileInput = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      handleFile(e.target.files[0]);
+    if (e.target.files && e.target.files.length > 0) {
+      handleMultipleFiles(Array.from(e.target.files));
+    }
+  };
+
+  const handleMultipleFiles = async (files: File[]) => {
+    const jsonFiles = files.filter(f => f.name.endsWith(".json"));
+    
+    if (jsonFiles.length === 0) {
+      alert("Please select JSON file(s)");
+      return;
+    }
+
+    try {
+      let allQuestions: any[] = [];
+      
+      // Read all files and combine questions
+      for (const file of jsonFiles) {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        const questions = Array.isArray(data) ? data : data.questions || [];
+        allQuestions = allQuestions.concat(questions);
+      }
+
+      if (allQuestions.length === 0) {
+        alert("No questions found in selected JSON files");
+        return;
+      }
+
+      setJsonData(allQuestions);
+      setError(null);
+      validateMutation.mutate(allQuestions);
+    } catch (err: any) {
+      const errorMsg = err?.message || "Error reading files";
+      setError(errorMsg);
+      alert(`❌ ${errorMsg}`);
     }
   };
 
@@ -303,7 +337,7 @@ export default function AdminImport() {
               <Upload className="w-12 h-12 text-gray-400" />
               <div className="text-center">
                 <p className="text-lg font-semibold text-[#121417] mb-1">
-                  Drag and drop your JSON file
+                  Drag and drop your JSON file(s)
                 </p>
                 <p className="text-gray-500 mb-4">or click to browse</p>
               </div>
@@ -313,13 +347,14 @@ export default function AdminImport() {
                 onClick={handleBrowseClick}
                 data-testid="button-browse-files"
               >
-                Select File
+                Select File(s)
               </Button>
               <input
                 ref={fileInputRef}
                 type="file"
                 accept=".json"
                 onChange={handleFileInput}
+                multiple
                 className="hidden"
                 data-testid="input-json-file"
               />
