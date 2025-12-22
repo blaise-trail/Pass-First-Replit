@@ -2,6 +2,8 @@
  * Admin utilities for question validation and smart tagging
  */
 
+import { normalizeSectionData } from './pearson-vue-mapping';
+
 const TOPIC_NORMALIZATION: Record<string, string> = {
   'contracts': 'National Contracts',
   'contract': 'National Contracts',
@@ -72,6 +74,14 @@ export function validateQuestion(question: any, rowIndex: number): ValidatedQues
     errors.push({ field: 'options', message: 'Missing one or more options (a, b, c, d)' });
   }
 
+  // Normalize section/subsection using Pearson VUE mapping
+  const courseType = question.course_type || 'national';
+  const { section: normalizedSection, subsection: normalizedSubsection } = normalizeSectionData(
+    question.section || '',
+    question.subsection || '',
+    courseType
+  );
+
   return {
     id: question.id || '',
     question_text: question.question_text || '',
@@ -85,10 +95,10 @@ export function validateQuestion(question: any, rowIndex: number): ValidatedQues
     subtopic: question.subtopic || '',
     difficulty: question.difficulty || 'medium',
     cognitive_level: question.cognitive_level || 'knowledge',
-    section: question.section || '',
-    subsection: question.subsection || '',
+    section: normalizedSection,
+    subsection: normalizedSubsection,
     reference: question.reference || '',
-    course_type: question.course_type || 'national',
+    course_type: courseType,
     isValid: errors.length === 0,
     errors,
   };

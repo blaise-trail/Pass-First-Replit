@@ -8,6 +8,7 @@ import path from "path";
 import { OpenAI } from "openai";
 import { SocraticEngineOrchestrator, type UserBehaviorProfile, type QuestionContext } from "./prompts/orchestrator";
 import { validateQuestionBatch, detectMathInvolved } from "./utils/admin-utils";
+import { normalizeSectionData } from "./utils/pearson-vue-mapping";
 
 // Initialize OpenAI client using Replit AI Integrations
 let openai: OpenAI | null = null;
@@ -219,26 +220,35 @@ export async function registerRoutes(
       const chunkSize = 50;
       for (let i = 0; i < questions.length; i += chunkSize) {
         const chunk = questions.slice(i, i + chunkSize);
-        const insertData = chunk.map((q: any) => ({
-          sourceId: q.id,
-          section: q.section || '',
-          subsection: q.subsection || '',
-          courseType: q.course_type || 'national',
-          topic: q.topic,
-          subtopic: q.subtopic || '',
-          questionText: q.question_text,
-          options: {
-            a: q.option_a,
-            b: q.option_b,
-            c: q.option_c,
-            d: q.option_d,
-          },
-          correctAnswer: q.correct_answer,
-          explanation: q.explanation,
-          cognitiveLevel: q.cognitive_level || 'knowledge',
-          difficulty: q.difficulty || 'medium',
-          caseStudy: q.case_study || false,
-        }));
+        const insertData = chunk.map((q: any) => {
+          const courseType = q.course_type || 'national';
+          const { section: normalizedSection, subsection: normalizedSubsection } = normalizeSectionData(
+            q.section || '',
+            q.subsection || '',
+            courseType
+          );
+
+          return {
+            sourceId: q.id,
+            section: normalizedSection,
+            subsection: normalizedSubsection,
+            courseType: courseType,
+            topic: q.topic,
+            subtopic: q.subtopic || '',
+            questionText: q.question_text,
+            options: {
+              a: q.option_a,
+              b: q.option_b,
+              c: q.option_c,
+              d: q.option_d,
+            },
+            correctAnswer: q.correct_answer,
+            explanation: q.explanation,
+            cognitiveLevel: q.cognitive_level || 'knowledge',
+            difficulty: q.difficulty || 'medium',
+            caseStudy: q.case_study || false,
+          };
+        });
 
         await storage.seedQuestions(insertData);
         insertedCount += insertData.length;
