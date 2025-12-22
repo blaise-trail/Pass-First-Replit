@@ -326,6 +326,7 @@ export async function registerRoutes(
     await storage.addChatMessage(userId, 'user', message, context);
 
     let aiResponseText = "I see your point. Can you explain why you think that?";
+    let testLogOutput: string | undefined; // Store test log for later inclusion in response
 
     try {
       // If we have a questionId, fetch the full question for grounding
@@ -333,18 +334,24 @@ export async function registerRoutes(
       if (questionId) {
         question = await storage.getQuestion(questionId);
       }
-
+      
       if (question) {
-        // Use the new Gemini-powered Socratic mentor with grounding
+        // Use the new Gemini-powered Socratic mentor with explicit data context
         const result = await generateSocraticResponse({
           question,
           userSelectedAnswer: selectedAnswer || 'a',
           isCorrect: isCorrect ?? false,
           userMessage: message,
-          userBehavior: userProfile || {},
           conversationHistory: conversationHistory || [],
+          isNewSession: req.body.isNewSession || false, // Session memory reset flag
         });
         aiResponseText = result.response;
+        
+        // Log test output for verification (only in development)
+        if (result.testLog && process.env.NODE_ENV === 'development') {
+          console.log(result.testLog);
+          testLogOutput = result.testLog;
+        }
       } else {
         // Fallback: Build user behavior profile and use orchestrator
         const userBehavior: UserBehaviorProfile = userProfile || {
@@ -386,7 +393,11 @@ export async function registerRoutes(
     // Save AI response
     await storage.addChatMessage(userId, 'assistant', aiResponseText, context);
 
-    res.json({ response: aiResponseText });
+    // Include testLog in response for verification (development only)
+    res.json({ 
+      response: aiResponseText,
+      testLog: testLogOutput
+    });
   });
 
   // Generate initial reasoning prompt when user gets wrong answer (auto-opens drawer)

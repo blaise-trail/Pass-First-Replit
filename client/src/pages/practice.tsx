@@ -117,8 +117,8 @@ export default function Practice() {
       return response.json();
     },
     onSuccess: (data) => {
-      // Open the Socratic drawer with the tailored initial prompt
-      socraticDrawerRef.current?.open(data.prompt);
+      // Open the Socratic drawer with the tailored initial prompt (new session = true)
+      socraticDrawerRef.current?.open(data.prompt, true);
     },
   });
 
@@ -168,6 +168,8 @@ export default function Practice() {
       setShowExplanation(false);
       setAnswered(false);
       setAttemptCount(0);
+      // Reset Socratic mentor session for new question
+      socraticDrawerRef.current?.resetSession();
     }
   };
 

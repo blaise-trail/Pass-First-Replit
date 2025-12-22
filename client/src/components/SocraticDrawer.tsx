@@ -20,8 +20,9 @@ interface SocraticDrawerProps {
 }
 
 export interface SocraticDrawerHandle {
-  open: (initialPrompt?: string) => void;
+  open: (initialPrompt?: string, isNewSession?: boolean) => void;
   close: () => void;
+  resetSession: () => void; // Clears conversation history for new challenge sessions
 }
 
 interface ChatMessage {
@@ -43,11 +44,19 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
   const [input, setInput] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [conversationHistory, setConversationHistory] = useState<{ role: 'user' | 'model'; text: string }[]>([]);
+  const [isNewSessionFlag, setIsNewSessionFlag] = useState(false);
   
   const scrollRef = useRef<HTMLDivElement>(null);
 
   useImperativeHandle(ref, () => ({
-    open: (initialPrompt?: string) => {
+    open: (initialPrompt?: string, isNewSession?: boolean) => {
+      // If new session, clear conversation history first
+      if (isNewSession) {
+        setMessages([]);
+        setConversationHistory([]);
+        setIsNewSessionFlag(true);
+      }
+      
       if (initialPrompt) {
         setMessages([{ role: 'ai', text: initialPrompt }]);
         setConversationHistory([{ role: 'model', text: initialPrompt }]);
@@ -62,6 +71,12 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
     },
     close: () => {
       setIsOpen(false);
+    },
+    resetSession: () => {
+      // Called at start of new challenge/practice sessions
+      setMessages([]);
+      setConversationHistory([]);
+      setIsNewSessionFlag(true);
     },
   }));
 
@@ -83,12 +98,20 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
         studyTrack,
         userProfile,
         conversationHistory,
+        isNewSession: isNewSessionFlag, // Pass session reset flag to API
       });
       return response.json();
     },
     onSuccess: (data) => {
       setMessages(prev => [...prev, { role: 'ai', text: data.response }]);
       setConversationHistory(prev => [...prev, { role: 'model', text: data.response }]);
+      setIsNewSessionFlag(false); // Reset flag after first message in session
+      
+      // Log testLog if available (for verification)
+      if (data.testLog) {
+        console.log('=== MENTOR TEST LOG (from API) ===');
+        console.log(data.testLog);
+      }
     },
     onError: () => {
       setMessages(prev => [...prev, { 
