@@ -50,6 +50,17 @@ export default function Dashboard() {
     ]
   };
 
+  // Filter heat map based on license type: Salesperson can't see Section VII
+  const filteredStats = {
+    ...stats,
+    heatMap: stats.heatMap.filter(item => {
+      if (user?.track === 'salesperson' && item.section === 'VII') {
+        return false;
+      }
+      return true;
+    })
+  };
+
   return (
     <div className="min-h-screen bg-[#F9F9F9] text-[#121417] p-4 sm:p-6 lg:p-8">
       <div className="max-w-7xl mx-auto space-y-8">
@@ -162,7 +173,7 @@ export default function Dashboard() {
               </div>
             </div>
             {/* @ts-ignore - casting for mock/real data mismatch simplicity */}
-            <HeatMap data={stats.heatMap.filter(item => {
+            <HeatMap data={filteredStats.heatMap.filter(item => {
               // Filter based on study track
               if (user?.studyTrack === 'national_only') {
                 // Only show Sections I-VIII

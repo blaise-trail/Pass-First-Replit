@@ -35,8 +35,14 @@ export default function Practice() {
     enabled: !!username,
   });
 
-  // Filter questions based on study track
+  // Filter questions based on study track and license type
   const questions = allQuestions.filter(q => {
+    // Filter by license type: Salesperson can't see Section VII (Case Studies)
+    if (user?.track === 'salesperson' && q.section === 'VII') {
+      return false;
+    }
+    
+    // Filter by study track
     if (user?.studyTrack === 'national_only') {
       // Only National questions
       return q.courseType === 'national';
@@ -45,7 +51,7 @@ export default function Practice() {
       // Only State questions
       return q.courseType === 'state';
     }
-    // Full exam shows everything
+    // Full exam shows everything (minus Section VII if salesperson)
     return true;
   });
 
