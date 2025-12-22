@@ -63,6 +63,9 @@ export interface IStorage {
   
   // True Question Mastery (consecutive_correct >= 2)
   getTrueMasteredQuestionCount(userId: number): Promise<number>;
+  
+  // Update spaced repetition and check if question just became mastered (consecutive went 1 -> 2)
+  updateSpacedRepetitionAndCheckMastery(userId: number, questionId: number, isCorrect: boolean): Promise<boolean>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -624,6 +627,60 @@ export class DatabaseStorage implements IStorage {
       ));
     // Coerce to number since SQL count() may return string in some drivers
     return Number(result[0]?.count) || 0;
+  }
+  
+  // Update spaced repetition tracking and check if question just became mastered
+  // Returns true if consecutive_correct went from 1 to 2 (just achieved mastery)
+  // This function reuses the same logic as getNextReviewDate with default confidence=3
+  async updateSpacedRepetitionAndCheckMastery(userId: number, questionId: number, isCorrect: boolean): Promise<boolean> {
+    // Get current repetition record
+    const [existing] = await db.select().from(spacedRepetition)
+      .where(and(
+        eq(spacedRepetition.userId, userId),
+        eq(spacedRepetition.questionId, questionId)
+      ));
+    
+    const previousConsecutive = existing?.consecutiveCorrect || 0;
+    let level = existing?.repetitionLevel || 0;
+    let consecutive = previousConsecutive;
+    
+    if (isCorrect) {
+      level = Math.min(level + 1, 6);
+      consecutive++;
+    } else {
+      // Reset on wrong answer (same as getNextReviewDate)
+      level = 0;
+      consecutive = 0;
+    }
+    
+    // Calculate next review date using same intervals as getNextReviewDate
+    // Default confidence = 3 for challenge mode (no confidence override)
+    const daysUntilReview = SPACED_REPETITION_INTERVALS[Math.min(level, 6)] || 3;
+    const nextReview = new Date();
+    nextReview.setDate(nextReview.getDate() + daysUntilReview);
+    
+    if (existing) {
+      await db.update(spacedRepetition)
+        .set({
+          repetitionLevel: level,
+          nextReviewDate: nextReview,
+          lastReviewDate: new Date(),
+          consecutiveCorrect: consecutive,
+        })
+        .where(eq(spacedRepetition.id, existing.id));
+    } else {
+      await db.insert(spacedRepetition).values({
+        userId,
+        questionId,
+        repetitionLevel: level,
+        nextReviewDate: nextReview,
+        lastReviewDate: new Date(),
+        consecutiveCorrect: consecutive,
+      });
+    }
+    
+    // Return true if question just achieved mastery (went from 1 to 2 consecutive correct)
+    return previousConsecutive === 1 && consecutive === 2;
   }
 }
 

@@ -59,8 +59,9 @@ export default function Challenge() {
     badgeEarned: boolean;
     correctCount: number;
     totalQuestions: number;
+    newlyMasteredCount: number; // Questions that achieved True Mastery (2nd consecutive correct)
     message: string;
-    results: { questionId: number; correct: boolean }[];
+    results: { questionId: number; correct: boolean; becameMastered: boolean }[];
   } | null>(null);
 
   useEffect(() => {
@@ -277,23 +278,38 @@ export default function Challenge() {
             <div className="text-6xl font-display font-bold mb-2" data-testid="text-challenge-score">
               {challengeResult.score}%
             </div>
-            <p className="text-gray-500 mb-6">
+            <p className="text-gray-500 mb-4">
               {challengeResult.correctCount} of {challengeResult.totalQuestions} correct
             </p>
+            
+            {/* Session Summary: Questions that achieved True Mastery */}
+            {challengeResult.newlyMasteredCount > 0 && (
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="flex items-center justify-center gap-2 mb-4 px-4 py-2 bg-[#28A745]/10 rounded-xl"
+              >
+                <CheckCircle className="w-5 h-5 text-[#28A745]" />
+                <span className="font-semibold text-[#28A745]" data-testid="text-newly-mastered">
+                  {challengeResult.newlyMasteredCount} question{challengeResult.newlyMasteredCount > 1 ? 's' : ''} moved to Mastered
+                </span>
+              </motion.div>
+            )}
 
             <p className="text-lg mb-8">{challengeResult.message}</p>
 
             <div className="flex gap-4 justify-center">
               <Button 
-                variant="outline" 
+                className="bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white" 
                 onClick={() => setLocation("/dashboard")}
                 data-testid="button-back-dashboard"
               >
-                Back to Dashboard
+                Continue
               </Button>
               {!challengeResult.badgeEarned && (
                 <Button 
-                  variant="default"
+                  variant="outline"
                   onClick={() => {
                     setShowResults(false);
                     setChallengeResult(null);

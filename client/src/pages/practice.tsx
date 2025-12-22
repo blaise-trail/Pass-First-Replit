@@ -395,7 +395,7 @@ export default function Practice() {
               <Button
                 onClick={handleSubmit}
                 disabled={!selectedAnswer}
-                className="flex-1 bg-primary hover:bg-primary/90 rounded-xl"
+                className="flex-1 bg-[#007BFF] hover:bg-[#007BFF]/90 text-white rounded-xl"
                 data-testid="button-submit-answer"
               >
                 Check Answer

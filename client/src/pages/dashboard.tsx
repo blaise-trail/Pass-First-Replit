@@ -547,9 +547,9 @@ export default function Dashboard() {
             transition={{ delay: 0.2 }}
             className="h-full"
           >
-            <Card className="p-6 rounded-2xl border-2 border-red-500/20 bg-red-50/50 dark:bg-red-950/10 h-full flex flex-col">
+            <Card className="p-6 rounded-2xl border-2 border-slate-200 bg-[#F1F5F9] dark:bg-slate-800/50 h-full flex flex-col">
               <div className="flex items-center gap-3 mb-4">
-                <div className="p-3 bg-red-500 rounded-xl">
+                <div className="p-3 bg-[#1E3A5F] rounded-xl">
                   <Target className="w-5 h-5 text-white" />
                 </div>
                 <div>
@@ -564,8 +564,7 @@ export default function Dashboard() {
                   </p>
                   <Link href={`/practice?section=${groupedData.weakestSection.code}`} className="mt-4">
                     <Button 
-                      variant="destructive"
-                      className="w-full rounded-xl"
+                      className="w-full rounded-xl bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white"
                       data-testid="button-fix-weakness"
                     >
                       Fix Now <ArrowRight className="w-4 h-4 ml-2" />

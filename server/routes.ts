@@ -549,7 +549,8 @@ export async function registerRoutes(
       
       // Validate answers and calculate score
       let correctCount = 0;
-      const questionResults: { questionId: number; correct: boolean }[] = [];
+      let newlyMasteredCount = 0; // Questions that hit 2nd consecutive correct
+      const questionResults: { questionId: number; correct: boolean; becameMastered: boolean }[] = [];
 
       for (const questionId of questionIds) {
         const question = await storage.getQuestion(questionId);
@@ -567,8 +568,12 @@ export async function registerRoutes(
             selectedAnswer: userAnswer,
             isCorrect,
           });
+          
+          // Update spaced repetition and check if question just achieved mastery
+          const becameMastered = await storage.updateSpacedRepetitionAndCheckMastery(userId, questionId, isCorrect);
+          if (becameMastered) newlyMasteredCount++;
 
-          questionResults.push({ questionId, correct: isCorrect });
+          questionResults.push({ questionId, correct: isCorrect, becameMastered });
         }
       }
 
@@ -597,6 +602,7 @@ export async function registerRoutes(
         badgeEarned,
         correctCount,
         totalQuestions: questionIds.length,
+        newlyMasteredCount, // Number of questions that achieved True Mastery this session
         results: questionResults,
         message: passed 
           ? `Congratulations! You earned the Mastery Badge for Section ${section}!`
