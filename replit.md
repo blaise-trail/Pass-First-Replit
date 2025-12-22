@@ -37,6 +37,36 @@ A Harvard-style Socratic AI mentor platform guiding students through exam prepar
 - Mastery counter (topics > 90% score)
 - Real-time synchronization with database
 
+### 5. Mastery Gate System (Complete)
+- **Mastery Thresholds**
+  - ≥80% section score = Mastered (Green badge earned)
+  - <65% subsection score = At Risk (Red indicator)
+  - Between = In Progress (Amber)
+  
+- **Section Challenges**
+  - Strictly 10 HARD difficulty questions per challenge
+  - 422 error if < 10 hard questions available (no medium fallback)
+  - 80% score required to earn badge
+  - Badge persisted in masteryChallenge table
+  
+- **License Type Filtering**
+  - Section VII (Broker Case Studies) restricted to broker users
+  - 403 error for salesperson users attempting Section VII
+  
+- **Study Track Filtering**
+  - national_only: Shows National sections I-VIII
+  - state_only: Shows Texas sections TX-I through TX-VII  
+  - full_exam: Shows both National and Texas sections
+  
+- **API Endpoints**
+  - GET /api/mastery/challenge/:section?userId= - Generate 10 hard questions
+  - POST /api/mastery/challenge/:section - Submit challenge and check for badge
+  - GET /api/mastery/badges/:userId - Get all earned badges
+  - GET /api/mastery/all/:userId - Get all section mastery with badge status
+  - GET /api/mastery/at-risk/:userId - Get at-risk subsections (<65%)
+  - POST /api/mastery/attempt - Record practice attempt
+  - GET /api/mastery/track/:userId - Get National vs Texas separate tracking
+
 ### 3. Question Management
 - **Bulk Import at /admin/import** (Fixed & Working)
   - Drag-and-drop file upload
@@ -61,14 +91,23 @@ A Harvard-style Socratic AI mentor platform guiding students through exam prepar
 
 ## Recent Work
 
-### Current Session - Lovable Asset Migration
+### Current Session - Mastery Gate System Complete
+1. ✅ Built calculateSectionMastery with 80% threshold for Mastered status
+2. ✅ Built calculateSubsectionMastery with 65% threshold for At Risk detection
+3. ✅ Implemented getChallengeQuestionsFiltered with strict 10 hard questions requirement
+4. ✅ Added broker/salesperson filtering for Section VII (403 for salesperson)
+5. ✅ Created separate National (I-VIII) vs Texas (TX-I through TX-VII) mastery tracking
+6. ✅ Added masteryChallenge table for badge persistence
+7. ✅ Connected study track filtering to all mastery endpoints
+8. ✅ Frontend challenge page with proper 422 error handling
+
+### Previous Sessions - Lovable Asset Migration
 1. ✅ Cloned Lovable project from https://github.com/blaise-trail/git-my-stuff-over
 2. ✅ Migrated examWeighting.ts to client/src/lib/lovable-assets/
 3. ✅ Created README.md documentation for lovable-assets
 4. ✅ Verified dependency compatibility (no updates needed)
-5. ✅ Updated replit.md with migration status
 
-### Previous Sessions
+### Older Sessions
 1. ✅ Built complete Admin Question Manager (/admin/import)
 2. ✅ Fixed file upload & drag-and-drop handling
 3. ✅ Implemented validation endpoints (POST /api/admin/validate, /api/admin/import)
