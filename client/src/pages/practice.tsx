@@ -13,6 +13,51 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import confetti from "canvas-confetti";
 import { useToast } from "@/hooks/use-toast";
 
+// Full Section Titles
+const SECTION_TITLES: Record<string, string> = {
+  "I": "Real Property Characteristics & Legal Descriptions",
+  "II": "Forms of Ownership & Transfer of Title",
+  "III": "Property Value & Appraisal",
+  "IV": "Real Estate Contracts & Agency",
+  "V": "Real Estate Practice",
+  "VI": "Property Disclosures & Environmental Issues",
+  "VII": "Financing & Settlement",
+  "VIII": "Real Estate Math Calculations",
+};
+
+const TEXAS_SECTION_TITLES: Record<string, string> = {
+  "I": "Commission Duties & Powers",
+  "II": "Licensing Requirements",
+  "III": "Enforcing the License Act",
+  "IV": "Agency Relationships",
+  "V": "Contract Forms & Addenda",
+  "VI": "Special Topics",
+  "VII": "Broker Responsibilities",
+};
+
+// Subsection Titles
+const SUBSECTION_TITLES: Record<string, Record<string, string>> = {
+  "I": { "A": "Types of Ownership", "B": "Land Characteristics", "C": "Encumbrances & Liens", "D": "Property Rights" },
+  "II": { "A": "Forms of Ownership", "B": "Transfer of Title", "C": "Title Insurance" },
+  "III": { "A": "Appraisal Methods", "B": "Market Analysis", "C": "Valuation Factors" },
+  "IV": { "A": "Contract Fundamentals", "B": "Purchase Agreements", "C": "Listing Agreements", "D": "Agency Relationships" },
+  "V": { "A": "Brokerage Operations", "B": "Fair Housing", "C": "Marketing", "D": "Property Management" },
+  "VI": { "A": "Property Disclosures", "B": "Environmental Hazards", "C": "Lead-Based Paint" },
+  "VII": { "A": "Mortgage Types", "B": "Loan Qualification", "C": "Settlement Procedures", "D": "Closing Costs" },
+  "VIII": { "A": "Commission Calculations", "B": "Property Tax", "C": "Mortgage Payments", "D": "Prorations" },
+};
+
+function getSectionTitle(section: string | null, isTexas: boolean): string {
+  if (!section) return "General";
+  const titles = isTexas ? TEXAS_SECTION_TITLES : SECTION_TITLES;
+  return titles[section] || section;
+}
+
+function getSubsectionTitle(section: string | null, subsection: string | null): string {
+  if (!section || !subsection) return subsection || "";
+  return SUBSECTION_TITLES[section]?.[subsection] || subsection;
+}
+
 type QuestionOptions = { a: string; b: string; c: string; d: string };
 
 export default function Practice() {
@@ -219,13 +264,16 @@ export default function Practice() {
           className="sticky top-0 z-[60] bg-background/95 backdrop-blur-sm py-4 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
           data-testid="section-header"
         >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col gap-0.5">
               <span className="text-sm font-sans font-semibold tracking-tight text-[#1E3A5F] dark:text-slate-200">
-                {question.courseType === 'state' ? 'Texas' : 'National'} {question.section}: {question.subsection}
+                {question.courseType === 'state' ? 'Texas' : 'National'} {question.section}: {getSectionTitle(question.section, question.courseType === 'state')}
+              </span>
+              <span className="text-xs text-muted-foreground">
+                {question.subsection}. {getSubsectionTitle(question.section, question.subsection)}
               </span>
             </div>
-            <span className="text-xs font-sans font-medium text-muted-foreground/70 tracking-wide uppercase">
+            <span className="text-xs font-sans font-medium text-muted-foreground/70 tracking-wide uppercase flex-shrink-0">
               Practice Mode
             </span>
           </div>
