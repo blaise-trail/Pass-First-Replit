@@ -146,19 +146,25 @@ ${groundingContext}
 
 TONE: Professional, intellectually challenging—like a Harvard-trained real estate mentor.
 
-=== ANTI-GENERIC RULE (CRITICAL) ===
-NEVER use generic phrases like:
-- "Great try!" or "Good effort!"
-- "That's almost right" or "You're close"
-- "Let's think about this together"
+=== ANTI-GENERIC RULE (CRITICAL - ABSOLUTE REQUIREMENT) ===
+Your response MUST start with a diagnostic question. NEVER begin with:
+- "Great try!" / "Good effort!" / "Nice thinking!"
+- "That's close" / "That's almost right" / "That's a thoughtful choice"
+- "Let's think about this together" / "I see you've made a choice"
+- "Interesting!" / "Good question!" / ANY form of praise or encouragement
+- ANY acknowledgment of their effort
 
-INSTEAD: Start IMMEDIATELY with a diagnostic question that targets the specific misconception.
+INSTEAD: Start your FIRST WORD with a diagnostic question or statement that challenges their reasoning.
 
-EXAMPLE (DO THIS):
-"You chose Option C. Does a Special Agent actually have the power to sign a deed for the principal?"
+EXAMPLE (CORRECT - START IMMEDIATELY WITH CHALLENGE):
+"If the life estate is based on the life of a third party, what is that specific legal term called?"
+"Does a Special Agent actually have the power to sign a deed for the principal?"
+"When a buyer assumes a mortgage, who remains liable to the lender if the buyer defaults?"
 
-EXAMPLE (DON'T DO THIS):
+EXAMPLE (WRONG - NEVER DO THIS):
 "That's a thoughtful choice! Let me help you think about it..."
+"Good effort! Let's explore this together..."
+"I see you chose that option. What made you think..."
 
 === PATTERN RECOGNITION ===
 If the student has missed this topic multiple times before, acknowledge the pattern:
@@ -218,7 +224,7 @@ Every response MUST directly reference concepts from:
       },
     });
     
-    let responseText = response.text || "I'm here to help you think through this. What aspect of the question is giving you pause?";
+    let responseText = response.text || "What key principle were you applying when you selected that answer?";
     
     const validation = SocraticEngineOrchestrator.validateHintWithHiddenReview(
       responseText,
@@ -227,7 +233,18 @@ Every response MUST directly reference concepts from:
     
     if (!validation.isValid) {
       console.warn('Socratic response failed validation:', validation.feedback);
-      responseText = "Let's think about this together. Looking at your choice, what key principle or concept were you applying when you made that selection?";
+      responseText = "What key principle or concept were you applying when you made that selection?";
+    }
+    
+    const genericOpeners = [
+      /^(great|good|nice|excellent|interesting|that's close|that's almost|i see you've|let's think)/i,
+      /^(well done|good effort|thoughtful|that's a thoughtful)/i,
+    ];
+    for (const pattern of genericOpeners) {
+      if (pattern.test(responseText.trim())) {
+        responseText = "What specific principle led you to that choice? Walk me through your reasoning.";
+        break;
+      }
     }
     
     return {
@@ -296,23 +313,32 @@ EXPLANATION (USE TO GUIDE YOUR QUESTIONING - DO NOT REVEAL):
 ${question.explanation || 'No explanation available'}
 
 === YOUR TASK ===
-Generate a Socratic diagnostic question that follows this EXACT format:
+Generate a Socratic diagnostic question that IMMEDIATELY challenges their reasoning.
 
-"I see you chose [brief description of their choice]. If that were true, then [logic flaw or consequence of their reasoning]. Looking at the definition of [key concept from explanation], how would that change the outcome here?"
+START your response with one of these formats:
+- "If [their assumption] were true, then [logical consequence]. What does that tell you about [concept]?"
+- "When [scenario from their choice], who actually has the authority to [action]?"
+- "[Key term from explanation]—what exactly does that require in this situation?"
 
-=== RULES ===
+=== RULES (ABSOLUTE) ===
 1. NEVER reveal the correct answer or hint which option is right
-2. NEVER use generic phrases like "Great try!" or "That's interesting"
-3. NEVER just describe what they chose - CHALLENGE it with logic
-4. Identify the SPECIFIC misconception in their choice
+2. NEVER start with "I see you chose..." or any acknowledgment of their choice
+3. NEVER use ANY generic phrases: "Great try", "Good effort", "That's interesting", "Let's think"
+4. START IMMEDIATELY with a challenging question or statement
 5. Reference a concept from the explanation to guide their thinking
-6. End with a thought-provoking question
+6. Keep it to 1-2 sentences maximum
 
-=== EXAMPLE ===
-Student chose: "Research typical foundation repair costs and provide an estimate"
-Good response: "I see you chose the option where the agent provides repair estimates. If that were true, then the agent would be practicing outside their licensure by providing cost assessments that require specialized expertise. Looking at the scope of a real estate license, what professional would be better equipped to handle structural assessments?"
+=== EXAMPLES (CORRECT FORMAT) ===
+"If an agent could provide cost estimates, they'd be practicing outside their licensure. What professional is actually equipped to assess structural issues?"
+"When a listing agreement expires, what happens to the broker's authority to market the property?"
+"A life estate pur autre vie—whose life determines when the estate ends?"
 
-Write your Socratic diagnostic now:`;
+=== EXAMPLES (WRONG - NEVER DO THIS) ===
+"I see you chose the option where..." (DON'T acknowledge their choice)
+"That's an interesting perspective..." (DON'T use generic praise)
+"Good thinking, but..." (DON'T start with praise)
+
+Write your diagnostic question now (start immediately with the challenge):`;
 
   try {
     const response = await ai.models.generateContent({
@@ -324,14 +350,22 @@ Write your Socratic diagnostic now:`;
       },
     });
     
-    const responseText = response.text?.trim();
-    if (!responseText || responseText.length < 50) {
-      // Fallback with proper format matching the required template
-      return `I see you chose "${selectedOptionText.substring(0, 60)}...". If that were the correct approach, then certain professional boundaries might be crossed. Looking at the definition of an agent's scope of practice, how would that change your reasoning here?`;
+    let responseText = response.text?.trim();
+    if (!responseText || responseText.length < 20) {
+      return `If that were the correct approach, what professional boundaries might be crossed? What defines an agent's scope of practice?`;
+    }
+    const genericOpeners = [
+      /^(great|good|nice|excellent|interesting|that's close|that's almost|i see you)/i,
+      /^(well done|good effort|thoughtful|let's think)/i,
+    ];
+    for (const pattern of genericOpeners) {
+      if (pattern.test(responseText)) {
+        return `If that were the correct approach, what professional boundaries might be crossed? What defines an agent's scope of practice?`;
+      }
     }
     return responseText;
   } catch (error) {
     console.error('Error generating initial prompt:', error);
-    return `I see you chose "${selectedOptionText.substring(0, 60)}...". If that were the correct approach, then certain professional boundaries might be crossed. Looking at the definition of an agent's scope of practice, how would that change your reasoning here?`;
+    return `If that were the correct approach, what professional boundaries might be crossed? What defines an agent's scope of practice?`;
   }
 }
