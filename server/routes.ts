@@ -5,28 +5,10 @@ import { api } from "@shared/routes";
 import { z } from "zod";
 import fs from "fs/promises";
 import path from "path";
-import { OpenAI } from "openai";
 import { SocraticEngineOrchestrator, type UserBehaviorProfile, type QuestionContext } from "./prompts/orchestrator";
 import { validateQuestionBatch, detectMathInvolved } from "./utils/admin-utils";
 import { normalizeSectionData } from "./utils/pearson-vue-mapping";
-
-// Initialize OpenAI client using Replit AI Integrations
-let openai: OpenAI | null = null;
-try {
-  const apiKey = process.env.AI_INTEGRATIONS_OPENAI_API_KEY;
-  const baseURL = process.env.AI_INTEGRATIONS_OPENAI_BASE_URL;
-  
-  if (!apiKey) {
-    console.warn("Warning: AI_INTEGRATIONS_OPENAI_API_KEY not set. Socratic mentor will not work.");
-  }
-  
-  openai = new OpenAI({
-    apiKey: apiKey || "sk-placeholder",
-    baseURL: baseURL,
-  });
-} catch (e) {
-  console.error("OpenAI client initialization error:", e);
-}
+import { generateSocraticResponse, generateInitialReasoningPrompt } from "./socratic/gemini-mentor";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -284,19 +266,35 @@ export async function registerRoutes(
     }
   });
 
-  // Socratic Chat with Advanced Engine
+  // Socratic Chat with Advanced Engine (Gemini 2.5 Pro)
   app.post(api.chat.socratic.path, async (req, res) => {
-    const { userId, message, context, userProfile, questionContext } = req.body;
+    const { userId, message, context, userProfile, questionContext, questionId, selectedAnswer, isCorrect, conversationHistory } = req.body;
     
     // Save user message
     await storage.addChatMessage(userId, 'user', message, context);
 
     let aiResponseText = "I see your point. Can you explain why you think that?";
 
-    // Call OpenAI with Advanced Socratic Engine
-    if (openai) {
-      try {
-        // Build user behavior profile (in production, load from database)
+    try {
+      // If we have a questionId, fetch the full question for grounding
+      let question = null;
+      if (questionId) {
+        question = await storage.getQuestion(questionId);
+      }
+
+      if (question) {
+        // Use the new Gemini-powered Socratic mentor with grounding
+        const result = await generateSocraticResponse({
+          question,
+          userSelectedAnswer: selectedAnswer || 'a',
+          isCorrect: isCorrect ?? false,
+          userMessage: message,
+          userBehavior: userProfile || {},
+          conversationHistory: conversationHistory || [],
+        });
+        aiResponseText = result.response;
+      } else {
+        // Fallback: Build user behavior profile and use orchestrator
         const userBehavior: UserBehaviorProfile = userProfile || {
           sessionCount: 1,
           averageResponseTime: 5000,
@@ -315,7 +313,6 @@ export async function registerRoutes(
           learnerStyle: 'analytical',
         };
 
-        // Build question context (in production, load from database)
         const qContext: QuestionContext = questionContext || {
           section: 'I',
           subsection: 'A',
@@ -327,38 +324,44 @@ export async function registerRoutes(
           criticalConcept: false,
         };
 
-        // Assemble the advanced system prompt
-        const systemPrompt = SocraticEngineOrchestrator.assembleSystemPrompt(userBehavior, qContext);
-
-        const completion = await openai.chat.completions.create({
-          model: "gpt-4o",
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: message }
-          ],
-        });
-
-        aiResponseText = completion.choices[0].message.content || aiResponseText;
-
-        // Perform Hidden Review validation
-        const validation = SocraticEngineOrchestrator.validateHintWithHiddenReview(aiResponseText, qContext.correctAnswer);
-        
-        if (!validation.isValid) {
-          console.warn(`Hidden Review Failed: ${validation.feedback}`);
-          console.warn(`Rewrite suggestion: ${validation.rewriteSuggestion}`);
-          // In production, you might regenerate or use a fallback
-          // For now, log and proceed (the hint is still useful)
-        }
-      } catch (e) {
-        console.error("OpenAI error:", e);
-        aiResponseText = "I'm having trouble connecting to my knowledge base right now, but let's think about this logically. What are the key elements here?";
+        aiResponseText = "Let's think through this together. What aspect of the question is giving you the most trouble?";
       }
+    } catch (e) {
+      console.error("Socratic mentor error:", e);
+      aiResponseText = "I'm having trouble connecting to my knowledge base right now, but let's think about this logically. What are the key elements here?";
     }
 
     // Save AI response
     await storage.addChatMessage(userId, 'assistant', aiResponseText, context);
 
     res.json({ response: aiResponseText });
+  });
+
+  // Generate initial reasoning prompt when user gets wrong answer (auto-opens drawer)
+  app.post("/api/socratic/initial-prompt", async (req, res) => {
+    try {
+      const { questionId, selectedAnswer } = req.body;
+      
+      if (!questionId || !selectedAnswer) {
+        return res.status(400).json({ message: "questionId and selectedAnswer are required" });
+      }
+
+      const question = await storage.getQuestion(questionId);
+      if (!question) {
+        return res.status(404).json({ message: "Question not found" });
+      }
+
+      const initialPrompt = await generateInitialReasoningPrompt(question, selectedAnswer);
+      
+      res.json({ 
+        prompt: initialPrompt,
+        questionTopic: question.topic,
+        section: question.section,
+      });
+    } catch (err) {
+      console.error("Error generating initial prompt:", err);
+      res.status(500).json({ message: "Failed to generate initial prompt" });
+    }
   });
 
   // === MASTERY CHALLENGE ROUTES ===

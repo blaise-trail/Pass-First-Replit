@@ -1,15 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { SocraticDrawer } from "@/components/SocraticDrawer";
+import { SocraticDrawer, type SocraticDrawerHandle } from "@/components/SocraticDrawer";
 import { useUser } from "@/hooks/use-users";
-import { ArrowLeft, CheckCircle, XCircle, HelpCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle, XCircle, HelpCircle, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Question } from "@shared/schema";
 import { formatSlug } from "@/lib/format-utils";
 import { apiRequest, queryClient } from "@/lib/queryClient";
+
+type QuestionOptions = { a: string; b: string; c: string; d: string };
 
 export default function Practice() {
   const [username, setUsername] = useState<string | null>(null);
@@ -19,6 +21,7 @@ export default function Practice() {
   const [showExplanation, setShowExplanation] = useState(false);
   const [answered, setAnswered] = useState(false);
   const [attemptCount, setAttemptCount] = useState(0);
+  const socraticDrawerRef = useRef<SocraticDrawerHandle>(null);
 
   useEffect(() => {
     const stored = localStorage.getItem("passfirst_user");
@@ -82,12 +85,13 @@ export default function Practice() {
   }
 
   const question = questions[currentIndex];
+  const options = question.options as QuestionOptions;
   const isCorrect = selectedAnswer === question.correctAnswer;
   const answerOptions = [
-    { key: 'a', label: 'A', text: question.options.a },
-    { key: 'b', label: 'B', text: question.options.b },
-    { key: 'c', label: 'C', text: question.options.c },
-    { key: 'd', label: 'D', text: question.options.d },
+    { key: 'a', label: 'A', text: options.a },
+    { key: 'b', label: 'B', text: options.b },
+    { key: 'c', label: 'C', text: options.c },
+    { key: 'd', label: 'D', text: options.d },
   ];
 
   const handleNext = () => {
@@ -110,11 +114,7 @@ export default function Practice() {
       selectedAnswer: string; 
       isCorrect: boolean;
     }) => {
-      return apiRequest("/api/mastery/attempt", {
-        method: "POST",
-        body: JSON.stringify(data),
-        headers: { "Content-Type": "application/json" },
-      });
+      return apiRequest("POST", "/api/mastery/attempt", data);
     },
     onSuccess: () => {
       // Invalidate all mastery-related caches to update dashboard in real-time
@@ -126,6 +126,18 @@ export default function Practice() {
     },
   });
 
+  // Mutation to get initial reasoning prompt from Socratic mentor
+  const getInitialPrompt = useMutation({
+    mutationFn: async (data: { questionId: number; selectedAnswer: string }) => {
+      const response = await apiRequest("POST", "/api/socratic/initial-prompt", data);
+      return response.json();
+    },
+    onSuccess: (data) => {
+      // Open the Socratic drawer with the tailored initial prompt
+      socraticDrawerRef.current?.open(data.prompt);
+    },
+  });
+
   const handleSubmit = () => {
     if (!selectedAnswer || !user) return;
     setAttemptCount(attemptCount + 1);
@@ -133,15 +145,23 @@ export default function Practice() {
     setShowExplanation(true);
 
     // Record the attempt for mastery tracking
-    const isCorrect = selectedAnswer === question.correctAnswer;
+    const correct = selectedAnswer === question.correctAnswer;
     recordAttempt.mutate({
       userId: user.id,
       questionId: question.id,
       section: question.section || "",
       subsection: question.subsection || null,
       selectedAnswer,
-      isCorrect,
+      isCorrect: correct,
     });
+
+    // If wrong answer, auto-open Socratic drawer with tailored initial prompt
+    if (!correct) {
+      getInitialPrompt.mutate({
+        questionId: question.id,
+        selectedAnswer,
+      });
+    }
   };
 
   return (
@@ -284,46 +304,45 @@ export default function Practice() {
           </div>
         </motion.div>
 
-        {/* Socratic Drawer with rich question context and user profile */}
+        {/* Floating Socratic Mentor Button */}
+        <Button 
+          variant="default" 
+          size="icon" 
+          className="fixed bottom-8 right-8 h-14 w-14 rounded-full shadow-2xl z-50"
+          onClick={() => socraticDrawerRef.current?.open()}
+          data-testid="button-open-socratic"
+        >
+          <Sparkles className="h-6 w-6" />
+        </Button>
+
+        {/* Socratic Drawer - auto-opens on wrong answers */}
         <SocraticDrawer 
+          ref={socraticDrawerRef}
           userId={user?.id} 
-          questionContext={`Question: ${question.questionText}\n\nOptions:\nA) ${question.options.a}\nB) ${question.options.b}\nC) ${question.options.c}\nD) ${question.options.d}\n\nTopic: ${formatSlug(question.topic)} (${question.section}.${question.subsection})`}
-          studyTrack={user?.studyTrack}
+          questionId={question.id}
+          questionText={question.questionText}
+          selectedAnswer={selectedAnswer || undefined}
+          isCorrect={isCorrect}
+          studyTrack={user?.studyTrack || undefined}
           userProfile={{
-            sessionCount: user?.sessionCount || 1,
+            sessionCount: 1,
             averageResponseTime: 5000,
-            preferredPaceLevel: 'moderate' as const,
+            preferredPaceLevel: 'moderate',
             confidenceLevel: selectedAnswer ? (isCorrect ? 'high' : 'medium') : 'medium',
-            currentDifficulty: (question.difficulty as any) || 'medium',
+            currentDifficulty: question.difficulty || 'medium',
             mistakeFrequency: attemptCount > 0 ? 0.5 : 0,
             frequentlyRushing: false,
             over_analyzing: false,
-            eliminationSkill: 'moderate' as const,
+            eliminationSkill: 'moderate',
             topicMasteryLevel: 50,
             topicAccuracy: 50,
             relatedTopicsStrength: [],
-            studentGoal: (user?.goal as any) || 'salesperson',
+            studentGoal: user?.track || 'salesperson',
             detectedBiases: [],
-            learnerStyle: 'analytical' as const,
+            learnerStyle: 'analytical',
             responseTimeMs: 5000,
-            changedFromCorrectToIncorrect: selectedAnswer && selectedAnswer !== question.correctAnswer && attemptCount > 1,
+            changedFromCorrectToIncorrect: !!(selectedAnswer && selectedAnswer !== question.correctAnswer && attemptCount > 1),
             attemptCount,
-          }}
-          fullQuestionContext={{
-            section: question.section,
-            subsection: question.subsection,
-            correctAnswer: question.correctAnswer,
-            examWeight: 0.5,
-            topic: question.topic,
-            frequentlyMissed: false,
-            commonMisconceptions: [],
-            criticalConcept: false,
-            pearsonOutlineRef: `${question.section}.${question.subsection}`,
-            isTexasSpecific: true,
-            questionType: 'scenario' as const,
-            wrongOptions: answerOptions
-              .filter(opt => opt.key !== question.correctAnswer)
-              .map(opt => ({ letter: opt.label, text: opt.text })),
           }}
         />
       </div>

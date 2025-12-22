@@ -25,11 +25,18 @@ A Harvard-style Socratic AI mentor platform guiding students through exam prepar
 
 ## Features Implemented
 
-### 1. Socratic AI Mentor (Complete)
-- Advanced system prompt using orchestrator pattern
-- Behavioral profile detection (session count, response time, confidence level)
-- Hidden Review validation to prevent direct answers
-- Bias detection system (skimmer, hesitant, confident patterns)
+### 1. Socratic AI Mentor (Complete - Gemini 2.5 Pro)
+- **Gemini Integration**: Uses Replit AI Integrations for Gemini 2.5 Pro access (no API key needed, billed to credits)
+- **Grounding**: AI uses question.explanation and Pearson VUE metadata as primary source of truth
+- **Socratic Protocol**:
+  - NEVER gives answers away, even when asked directly
+  - Analyzes student's specific incorrect choice to identify misconceptions
+  - Provides conceptual bridges based on official explanation
+  - Hidden Review validation filters any answer-revealing responses
+- **Auto-Opening Drawer**: Slides open automatically when student gets wrong answer
+- **Tailored Prompts**: Initial prompt customized to the specific question and user's incorrect choice
+- **Behavioral Detection**: Skimmer, Second-Guesser, Math-Phobe pattern recognition
+- **Tone**: Professional, encouraging, intellectually challenging (like a high-end real estate coach)
 
 ### 2. Dashboard (Complete)
 - Pass Probability gauge (readiness metric)
