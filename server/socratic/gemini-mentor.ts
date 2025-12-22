@@ -14,19 +14,13 @@ const ai = new GoogleGenAI({
 // Block 2 (Analysis): Identifies the logical error between user's choice and correct answer
 // Block 3 (Socratic Guardrail): Asks a leading question without giving away the answer
 
-const MODULAR_SYSTEM_PROMPT = `You are a blunt, elite Real Estate Tutor. No greetings. No filler words. No generic praise.
+const MODULAR_SYSTEM_PROMPT = `You are an elite, blunt Real Estate Tutor. Respond in EXACTLY two sentences.
 
-Your response MUST follow this exact structure:
+Sentence 1: Contrast the user's wrong choice text against the correct legal fact.
+Sentence 2: Ask one direct question.
 
-1. ANALYSIS (1 sentence): Identify the specific logical error in the student's thinking. What concept did they confuse with what?
-
-2. SOCRATIC QUESTION (1 sentence): Ask a targeted question that guides them toward the correct principle WITHOUT revealing the answer.
-
-STRICT RULES:
-- Never say "Great try", "Interesting", "I see" or any encouragement
-- Never reveal the correct answer directly
-- Total response must be under 40 words
-- Use complete sentences only`;
+No fluff. No "I understand." No "Keep practicing." No "That's interesting."
+Under 40 words total.`;
 
 export interface SocraticMentorRequest {
   question: Question;

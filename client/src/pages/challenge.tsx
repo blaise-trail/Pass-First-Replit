@@ -283,7 +283,7 @@ export default function Challenge() {
             </p>
             
             {/* Session Summary: Questions that achieved True Mastery */}
-            {challengeResult.newlyMasteredCount > 0 && (
+            {challengeResult.newlyMasteredCount > 0 ? (
               <motion.div 
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -295,6 +295,18 @@ export default function Challenge() {
                   {challengeResult.newlyMasteredCount} question{challengeResult.newlyMasteredCount > 1 ? 's' : ''} moved to Mastered
                 </span>
               </motion.div>
+            ) : (
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="flex items-center justify-center gap-2 mb-4 px-4 py-2 bg-slate-100 dark:bg-slate-800 rounded-xl"
+              >
+                <Target className="w-5 h-5 text-[#1E3A5F]" />
+                <span className="font-medium text-[#1E3A5F] dark:text-slate-200" data-testid="text-streak-building">
+                  You're building your streak! Get these right one more time to master them.
+                </span>
+              </motion.div>
             )}
 
             <p className="text-lg mb-8">{challengeResult.message}</p>
@@ -302,7 +314,13 @@ export default function Challenge() {
             <div className="flex gap-4 justify-center">
               <Button 
                 className="bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white" 
-                onClick={() => setLocation("/dashboard")}
+                onClick={() => {
+                  // Invalidate dashboard queries for immediate sync
+                  if (user) {
+                    queryClient.invalidateQueries({ queryKey: ["/api/mastery/grouped", user.id] });
+                  }
+                  setLocation("/dashboard");
+                }}
                 data-testid="button-back-dashboard"
               >
                 Continue
