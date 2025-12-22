@@ -53,9 +53,13 @@ export function validateQuestion(question: any, rowIndex: number): ValidatedQues
   if (!question.question_text || typeof question.question_text !== 'string') {
     errors.push({ field: 'question_text', message: 'Missing or invalid question_text' });
   }
-  if (!question.correct_answer || !['a', 'b', 'c', 'd'].includes(question.correct_answer)) {
+  
+  // Normalize correct_answer to lowercase for validation (case-insensitive)
+  const normalizedAnswer = question.correct_answer ? String(question.correct_answer).toLowerCase() : '';
+  if (!normalizedAnswer || !['a', 'b', 'c', 'd'].includes(normalizedAnswer)) {
     errors.push({ field: 'correct_answer', message: 'Missing or invalid correct_answer (must be a, b, c, or d)' });
   }
+  
   if (!question.explanation || typeof question.explanation !== 'string') {
     errors.push({ field: 'explanation', message: 'Missing or invalid explanation' });
   }
@@ -75,7 +79,7 @@ export function validateQuestion(question: any, rowIndex: number): ValidatedQues
     option_b: question.option_b || '',
     option_c: question.option_c || '',
     option_d: question.option_d || '',
-    correct_answer: question.correct_answer || '',
+    correct_answer: normalizedAnswer, // Store normalized (lowercase) answer
     explanation: question.explanation || '',
     topic: normalizeTopic(question.topic || ''),
     subtopic: question.subtopic || '',
