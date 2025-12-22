@@ -125,9 +125,9 @@ export default function Dashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bento-card md:col-span-2 lg:col-span-2 p-6 md:p-8 bg-primary flex flex-col justify-center relative overflow-hidden group"
+            className="md:col-span-2 lg:col-span-2 p-6 md:p-8 bg-primary rounded-[24px] border border-primary shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-center relative overflow-hidden group"
           >
-            <div className="absolute top-0 right-0 w-32 h-32 bg-accent rounded-full blur-[80px] opacity-10 group-hover:opacity-20 transition-opacity duration-700" />
+            <div className="absolute top-0 right-0 w-32 h-32 bg-accent rounded-full blur-[80px] opacity-20 group-hover:opacity-30 transition-opacity duration-700" />
             <div className="relative z-10">
               <div className="flex items-center gap-2 text-accent mb-3">
                 <Brain className="w-5 h-5" />
@@ -137,7 +137,7 @@ export default function Dashboard() {
                 Focus on <span className="text-accent">Real Estate Finance</span> today. You've missed 3 questions on mortgages recently.
               </h3>
               <Link href="/practice">
-                <Button className="bg-card text-primary hover:bg-card/90 border-none rounded-xl px-6" data-testid="button-start-focused-session">
+                <Button className="bg-white text-primary hover:bg-white/90 border-none rounded-xl px-6" data-testid="button-start-focused-session">
                   Start Focused Session <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
