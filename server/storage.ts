@@ -1,11 +1,14 @@
 import { db } from "./db";
 import {
   users, questions, mastery, chatHistory, questionAttempts, masteryChallenge,
+  spacedRepetition, topicPatterns, weeklyAccuracy,
   type User, type InsertUser, type Question, type InsertQuestion,
   type Mastery, type ChatMessage, type QuestionAttempt, type InsertQuestionAttempt,
-  type MasteryChallenge, type InsertMasteryChallenge
+  type MasteryChallenge, type InsertMasteryChallenge, type MasteryStatus,
+  type TopicPattern, type WeeklyAccuracy,
+  SPACED_REPETITION_INTERVALS
 } from "@shared/schema";
-import { eq, and, desc, sql } from "drizzle-orm";
+import { eq, and, desc, sql, gte, lte } from "drizzle-orm";
 
 export interface IStorage {
   // User
@@ -39,11 +42,24 @@ export interface IStorage {
   getMasteryChallenges(userId: number): Promise<MasteryChallenge[]>;
   getMasteryBadges(userId: number): Promise<{ section: string; earnedAt: Date }[]>;
   
-  // Mastery Calculation
-  calculateSectionMastery(userId: number, section: string): Promise<{ score: number; status: 'mastered' | 'at_risk' | 'in_progress' }>;
+  // Mastery Calculation (New thresholds: mastered/proficient/developing/needs_attention)
+  calculateSectionMastery(userId: number, section: string): Promise<{ score: number; status: MasteryStatus }>;
   calculateSubsectionMastery(userId: number, section: string, subsection: string): Promise<{ score: number; isAtRisk: boolean }>;
   getChallengeQuestionsFiltered(section: string, courseType?: string, limit?: number): Promise<Question[]>;
   calculateTrackMastery(userId: number, studyTrack: string): Promise<{ sections: { section: string; score: number; status: string; courseType: string }[]; overallScore: number }>;
+  
+  // Spaced Repetition
+  getNextReviewDate(userId: number, questionId: number, isCorrect: boolean, confidence: number): Promise<Date>;
+  getDueReviewQuestions(userId: number): Promise<Question[]>;
+  
+  // Watchdog - Trend Detection
+  checkDeclineTrend(userId: number): Promise<{ hasDecliningTrend: boolean; dropPercent: number }>;
+  updateWeeklyAccuracy(userId: number): Promise<void>;
+  
+  // Pattern Analysis for Socratic Mentor
+  getTopicPattern(userId: number, topic: string): Promise<TopicPattern | undefined>;
+  updateTopicPattern(userId: number, topic: string, isCorrect: boolean, selectedAnswer?: string): Promise<TopicPattern>;
+  getFrequentlyMissedTopics(userId: number, minMisses?: number): Promise<TopicPattern[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -247,27 +263,30 @@ export class DatabaseStorage implements IStorage {
     }));
   }
 
-  // === MASTERY CALCULATION ===
-  async calculateSectionMastery(userId: number, section: string): Promise<{ score: number; status: 'mastered' | 'at_risk' | 'in_progress' }> {
+  // === MASTERY CALCULATION (New Thresholds) ===
+  // Mastered: ≥90%, Proficient: 75-89%, Developing: 60-74%, Needs Attention: <60%
+  async calculateSectionMastery(userId: number, section: string): Promise<{ score: number; status: 'mastered' | 'proficient' | 'developing' | 'needs_attention' }> {
     // Get the most recent attempts for this section
     const attempts = await this.getQuestionAttempts(userId, section);
     
     if (attempts.length === 0) {
-      return { score: 0, status: 'in_progress' };
+      return { score: 0, status: 'needs_attention' };
     }
 
     // Calculate percentage correct from recent attempts
     const correctCount = attempts.filter(a => a.isCorrect).length;
     const score = Math.round((correctCount / attempts.length) * 100);
 
-    // Determine status based on thresholds
-    let status: 'mastered' | 'at_risk' | 'in_progress';
-    if (score >= 80) {
+    // New mastery thresholds per user requirement
+    let status: 'mastered' | 'proficient' | 'developing' | 'needs_attention';
+    if (score >= 90) {
       status = 'mastered';
-    } else if (score < 60) {
-      status = 'at_risk';
+    } else if (score >= 75) {
+      status = 'proficient';
+    } else if (score >= 60) {
+      status = 'developing';
     } else {
-      status = 'in_progress';
+      status = 'needs_attention';
     }
 
     return { score, status };
@@ -370,6 +389,224 @@ export class DatabaseStorage implements IStorage {
       sections: sectionResults,
       overallScore,
     };
+  }
+
+  // === SPACED REPETITION ===
+  // Intervals: 0->3d, 1->7d, 2->14d, 3->30d, 4->60d, 5->90d, 6+->180d
+  // If confidence <=2, force 1-day review
+  async getNextReviewDate(userId: number, questionId: number, isCorrect: boolean, confidence: number): Promise<Date> {
+    // Get current repetition record
+    const [existing] = await db.select().from(spacedRepetition)
+      .where(and(
+        eq(spacedRepetition.userId, userId),
+        eq(spacedRepetition.questionId, questionId)
+      ));
+    
+    let level = existing?.repetitionLevel || 0;
+    let consecutive = existing?.consecutiveCorrect || 0;
+    
+    if (isCorrect) {
+      level = Math.min(level + 1, 6);
+      consecutive++;
+    } else {
+      // Reset on wrong answer
+      level = 0;
+      consecutive = 0;
+    }
+    
+    // Calculate next review date
+    let daysUntilReview: number;
+    
+    // Low confidence override - force 1-day review
+    if (confidence <= 2) {
+      daysUntilReview = 1;
+    } else {
+      daysUntilReview = SPACED_REPETITION_INTERVALS[Math.min(level, 6)] || 180;
+    }
+    
+    const nextReview = new Date();
+    nextReview.setDate(nextReview.getDate() + daysUntilReview);
+    
+    // Update or insert record
+    if (existing) {
+      await db.update(spacedRepetition)
+        .set({
+          repetitionLevel: level,
+          nextReviewDate: nextReview,
+          lastReviewDate: new Date(),
+          consecutiveCorrect: consecutive,
+        })
+        .where(eq(spacedRepetition.id, existing.id));
+    } else {
+      await db.insert(spacedRepetition).values({
+        userId,
+        questionId,
+        repetitionLevel: level,
+        nextReviewDate: nextReview,
+        lastReviewDate: new Date(),
+        consecutiveCorrect: consecutive,
+      });
+    }
+    
+    return nextReview;
+  }
+
+  async getDueReviewQuestions(userId: number): Promise<Question[]> {
+    const now = new Date();
+    const dueItems = await db.select().from(spacedRepetition)
+      .where(and(
+        eq(spacedRepetition.userId, userId),
+        lte(spacedRepetition.nextReviewDate, now)
+      ));
+    
+    if (dueItems.length === 0) return [];
+    
+    const questionIds = dueItems.map(item => item.questionId);
+    const dueQuestions = await Promise.all(
+      questionIds.map(id => this.getQuestion(id))
+    );
+    
+    return dueQuestions.filter((q): q is Question => q !== undefined);
+  }
+
+  // === WATCHDOG - TREND DETECTION ===
+  // Alert if accuracy drops >10% in a week
+  async checkDeclineTrend(userId: number): Promise<{ hasDecliningTrend: boolean; dropPercent: number }> {
+    const twoWeeksAgo = new Date();
+    twoWeeksAgo.setDate(twoWeeksAgo.getDate() - 14);
+    const oneWeekAgo = new Date();
+    oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+    
+    // Get last week's accuracy
+    const lastWeekAttempts = await db.select().from(questionAttempts)
+      .where(and(
+        eq(questionAttempts.userId, userId),
+        gte(questionAttempts.attemptedAt, oneWeekAgo)
+      ));
+    
+    // Get previous week's accuracy
+    const prevWeekAttempts = await db.select().from(questionAttempts)
+      .where(and(
+        eq(questionAttempts.userId, userId),
+        gte(questionAttempts.attemptedAt, twoWeeksAgo),
+        lte(questionAttempts.attemptedAt, oneWeekAgo)
+      ));
+    
+    if (prevWeekAttempts.length < 5 || lastWeekAttempts.length < 5) {
+      // Not enough data
+      return { hasDecliningTrend: false, dropPercent: 0 };
+    }
+    
+    const prevAccuracy = (prevWeekAttempts.filter(a => a.isCorrect).length / prevWeekAttempts.length) * 100;
+    const lastAccuracy = (lastWeekAttempts.filter(a => a.isCorrect).length / lastWeekAttempts.length) * 100;
+    
+    const dropPercent = Math.round(prevAccuracy - lastAccuracy);
+    
+    return {
+      hasDecliningTrend: dropPercent > 10,
+      dropPercent,
+    };
+  }
+
+  async updateWeeklyAccuracy(userId: number): Promise<void> {
+    const weekStart = new Date();
+    weekStart.setHours(0, 0, 0, 0);
+    weekStart.setDate(weekStart.getDate() - weekStart.getDay()); // Start of current week
+    
+    // Get all attempts this week
+    const attempts = await db.select().from(questionAttempts)
+      .where(and(
+        eq(questionAttempts.userId, userId),
+        gte(questionAttempts.attemptedAt, weekStart)
+      ));
+    
+    const totalAttempts = attempts.length;
+    const correctAttempts = attempts.filter(a => a.isCorrect).length;
+    const accuracyPercent = totalAttempts > 0 ? Math.round((correctAttempts / totalAttempts) * 100) : 0;
+    
+    // Upsert weekly record
+    const [existing] = await db.select().from(weeklyAccuracy)
+      .where(and(
+        eq(weeklyAccuracy.userId, userId),
+        eq(weeklyAccuracy.weekStart, weekStart)
+      ));
+    
+    if (existing) {
+      await db.update(weeklyAccuracy)
+        .set({ totalAttempts, correctAttempts, accuracyPercent })
+        .where(eq(weeklyAccuracy.id, existing.id));
+    } else {
+      await db.insert(weeklyAccuracy).values({
+        userId,
+        weekStart,
+        totalAttempts,
+        correctAttempts,
+        accuracyPercent,
+      });
+    }
+  }
+
+  // === PATTERN ANALYSIS FOR SOCRATIC MENTOR ===
+  async getTopicPattern(userId: number, topic: string): Promise<TopicPattern | undefined> {
+    const [pattern] = await db.select().from(topicPatterns)
+      .where(and(
+        eq(topicPatterns.userId, userId),
+        eq(topicPatterns.topic, topic)
+      ));
+    return pattern;
+  }
+
+  async updateTopicPattern(userId: number, topic: string, isCorrect: boolean, selectedAnswer?: string): Promise<TopicPattern> {
+    const existing = await this.getTopicPattern(userId, topic);
+    
+    if (existing) {
+      const updates: Partial<TopicPattern> = {};
+      
+      if (isCorrect) {
+        updates.hitCount = (existing.hitCount || 0) + 1;
+      } else {
+        updates.missCount = (existing.missCount || 0) + 1;
+        updates.lastMissedAt = new Date();
+        
+        // Track common mistakes
+        if (selectedAnswer) {
+          const mistakes = (existing.commonMistakes as { answer: string; count: number }[]) || [];
+          const idx = mistakes.findIndex(m => m.answer === selectedAnswer);
+          if (idx >= 0) {
+            mistakes[idx].count++;
+          } else {
+            mistakes.push({ answer: selectedAnswer, count: 1 });
+          }
+          updates.commonMistakes = mistakes;
+        }
+      }
+      
+      const [updated] = await db.update(topicPatterns)
+        .set(updates)
+        .where(eq(topicPatterns.id, existing.id))
+        .returning();
+      return updated;
+    } else {
+      const [created] = await db.insert(topicPatterns).values({
+        userId,
+        topic,
+        hitCount: isCorrect ? 1 : 0,
+        missCount: isCorrect ? 0 : 1,
+        lastMissedAt: isCorrect ? undefined : new Date(),
+        commonMistakes: selectedAnswer && !isCorrect ? [{ answer: selectedAnswer, count: 1 }] : [],
+      }).returning();
+      return created;
+    }
+  }
+
+  async getFrequentlyMissedTopics(userId: number, minMisses: number = 3): Promise<TopicPattern[]> {
+    const patterns = await db.select().from(topicPatterns)
+      .where(and(
+        eq(topicPatterns.userId, userId),
+        gte(topicPatterns.missCount, minMisses)
+      ))
+      .orderBy(desc(topicPatterns.missCount));
+    return patterns;
   }
 }
 

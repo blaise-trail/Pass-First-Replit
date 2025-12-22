@@ -1,42 +1,47 @@
 # PassFirst AI - Texas Real Estate Exam Prep Platform
 
 ## Project Overview
-A Harvard-style Socratic AI mentor platform guiding students through exam preparation without giving direct answers. Features include Bento Grid dashboard, behavioral pattern detection, and scalable admin question management.
+A Harvard-style Socratic AI mentor platform guiding students through exam preparation without giving direct answers. Features include Bento Grid dashboard, behavioral pattern detection, spaced repetition learning, and scalable admin question management. Theme: Navy (#1E3A5F) and Gold (#DB8B0D).
 
 ## Architecture
 
 ### Frontend (React + Vite)
-- **Pages**: Dashboard, Practice, Onboarding, Admin Import
+- **Pages**: Dashboard, Practice, Challenge, Onboarding, Admin Import
 - **Components**: ReadinessGauge, HeatMap, SocraticDrawer, AdminImport UI
-- **Styling**: Tailwind CSS with shadcn/ui components, dark mode support
+- **Styling**: Tailwind CSS with shadcn/ui components, Navy/Gold theme
 - **Routing**: Wouter (lightweight client-side routing)
 
 ### Backend (Express + Node.ts)
 - **Database**: PostgreSQL (Neon) with Drizzle ORM
 - **API Routes**: Users, Questions, Mastery tracking, Socratic chat, Admin endpoints
-- **AI Integration**: OpenAI GPT-4o via Replit AI Integrations
-- **Storage**: DatabaseStorage with in-memory fallback
+- **AI Integration**: Gemini 2.5 Pro via Replit AI Integrations
+- **Storage**: DatabaseStorage with spaced repetition and pattern tracking
 
 ### Database Schema
 - **users** - User profiles with track (salesperson/broker) and learning preferences
 - **questions** - 2,015+ questions mapped to Pearson VUE outline with math_involved detection
 - **mastery** - Topic-based performance scores (0-100) synced to heat map
 - **chatHistory** - Conversation history for Socratic mentor interactions
+- **spacedRepetition** - Tracks review intervals per question (0→3d, 1→7d, etc.)
+- **topicPatterns** - Tracks hit/miss counts and common mistakes per topic
+- **weeklyAccuracy** - Stores weekly accuracy for Watchdog trend detection
 
 ## Features Implemented
 
-### 1. Socratic AI Mentor (Complete - Gemini 2.5 Pro)
+### 1. Socratic AI Mentor (Complete - Gemini 2.5 Pro, Calibrated)
 - **Gemini Integration**: Uses Replit AI Integrations for Gemini 2.5 Pro access (no API key needed, billed to credits)
 - **Grounding**: AI uses question.explanation and Pearson VUE metadata as primary source of truth
-- **Socratic Protocol**:
+- **Calibrated Socratic Protocol**:
+  - **Anti-Generic Rule**: NEVER says "Great try!", "That's interesting" - starts IMMEDIATELY with diagnostic questions
+  - **Diagnostic Questions**: Challenges specific misconceptions with targeted questions (e.g., "Does a Special Agent actually have power to sign a deed?")
+  - **Pattern Recognition**: If topic missed 3+ times, acknowledges the pattern connection
+  - **Pivot Questions**: After initial diagnostic, asks WHY the law requires this (understanding vs memorization)
   - NEVER gives answers away, even when asked directly
-  - Analyzes student's specific incorrect choice to identify misconceptions
-  - Provides conceptual bridges based on official explanation
   - Hidden Review validation filters any answer-revealing responses
 - **Auto-Opening Drawer**: Slides open automatically when student gets wrong answer
 - **Tailored Prompts**: Initial prompt customized to the specific question and user's incorrect choice
 - **Behavioral Detection**: Skimmer, Second-Guesser, Math-Phobe pattern recognition
-- **Tone**: Professional, encouraging, intellectually challenging (like a high-end real estate coach)
+- **Tone**: Harvard-trained mentor—professional, intellectually challenging, no generic encouragement
 
 ### 2. Dashboard (Complete)
 - Pass Probability gauge (readiness metric)
@@ -44,11 +49,30 @@ A Harvard-style Socratic AI mentor platform guiding students through exam prepar
 - Mastery counter (topics > 90% score)
 - Real-time synchronization with database
 
-### 5. Mastery Gate System (Complete)
-- **Mastery Thresholds**
-  - ≥80% section score = Mastered (Green badge earned)
-  - <65% subsection score = At Risk (Red indicator)
-  - Between = In Progress (Amber)
+### 5. Mastery Gate System (Complete - Updated Thresholds)
+- **NEW Mastery Thresholds** (4-tier system)
+  - ≥90% = Mastered (Gold badge)
+  - 75-89% = Proficient (Blue)
+  - 60-74% = Developing (Amber)
+  - <60% = Needs Attention (Red)
+  
+### 6. Spaced Repetition System (Complete)
+- **7-Level Intervals**: 0→3d, 1→7d, 2→14d, 3→30d, 4→60d, 5→90d, 6+→180d
+- **Confidence Override**: If confidence ≤2, forces 1-day review regardless of level
+- **Database**: spacedRepetition table tracks repetitionLevel, nextReviewDate, consecutiveCorrect
+- **API**: getDueReviewQuestions(userId) returns questions due for review
+
+### 7. Watchdog Trend Detection (Complete)
+- **Declining Trend Alert**: Triggers when accuracy drops >10% in one week
+- **Minimum Data**: Requires 5+ attempts per week to calculate
+- **Database**: weeklyAccuracy table stores weekly snapshots
+- **API**: checkDeclineTrend(userId) returns { hasDecliningTrend, dropPercent }
+
+### 8. Pattern Analysis (Complete)
+- **Topic Patterns**: Tracks hit/miss counts per topic per user
+- **Common Mistakes**: Records which wrong answers are selected most often
+- **Frequently Missed**: getFrequentlyMissedTopics(userId, minMisses=3) for Socratic prompts
+- **Database**: topicPatterns table with commonMistakes JSONB field
   
 - **Section Challenges**
   - Strictly 10 HARD difficulty questions per challenge

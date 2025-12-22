@@ -5,43 +5,58 @@
 @tailwind utilities;
 
 :root {
-  /* HSL Values for easy manipulation */
-  /* Off-white background */
-  --background: 0 0% 98%; 
-  /* Deep Slate foreground */
-  --foreground: 216 12% 8%; 
+  /* PassFirst AI Theme - Navy (#1E3A5F) and Gold (#DB8B0D) */
   
-  /* Deep Slate Primary */
-  --primary: 216 12% 8%;
+  /* Navy Primary - #1E3A5F = hsl(211, 52%, 24%) */
+  --navy: 211 52% 24%;
+  --navy-light: 211 45% 35%;
+  --navy-dark: 211 55% 18%;
+  
+  /* Gold Accent - #DB8B0D = hsl(39, 90%, 45%) */
+  --gold: 39 90% 45%;
+  --gold-light: 39 85% 55%;
+  --gold-dark: 39 92% 38%;
+  
+  /* Background and Foreground */
+  --background: 210 20% 98%;
+  --foreground: 211 52% 24%;
+  
+  /* Primary = Navy */
+  --primary: 211 52% 24%;
   --primary-foreground: 0 0% 100%;
   
-  /* Success Green */
-  --success: 158 100% 41%;
-  --success-foreground: 0 0% 100%;
+  /* Success = Gold (achievement color) */
+  --success: 39 90% 45%;
+  --success-foreground: 211 52% 18%;
 
-  /* Sophisticated Accents */
+  /* Card and Popover */
   --card: 0 0% 100%;
-  --card-foreground: 216 12% 8%;
+  --card-foreground: 211 52% 24%;
   --popover: 0 0% 100%;
-  --popover-foreground: 216 12% 8%;
+  --popover-foreground: 211 52% 24%;
   
-  --secondary: 210 20% 96%;
-  --secondary-foreground: 216 12% 8%;
+  /* Secondary - Light Navy tint */
+  --secondary: 211 30% 95%;
+  --secondary-foreground: 211 52% 24%;
   
-  --muted: 210 20% 96%;
-  --muted-foreground: 215 16% 47%;
+  /* Muted */
+  --muted: 211 20% 94%;
+  --muted-foreground: 211 25% 45%;
   
-  --accent: 210 20% 96%;
-  --accent-foreground: 216 12% 8%;
+  /* Accent = Gold */
+  --accent: 39 90% 45%;
+  --accent-foreground: 211 52% 18%;
   
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
+  /* Destructive */
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
 
-  --border: 214 32% 91%;
-  --input: 214 32% 91%;
-  --ring: 216 12% 8%;
+  /* Borders and Inputs */
+  --border: 211 25% 88%;
+  --input: 211 25% 88%;
+  --ring: 39 90% 45%;
   
-  --radius: 1.5rem; /* 24px rounded corners as requested */
+  --radius: 1rem;
 
   --font-sans: 'Inter', sans-serif;
   --font-display: 'Playfair Display', serif;
@@ -52,8 +67,14 @@
     @apply border-border;
   }
   body {
-    @apply bg-[#F9F9F9] text-[#121417] antialiased selection:bg-[#00D084] selection:text-white;
+    @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
+  }
+  
+  /* Gold selection highlight */
+  ::selection {
+    background-color: hsl(var(--gold));
+    color: hsl(var(--navy-dark));
   }
   
   h1, h2, h3, h4, h5, h6 {

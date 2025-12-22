@@ -59,9 +59,44 @@ export const questionAttempts = pgTable("question_attempts", {
   questionId: integer("question_id").notNull(),
   section: text("section").notNull(),
   subsection: text("subsection"),
+  topic: text("topic"), // Track topic for pattern analysis
   selectedAnswer: text("selected_answer").notNull(),
   isCorrect: boolean("is_correct").notNull(),
+  confidence: integer("confidence"), // 1-5 scale for spaced repetition
   attemptedAt: timestamp("attempted_at").defaultNow(),
+});
+
+// Spaced repetition scheduling for questions
+export const spacedRepetition = pgTable("spaced_repetition", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  questionId: integer("question_id").notNull(),
+  topic: text("topic"),
+  repetitionLevel: integer("repetition_level").default(0), // 0-6+ levels
+  nextReviewDate: timestamp("next_review_date").notNull(),
+  lastReviewDate: timestamp("last_review_date"),
+  consecutiveCorrect: integer("consecutive_correct").default(0),
+});
+
+// Track topic-level pattern analysis for Socratic mentor
+export const topicPatterns = pgTable("topic_patterns", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  topic: text("topic").notNull(),
+  missCount: integer("miss_count").default(0),
+  hitCount: integer("hit_count").default(0),
+  lastMissedAt: timestamp("last_missed_at"),
+  commonMistakes: jsonb("common_mistakes"), // Array of { selectedAnswer, count }
+});
+
+// Weekly accuracy snapshots for Watchdog trend detection
+export const weeklyAccuracy = pgTable("weekly_accuracy", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  weekStart: timestamp("week_start").notNull(),
+  totalAttempts: integer("total_attempts").default(0),
+  correctAttempts: integer("correct_attempts").default(0),
+  accuracyPercent: integer("accuracy_percent").default(0),
 });
 
 // Track mastery challenges and badges
@@ -129,6 +164,9 @@ export const insertMasterySchema = createInsertSchema(mastery).omit({ id: true, 
 export const insertChatSchema = createInsertSchema(chatHistory).omit({ id: true, timestamp: true });
 export const insertQuestionAttemptSchema = createInsertSchema(questionAttempts).omit({ id: true, attemptedAt: true });
 export const insertMasteryChallengeSchema = createInsertSchema(masteryChallenge).omit({ id: true, attemptedAt: true });
+export const insertSpacedRepetitionSchema = createInsertSchema(spacedRepetition).omit({ id: true });
+export const insertTopicPatternSchema = createInsertSchema(topicPatterns).omit({ id: true });
+export const insertWeeklyAccuracySchema = createInsertSchema(weeklyAccuracy).omit({ id: true });
 
 // === EXPLICIT API CONTRACT TYPES ===
 export type User = typeof users.$inferSelect;
@@ -143,6 +181,25 @@ export type QuestionAttempt = typeof questionAttempts.$inferSelect;
 export type InsertQuestionAttempt = z.infer<typeof insertQuestionAttemptSchema>;
 export type MasteryChallenge = typeof masteryChallenge.$inferSelect;
 export type InsertMasteryChallenge = z.infer<typeof insertMasteryChallengeSchema>;
+export type SpacedRepetition = typeof spacedRepetition.$inferSelect;
+export type InsertSpacedRepetition = z.infer<typeof insertSpacedRepetitionSchema>;
+export type TopicPattern = typeof topicPatterns.$inferSelect;
+export type InsertTopicPattern = z.infer<typeof insertTopicPatternSchema>;
+export type WeeklyAccuracy = typeof weeklyAccuracy.$inferSelect;
+
+// Mastery status types with new thresholds
+export type MasteryStatus = 'mastered' | 'proficient' | 'developing' | 'needs_attention';
+
+// Spaced repetition interval map (days)
+export const SPACED_REPETITION_INTERVALS: Record<number, number> = {
+  0: 3,   // First review: 3 days
+  1: 7,   // Second: 1 week
+  2: 14,  // Third: 2 weeks
+  3: 30,  // Fourth: 1 month
+  4: 60,  // Fifth: 2 months
+  5: 90,  // Sixth: 3 months
+  6: 180, // 6+ months
+};
 
 export type CreateUserRequest = InsertUser;
 export type UpdateUserRequest = Partial<InsertUser>;

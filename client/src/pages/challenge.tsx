@@ -111,10 +111,10 @@ export default function Challenge() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F9F9F9]">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-16 h-16 border-4 border-[#121417] border-t-[#00D084] rounded-full animate-spin" />
-          <p className="text-gray-500 font-display text-lg">Loading challenge questions...</p>
+          <div className="w-16 h-16 border-4 border-primary border-t-accent rounded-full animate-spin" />
+          <p className="text-muted-foreground font-display text-lg">Loading challenge questions...</p>
         </div>
       </div>
     );
@@ -122,7 +122,7 @@ export default function Challenge() {
 
   if (error || !challengeData || challengeData.questions.length === 0) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F9F9F9]">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <Card className="p-8 text-center max-w-md">
           <Target className="w-12 h-12 text-gray-400 mx-auto mb-4" />
           <h2 className="text-2xl font-display font-bold mb-4">No Challenge Available</h2>
@@ -183,7 +183,7 @@ export default function Challenge() {
 
   if (showResults && challengeResult) {
     return (
-      <div className="min-h-screen bg-[#F9F9F9] text-[#121417] p-4 sm:p-6 lg:p-8">
+      <div className="min-h-screen bg-background text-foreground p-4 sm:p-6 lg:p-8">
         <div className="max-w-2xl mx-auto">
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
@@ -192,10 +192,10 @@ export default function Challenge() {
           >
             {challengeResult.badgeEarned ? (
               <>
-                <div className="w-24 h-24 bg-[#00D084]/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Trophy className="w-12 h-12 text-[#00D084]" />
+                <div className="w-24 h-24 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Trophy className="w-12 h-12 text-accent" />
                 </div>
-                <h1 className="text-3xl font-display font-bold mb-4 text-[#00D084]">
+                <h1 className="text-3xl font-display font-bold mb-4 text-accent">
                   Mastery Badge Earned!
                 </h1>
               </>
@@ -251,7 +251,7 @@ export default function Challenge() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F9F9F9] text-[#121417] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-background text-foreground p-4 sm:p-6 lg:p-8">
       <div className="max-w-3xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <Button 
@@ -264,8 +264,8 @@ export default function Challenge() {
             Dashboard
           </Button>
           <div className="flex items-center gap-2">
-            <Award className="w-5 h-5 text-[#00D084]" />
-            <span className="text-sm font-bold uppercase text-[#00D084]">Mastery Challenge</span>
+            <Award className="w-5 h-5 text-accent" />
+            <span className="text-sm font-bold uppercase text-accent">Mastery Challenge</span>
           </div>
         </div>
 
@@ -282,10 +282,10 @@ export default function Challenge() {
                 key={idx}
                 className={`h-2 flex-1 rounded-full transition-colors ${
                   answers[questions[idx]?.id] 
-                    ? 'bg-[#00D084]' 
+                    ? 'bg-accent' 
                     : idx === currentIndex 
-                      ? 'bg-[#121417]' 
-                      : 'bg-gray-200'
+                      ? 'bg-primary' 
+                      : 'bg-muted'
                 }`}
               />
             ))}
@@ -317,8 +317,8 @@ export default function Challenge() {
                 className={`
                   w-full p-4 rounded-xl border-2 text-left transition-all
                   ${selectedAnswer === key
-                    ? 'border-[#121417] bg-[#121417]/5'
-                    : 'border-gray-200 hover:border-gray-300'
+                    ? 'border-primary bg-primary/5'
+                    : 'border-border hover:border-muted-foreground/50'
                   }
                 `}
                 data-testid={`button-option-${label}`}
@@ -326,7 +326,7 @@ export default function Challenge() {
                 <div className="flex items-start gap-4">
                   <div className={`
                     flex-shrink-0 w-8 h-8 rounded-lg border-2 flex items-center justify-center font-bold
-                    ${selectedAnswer === key ? 'bg-[#121417] text-white border-[#121417]' : 'bg-white border-gray-200'}
+                    ${selectedAnswer === key ? 'bg-primary text-primary-foreground border-primary' : 'bg-card border-border'}
                   `}>
                     {label}
                   </div>
@@ -350,7 +350,7 @@ export default function Challenge() {
                 variant="default"
                 onClick={handleSubmitChallenge}
                 disabled={Object.keys(answers).length < totalQuestions || submitChallenge.isPending}
-                className="flex-1 rounded-xl bg-[#00D084] hover:bg-[#00D084]/90"
+                className="flex-1 rounded-xl bg-accent hover:bg-accent/90"
                 data-testid="button-submit-challenge"
               >
                 {submitChallenge.isPending ? "Submitting..." : "Submit Challenge"}

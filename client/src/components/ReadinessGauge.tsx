@@ -11,7 +11,7 @@ export function ReadinessGauge({ score }: ReadinessGaugeProps) {
     { name: "Remaining", value: 100 - score },
   ];
   
-  const COLORS = ["#00D084", "#F0F0F0"]; // Success Green & Light Gray
+  const COLORS = ["hsl(39, 90%, 45%)", "hsl(211, 20%, 94%)"]; // Gold & Light Gray
 
   return (
     <div className="relative w-full h-full min-h-[200px] flex items-center justify-center">
@@ -20,7 +20,7 @@ export function ReadinessGauge({ score }: ReadinessGaugeProps) {
           initial={{ opacity: 0, scale: 0.5 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-4xl font-bold text-[#121417] font-display"
+          className="text-4xl font-bold text-foreground font-display"
         >
           {score}%
         </motion.span>

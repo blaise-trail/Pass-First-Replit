@@ -4,7 +4,7 @@ import { formatSlug } from "@/lib/format-utils";
 interface SectionStatus {
   section: string;
   score: number;
-  status: 'green' | 'amber' | 'red';
+  status: 'mastered' | 'proficient' | 'developing' | 'needs_attention' | 'green' | 'amber' | 'red';
 }
 
 interface HeatMapProps {
@@ -14,10 +14,19 @@ interface HeatMapProps {
 export function HeatMap({ data }: HeatMapProps) {
   const getColor = (status: string) => {
     switch(status) {
-      case 'green': return 'bg-[#00D084]';
-      case 'amber': return 'bg-amber-400';
-      case 'red': return 'bg-red-400';
-      default: return 'bg-gray-200';
+      case 'mastered':
+      case 'green': 
+        return 'bg-accent'; // Gold for mastered
+      case 'proficient':
+        return 'bg-blue-500'; // Blue for proficient
+      case 'developing':
+      case 'amber': 
+        return 'bg-amber-500';
+      case 'needs_attention':
+      case 'red': 
+        return 'bg-destructive';
+      default: 
+        return 'bg-muted';
     }
   };
 

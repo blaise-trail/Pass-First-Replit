@@ -45,10 +45,10 @@ export default function Dashboard() {
 
   if (userLoading || masteryLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F9F9F9]">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-16 h-16 border-4 border-[#121417] border-t-[#00D084] rounded-full animate-spin" />
-          <p className="text-gray-500 font-display text-lg animate-pulse">Loading your dashboard...</p>
+          <div className="w-16 h-16 border-4 border-primary border-t-accent rounded-full animate-spin" />
+          <p className="text-muted-foreground font-display text-lg animate-pulse">Loading your dashboard...</p>
         </div>
       </div>
     );
@@ -80,25 +80,25 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F9F9] text-[#121417] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-background text-foreground p-4 sm:p-6 lg:p-8">
       <div className="max-w-7xl mx-auto space-y-8">
         
         {/* Header */}
         <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
             <h1 className="text-3xl md:text-4xl font-display font-bold">
-              Welcome back, <span className="text-gray-500">{user?.displayName || username}</span>
+              Welcome back, <span className="text-muted-foreground">{user?.displayName || username}</span>
             </h1>
-            <p className="text-gray-500 mt-1">
-              Your exam is in <span className="text-[#121417] font-semibold">14 days</span>. You're on track.
+            <p className="text-muted-foreground mt-1">
+              Your exam is in <span className="text-foreground font-semibold">14 days</span>. You're on track.
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <div className="px-4 py-2 bg-white rounded-full border border-gray-200 text-sm font-medium flex items-center gap-2 shadow-sm">
-              <Zap className="w-4 h-4 text-[#00D084] fill-current" />
+            <div className="px-4 py-2 bg-card rounded-full border border-border text-sm font-medium flex items-center gap-2 shadow-sm">
+              <Zap className="w-4 h-4 text-accent fill-current" />
               <span>Streak: 5 days</span>
             </div>
-            <div className="h-10 w-10 bg-[#121417] rounded-full text-white flex items-center justify-center font-display font-bold">
+            <div className="h-10 w-10 bg-primary rounded-full text-primary-foreground flex items-center justify-center font-display font-bold">
               {(username || "U")[0].toUpperCase()}
             </div>
           </div>
@@ -120,24 +120,24 @@ export default function Dashboard() {
             <Button variant="outline" className="w-full mt-4 rounded-xl">View Details</Button>
           </motion.div>
 
-          {/* Tile 2: AI Morning Briefing (Wide) */}
+          {/* Tile 2: AI Morning Briefing (Wide) - Navy with Gold accents */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bento-card md:col-span-2 lg:col-span-2 p-6 md:p-8 bg-[#121417] text-white flex flex-col justify-center relative overflow-hidden group"
+            className="bento-card md:col-span-2 lg:col-span-2 p-6 md:p-8 bg-primary text-primary-foreground flex flex-col justify-center relative overflow-hidden group"
           >
-            <div className="absolute top-0 right-0 p-32 bg-[#00D084] rounded-full blur-[80px] opacity-10 group-hover:opacity-20 transition-opacity duration-700" />
+            <div className="absolute top-0 right-0 p-32 bg-accent rounded-full blur-[80px] opacity-10 group-hover:opacity-20 transition-opacity duration-700" />
             <div className="relative z-10">
-              <div className="flex items-center gap-2 text-[#00D084] mb-3">
+              <div className="flex items-center gap-2 text-accent mb-3">
                 <Brain className="w-5 h-5" />
                 <span className="text-xs font-bold tracking-wider uppercase">AI Morning Brief</span>
               </div>
               <h3 className="text-lg md:text-xl font-display font-bold leading-relaxed mb-4 line-clamp-3">
-                Focus on <span className="text-[#00D084]">Real Estate Finance</span> today. You've missed 3 questions on mortgages recently.
+                Focus on <span className="text-accent">Real Estate Finance</span> today. You've missed 3 questions on mortgages recently.
               </h3>
               <Link href="/practice">
-                <Button className="bg-white text-[#121417] hover:bg-gray-100 border-none rounded-xl px-6" data-testid="button-start-focused-session">
+                <Button className="bg-card text-primary hover:bg-card/90 border-none rounded-xl px-6" data-testid="button-start-focused-session">
                   Start Focused Session <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               </Link>
@@ -202,10 +202,11 @@ export default function Dashboard() {
           >
             <div className="flex justify-between items-center mb-6">
               <h3 className="text-lg font-bold font-display">Topic Heat Map</h3>
-              <div className="flex gap-2 text-xs font-medium">
-                <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-[#00D084]" /> Strong</span>
-                <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-amber-400" /> Review</span>
-                <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-red-400" /> Critical</span>
+              <div className="flex flex-wrap gap-2 text-xs font-medium">
+                <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-accent" /> Mastered</span>
+                <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-blue-500" /> Proficient</span>
+                <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-amber-500" /> Developing</span>
+                <span className="flex items-center gap-1"><div className="w-2 h-2 rounded-full bg-destructive" /> Needs Work</span>
               </div>
             </div>
             {/* @ts-ignore - casting for mock/real data mismatch simplicity */}
@@ -230,10 +231,10 @@ export default function Dashboard() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4 }}
-              className="bento-card md:col-span-1 lg:col-span-1 p-6 bg-[#F5F5F7] border-dashed border-2 border-gray-200 flex flex-col justify-center items-center text-center gap-4"
+              className="bento-card md:col-span-1 lg:col-span-1 p-6 bg-secondary border-dashed border-2 border-border flex flex-col justify-center items-center text-center gap-4"
             >
-              <div className="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center">
-                <Briefcase className="w-6 h-6 text-[#121417]" />
+              <div className="w-12 h-12 bg-card rounded-xl shadow-sm flex items-center justify-center">
+                <Briefcase className="w-6 h-6 text-primary" />
               </div>
               <div>
                 <h3 className="font-bold font-display">Broker Case Study</h3>
@@ -268,7 +269,7 @@ export default function Dashboard() {
           >
             <div className="flex justify-between items-center mb-4">
               <h3 className="text-lg font-bold font-display flex items-center gap-2">
-                <Award className="w-5 h-5 text-[#00D084]" />
+                <Award className="w-5 h-5 text-accent" />
                 Mastery Challenge
               </h3>
               <span className="text-xs font-medium text-gray-500 uppercase">10 Hard Questions</span>
@@ -290,7 +291,7 @@ export default function Dashboard() {
                   <Link key={section} href={`/challenge/${section}`}>
                     <Button 
                       variant={hasBadge ? "default" : isAtRisk ? "destructive" : "outline"}
-                      className={`w-full rounded-xl relative ${hasBadge ? 'bg-[#00D084] hover:bg-[#00D084]/90' : ''}`}
+                      className={`w-full rounded-xl relative ${hasBadge ? 'bg-accent hover:bg-accent/90' : ''}`}
                       data-testid={`button-challenge-${section}`}
                     >
                       {hasBadge && <Trophy className="w-4 h-4 mr-1" />}

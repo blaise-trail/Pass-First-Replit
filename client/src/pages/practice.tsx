@@ -114,9 +114,9 @@ export default function Practice() {
   // Loading state - after all hooks
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F9F9F9]">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-16 h-16 border-4 border-[#121417] border-t-[#00D084] rounded-full animate-spin" />
+          <div className="w-16 h-16 border-4 border-primary border-t-accent rounded-full animate-spin" />
           <p className="text-gray-500 font-display text-lg">Loading questions...</p>
         </div>
       </div>
@@ -126,7 +126,7 @@ export default function Practice() {
   // No questions state - after all hooks
   if (questions.length === 0 || !question) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F9F9F9]">
+      <div className="min-h-screen flex items-center justify-center bg-background">
         <Card className="p-8 text-center max-w-md">
           <h2 className="text-2xl font-display font-bold mb-4">No questions available</h2>
           <p className="text-gray-500 mb-6">Questions are being seeded. Please try again in a moment.</p>
@@ -165,7 +165,7 @@ export default function Practice() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F9F9F9] text-[#121417] p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-background text-foreground p-4 sm:p-6 lg:p-8">
       <div className="max-w-3xl mx-auto space-y-6">
         {/* Header with back button */}
         <div className="flex items-center justify-between">
@@ -178,15 +178,15 @@ export default function Practice() {
             <ArrowLeft className="w-4 h-4" />
             Dashboard
           </Button>
-          <div className="text-sm font-medium text-gray-500">
+          <div className="text-sm font-medium text-muted-foreground">
             Question {currentIndex + 1} of {questions.length}
           </div>
         </div>
 
-        {/* Progress bar */}
-        <div className="w-full bg-gray-200 rounded-full h-2">
+        {/* Progress bar - Gold accent */}
+        <div className="w-full bg-secondary rounded-full h-2">
           <motion.div 
-            className="bg-[#00D084] h-2 rounded-full"
+            className="bg-accent h-2 rounded-full"
             initial={{ width: 0 }}
             animate={{ width: `${((currentIndex + 1) / questions.length) * 100}%` }}
             transition={{ duration: 0.3 }}
@@ -200,12 +200,12 @@ export default function Practice() {
           animate={{ opacity: 1, y: 0 }}
           className="bento-card p-8"
         >
-          {/* Topic/Section */}
-          <div className="mb-4 flex gap-2">
-            <span className="text-xs font-bold uppercase text-[#00D084] bg-[#00D084]/10 px-3 py-1 rounded-full">
+          {/* Topic/Section - Gold accent */}
+          <div className="mb-4 flex flex-wrap gap-2">
+            <span className="text-xs font-bold uppercase text-accent bg-accent/10 px-3 py-1 rounded-full">
               {question.section}.{question.subsection}
             </span>
-            <span className="text-xs font-bold uppercase text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold uppercase text-muted-foreground bg-secondary px-3 py-1 rounded-full">
               {formatSlug(question.difficulty)}
             </span>
           </div>
@@ -228,12 +228,12 @@ export default function Practice() {
                   ${selectedAnswer === key
                     ? answered
                       ? isCorrect
-                        ? 'border-[#00D084] bg-[#00D084]/10'
-                        : 'border-red-400 bg-red-50'
-                      : 'border-[#121417] bg-[#121417]/5'
+                        ? 'border-accent bg-accent/10'
+                        : 'border-destructive bg-destructive/10'
+                      : 'border-primary bg-primary/5'
                     : answered && key === question.correctAnswer
-                      ? 'border-[#00D084] bg-[#00D084]/10'
-                      : 'border-gray-200 hover:border-gray-300'}
+                      ? 'border-accent bg-accent/10'
+                      : 'border-border hover:border-muted-foreground/50'}
                 `}
                 data-testid={`button-option-${label}`}
               >
@@ -245,9 +245,9 @@ export default function Practice() {
                   {answered && (
                     <div className="flex-shrink-0">
                       {key === question.correctAnswer ? (
-                        <CheckCircle className="w-5 h-5 text-[#00D084]" />
+                        <CheckCircle className="w-5 h-5 text-accent" />
                       ) : selectedAnswer === key && !isCorrect ? (
-                        <XCircle className="w-5 h-5 text-red-400" />
+                        <XCircle className="w-5 h-5 text-destructive" />
                       ) : null}
                     </div>
                   )}
@@ -264,11 +264,11 @@ export default function Practice() {
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
                 className={`p-4 rounded-xl mb-6 ${
-                  isCorrect ? 'bg-[#00D084]/10 border border-[#00D084]/30' : 'bg-red-50 border border-red-200'
+                  isCorrect ? 'bg-accent/10 border border-accent/30' : 'bg-destructive/10 border border-destructive/30'
                 }`}
               >
                 <div className="flex gap-3">
-                  <HelpCircle className={`w-5 h-5 flex-shrink-0 mt-0.5 ${isCorrect ? 'text-[#00D084]' : 'text-red-400'}`} />
+                  <HelpCircle className={`w-5 h-5 flex-shrink-0 mt-0.5 ${isCorrect ? 'text-accent' : 'text-destructive'}`} />
                   <div>
                     <p className="font-bold mb-2">
                       {isCorrect ? "Correct!" : "Not quite."}
@@ -286,7 +286,7 @@ export default function Practice() {
               <Button
                 onClick={handleSubmit}
                 disabled={!selectedAnswer}
-                className="flex-1 bg-[#121417] hover:bg-[#2c3138] rounded-xl"
+                className="flex-1 bg-primary hover:bg-primary/90 rounded-xl"
                 data-testid="button-submit-answer"
               >
                 Check Answer
