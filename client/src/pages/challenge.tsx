@@ -333,26 +333,34 @@ export default function Challenge() {
           </div>
         </div>
 
-        <div className="bento-card p-4">
-          <div className="flex items-center justify-between gap-4">
-            <span className="text-lg font-bold font-display text-[#1E3A5F] dark:text-primary-foreground">{SECTION_TITLES[section] || `Section ${section}`}</span>
-            <span className="text-sm font-bold text-[#1E3A5F] dark:text-primary-foreground whitespace-nowrap tabular-nums">
-              Question {currentIndex + 1} of {totalQuestions}
-            </span>
-          </div>
-          <div className="mt-2 flex gap-1">
-            {questions.map((_, idx) => (
-              <div 
-                key={idx}
-                className={`h-2 flex-1 rounded-full transition-colors ${
-                  answers[questions[idx]?.id] 
-                    ? 'bg-accent' 
-                    : idx === currentIndex 
-                      ? 'bg-primary' 
-                      : 'bg-muted'
-                }`}
-              />
-            ))}
+        {/* Sticky Challenge Header - z-[60] to stay above drawer overlay (z-50) */}
+        <div 
+          className="sticky top-0 z-[60] bg-background py-4 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+          data-testid="challenge-header"
+        >
+          <div className="bento-card p-4">
+            <div className="flex items-center justify-between gap-4">
+              <span className="text-lg font-sans font-bold tracking-tight text-[#1E3A5F] dark:text-slate-200" data-testid="text-section-name">
+                {SECTION_TITLES[section] || `Section ${section}`}
+              </span>
+              <span className="text-sm font-sans font-bold text-[#1E3A5F] dark:text-slate-200 whitespace-nowrap tabular-nums">
+                Question {currentIndex + 1} of {totalQuestions}
+              </span>
+            </div>
+            <div className="mt-2 flex gap-1">
+              {questions.map((_, idx) => (
+                <div 
+                  key={idx}
+                  className={`h-2 flex-1 rounded-full transition-colors ${
+                    answers[questions[idx]?.id] 
+                      ? 'bg-accent' 
+                      : idx === currentIndex 
+                        ? 'bg-primary' 
+                        : 'bg-muted'
+                  }`}
+                />
+              ))}
+            </div>
           </div>
         </div>
 

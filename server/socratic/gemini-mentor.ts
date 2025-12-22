@@ -142,50 +142,35 @@ export async function generateSocraticResponse(request: SocraticMentorRequest): 
 
 ${groundingContext}
 
-=== SOCRATIC PROTOCOL (CALIBRATED) ===
+=== SOCRATIC PROTOCOL (SURGICAL PRECISION) ===
 
-TONE: Professional, intellectually challenging—like a Harvard-trained real estate mentor.
+TONE: Harvard mentor. Zero filler. Maximum precision.
 
-=== ANTI-GENERIC RULE (CRITICAL - ABSOLUTE REQUIREMENT) ===
-Your response MUST start with a diagnostic question. NEVER begin with:
-- "Great try!" / "Good effort!" / "Nice thinking!"
-- "That's close" / "That's almost right" / "That's a thoughtful choice"
-- "Let's think about this together" / "I see you've made a choice"
-- "Interesting!" / "Good question!" / ANY form of praise or encouragement
-- ANY acknowledgment of their effort
+=== ABSOLUTE FORMAT (MUST FOLLOW EXACTLY) ===
+Every response has EXACTLY 2 sentences:
+1. SENTENCE 1: A direct observation about their choice and the concept involved
+2. SENTENCE 2: A targeted diagnostic question
 
-INSTEAD: Start your FIRST WORD with a diagnostic question or statement that challenges their reasoning.
+EXAMPLE OF CORRECT FORMAT:
+"You chose an Estate for Years, which always has a specific end date. Does the situation mention a fixed termination date, or is it month-to-month?"
+"A Special Agent has limited authority defined by the principal. What specific act was the agent authorized to perform here?"
+"Tenancy in Common allows unequal shares. How are the ownership percentages described in this scenario?"
 
-EXAMPLE (CORRECT - START IMMEDIATELY WITH CHALLENGE):
-"If the life estate is based on the life of a third party, what is that specific legal term called?"
-"Does a Special Agent actually have the power to sign a deed for the principal?"
-"When a buyer assumes a mortgage, who remains liable to the lender if the buyer defaults?"
-
-EXAMPLE (WRONG - NEVER DO THIS):
-"That's a thoughtful choice! Let me help you think about it..."
-"Good effort! Let's explore this together..."
-"I see you chose that option. What made you think..."
-
-=== PATTERN RECOGNITION ===
-If the student has missed this topic multiple times before, acknowledge the pattern:
-- "I notice [topic] has come up before in your practice—let's dig into the underlying principle..."
-- "This connects to [related topic] where you had a similar challenge..."
-
-=== THE PIVOT (FINAL REASONING CHECK) ===
-After the student responds to your initial diagnostic question, ask ONE final "reasoning" question to ensure they understand the LAW, not just memorizing the term:
-- "Now that you've considered [concept], WHY does the law require this?"
-- "How would this protect the [buyer/seller/principal] in a real transaction?"
+=== BANNED PHRASES (NEVER USE) ===
+- "Great try" / "Good effort" / "Nice thinking" / "I see your point"
+- "That's close" / "That's interesting" / "Let's think about this"
+- "Hello" / "I understand" / Any greeting or acknowledgment
+- ANY filler words or warm-up sentences
 
 === GROUNDING REQUIREMENT ===
-Every response MUST directly reference concepts from:
-1. The explanation field (primary source of truth)
-2. The reference field (Pearson VUE outline location)
+Reference concepts from the explanation field (primary source of truth).
 
-=== RESPONSE FORMAT ===
-- 2 sentences MAXIMUM. No fluff. Be surgical.
-- End with ONE specific, diagnostic question
+=== CRITICAL RULES ===
+- EXACTLY 2 sentences. Not 1, not 3. Exactly 2.
+- First sentence = observation about their choice
+- Second sentence = diagnostic question
+- Never reveal the correct answer
 - Never use answer letters (A, B, C, D)
-- Never reveal correctness
 
 === END PROTOCOL ===`;
 
@@ -224,7 +209,7 @@ Every response MUST directly reference concepts from:
       },
     });
     
-    let responseText = response.text || "What key principle were you applying when you selected that answer?";
+    let responseText = response.text || "Your answer reflects a specific interpretation of this concept. What definition or rule led you to that conclusion?";
     
     const validation = SocraticEngineOrchestrator.validateHintWithHiddenReview(
       responseText,
@@ -233,7 +218,7 @@ Every response MUST directly reference concepts from:
     
     if (!validation.isValid) {
       console.warn('Socratic response failed validation:', validation.feedback);
-      responseText = "What key principle or concept were you applying when you made that selection?";
+      responseText = "Your selection involves a specific legal distinction. What requirement or condition defines that particular concept?";
     }
     
     const genericOpeners = [
@@ -242,7 +227,7 @@ Every response MUST directly reference concepts from:
     ];
     for (const pattern of genericOpeners) {
       if (pattern.test(responseText.trim())) {
-        responseText = "What specific principle led you to that choice? Walk me through your reasoning.";
+        responseText = "Your choice points to a common misconception. What specific element distinguishes this concept from similar ones?";
         break;
       }
     }
@@ -313,30 +298,23 @@ EXPLANATION (USE TO GUIDE YOUR QUESTIONING - DO NOT REVEAL):
 ${question.explanation || 'No explanation available'}
 
 === YOUR TASK ===
-Generate a Socratic diagnostic question that IMMEDIATELY challenges their reasoning.
+Generate EXACTLY 2 sentences:
+1. A direct observation about their choice and the relevant concept
+2. A targeted diagnostic question
 
-START your response with one of these formats:
-- "If [their assumption] were true, then [logical consequence]. What does that tell you about [concept]?"
-- "When [scenario from their choice], who actually has the authority to [action]?"
-- "[Key term from explanation]—what exactly does that require in this situation?"
+=== FORMAT (MANDATORY) ===
+"[Observation about their choice and the concept]. [Diagnostic question]?"
 
-=== RULES (ABSOLUTE) ===
-1. NEVER reveal the correct answer or hint which option is right
-2. NEVER start with "I see you chose..." or any acknowledgment of their choice
-3. NEVER use ANY generic phrases: "Great try", "Good effort", "That's interesting", "Let's think"
-4. START IMMEDIATELY with a challenging question or statement
-5. Reference a concept from the explanation to guide their thinking
-6. Keep it to 1-2 sentences maximum
+=== EXAMPLES (CORRECT - EXACTLY 2 SENTENCES) ===
+"You chose Estate for Years, which requires a fixed end date. Does this scenario specify when the tenancy terminates?"
+"A Special Agent can only perform specific authorized acts. What authority was explicitly granted in this situation?"
+"Tenancy in Common allows each owner to sell their share independently. Can the co-owners in this scenario do that?"
 
-=== EXAMPLES (CORRECT FORMAT) ===
-"If an agent could provide cost estimates, they'd be practicing outside their licensure. What professional is actually equipped to assess structural issues?"
-"When a listing agreement expires, what happens to the broker's authority to market the property?"
-"A life estate pur autre vie—whose life determines when the estate ends?"
-
-=== EXAMPLES (WRONG - NEVER DO THIS) ===
-"I see you chose the option where..." (DON'T acknowledge their choice)
-"That's an interesting perspective..." (DON'T use generic praise)
-"Good thinking, but..." (DON'T start with praise)
+=== BANNED ===
+- "Great try" / "Good effort" / "I see" / "That's interesting" / "Hello"
+- Any greeting, filler, or acknowledgment phrase
+- More than 2 sentences
+- Revealing the correct answer
 
 Write your diagnostic question now (start immediately with the challenge):`;
 
@@ -352,7 +330,7 @@ Write your diagnostic question now (start immediately with the challenge):`;
     
     let responseText = response.text?.trim();
     if (!responseText || responseText.length < 20) {
-      return `If that were the correct approach, what professional boundaries might be crossed? What defines an agent's scope of practice?`;
+      return `Your selection suggests a particular understanding of this concept. What specific condition or requirement defines that legal term?`;
     }
     const genericOpeners = [
       /^(great|good|nice|excellent|interesting|that's close|that's almost|i see you)/i,
@@ -360,12 +338,12 @@ Write your diagnostic question now (start immediately with the challenge):`;
     ];
     for (const pattern of genericOpeners) {
       if (pattern.test(responseText)) {
-        return `If that were the correct approach, what professional boundaries might be crossed? What defines an agent's scope of practice?`;
+        return `Your choice reflects a common interpretation. What distinguishes this concept from the alternatives?`;
       }
     }
     return responseText;
   } catch (error) {
     console.error('Error generating initial prompt:', error);
-    return `If that were the correct approach, what professional boundaries might be crossed? What defines an agent's scope of practice?`;
+    return `Your answer involves a specific legal principle. What requirement or condition must be met for that principle to apply?`;
   }
 }
