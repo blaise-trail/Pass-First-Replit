@@ -230,32 +230,38 @@ export async function generateInitialReasoningPrompt(question: Question, userSel
   const options = question.options as Record<string, string>;
   const selectedOptionText = options[userSelectedAnswer] || '';
   
-  const systemPrompt = `You are a Socratic mentor for Texas Real Estate exam prep. Generate a single, tailored opening question that:
-1. Acknowledges the student's choice without revealing if it's right or wrong
-2. Asks them to examine a specific aspect of their reasoning
-3. Is encouraging but intellectually challenging
+  const userPrompt = `You are a Socratic mentor helping a student prepare for the Texas Real Estate exam. 
 
-The student selected: "${userSelectedAnswer.toUpperCase()}: ${selectedOptionText}"
+The student just answered a question and selected option ${userSelectedAnswer.toUpperCase()}: "${selectedOptionText}"
 
-Question topic: ${question.topic || 'Real Estate Concepts'}
-Question text: "${question.questionText}"
+The question was: "${question.questionText}"
 
-${question.explanation ? `Use this explanation as your guide (but don't reveal it): ${question.explanation}` : ''}
+Topic: ${question.topic || 'Real Estate Concepts'}
 
-Generate a 1-2 sentence opening that gets them thinking. End with a question. Do NOT use answer letters.`;
+Your task: Write a brief, encouraging opening message (2-3 sentences) that:
+1. Acknowledges their choice without saying if it's right or wrong
+2. Asks them ONE specific question about their reasoning
+3. Gets them to think more deeply about the key concept
+
+Do NOT mention answer letters (A, B, C, D). Do NOT reveal if they are correct or incorrect.
+
+Write your response now:`;
 
   try {
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
-      contents: [{ role: 'user', parts: [{ text: 'Generate the opening reasoning prompt.' }] }],
+      contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
       config: {
-        systemInstruction: systemPrompt,
-        maxOutputTokens: 150,
-        temperature: 0.8,
+        maxOutputTokens: 200,
+        temperature: 0.7,
       },
     });
     
-    return response.text || "I see you've made a choice here. Walk me through your reasoning—what made you lean toward that particular answer?";
+    const responseText = response.text?.trim();
+    if (!responseText || responseText.length < 20) {
+      return "I see you've made a choice here. Walk me through your reasoning—what made you lean toward that particular answer?";
+    }
+    return responseText;
   } catch (error) {
     console.error('Error generating initial prompt:', error);
     return "I see you've made a choice here. Walk me through your reasoning—what made you lean toward that particular answer?";
