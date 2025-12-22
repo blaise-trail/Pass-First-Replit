@@ -155,9 +155,19 @@ export async function registerRoutes(
   // Admin: Validate questions before import
   app.post("/api/admin/validate", async (req, res) => {
     try {
-      const { questions } = req.body;
+      let questions = req.body.questions;
+      
+      // Handle both array and object with questions key
       if (!Array.isArray(questions)) {
-        return res.status(400).json({ message: "Expected questions array" });
+        // If it's an object with a questions key, extract the array
+        if (req.body && typeof req.body === 'object' && Array.isArray(req.body.questions)) {
+          questions = req.body.questions;
+        } else if (Array.isArray(req.body)) {
+          // If the entire body is an array, use it directly
+          questions = req.body;
+        } else {
+          return res.status(400).json({ message: "Expected questions array or object with questions key" });
+        }
       }
 
       const { validatedRows, validCount, invalidCount } = validateQuestionBatch(questions);
@@ -188,9 +198,19 @@ export async function registerRoutes(
   // Admin: Bulk import questions
   app.post("/api/admin/import", async (req, res) => {
     try {
-      const { questions } = req.body;
+      let questions = req.body.questions;
+      
+      // Handle both array and object with questions key
       if (!Array.isArray(questions)) {
-        return res.status(400).json({ message: "Expected questions array" });
+        // If it's an object with a questions key, extract the array
+        if (req.body && typeof req.body === 'object' && Array.isArray(req.body.questions)) {
+          questions = req.body.questions;
+        } else if (Array.isArray(req.body)) {
+          // If the entire body is an array, use it directly
+          questions = req.body;
+        } else {
+          return res.status(400).json({ message: "Expected questions array or object with questions key" });
+        }
       }
 
       let insertedCount = 0;
