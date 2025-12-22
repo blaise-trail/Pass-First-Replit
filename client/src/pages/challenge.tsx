@@ -335,8 +335,8 @@ export default function Challenge() {
 
         <div className="bento-card p-4">
           <div className="flex items-center justify-between gap-4">
-            <span className="text-lg font-bold font-display">{SECTION_TITLES[section] || `Section ${section}`}</span>
-            <span className="text-sm text-muted-foreground whitespace-nowrap">
+            <span className="text-lg font-bold font-display text-[#1E3A5F] dark:text-primary-foreground">{SECTION_TITLES[section] || `Section ${section}`}</span>
+            <span className="text-sm font-bold text-[#1E3A5F] dark:text-primary-foreground whitespace-nowrap tabular-nums">
               Question {currentIndex + 1} of {totalQuestions}
             </span>
           </div>

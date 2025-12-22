@@ -122,9 +122,9 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
         className="w-full sm:w-[420px] border-l border-border/40 bg-background p-0 flex flex-col shadow-2xl"
         data-testid="socratic-drawer"
       >
-        <SheetHeader className="p-6 border-b border-border/40 bg-card">
-          <SheetTitle className="flex items-center gap-2 font-display text-xl">
-            <Sparkles className="h-5 w-5 text-primary" />
+        <SheetHeader className="p-4 border-b border-border/40 bg-[#1E3A5F]">
+          <SheetTitle className="flex items-center gap-2 font-display text-lg text-white">
+            <Sparkles className="h-5 w-5 text-[#DB8B0D]" />
             Socratic Mentor
           </SheetTitle>
         </SheetHeader>
@@ -142,10 +142,10 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
               >
                 <div 
                   className={`
-                    max-w-[85%] p-4 rounded-2xl text-sm leading-relaxed
+                    max-w-[85%] p-4 rounded-2xl text-sm leading-relaxed shadow-sm
                     ${msg.role === 'user' 
-                      ? 'bg-primary text-primary-foreground rounded-tr-none' 
-                      : 'bg-muted text-foreground rounded-tl-none'}
+                      ? 'bg-[#1E3A5F] text-white rounded-br-md' 
+                      : 'bg-[#DB8B0D]/15 text-foreground rounded-bl-md border border-[#DB8B0D]/30'}
                   `}
                 >
                   {msg.text}
@@ -154,10 +154,10 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
             ))}
             {sendMessage.isPending && (
               <div className="flex justify-start">
-                <div className="bg-muted p-4 rounded-2xl rounded-tl-none flex gap-1">
-                  <span className="animate-bounce">.</span>
-                  <span className="animate-bounce" style={{ animationDelay: '75ms' }}>.</span>
-                  <span className="animate-bounce" style={{ animationDelay: '150ms' }}>.</span>
+                <div className="bg-[#DB8B0D]/15 border border-[#DB8B0D]/30 p-4 rounded-2xl rounded-bl-md flex gap-1">
+                  <span className="animate-bounce text-[#DB8B0D]">.</span>
+                  <span className="animate-bounce text-[#DB8B0D]" style={{ animationDelay: '75ms' }}>.</span>
+                  <span className="animate-bounce text-[#DB8B0D]" style={{ animationDelay: '150ms' }}>.</span>
                 </div>
               </div>
             )}
