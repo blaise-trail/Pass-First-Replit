@@ -1,0 +1,36 @@
+Let's go with the "Nuclear" Logic Reset. We need to stop the Agent from "playing house" with the UI and force it to fix the plumbing.
+
+The fact that the bot is still giving you the "Your selection reflects a misunderstanding" script proves it is hallucinating based on a stale system prompt rather than processing the actual data on your screen.
+
+The "Nuclear" Logic Reset Prompt
+Copy and paste this exactly. It is designed to be a "No-Exit" instruction set:
+
+"I am pausing all cosmetic work. We have a total logic breakdown that must be fixed now.
+
+1. The Socratic Mentor (Backend Force): > - The bot is ignoring my instructions and using a generic script. This is likely because the wrongAnswerText is not being passed into the API call.
+
+Action: Open server/routes.ts. Locate the /api/chat route. You must explicitly log the payload to the console so I can see what text is being sent to Gemini.
+
+Instruction Update: Overwrite the Mentor's 'Brain.' It must use the Wrong Answer Text to explain the error. If the student picks 'Option A,' the bot must mention 'Option A' and its specific flaw. No more 'Your selection reflects...' scripts.
+
+2. Challenge Logic (The 'Limit' Bug):
+
+The 'Daily Challenge' is giving 50 questions instead of 5.
+
+The 'Mastery Challenge' is giving 50 questions instead of 10.
+
+Action: Update the question-fetching logic to respect these specific limits based on the type of challenge started.
+
+3. The Summary Report Card (Data-Driven):
+
+The 'Keep Practicing' screen is a generic placeholder. I want a real Report Card.
+
+Action: When the 5th (Daily) or 10th (Mastery) question is answered, trigger a summary modal.
+
+Display: 'Session Over! You mastered [X] new questions.' (Calculate this by checking how many questions hit consecutive_correct == 2 during this specific session).
+
+4. Activity Sparkline (Database Sync):
+
+The 'Last 7 Days' graph is currently static/fake.
+
+Action: Connect this component to the question_attempts table. It should count the number of rows grouped by date for the last 7 days.

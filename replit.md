@@ -122,7 +122,28 @@ A Harvard-style Socratic AI mentor platform guiding students through exam prepar
 
 ## Recent Work
 
-### Current Session - Socratic Mentor & UI Polish
+### Current Session - Nuclear Logic Reset
+1. ✅ **Socratic Mentor Fix** (gemini-mentor.ts):
+   - Added specific fallback using actual wrongAnswerText instead of generic script
+   - Fallback now says: `Choosing "${wrongAnswerText}" crosses a professional boundary...`
+   
+2. ✅ **Challenge Limits Fix**:
+   - Created `/api/challenge/daily/:userId` endpoint returning exactly 5 random questions
+   - Created new `daily-challenge.tsx` page with 5-question flow
+   - Updated dashboard Daily Challenge button to link to `/daily`
+   - Mastery Challenge correctly limits to 10 hard questions
+   
+3. ✅ **Summary Report Card** (real newlyMasteredCount):
+   - Updated `/api/mastery/attempt` to call `updateSpacedRepetitionAndCheckMastery`
+   - Returns `becameMastered: true` when consecutive_correct goes 1→2
+   - Both daily-challenge.tsx and challenge.tsx now track and display real counts
+   
+4. ✅ **Activity Sparkline** (database connected):
+   - Added `getLast7DaysActivity(userId)` method to storage
+   - Added `/api/activity/last-7-days/:userId` endpoint
+   - Dashboard sparkline now fetches real data from question_attempts table
+
+### Previous Session - Socratic Mentor & UI Polish
 1. ✅ **System Prompt Update**: Changed from 35-word limit to 30-50 words with instructional depth
    - Explains legal/professional boundary crossed with consequence
    - Follows with Socratic question about correct professional standard

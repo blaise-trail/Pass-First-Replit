@@ -220,6 +220,12 @@ export default function Dashboard() {
     queryKey: ["/api/mastery/grouped", user?.id],
     enabled: !!user?.id,
   });
+  
+  // Fetch 7-day activity data for sparkline
+  const { data: activityData } = useQuery<{ activity: { date: string; count: number }[] }>({
+    queryKey: ["/api/activity/last-7-days", user?.id],
+    enabled: !!user?.id,
+  });
 
   // Mutation to update exam date
   const updateExamDate = useMutation({
@@ -381,17 +387,24 @@ export default function Dashboard() {
                 </p>
               </div>
 
-              {/* Center: Activity Sparkline - Navy per user request */}
+              {/* Center: Activity Sparkline - Connected to Database */}
               <div className="flex flex-col items-center">
                 <p className="text-sm font-medium text-[#1E3A5F] dark:text-slate-200 mb-3">Last 7 Days</p>
                 <div className="flex items-end gap-1 h-16">
-                  {[12, 8, 15, 22, 18, 25, 20].map((value, idx) => (
-                    <div
-                      key={idx}
-                      className="w-6 bg-[#1E3A5F] dark:bg-slate-400 rounded-t-sm transition-all duration-300"
-                      style={{ height: `${(value / 25) * 100}%` }}
-                    />
-                  ))}
+                  {(activityData?.activity || []).map((day, idx) => {
+                    // Find max value for scaling
+                    const maxCount = Math.max(...(activityData?.activity || []).map(d => d.count), 1);
+                    const heightPercent = maxCount > 0 ? (day.count / maxCount) * 100 : 0;
+                    return (
+                      <div
+                        key={idx}
+                        className="w-6 bg-[#1E3A5F] dark:bg-slate-400 rounded-t-sm transition-all duration-300"
+                        style={{ height: `${Math.max(heightPercent, 4)}%` }}
+                        title={`${day.date}: ${day.count} questions`}
+                        data-testid={`activity-bar-${idx}`}
+                      />
+                    );
+                  })}
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">Questions Answered</p>
               </div>
@@ -498,7 +511,7 @@ export default function Dashboard() {
               <p className="text-sm text-muted-foreground flex-1">
                 Build your streak with a quick 5-question session.
               </p>
-              <Link href="/practice" className="mt-4">
+              <Link href="/daily" className="mt-4">
                 <Button 
                   className="w-full rounded-xl bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white"
                   data-testid="button-daily-challenge"

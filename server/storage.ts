@@ -66,6 +66,12 @@ export interface IStorage {
   
   // Update spaced repetition and check if question just became mastered (consecutive went 1 -> 2)
   updateSpacedRepetitionAndCheckMastery(userId: number, questionId: number, isCorrect: boolean): Promise<boolean>;
+  
+  // Activity History - Get question count per day for last 7 days
+  getLast7DaysActivity(userId: number): Promise<{ date: string; count: number }[]>;
+  
+  // Daily Challenge - Get random questions (limit 5 for daily)
+  getDailyChallengeQuestions(userId: number, limit?: number): Promise<Question[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -681,6 +687,69 @@ export class DatabaseStorage implements IStorage {
     
     // Return true if question just achieved mastery (went from 1 to 2 consecutive correct)
     return previousConsecutive === 1 && consecutive === 2;
+  }
+  
+  // === ACTIVITY HISTORY - LAST 7 DAYS ===
+  async getLast7DaysActivity(userId: number): Promise<{ date: string; count: number }[]> {
+    const sevenDaysAgo = new Date();
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6); // Include today
+    sevenDaysAgo.setHours(0, 0, 0, 0);
+    
+    // Get all attempts in last 7 days
+    const attempts = await db.select().from(questionAttempts)
+      .where(and(
+        eq(questionAttempts.userId, userId),
+        gte(questionAttempts.attemptedAt, sevenDaysAgo)
+      ));
+    
+    // Group by date
+    const activityByDate = new Map<string, number>();
+    
+    // Initialize all 7 days with 0
+    for (let i = 0; i < 7; i++) {
+      const date = new Date();
+      date.setDate(date.getDate() - (6 - i)); // Go from 6 days ago to today
+      const dateStr = date.toISOString().split('T')[0];
+      activityByDate.set(dateStr, 0);
+    }
+    
+    // Count attempts per day
+    attempts.forEach(attempt => {
+      if (attempt.attemptedAt) {
+        const dateStr = new Date(attempt.attemptedAt).toISOString().split('T')[0];
+        activityByDate.set(dateStr, (activityByDate.get(dateStr) || 0) + 1);
+      }
+    });
+    
+    // Convert to array sorted by date
+    return Array.from(activityByDate.entries())
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([date, count]) => ({ date, count }));
+  }
+  
+  // === DAILY CHALLENGE - RANDOM QUESTIONS ===
+  async getDailyChallengeQuestions(userId: number, limit: number = 5): Promise<Question[]> {
+    // Get user to check their track
+    const user = await this.getUser(userId);
+    
+    // Get all questions
+    const allQuestions = await db.select().from(questions);
+    
+    // Filter based on user's track
+    let filteredQuestions = allQuestions.filter(q => {
+      // Filter Section VII for salesperson track
+      if (user?.track === 'salesperson' && q.section === 'VII') return false;
+      
+      // Filter based on study track
+      if (user?.studyTrack === 'national_only' && q.courseType === 'state') return false;
+      if (user?.studyTrack === 'state_only' && q.courseType === 'national') return false;
+      
+      return true;
+    });
+    
+    // Shuffle and take the limit
+    const shuffled = filteredQuestions.sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, limit);
   }
 }
 

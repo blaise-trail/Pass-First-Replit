@@ -475,10 +475,14 @@ export async function registerRoutes(
       // Also update the mastery score for this section
       const masteryStats = await storage.calculateSectionMastery(userId, section);
       await storage.updateMastery(userId, section, masteryStats.score);
+      
+      // Update spaced repetition and check if question just became mastered (consecutive_correct went 1->2)
+      const becameMastered = await storage.updateSpacedRepetitionAndCheckMastery(userId, questionId, isCorrect);
 
       res.json({ 
         attempt, 
-        sectionMastery: masteryStats 
+        sectionMastery: masteryStats,
+        becameMastered, // True if this question just hit 2 consecutive correct answers
       });
     } catch (err) {
       console.error("Error recording attempt:", err);
@@ -889,6 +893,42 @@ export async function registerRoutes(
     } catch (err) {
       console.error("Error getting track mastery:", err);
       res.status(500).json({ message: "Failed to get track mastery" });
+    }
+  });
+
+  // === ACTIVITY HISTORY ===
+  // Get last 7 days of activity (questions answered per day)
+  app.get("/api/activity/last-7-days/:userId", async (req, res) => {
+    try {
+      const userId = Number(req.params.userId);
+      const activity = await storage.getLast7DaysActivity(userId);
+      res.json({ activity });
+    } catch (err) {
+      console.error("Error getting activity:", err);
+      res.status(500).json({ message: "Failed to get activity data" });
+    }
+  });
+
+  // === DAILY CHALLENGE ===
+  // Get 5 random questions for daily challenge
+  app.get("/api/challenge/daily/:userId", async (req, res) => {
+    try {
+      const userId = Number(req.params.userId);
+      const questions = await storage.getDailyChallengeQuestions(userId, 5);
+      res.json({
+        questionCount: questions.length,
+        questions: questions.map(q => ({
+          id: q.id,
+          questionText: q.questionText,
+          options: q.options,
+          difficulty: q.difficulty,
+          section: q.section,
+          subsection: q.subsection,
+        })),
+      });
+    } catch (err) {
+      console.error("Error getting daily challenge:", err);
+      res.status(500).json({ message: "Failed to get daily challenge" });
     }
   });
 

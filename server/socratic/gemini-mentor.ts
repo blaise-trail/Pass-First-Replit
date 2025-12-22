@@ -162,7 +162,12 @@ Correct Answer (${correctAnswerLetter}): "${correctAnswerText}"
       },
     });
     
-    let responseText = response.text || "Your choice reflects a misunderstanding. What specific legal requirement applies here?";
+    // Build a specific fallback using the actual wrong answer text
+    const specificFallback = wrongAnswerText 
+      ? `Choosing "${wrongAnswerText}" crosses a professional boundary. What is the correct standard here?`
+      : "Your choice reflects a misunderstanding. What specific legal requirement applies here?";
+    
+    let responseText = response.text || specificFallback;
     
     // Post-processing: Remove any greetings or filler that slipped through
     const bannedPatterns = [
