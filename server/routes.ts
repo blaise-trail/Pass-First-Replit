@@ -88,6 +88,31 @@ export async function registerRoutes(
     res.json(user);
   });
 
+  // PATCH endpoint for partial user updates (e.g., exam date)
+  app.patch("/api/users/:id", async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const updates: Record<string, unknown> = {};
+      
+      // Handle examDate update
+      if (req.body.examDate) {
+        updates.examDate = new Date(req.body.examDate);
+      }
+      
+      // Handle other partial updates
+      if (req.body.displayName) updates.displayName = req.body.displayName;
+      if (req.body.track) updates.track = req.body.track;
+      if (req.body.studyTrack) updates.studyTrack = req.body.studyTrack;
+      if (req.body.learningStyle) updates.learningStyle = req.body.learningStyle;
+      
+      const user = await storage.updateUser(id, updates);
+      res.json(user);
+    } catch (err) {
+      console.error("Error updating user:", err);
+      res.status(500).json({ message: "Failed to update user" });
+    }
+  });
+
   // Questions
   app.get(api.questions.list.path, async (req, res) => {
     const section = req.query.section as string | undefined;
@@ -781,10 +806,14 @@ export async function registerRoutes(
         }
       }
 
+      // TRUE Question Mastery: Count individual questions with consecutive_correct >= 2
+      const trueMasteredQuestionCount = await storage.getTrueMasteredQuestionCount(userId);
+
       res.json({
         sections,
         totalBadges: badges.length,
         masteredCount: sections.filter(s => s.isMastered).length,
+        trueMasteredQuestionCount, // Individual questions answered correctly 2+ times
         atRiskCount: sections.filter(s => s.isAtRisk).length,
         weakestSection: weakestSection ? {
           code: weakestSection.displayCode,

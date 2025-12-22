@@ -60,6 +60,9 @@ export interface IStorage {
   getTopicPattern(userId: number, topic: string): Promise<TopicPattern | undefined>;
   updateTopicPattern(userId: number, topic: string, isCorrect: boolean, selectedAnswer?: string): Promise<TopicPattern>;
   getFrequentlyMissedTopics(userId: number, minMisses?: number): Promise<TopicPattern[]>;
+  
+  // True Question Mastery (consecutive_correct >= 2)
+  getTrueMasteredQuestionCount(userId: number): Promise<number>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -607,6 +610,19 @@ export class DatabaseStorage implements IStorage {
       ))
       .orderBy(desc(topicPatterns.missCount));
     return patterns;
+  }
+
+  // === TRUE QUESTION MASTERY ===
+  // Count individual questions where consecutive_correct >= 2
+  // This represents questions the user has truly mastered through repeated correct answers
+  async getTrueMasteredQuestionCount(userId: number): Promise<number> {
+    const result = await db.select({ count: sql<number>`count(*)` })
+      .from(spacedRepetition)
+      .where(and(
+        eq(spacedRepetition.userId, userId),
+        gte(spacedRepetition.consecutiveCorrect, 2)
+      ));
+    return result[0]?.count || 0;
   }
 }
 

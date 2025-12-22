@@ -286,37 +286,40 @@ export async function generateInitialReasoningPrompt(question: Question, userSel
   const selectedOptionText = options[userSelectedAnswer] || '';
   const correctOptionText = options[question.correctAnswer] || '';
   
-  const userPrompt = `You are a Harvard-trained Socratic mentor for Texas Real Estate exam prep. The student got this question WRONG.
+  const userPrompt = `You are an elite Real Estate Tutor. Zero warmth. Maximum precision.
 
 STUDENT'S WRONG CHOICE: "${userSelectedAnswer.toUpperCase()}: ${selectedOptionText}"
+CORRECT ANSWER (HIDDEN): "${question.correctAnswer.toUpperCase()}: ${correctOptionText}"
 
 QUESTION: "${question.questionText}"
 
-CORRECT ANSWER (DO NOT REVEAL): "${question.correctAnswer.toUpperCase()}: ${correctOptionText}"
-
-EXPLANATION (USE TO GUIDE YOUR QUESTIONING - DO NOT REVEAL):
+EXPLANATION (SOURCE OF TRUTH - DO NOT REVEAL):
 ${question.explanation || 'No explanation available'}
 
+=== CONTEXTUAL COMPARISON DIRECTIVE ===
+Compare the student's wrong choice to the correct answer. Identify the specific logical flaw in their reasoning.
+
 === YOUR TASK ===
-Generate EXACTLY 2 sentences:
-1. A direct observation about their choice and the relevant concept
-2. A targeted diagnostic question
+Tell them specifically why the logic of their wrong choice fails in one sentence.
+Ask one question to lead them to the correct logic.
 
-=== FORMAT (MANDATORY) ===
-"[Observation about their choice and the concept]. [Diagnostic question]?"
+=== FORMAT (MANDATORY - EXACTLY 2 SENTENCES) ===
+Sentence 1: Why their wrong choice logic fails
+Sentence 2: Diagnostic question leading to correct reasoning
 
-=== EXAMPLES (CORRECT - EXACTLY 2 SENTENCES) ===
-"You chose Estate for Years, which requires a fixed end date. Does this scenario specify when the tenancy terminates?"
-"A Special Agent can only perform specific authorized acts. What authority was explicitly granted in this situation?"
-"Tenancy in Common allows each owner to sell their share independently. Can the co-owners in this scenario do that?"
+=== EXAMPLES ===
+"You chose Estate for Years, which requires a fixed termination date this scenario lacks. What type of tenancy has no specified end date?"
+"Special Agents can only perform acts explicitly authorized in the agreement. What power did this agent actually receive?"
+"Tenancy by the Entirety requires marriage between owners. Are these co-owners married?"
 
-=== BANNED ===
-- "Great try" / "Good effort" / "I see" / "That's interesting" / "Hello"
-- Any greeting, filler, or acknowledgment phrase
-- More than 2 sentences
-- Revealing the correct answer
+=== STRICT RULES ===
+- EXACTLY 2 sentences, under 40 words total
+- NO greetings (Hi/Hello)
+- NO validation (Good effort/I see/That's interesting)
+- NEVER reveal the correct answer letter
+- Start IMMEDIATELY with the failure observation
 
-Write your diagnostic question now (start immediately with the challenge):`;
+Write now:`;
 
   try {
     const response = await ai.models.generateContent({

@@ -20,8 +20,11 @@ import {
   Award,
   AlertTriangle,
   CheckCircle2,
-  Clock
+  Clock,
+  Calendar
 } from "lucide-react";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { motion, AnimatePresence } from "framer-motion";
 
 // Section display names
@@ -189,6 +192,7 @@ interface GroupedMasteryData {
   sections: GroupedSection[];
   totalBadges: number;
   masteredCount: number;
+  trueMasteredQuestionCount: number; // Individual questions with consecutive_correct >= 2
   atRiskCount: number;
   weakestSection: { code: string; score: number } | null;
 }
@@ -197,6 +201,8 @@ export default function Dashboard() {
   const [username, setUsername] = useState<string | null>(null);
   const [, setLocation] = useLocation();
   const [openSections, setOpenSections] = useState<Set<string>>(new Set());
+  const [showExamDatePicker, setShowExamDatePicker] = useState(false);
+  const [selectedExamDate, setSelectedExamDate] = useState("");
 
   useEffect(() => {
     const stored = localStorage.getItem("passfirst_user");
@@ -207,13 +213,39 @@ export default function Dashboard() {
     }
   }, [setLocation]);
 
-  const { data: user, isLoading: userLoading } = useUser(username || "");
+  const { data: user, isLoading: userLoading, refetch: refetchUser } = useUser(username || "");
   
   // Fetch grouped mastery data for accordion
   const { data: groupedData, isLoading: masteryLoading } = useQuery<GroupedMasteryData>({
     queryKey: ["/api/mastery/grouped", user?.id],
     enabled: !!user?.id,
   });
+
+  // Mutation to update exam date
+  const updateExamDate = useMutation({
+    mutationFn: async (examDate: string) => {
+      return apiRequest("PATCH", `/api/users/${user?.id}`, { examDate });
+    },
+    onSuccess: () => {
+      refetchUser();
+      queryClient.invalidateQueries({ queryKey: ["/api/users"] });
+      setShowExamDatePicker(false);
+    },
+  });
+
+  // Calculate days to exam
+  const getDaysToExam = (): number | null => {
+    if (!user?.examDate) return null;
+    const examDate = new Date(user.examDate);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    examDate.setHours(0, 0, 0, 0);
+    const diffTime = examDate.getTime() - today.getTime();
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    return diffDays >= 0 ? diffDays : 0;
+  };
+
+  const daysToExam = getDaysToExam();
 
   const toggleSection = (code: string) => {
     setOpenSections(prev => {
@@ -349,14 +381,14 @@ export default function Dashboard() {
                 </p>
               </div>
 
-              {/* Center: Activity Sparkline */}
+              {/* Center: Activity Sparkline - Navy per user request */}
               <div className="flex flex-col items-center">
                 <p className="text-sm font-medium text-[#1E3A5F] dark:text-slate-200 mb-3">Last 7 Days</p>
                 <div className="flex items-end gap-1 h-16">
                   {[12, 8, 15, 22, 18, 25, 20].map((value, idx) => (
                     <div
                       key={idx}
-                      className="w-6 bg-[#A8E6CF] rounded-t-sm transition-all duration-300"
+                      className="w-6 bg-[#1E3A5F] dark:bg-slate-400 rounded-t-sm transition-all duration-300"
                       style={{ height: `${(value / 25) * 100}%` }}
                     />
                   ))}
@@ -366,23 +398,55 @@ export default function Dashboard() {
 
               {/* Right: Quick Stats */}
               <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-4">
                   <span className="text-sm text-muted-foreground">Questions Mastered</span>
                   <span className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-questions-mastered">
-                    {groupedData?.masteredCount || 0}
+                    {groupedData?.trueMasteredQuestionCount || 0}
                   </span>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-4">
                   <span className="text-sm text-muted-foreground">Current Streak</span>
                   <span className="text-lg font-bold text-[#DB8B0D]" data-testid="text-current-streak">
                     3 days
                   </span>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-4">
                   <span className="text-sm text-muted-foreground">Days to Exam</span>
-                  <span className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-days-to-exam">
-                    --
-                  </span>
+                  {daysToExam !== null ? (
+                    <span className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-days-to-exam">
+                      {daysToExam}
+                    </span>
+                  ) : showExamDatePicker ? (
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="date"
+                        value={selectedExamDate}
+                        onChange={(e) => setSelectedExamDate(e.target.value)}
+                        min={new Date().toISOString().split('T')[0]}
+                        className="text-sm border rounded px-2 py-1 bg-background"
+                        data-testid="input-exam-date"
+                      />
+                      <Button 
+                        size="sm" 
+                        onClick={() => updateExamDate.mutate(selectedExamDate)}
+                        disabled={!selectedExamDate || updateExamDate.isPending}
+                        data-testid="button-save-exam-date"
+                      >
+                        Save
+                      </Button>
+                    </div>
+                  ) : (
+                    <Button 
+                      variant="outline" 
+                      size="sm"
+                      onClick={() => setShowExamDatePicker(true)}
+                      className="flex items-center gap-1 text-[#DB8B0D] border-[#DB8B0D]/30"
+                      data-testid="button-set-exam-date"
+                    >
+                      <Calendar className="w-3 h-3" />
+                      Set Date
+                    </Button>
+                  )}
                 </div>
               </div>
             </div>
