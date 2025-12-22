@@ -364,6 +364,35 @@ export async function registerRoutes(
     }
   });
 
+  // Generate graduation-style praise for correct answers (Victory Loop)
+  app.post("/api/socratic/graduation-praise", async (req, res) => {
+    try {
+      const { questionId, topicName } = req.body;
+      
+      if (!questionId || !topicName) {
+        return res.status(400).json({ message: "questionId and topicName are required" });
+      }
+
+      const question = await storage.getQuestion(questionId);
+      if (!question) {
+        return res.status(404).json({ message: "Question not found" });
+      }
+
+      const { generateGraduationPraise } = await import("./socratic/gemini-mentor");
+      const praise = await generateGraduationPraise(question, topicName);
+      
+      res.json({ 
+        praise,
+        topic: topicName,
+      });
+    } catch (err) {
+      console.error("Error generating graduation praise:", err);
+      res.json({ 
+        praise: `Excellent reasoning. You've mastered the core logic of ${req.body.topicName}. You're ready for the next level.` 
+      });
+    }
+  });
+
   // === MASTERY CHALLENGE ROUTES ===
 
   // Record a question attempt (called after each answer in practice)

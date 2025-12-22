@@ -8,6 +8,7 @@ import { ArrowLeft, CheckCircle, XCircle, Trophy, Award, Target } from "lucide-r
 import { motion, AnimatePresence } from "framer-motion";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import confetti from "canvas-confetti";
 
 type ChallengeQuestion = {
   id: number;
@@ -94,6 +95,33 @@ export default function Challenge() {
       }
       
       if (data.badgeEarned) {
+        // Trigger Victory Confetti animation
+        const duration = 3000;
+        const animationEnd = Date.now() + duration;
+        const colors = ['#DB8B0D', '#1E3A5F', '#FFD700'];
+        
+        const frame = () => {
+          confetti({
+            particleCount: 3,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0 },
+            colors: colors
+          });
+          confetti({
+            particleCount: 3,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1 },
+            colors: colors
+          });
+          
+          if (Date.now() < animationEnd) {
+            requestAnimationFrame(frame);
+          }
+        };
+        frame();
+        
         toast({
           title: "Mastery Badge Earned!",
           description: `Congratulations! You've mastered Section ${section}!`,
@@ -192,12 +220,30 @@ export default function Challenge() {
           >
             {challengeResult.badgeEarned ? (
               <>
-                <div className="w-24 h-24 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Trophy className="w-12 h-12 text-accent" />
-                </div>
-                <h1 className="text-3xl font-display font-bold mb-4 text-accent">
+                <motion.div 
+                  initial={{ scale: 0, rotate: -180 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.2 }}
+                  className="w-28 h-28 bg-primary rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-accent shadow-lg"
+                >
+                  <Trophy className="w-14 h-14 text-accent" />
+                </motion.div>
+                <motion.h1 
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="text-3xl font-display font-bold mb-4 text-primary"
+                >
                   Mastery Badge Earned!
-                </h1>
+                </motion.h1>
+                <motion.p
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.6 }}
+                  className="text-accent font-semibold text-lg mb-2"
+                >
+                  Section {section} - Mastered
+                </motion.p>
               </>
             ) : (
               <>

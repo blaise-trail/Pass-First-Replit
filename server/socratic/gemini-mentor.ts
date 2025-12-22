@@ -240,6 +240,45 @@ Every response MUST directly reference concepts from:
   }
 }
 
+export async function generateGraduationPraise(question: Question, topicName: string): Promise<string> {
+  const userPrompt = `You are a Harvard-trained Socratic mentor for Texas Real Estate exam prep.
+
+The student just answered a question correctly about "${topicName}".
+
+Write a brief GRADUATION-STYLE affirmation that:
+1. Acknowledges their excellent reasoning (not generic praise)
+2. Mentions the specific topic they've mastered: "${topicName}"
+3. Signals they're ready for the next level
+4. Is 2 sentences maximum
+5. NEVER uses generic phrases like "Great job!" or "Well done!"
+
+Examples of good graduation responses:
+- "Excellent reasoning. You've demonstrated mastery of the core logic behind ${topicName}. You're ready for more advanced scenarios."
+- "Your understanding of ${topicName} is solid. The way you applied that principle shows real exam readiness."
+
+Write your graduation affirmation now:`;
+
+  try {
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+      config: {
+        maxOutputTokens: 100,
+        temperature: 0.7,
+      },
+    });
+    
+    const responseText = response.text?.trim();
+    if (!responseText || responseText.length < 20) {
+      return `Excellent reasoning. You've mastered the core logic of ${topicName}. You're ready for the next level.`;
+    }
+    return responseText;
+  } catch (error) {
+    console.error('Error generating graduation praise:', error);
+    return `Excellent reasoning. You've mastered the core logic of ${topicName}. You're ready for the next level.`;
+  }
+}
+
 export async function generateInitialReasoningPrompt(question: Question, userSelectedAnswer: string): Promise<string> {
   const options = question.options as Record<string, string>;
   const selectedOptionText = options[userSelectedAnswer] || '';

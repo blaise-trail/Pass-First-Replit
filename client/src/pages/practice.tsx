@@ -10,6 +10,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import type { Question } from "@shared/schema";
 import { formatSlug } from "@/lib/format-utils";
 import { apiRequest, queryClient } from "@/lib/queryClient";
+import confetti from "canvas-confetti";
+import { useToast } from "@/hooks/use-toast";
 
 type QuestionOptions = { a: string; b: string; c: string; d: string };
 
@@ -21,7 +23,9 @@ export default function Practice() {
   const [showExplanation, setShowExplanation] = useState(false);
   const [answered, setAnswered] = useState(false);
   const [attemptCount, setAttemptCount] = useState(0);
+  const [graduationMessage, setGraduationMessage] = useState<string | null>(null);
   const socraticDrawerRef = useRef<SocraticDrawerHandle>(null);
+  const { toast } = useToast();
 
   useEffect(() => {
     const stored = localStorage.getItem("passfirst_user");
@@ -70,6 +74,17 @@ export default function Practice() {
     onSuccess: (data) => {
       // Open the Socratic drawer with the tailored initial prompt
       socraticDrawerRef.current?.open(data.prompt);
+    },
+  });
+
+  // Mutation to get graduation praise for correct answers
+  const getGraduationPraise = useMutation({
+    mutationFn: async (data: { questionId: number; topicName: string }) => {
+      const response = await apiRequest("POST", "/api/socratic/graduation-praise", data);
+      return response.json();
+    },
+    onSuccess: (data) => {
+      setGraduationMessage(data.praise);
     },
   });
 
@@ -143,6 +158,7 @@ export default function Practice() {
     setAttemptCount(attemptCount + 1);
     setAnswered(true);
     setShowExplanation(true);
+    setGraduationMessage(null);
 
     // Record the attempt for mastery tracking
     const correct = selectedAnswer === question.correctAnswer;
@@ -155,8 +171,23 @@ export default function Practice() {
       isCorrect: correct,
     });
 
-    // If wrong answer, auto-open Socratic drawer with tailored initial prompt
-    if (!correct) {
+    // If correct answer, trigger mini celebration confetti
+    if (correct) {
+      // Quick burst confetti for correct answer
+      confetti({
+        particleCount: 50,
+        spread: 60,
+        origin: { y: 0.7 },
+        colors: ['#DB8B0D', '#1E3A5F', '#FFD700']
+      });
+      
+      // Get graduation-style praise from Socratic mentor
+      getGraduationPraise.mutate({
+        questionId: question.id,
+        topicName: question.topic || question.subsection || 'Real Estate Concepts',
+      });
+    } else {
+      // If wrong answer, auto-open Socratic drawer with tailored initial prompt
       getInitialPrompt.mutate({
         questionId: question.id,
         selectedAnswer,
@@ -270,10 +301,21 @@ export default function Practice() {
                 <div className="flex gap-3">
                   <HelpCircle className={`w-5 h-5 flex-shrink-0 mt-0.5 ${isCorrect ? 'text-accent' : 'text-destructive'}`} />
                   <div>
-                    <p className="font-bold mb-2">
-                      {isCorrect ? "Correct!" : "Not quite."}
-                    </p>
-                    <p className="text-sm leading-relaxed">{question.explanation}</p>
+                    {isCorrect && graduationMessage ? (
+                      <>
+                        <p className="font-bold mb-2 text-accent">
+                          {graduationMessage}
+                        </p>
+                        <p className="text-sm leading-relaxed text-muted-foreground">{question.explanation}</p>
+                      </>
+                    ) : (
+                      <>
+                        <p className="font-bold mb-2">
+                          {isCorrect ? "Correct!" : "Not quite."}
+                        </p>
+                        <p className="text-sm leading-relaxed">{question.explanation}</p>
+                      </>
+                    )}
                   </div>
                 </div>
               </motion.div>
@@ -295,7 +337,7 @@ export default function Practice() {
               <Button
                 onClick={handleNext}
                 disabled={currentIndex === questions.length - 1}
-                className="flex-1 bg-[#00D084] hover:bg-[#00C270] text-white rounded-xl"
+                className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground rounded-xl"
                 data-testid="button-next-question"
               >
                 {currentIndex === questions.length - 1 ? "Quiz Complete" : "Next Question"}
