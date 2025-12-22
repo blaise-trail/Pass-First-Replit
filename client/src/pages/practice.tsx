@@ -8,6 +8,7 @@ import { useUser } from "@/hooks/use-users";
 import { ArrowLeft, CheckCircle, XCircle, HelpCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Question } from "@shared/schema";
+import { formatSlug } from "@/lib/format-utils";
 
 export default function Practice() {
   const [username, setUsername] = useState<string | null>(null);
@@ -127,7 +128,7 @@ export default function Practice() {
               {question.section}.{question.subsection}
             </span>
             <span className="text-xs font-bold uppercase text-gray-500 bg-gray-100 px-3 py-1 rounded-full">
-              {question.difficulty}
+              {formatSlug(question.difficulty)}
             </span>
           </div>
 
@@ -228,7 +229,7 @@ export default function Practice() {
         {/* Socratic Drawer with rich question context and user profile */}
         <SocraticDrawer 
           userId={user?.id} 
-          questionContext={`Question: ${question.questionText}\n\nOptions:\nA) ${question.options.a}\nB) ${question.options.b}\nC) ${question.options.c}\nD) ${question.options.d}\n\nTopic: ${question.topic} (${question.section}.${question.subsection})`}
+          questionContext={`Question: ${question.questionText}\n\nOptions:\nA) ${question.options.a}\nB) ${question.options.b}\nC) ${question.options.c}\nD) ${question.options.d}\n\nTopic: ${formatSlug(question.topic)} (${question.section}.${question.subsection})`}
           userProfile={{
             sessionCount: user?.sessionCount || 1,
             averageResponseTime: 5000,

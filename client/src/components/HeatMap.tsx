@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { formatSlug } from "@/lib/format-utils";
 
 interface SectionStatus {
   section: string;
@@ -32,7 +33,7 @@ export function HeatMap({ data }: HeatMapProps) {
         >
           <div className={`w-2 h-2 rounded-full ${getColor(item.status)}`} />
           <span className="text-xs font-semibold text-gray-900 line-clamp-2 min-h-[2.5em]">
-            {item.section}
+            {formatSlug(item.section)}
           </span>
           <div className="w-full bg-gray-200 rounded-full h-1 mt-auto">
             <div 
