@@ -52,10 +52,55 @@ export const chatHistory = pgTable("chat_history", {
   timestamp: timestamp("timestamp").defaultNow(),
 });
 
+// Track each question attempt for mastery calculation
+export const questionAttempts = pgTable("question_attempts", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  questionId: integer("question_id").notNull(),
+  section: text("section").notNull(),
+  subsection: text("subsection"),
+  selectedAnswer: text("selected_answer").notNull(),
+  isCorrect: boolean("is_correct").notNull(),
+  attemptedAt: timestamp("attempted_at").defaultNow(),
+});
+
+// Track mastery challenges and badges
+export const masteryChallenge = pgTable("mastery_challenge", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  section: text("section").notNull(),
+  score: integer("score").notNull(), // percentage 0-100
+  passed: boolean("passed").notNull().default(false), // >= 80%
+  badgeEarned: boolean("badge_earned").notNull().default(false),
+  questionIds: jsonb("question_ids").notNull(), // array of question IDs used
+  answers: jsonb("answers"), // { questionId: selectedAnswer }
+  attemptedAt: timestamp("attempted_at").defaultNow(),
+});
+
 // === RELATIONS ===
 export const usersRelations = relations(users, ({ many }) => ({
   mastery: many(mastery),
   chats: many(chatHistory),
+  questionAttempts: many(questionAttempts),
+  masteryChallenges: many(masteryChallenge),
+}));
+
+export const questionAttemptsRelations = relations(questionAttempts, ({ one }) => ({
+  user: one(users, {
+    fields: [questionAttempts.userId],
+    references: [users.id],
+  }),
+  question: one(questions, {
+    fields: [questionAttempts.questionId],
+    references: [questions.id],
+  }),
+}));
+
+export const masteryChallengeRelations = relations(masteryChallenge, ({ one }) => ({
+  user: one(users, {
+    fields: [masteryChallenge.userId],
+    references: [users.id],
+  }),
 }));
 
 export const masteryRelations = relations(mastery, ({ one }) => ({
@@ -82,6 +127,8 @@ export const insertUserSchema = createInsertSchema(users)
 export const insertQuestionSchema = createInsertSchema(questions).omit({ id: true });
 export const insertMasterySchema = createInsertSchema(mastery).omit({ id: true, lastActive: true });
 export const insertChatSchema = createInsertSchema(chatHistory).omit({ id: true, timestamp: true });
+export const insertQuestionAttemptSchema = createInsertSchema(questionAttempts).omit({ id: true, attemptedAt: true });
+export const insertMasteryChallengeSchema = createInsertSchema(masteryChallenge).omit({ id: true, attemptedAt: true });
 
 // === EXPLICIT API CONTRACT TYPES ===
 export type User = typeof users.$inferSelect;
@@ -92,6 +139,10 @@ export type InsertQuestion = z.infer<typeof insertQuestionSchema>;
 
 export type Mastery = typeof mastery.$inferSelect;
 export type ChatMessage = typeof chatHistory.$inferSelect;
+export type QuestionAttempt = typeof questionAttempts.$inferSelect;
+export type InsertQuestionAttempt = z.infer<typeof insertQuestionAttemptSchema>;
+export type MasteryChallenge = typeof masteryChallenge.$inferSelect;
+export type InsertMasteryChallenge = z.infer<typeof insertMasteryChallengeSchema>;
 
 export type CreateUserRequest = InsertUser;
 export type UpdateUserRequest = Partial<InsertUser>;

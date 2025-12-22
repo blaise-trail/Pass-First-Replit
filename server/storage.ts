@@ -1,10 +1,11 @@
 import { db } from "./db";
 import {
-  users, questions, mastery, chatHistory,
+  users, questions, mastery, chatHistory, questionAttempts, masteryChallenge,
   type User, type InsertUser, type Question, type InsertQuestion,
-  type Mastery, type InsertMastery, type ChatMessage
+  type Mastery, type ChatMessage, type QuestionAttempt, type InsertQuestionAttempt,
+  type MasteryChallenge, type InsertMasteryChallenge
 } from "@shared/schema";
-import { eq, and } from "drizzle-orm";
+import { eq, and, desc, sql } from "drizzle-orm";
 
 export interface IStorage {
   // User
@@ -27,6 +28,20 @@ export interface IStorage {
   // Chat
   addChatMessage(userId: number, role: 'user' | 'assistant', content: string, context?: string): Promise<ChatMessage>;
   getChatHistory(userId: number): Promise<ChatMessage[]>;
+
+  // Question Attempts (for mastery tracking)
+  recordQuestionAttempt(attempt: InsertQuestionAttempt): Promise<QuestionAttempt>;
+  getQuestionAttempts(userId: number, section?: string): Promise<QuestionAttempt[]>;
+  
+  // Mastery Challenges
+  getChallengeQuestions(section: string, limit?: number): Promise<Question[]>;
+  submitChallenge(challenge: InsertMasteryChallenge): Promise<MasteryChallenge>;
+  getMasteryChallenges(userId: number): Promise<MasteryChallenge[]>;
+  getMasteryBadges(userId: number): Promise<{ section: string; earnedAt: Date }[]>;
+  
+  // Mastery Calculation
+  calculateSectionMastery(userId: number, section: string): Promise<{ score: number; status: 'mastered' | 'at_risk' | 'in_progress' }>;
+  calculateSubsectionMastery(userId: number, section: string, subsection: string): Promise<{ score: number; isAtRisk: boolean }>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -163,6 +178,118 @@ export class DatabaseStorage implements IStorage {
     });
 
     return stats;
+  }
+
+  // === QUESTION ATTEMPTS ===
+  async recordQuestionAttempt(attempt: InsertQuestionAttempt): Promise<QuestionAttempt> {
+    const [recorded] = await db.insert(questionAttempts).values(attempt).returning();
+    return recorded;
+  }
+
+  async getQuestionAttempts(userId: number, section?: string): Promise<QuestionAttempt[]> {
+    if (section) {
+      return await db.select().from(questionAttempts)
+        .where(and(eq(questionAttempts.userId, userId), eq(questionAttempts.section, section)))
+        .orderBy(desc(questionAttempts.attemptedAt));
+    }
+    return await db.select().from(questionAttempts)
+      .where(eq(questionAttempts.userId, userId))
+      .orderBy(desc(questionAttempts.attemptedAt));
+  }
+
+  // === MASTERY CHALLENGES ===
+  async getChallengeQuestions(section: string, limit: number = 10): Promise<Question[]> {
+    // Get HARD difficulty questions from this section
+    const hardQuestions = await db.select().from(questions)
+      .where(and(
+        eq(questions.section, section),
+        eq(questions.difficulty, 'hard')
+      ));
+    
+    // If not enough hard questions, include medium
+    if (hardQuestions.length < limit) {
+      const mediumQuestions = await db.select().from(questions)
+        .where(and(
+          eq(questions.section, section),
+          eq(questions.difficulty, 'medium')
+        ));
+      hardQuestions.push(...mediumQuestions);
+    }
+    
+    // Shuffle and take limit
+    const shuffled = hardQuestions.sort(() => Math.random() - 0.5);
+    return shuffled.slice(0, limit);
+  }
+
+  async submitChallenge(challenge: InsertMasteryChallenge): Promise<MasteryChallenge> {
+    const [submitted] = await db.insert(masteryChallenge).values(challenge).returning();
+    return submitted;
+  }
+
+  async getMasteryChallenges(userId: number): Promise<MasteryChallenge[]> {
+    return await db.select().from(masteryChallenge)
+      .where(eq(masteryChallenge.userId, userId))
+      .orderBy(desc(masteryChallenge.attemptedAt));
+  }
+
+  async getMasteryBadges(userId: number): Promise<{ section: string; earnedAt: Date }[]> {
+    const challenges = await db.select().from(masteryChallenge)
+      .where(and(
+        eq(masteryChallenge.userId, userId),
+        eq(masteryChallenge.badgeEarned, true)
+      ));
+    
+    return challenges.map(c => ({
+      section: c.section,
+      earnedAt: c.attemptedAt || new Date()
+    }));
+  }
+
+  // === MASTERY CALCULATION ===
+  async calculateSectionMastery(userId: number, section: string): Promise<{ score: number; status: 'mastered' | 'at_risk' | 'in_progress' }> {
+    // Get the most recent attempts for this section
+    const attempts = await this.getQuestionAttempts(userId, section);
+    
+    if (attempts.length === 0) {
+      return { score: 0, status: 'in_progress' };
+    }
+
+    // Calculate percentage correct from recent attempts
+    const correctCount = attempts.filter(a => a.isCorrect).length;
+    const score = Math.round((correctCount / attempts.length) * 100);
+
+    // Determine status based on thresholds
+    let status: 'mastered' | 'at_risk' | 'in_progress';
+    if (score >= 80) {
+      status = 'mastered';
+    } else if (score < 60) {
+      status = 'at_risk';
+    } else {
+      status = 'in_progress';
+    }
+
+    return { score, status };
+  }
+
+  async calculateSubsectionMastery(userId: number, section: string, subsection: string): Promise<{ score: number; isAtRisk: boolean }> {
+    // Get attempts for this specific subsection
+    const attempts = await db.select().from(questionAttempts)
+      .where(and(
+        eq(questionAttempts.userId, userId),
+        eq(questionAttempts.section, section),
+        eq(questionAttempts.subsection, subsection)
+      ))
+      .orderBy(desc(questionAttempts.attemptedAt));
+    
+    if (attempts.length === 0) {
+      return { score: 0, isAtRisk: false };
+    }
+
+    const correctCount = attempts.filter(a => a.isCorrect).length;
+    const score = Math.round((correctCount / attempts.length) * 100);
+    
+    // At-risk if score < 60%
+    return { score, isAtRisk: score < 60 };
   }
 }
 
