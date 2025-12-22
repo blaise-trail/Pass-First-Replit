@@ -125,15 +125,15 @@ export default function Dashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bento-card md:col-span-2 lg:col-span-2 p-6 md:p-8 bg-primary text-primary-foreground flex flex-col justify-center relative overflow-hidden group"
+            className="bento-card md:col-span-2 lg:col-span-2 p-6 md:p-8 bg-primary flex flex-col justify-center relative overflow-hidden group"
           >
-            <div className="absolute top-0 right-0 p-32 bg-accent rounded-full blur-[80px] opacity-10 group-hover:opacity-20 transition-opacity duration-700" />
+            <div className="absolute top-0 right-0 w-32 h-32 bg-accent rounded-full blur-[80px] opacity-10 group-hover:opacity-20 transition-opacity duration-700" />
             <div className="relative z-10">
               <div className="flex items-center gap-2 text-accent mb-3">
                 <Brain className="w-5 h-5" />
                 <span className="text-xs font-bold tracking-wider uppercase">AI Morning Brief</span>
               </div>
-              <h3 className="text-lg md:text-xl font-display font-bold leading-relaxed mb-4 line-clamp-3">
+              <h3 className="text-lg md:text-xl font-display font-bold leading-relaxed mb-4 text-white">
                 Focus on <span className="text-accent">Real Estate Finance</span> today. You've missed 3 questions on mortgages recently.
               </h3>
               <Link href="/practice">
