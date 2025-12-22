@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SocraticDrawer } from "@/components/SocraticDrawer";
@@ -9,6 +9,7 @@ import { ArrowLeft, CheckCircle, XCircle, HelpCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Question } from "@shared/schema";
 import { formatSlug } from "@/lib/format-utils";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 
 export default function Practice() {
   const [username, setUsername] = useState<string | null>(null);
@@ -99,11 +100,44 @@ export default function Practice() {
     }
   };
 
+  // Mutation to record question attempt
+  const recordAttempt = useMutation({
+    mutationFn: async (data: { 
+      userId: number; 
+      questionId: number; 
+      section: string; 
+      subsection: string | null; 
+      selectedAnswer: string; 
+      isCorrect: boolean;
+    }) => {
+      return apiRequest("/api/mastery/attempt", {
+        method: "POST",
+        body: JSON.stringify(data),
+        headers: { "Content-Type": "application/json" },
+      });
+    },
+    onSuccess: () => {
+      // Invalidate mastery cache to update dashboard
+      queryClient.invalidateQueries({ queryKey: ["/api/mastery"] });
+    },
+  });
+
   const handleSubmit = () => {
-    if (!selectedAnswer) return;
+    if (!selectedAnswer || !user) return;
     setAttemptCount(attemptCount + 1);
     setAnswered(true);
     setShowExplanation(true);
+
+    // Record the attempt for mastery tracking
+    const isCorrect = selectedAnswer === question.correctAnswer;
+    recordAttempt.mutate({
+      userId: user.id,
+      questionId: question.id,
+      section: question.section || "",
+      subsection: question.subsection || null,
+      selectedAnswer,
+      isCorrect,
+    });
   };
 
   return (

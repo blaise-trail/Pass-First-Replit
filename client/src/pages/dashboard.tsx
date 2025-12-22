@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { useLocation, Link } from "wouter";
+import { useQuery } from "@tanstack/react-query";
 import { useUser } from "@/hooks/use-users";
 import { useMastery } from "@/hooks/use-mastery";
 import { SocraticDrawer } from "@/components/SocraticDrawer";
 import { ReadinessGauge } from "@/components/ReadinessGauge";
 import { HeatMap } from "@/components/HeatMap";
 import { Button } from "@/components/ui/button";
-import { Trophy, Calendar, ArrowRight, BookOpen, Brain, Zap } from "lucide-react";
+import { Trophy, Calendar, ArrowRight, BookOpen, Brain, Zap, Award, Target } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Dashboard() {
@@ -24,6 +25,23 @@ export default function Dashboard() {
 
   const { data: user, isLoading: userLoading } = useUser(username || "");
   const { data: mastery, isLoading: masteryLoading } = useMastery(user?.id);
+  
+  // Fetch mastery badges
+  const { data: badgesData } = useQuery<{ badges: { section: string; earnedAt: string }[] }>({
+    queryKey: ["/api/mastery/badges", user?.id],
+    enabled: !!user?.id,
+  });
+
+  // Fetch all mastery stats for challenge buttons
+  const { data: allMasteryData } = useQuery<{
+    sections: { section: string; score: number; status: string; hasBadge: boolean; isAtRisk: boolean; isMastered: boolean }[];
+    totalBadges: number;
+    masteredCount: number;
+    atRiskCount: number;
+  }>({
+    queryKey: ["/api/mastery/all", user?.id],
+    enabled: !!user?.id,
+  });
 
   if (userLoading || masteryLoading) {
     return (
@@ -140,8 +158,10 @@ export default function Dashboard() {
                   <Trophy className="w-6 h-6 text-yellow-500" />
                 </div>
                 <div>
-                  <div className="text-2xl font-bold font-display">12</div>
-                  <div className="text-xs text-gray-400 font-medium uppercase">Gold Badges</div>
+                  <div className="text-2xl font-bold font-display" data-testid="text-badge-count">
+                    {badgesData?.badges?.length || 0}
+                  </div>
+                  <div className="text-xs text-gray-400 font-medium uppercase">Mastery Badges</div>
                 </div>
               </div>
               <div className="h-px bg-gray-100" />
@@ -150,10 +170,26 @@ export default function Dashboard() {
                   <BookOpen className="w-6 h-6 text-gray-500" />
                 </div>
                 <div>
-                  <div className="text-2xl font-bold font-display">{stats.masteredCount}</div>
-                  <div className="text-xs text-gray-400 font-medium uppercase">Questions Mastered</div>
+                  <div className="text-2xl font-bold font-display">{allMasteryData?.masteredCount || stats.masteredCount}</div>
+                  <div className="text-xs text-gray-400 font-medium uppercase">Sections Mastered</div>
                 </div>
               </div>
+              {(allMasteryData?.atRiskCount || 0) > 0 && (
+                <>
+                  <div className="h-px bg-gray-100" />
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 bg-red-50 rounded-xl">
+                      <Target className="w-6 h-6 text-red-500" />
+                    </div>
+                    <div>
+                      <div className="text-2xl font-bold font-display text-red-500" data-testid="text-at-risk-count">
+                        {allMasteryData?.atRiskCount || 0}
+                      </div>
+                      <div className="text-xs text-gray-400 font-medium uppercase">At Risk</div>
+                    </div>
+                  </div>
+                </>
+              )}
             </div>
           </motion.div>
 
@@ -207,7 +243,7 @@ export default function Dashboard() {
             </motion.div>
           )}
 
-          {/* Empty Tile Filler or Additional Stats */}
+          {/* Tile 6: Quick Practice */}
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -221,6 +257,49 @@ export default function Dashboard() {
                  Start
                </Button>
              </Link>
+          </motion.div>
+
+          {/* Tile 7: Mastery Challenge */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.6 }}
+            className="bento-card md:col-span-1 lg:col-span-2 p-6"
+          >
+            <div className="flex justify-between items-center mb-4">
+              <h3 className="text-lg font-bold font-display flex items-center gap-2">
+                <Award className="w-5 h-5 text-[#00D084]" />
+                Mastery Challenge
+              </h3>
+              <span className="text-xs font-medium text-gray-500 uppercase">10 Hard Questions</span>
+            </div>
+            <p className="text-sm text-gray-500 mb-4">
+              Score 80% or higher on a section challenge to earn a Mastery Badge. Only hard difficulty questions.
+            </p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              {['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'].filter(s => {
+                // Filter Section VII for salesperson
+                if (user?.track === 'salesperson' && s === 'VII') return false;
+                return true;
+              }).slice(0, 4).map((section) => {
+                const sectionData = allMasteryData?.sections?.find(s => s.section === section);
+                const hasBadge = sectionData?.hasBadge || false;
+                const isAtRisk = sectionData?.isAtRisk || false;
+                
+                return (
+                  <Link key={section} href={`/challenge/${section}`}>
+                    <Button 
+                      variant={hasBadge ? "default" : isAtRisk ? "destructive" : "outline"}
+                      className={`w-full rounded-xl relative ${hasBadge ? 'bg-[#00D084] hover:bg-[#00D084]/90' : ''}`}
+                      data-testid={`button-challenge-${section}`}
+                    >
+                      {hasBadge && <Trophy className="w-4 h-4 mr-1" />}
+                      Section {section}
+                    </Button>
+                  </Link>
+                );
+              })}
+            </div>
           </motion.div>
 
         </div>

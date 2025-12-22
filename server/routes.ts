@@ -360,5 +360,207 @@ export async function registerRoutes(
     res.json({ response: aiResponseText });
   });
 
+  // === MASTERY CHALLENGE ROUTES ===
+
+  // Record a question attempt (called after each answer in practice)
+  app.post("/api/mastery/attempt", async (req, res) => {
+    try {
+      const { userId, questionId, section, subsection, selectedAnswer, isCorrect } = req.body;
+      
+      const attempt = await storage.recordQuestionAttempt({
+        userId,
+        questionId,
+        section,
+        subsection: subsection || null,
+        selectedAnswer,
+        isCorrect,
+      });
+
+      // Also update the mastery score for this section
+      const masteryStats = await storage.calculateSectionMastery(userId, section);
+      await storage.updateMastery(userId, section, masteryStats.score);
+
+      res.json({ 
+        attempt, 
+        sectionMastery: masteryStats 
+      });
+    } catch (err) {
+      console.error("Error recording attempt:", err);
+      res.status(500).json({ message: "Failed to record attempt" });
+    }
+  });
+
+  // Get challenge questions for a section (10 hard questions)
+  app.get("/api/mastery/challenge/:section", async (req, res) => {
+    try {
+      const { section } = req.params;
+      const questions = await storage.getChallengeQuestions(section, 10);
+      
+      if (questions.length === 0) {
+        return res.status(404).json({ 
+          message: `No challenge questions available for section ${section}` 
+        });
+      }
+
+      res.json({
+        section,
+        questionCount: questions.length,
+        questions: questions.map(q => ({
+          id: q.id,
+          questionText: q.questionText,
+          options: q.options,
+          difficulty: q.difficulty,
+          subsection: q.subsection,
+        }))
+      });
+    } catch (err) {
+      console.error("Error getting challenge questions:", err);
+      res.status(500).json({ message: "Failed to get challenge questions" });
+    }
+  });
+
+  // Submit mastery challenge answers
+  app.post("/api/mastery/challenge/submit", async (req, res) => {
+    try {
+      const { userId, section, questionIds, answers } = req.body;
+      
+      // Validate answers and calculate score
+      let correctCount = 0;
+      const questionResults: { questionId: number; correct: boolean }[] = [];
+
+      for (const questionId of questionIds) {
+        const question = await storage.getQuestion(questionId);
+        if (question) {
+          const userAnswer = answers[questionId];
+          const isCorrect = userAnswer === question.correctAnswer;
+          if (isCorrect) correctCount++;
+          
+          // Record each attempt
+          await storage.recordQuestionAttempt({
+            userId,
+            questionId,
+            section,
+            subsection: question.subsection || null,
+            selectedAnswer: userAnswer,
+            isCorrect,
+          });
+
+          questionResults.push({ questionId, correct: isCorrect });
+        }
+      }
+
+      const score = Math.round((correctCount / questionIds.length) * 100);
+      const passed = score >= 80;
+      const badgeEarned = passed;
+
+      // Save challenge result
+      const challenge = await storage.submitChallenge({
+        userId,
+        section,
+        score,
+        passed,
+        badgeEarned,
+        questionIds,
+        answers,
+      });
+
+      // Update section mastery
+      await storage.updateMastery(userId, section, score);
+
+      res.json({
+        challenge,
+        score,
+        passed,
+        badgeEarned,
+        correctCount,
+        totalQuestions: questionIds.length,
+        results: questionResults,
+        message: passed 
+          ? `Congratulations! You earned the Mastery Badge for Section ${section}!`
+          : `You scored ${score}%. You need 80% to earn the Mastery Badge. Keep practicing!`
+      });
+    } catch (err) {
+      console.error("Error submitting challenge:", err);
+      res.status(500).json({ message: "Failed to submit challenge" });
+    }
+  });
+
+  // Get user's mastery badges
+  app.get("/api/mastery/badges/:userId", async (req, res) => {
+    try {
+      const userId = Number(req.params.userId);
+      const badges = await storage.getMasteryBadges(userId);
+      res.json({ badges });
+    } catch (err) {
+      console.error("Error getting badges:", err);
+      res.status(500).json({ message: "Failed to get badges" });
+    }
+  });
+
+  // Get detailed mastery stats for a section
+  app.get("/api/mastery/stats/:userId/:section", async (req, res) => {
+    try {
+      const userId = Number(req.params.userId);
+      const { section } = req.params;
+      
+      const sectionMastery = await storage.calculateSectionMastery(userId, section);
+      const attempts = await storage.getQuestionAttempts(userId, section);
+      const challenges = await storage.getMasteryChallenges(userId);
+      const sectionChallenges = challenges.filter(c => c.section === section);
+
+      res.json({
+        section,
+        mastery: sectionMastery,
+        attemptCount: attempts.length,
+        recentAttempts: attempts.slice(0, 10),
+        challengeHistory: sectionChallenges,
+        hasBadge: sectionChallenges.some(c => c.badgeEarned),
+      });
+    } catch (err) {
+      console.error("Error getting mastery stats:", err);
+      res.status(500).json({ message: "Failed to get mastery stats" });
+    }
+  });
+
+  // Get all sections with mastery status (for dashboard heat map with mastery gates)
+  app.get("/api/mastery/all/:userId", async (req, res) => {
+    try {
+      const userId = Number(req.params.userId);
+      const allMastery = await storage.getMastery(userId);
+      const badges = await storage.getMasteryBadges(userId);
+      const badgeSections = new Set(badges.map(b => b.section));
+
+      // Get unique sections from questions
+      const allQuestions = await storage.getQuestions(undefined, 10000);
+      const sections = [...new Set(allQuestions.map(q => q.section).filter(Boolean))];
+
+      const sectionStats = await Promise.all(
+        sections.map(async (section) => {
+          const mastery = await storage.calculateSectionMastery(userId, section!);
+          return {
+            section: section!,
+            score: mastery.score,
+            status: mastery.status,
+            hasBadge: badgeSections.has(section!),
+            // At-risk is any section with < 60%
+            isAtRisk: mastery.status === 'at_risk',
+            // Mastered is any section with >= 80%
+            isMastered: mastery.status === 'mastered',
+          };
+        })
+      );
+
+      res.json({
+        sections: sectionStats,
+        totalBadges: badges.length,
+        masteredCount: sectionStats.filter(s => s.isMastered).length,
+        atRiskCount: sectionStats.filter(s => s.isAtRisk).length,
+      });
+    } catch (err) {
+      console.error("Error getting all mastery:", err);
+      res.status(500).json({ message: "Failed to get mastery data" });
+    }
+  });
+
   return httpServer;
 }
