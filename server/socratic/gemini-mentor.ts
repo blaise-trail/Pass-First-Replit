@@ -312,8 +312,14 @@ function getTeachingMetaphor(
   learnerType?: 'visual' | 'auditory' | 'kinesthetic',
   learnerMethod?: 'metaphors' | 'logic' | 'repetition'
 ): string | null {
+  // === DEBUG LOGGING: Force visibility of section and learner style ===
+  console.log(`DEBUG: Section ID is: ${question.section || 'UNDEFINED'}`);
+  console.log(`DEBUG: Learner Style is: ${learnerType || 'UNDEFINED'}`);
+  console.log(`DEBUG: Learner Method is: ${learnerMethod || 'UNDEFINED'}`);
+  
   // If learner prefers logic or repetition over metaphors, skip metaphors entirely
   if (learnerMethod && learnerMethod !== 'metaphors') {
+    console.log(`DEBUG: Skipping metaphor - learnerMethod is ${learnerMethod}`);
     return null;
   }
   
@@ -350,7 +356,8 @@ function getTeachingMetaphor(
       break;
       
     case 'V':
-      // Section V: Contracts → GPS vs Fortune Teller ONLY
+      // Section V: Contracts → GPS vs Fortune Teller ONLY (HARD-CODED FOR TESTING)
+      console.log(`DEBUG: Section V detected - FORCING GPS vs Fortune Teller metaphor`);
       selectedMetaphor = METAPHOR_GPS_VS_FORTUNE_TELLER[type];
       metaphorName = 'GPS_VS_FORTUNE_TELLER';
       break;
@@ -795,8 +802,13 @@ export async function generateInitialReasoningPrompt(question: Question, userSel
     ? `${cognitivePrefix}\n\n${MODULAR_SYSTEM_PROMPT}`
     : MODULAR_SYSTEM_PROMPT;
   
+  // === TEACHING METAPHOR: Get metaphor based on section (default to kinesthetic for initial prompt) ===
+  const teachingMetaphor = getTeachingMetaphor(question, 'kinesthetic', 'metaphors');
+  console.log(`DEBUG: generateInitialReasoningPrompt - teachingMetaphor: ${teachingMetaphor ? teachingMetaphor.substring(0, 50) + '...' : 'NULL'}`);
+  
   // === MODULAR CASCADE: Build 3 SEPARATE blocks ===
-  const block1Fact = `AUTHORITATIVE FACT: ${effectiveExplanation}`;
+  const metaphorAddendum = teachingMetaphor ? `\n\n**MANDATORY METAPHOR**: ${teachingMetaphor}` : '';
+  const block1Fact = `AUTHORITATIVE FACT: ${effectiveExplanation}${metaphorAddendum}`;
   const block2Analysis = `LOGICAL ERROR ANALYSIS:
 Question: "${questionText}"
 Student chose (${wrongAnswerLetter}): "${wrongAnswerText}"
@@ -845,9 +857,13 @@ The student confused this choice with the correct legal principle.`;
     
     let responseText = response.text?.trim();
     if (!responseText || responseText.length < 20) {
-      // NO BUNDLE OF STICKS FALLBACK: Use generic Socratic question instead
+      // FALLBACK: Use teaching metaphor if available, otherwise use Socratic question
+      const fallbackText = teachingMetaphor 
+        ? `${teachingMetaphor} What legal principle does this illuminate?`
+        : `What legal boundary separates your choice from the correct answer?`;
+      console.log(`DEBUG: AI response too short, using fallback: ${fallbackText.substring(0, 50)}...`);
       return { 
-        prompt: `The correct answer differs from your choice. What legal principle distinguishes them?`,
+        prompt: fallbackText,
         cognitiveDetection: cognitiveDetection.type !== 'none' ? cognitiveDetection : undefined,
       };
     }
@@ -876,9 +892,13 @@ The student confused this choice with the correct legal principle.`;
     };
   } catch (error) {
     console.error('Error generating initial prompt:', error);
-    // NO BUNDLE OF STICKS FALLBACK: Use generic Socratic question instead
+    // FALLBACK: Use teaching metaphor if available, otherwise use Socratic question
+    const fallbackText = teachingMetaphor 
+      ? `${teachingMetaphor} What legal principle does this illuminate?`
+      : `What legal boundary separates your choice from the correct answer?`;
+    console.log(`DEBUG: AI error, using fallback: ${fallbackText.substring(0, 50)}...`);
     return { 
-      prompt: `The correct answer differs from your choice. What legal principle distinguishes them?`,
+      prompt: fallbackText,
       cognitiveDetection: cognitiveDetection.type !== 'none' ? cognitiveDetection : undefined,
     };
   }
