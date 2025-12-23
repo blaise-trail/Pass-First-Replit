@@ -1119,6 +1119,160 @@
       "category": "Land Use",
       "definition": "A federal law regulating the sale of land across state lines to prevent fraud.",
       "story": "The 'Don't Buy a Swamp' law. If you're selling lots in Florida to people in Texas, you have to give them a detailed 'Property Report' first."
+    },
+    {
+      "id": "nat_161",
+      "term": "Property Management Agreement",
+      "category": "Property Management",
+      "definition": "An employment contract between an owner and a property manager establishing a general agency relationship.",
+      "story": "The 'Manager's Handbook.' It gives you the power to act like the owner—hiring repairmen and signing leases—while the actual owner just waits for the profit."
+    },
+    {
+      "id": "nat_162",
+      "term": "Management Proposal",
+      "category": "Property Management",
+      "definition": "A plan created by a property manager that outlines the owner's goals and how the manager will achieve them.",
+      "story": "The 'Game Plan.' It's the interview stage where you tell the owner, 'Here is how I will make your building more profitable and keep your tenants happy.'"
+    },
+    {
+      "id": "nat_163",
+      "term": "Operating Budget",
+      "category": "Property Management",
+      "definition": "A projection of income and expenses for the operation of a property over a one-year period.",
+      "story": "The 'Yearly Forecast.' It's your best guess at how much rent you'll collect versus how many lightbulbs and roof repairs you'll have to pay for."
+    },
+    {
+      "id": "nat_164",
+      "term": "Capital Expenditures",
+      "category": "Property Management",
+      "definition": "Funds used by a company to acquire, upgrade, and maintain physical assets such as property, buildings, or equipment.",
+      "story": "The 'Big Ticket Items.' Unlike buying a new mop, this is spending $20k on a new roof or $50k on a new parking lot. It's an investment in the building's life."
+    },
+    {
+      "id": "nat_165",
+      "term": "Preventive Maintenance",
+      "category": "Property Management",
+      "definition": "Regularly scheduled inspections and care to prevent costly repairs and keep systems running efficiently.",
+      "story": "The 'Oil Change' for a building. You spend a little money now to service the AC so you don't have to spend a lot of money later when it explodes in July."
+    },
+    {
+      "id": "nat_166",
+      "term": "Corrective Maintenance",
+      "category": "Property Management",
+      "definition": "Actual repairs that keep the building's equipment and utilities functioning.",
+      "story": "The 'Fix It' list. This is reacting to a problem—the toilet is overflowing, the light is out, or the lock is broken. You are 'correcting' a failure."
+    },
+    {
+      "id": "nat_167",
+      "term": "Risk Management",
+      "category": "Property Management",
+      "definition": "The process of identifying and evaluating potential risks to decide how to handle them (Avoid, Control, Transfer, or Retain).",
+      "story": "The 'Safety Shield.' You decide if you should fix the icy sidewalk (Control) or just buy a huge insurance policy (Transfer) to protect the owner's wallet."
+    },
+    {
+      "id": "nat_168",
+      "term": "ADA (Americans with Disabilities Act)",
+      "category": "Land Use",
+      "definition": "A federal law requiring commercial properties to be accessible to people with disabilities.",
+      "story": "The 'Equal Access' law. If you manage a store or office, you must have ramps and wide doors so everyone can get inside and do business."
+    },
+    {
+      "id": "nat_169",
+      "term": "Leasehold Estate",
+      "category": "Leasing",
+      "definition": "A tenant's right to occupy real estate during the term of a lease.",
+      "story": "You don't own the dirt, but you 'own' the right to live there for a specific amount of time. It's temporary ownership."
+    },
+    {
+      "id": "nat_170",
+      "term": "Gross Lease",
+      "category": "Leasing",
+      "definition": "A lease where the tenant pays a fixed rent and the landlord pays all property expenses (taxes, insurance, utilities).",
+      "story": "The 'All-Inclusive' lease. You pay one check, and the landlord worries about the rest of the bills. Common in residential rentals."
+    },
+    {
+      "id": "nat_171",
+      "term": "Percentage Lease",
+      "category": "Leasing",
+      "definition": "A lease where the rent is based on a minimum fixed fee plus a percentage of the tenant's gross income.",
+      "story": "The 'Retail Partnership.' The landlord says, 'If you make more money selling shoes, I make more money in rent.' It aligns the landlord's success with the tenant's."
+    },
+    {
+      "id": "nat_172",
+      "term": "Graduated Lease",
+      "category": "Leasing",
+      "definition": "A lease that provides for specific rent increases at set future dates.",
+      "story": "The 'Step-Up' lease. You pay $1,000 this year, $1,100 next year, and $1,200 the year after. It helps a new business start cheap and pay more as they grow."
+    },
+    {
+      "id": "nat_173",
+      "term": "Ground Lease",
+      "category": "Leasing",
+      "definition": "A lease of land only, on which the tenant usually builds their own building.",
+      "story": "The 'Dirt Only' deal. You rent the land for 99 years, build a hotel on it, and when the lease is up, the landlord gets the land AND the hotel."
+    },
+    {
+      "id": "nat_174",
+      "term": "Assignment (Lease)",
+      "category": "Leasing",
+      "definition": "The transfer in writing of all interest in a contract or lease to another party.",
+      "story": "The 'Complete Swap.' You hand over your entire lease to a new person. They take over the rights and the responsibilities completely."
+    },
+    {
+      "id": "nat_175",
+      "term": "Sublease",
+      "category": "Leasing",
+      "definition": "The transfer of some of the tenant's interest, but not all, to another party (the original tenant remains liable).",
+      "story": "The 'Middle-Man' deal. You rent your apartment to a friend for the summer. You're still the one the landlord will sue if the rent isn't paid."
+    },
+    {
+      "id": "nat_176",
+      "term": "Actual Eviction",
+      "category": "Leasing",
+      "definition": "The legal process of removing a tenant from the premises for a breach of the lease.",
+      "story": "The 'Formal Boot.' The landlord goes to court, gets a judgment, and the sheriff physically removes the tenant and their stuff."
+    },
+    {
+      "id": "nat_177",
+      "term": "Police Power",
+      "category": "Land Use",
+      "definition": "The government's right to regulate the use of real property for the public's health, safety, and welfare.",
+      "story": "The 'Rule Maker.' This isn't about sirens and badges; it's about the government's right to tell you that you can't build a factory in a neighborhood."
+    },
+    {
+      "id": "nat_178",
+      "term": "Condemnation",
+      "category": "Land Use",
+      "definition": "The actual process or act of taking property under eminent domain.",
+      "story": "The 'Act of Taking.' Eminent Domain is the *right*; Condemnation is the *action* of the government actually seizing the house."
+    },
+    {
+      "id": "nat_179",
+      "term": "Taxation (Government Power)",
+      "category": "Land Use",
+      "definition": "The right of the government to charge property owners to pay for public services.",
+      "story": "The 'Membership Fee.' You pay property taxes so the city can have schools, fire trucks, and paved roads."
+    },
+    {
+      "id": "nat_180",
+      "term": "Zoning",
+      "category": "Land Use",
+      "definition": "Local laws that control how land is used and what can be built on it.",
+      "story": "The 'City Organizer.' It ensures that a loud nightclub doesn't open up right next to a quiet nursery."
+    },
+    {
+      "id": "nat_181",
+      "term": "Conditional Use Permit (Special Use)",
+      "category": "Land Use",
+      "definition": "Permission for a use that is generally inconsistent with zoning but provides a public benefit (e.g., a daycare in a residential zone).",
+      "story": "The 'Public Good' pass. The neighborhood is for houses only, but the city allows a small church or daycare because the neighbors actually need it."
+    },
+    {
+      "id": "nat_182",
+      "term": "Subdivision Regulations",
+      "category": "Land Use",
+      "definition": "The act of dividing a single tract of land into smaller lots for sale or development.",
+      "story": "The 'Pizza Slice' method. A developer buys 100 acres and 'slices' it into 200 small house lots."
     }
   ],
   "state": [
