@@ -29,13 +29,13 @@ function renderMessageWithFormatting(text: string) {
         </span>
       );
     }
-    // Now handle *italics* within non-bold parts (student's chosen answer)
+    // Now handle *italics* within non-bold parts (student's wrong answer - red to indicate error)
     const italicParts = part.split(/(\*[^*]+\*)/g);
     return italicParts.map((subPart, j) => {
       if (subPart.startsWith('*') && subPart.endsWith('*') && subPart.length > 2) {
         const italicText = subPart.slice(1, -1);
         return (
-          <span key={`${i}-${j}`} className="font-medium italic text-[#DB8B0D] dark:text-[#F5C563]">
+          <span key={`${i}-${j}`} className="font-medium italic text-destructive dark:text-red-400">
             {italicText}
           </span>
         );
