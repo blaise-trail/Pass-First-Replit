@@ -1,0 +1,98 @@
+{
+    "id": "nat_287",
+    "term": "Reconciliation",
+    "category": "Appraisal",
+    "definition": "The final step in the appraisal process, in which the appraiser combines the estimates of value from the different approaches.",
+    "story": "The 'Final Weigh-in.' The appraiser looks at the results from all three methods and decides which one is the most reliable for this specific house."
+  },
+  {
+    "id": "nat_288",
+    "term": "Closing",
+    "category": "Closing",
+    "definition": "The point at which ownership of a property is transferred in exchange for the selling price.",
+    "story": "The 'Finish Line.' Everyone meets, signs a mountain of paper, and the buyer finally gets the keys."
+  },
+  {
+    "id": "nat_289",
+    "term": "Escrow Closing",
+    "category": "Closing",
+    "definition": "A closing where a disinterested third party (escrow agent) coordinates the closing activities.",
+    "story": "The 'Remote Finish.' Instead of everyone sitting at one table, you all send your papers to one office and they handle the swap for you."
+  },
+  {
+    "id": "nat_290",
+    "term": "Proration",
+    "category": "Closing",
+    "definition": "The division of financial responsibility between the buyer and the seller for such items as taxes and fuel oil.",
+    "story": "The 'Fair Share.' If the seller lived in the house for exactly half the year, they should pay exactly half the year's property taxes."
+  },
+  {
+    "id": "nat_291",
+    "term": "Accrued Items",
+    "category": "Closing",
+    "definition": "On a closing statement, items of expense that are incurred but not yet payable, such as interest on a mortgage or taxes that will be paid in the future.",
+    "story": "The 'Past Debts.' These are bills the seller owes but hasn't paid yet. They show up as a credit to the buyer."
+  },
+  {
+    "id": "nat_292",
+    "term": "Prepaid Items",
+    "category": "Closing",
+    "definition": "On a closing statement, items that have been paid in advance by the seller, such as fuel oil in a tank or insurance premiums.",
+    "story": "The 'Bonus' leftovers. The seller already paid for the full year of insurance, so the buyer has to pay the seller back for the months they didn't use."
+  },
+  {
+    "id": "nat_293",
+    "term": "Debit",
+    "category": "Closing",
+    "definition": "On a closing statement, an amount entered in a person's favor—either an amount the party has paid or an amount for which the party must be reimbursed.",
+    "story": "The 'Charge.' Think of it as a subtraction from your pile of money at the table."
+  },
+  {
+    "id": "nat_294",
+    "term": "Credit",
+    "category": "Closing",
+    "definition": "On a closing statement, an amount entered in a person's favor.",
+    "story": "The 'Addition.' Think of it as more money being added to your side of the ledger."
+  },
+  {
+    "id": "nat_295",
+    "term": "Seller's Net",
+    "category": "Math",
+    "definition": "The amount of money the seller receives after all expenses and the mortgage payoff are deducted.",
+    "story": "The 'Take Home.' This is the only number the seller really cares about at the end of the day."
+  },
+  {
+    "id": "nat_296",
+    "term": "Interest",
+    "category": "Math",
+    "definition": "A charge made by a lender for the use of money.",
+    "story": "The 'Rent' on money. You're paying the bank for the privilege of using their $200k today."
+  },
+  {
+    "id": "nat_297",
+    "term": "Usury",
+    "category": "Finance",
+    "definition": "Charging interest at a higher rate than the maximum rate established by state law.",
+    "story": "The 'Illegal Interest.' It’s like being a loan shark. States set limits so banks can't charge 50% interest."
+  },
+  {
+    "id": "nat_298",
+    "term": "Code of Ethics",
+    "category": "Professional Practice",
+    "definition": "A written system of standards for ethical conduct.",
+    "story": "The 'High Road.' In real estate, this usually refers to the NAR (National Association of Realtors) rules that go above and beyond what the law requires."
+  },
+  {
+    "id": "nat_299",
+    "term": "Arbitration",
+    "category": "Professional Practice",
+    "definition": "A way to settle a dispute without going to court, where a neutral third party makes a binding decision.",
+    "story": "The 'Private Judge.' Realtors often agree to use this to settle commission disputes quickly and quietly."
+  },
+  {
+    "id": "nat_300",
+    "term": "Golden Rule",
+    "category": "Professional Practice",
+    "definition": "The guiding principle of the NAR Code of Ethics: 'Do unto others as you would have them do unto you.'",
+    "story": "The 'Foundation.' If you treat every client and every other agent with the same respect you want, you’ll never violate the Code of Ethics."
+  }
