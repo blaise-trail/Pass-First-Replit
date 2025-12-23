@@ -1056,6 +1056,69 @@
       "category": "Land Use",
       "definition": "A map of a town, section, or subdivision indicating the location and boundaries of individual properties.",
       "story": "The 'Legal Jigsaw Puzzle.' It shows exactly how the 100-acre field was chopped up into 'Lot 1, Block A' and 'Lot 2, Block A.'"
+    },
+    {
+      "id": "nat_152",
+      "term": "PUD (Planned Unit Development)",
+      "category": "Land Use",
+      "definition": "A planned combination of diverse land uses, such as housing, recreation, and shopping, in one contained development.",
+      "story": "The 'Mini-Village.' You can live in a townhouse, walk to the gym, and grab groceries at the shop, all within the same planned community."
+    },
+    {
+      "id": "nat_153",
+      "term": "Density Zoning",
+      "category": "Land Use",
+      "definition": "Zoning ordinances that restrict the maximum number of houses per acre that may be built.",
+      "story": "The 'Crowd Control.' The city says you can only build 4 houses per acre to make sure the neighborhood doesn't get too crowded and overwhelm the sewers."
+    },
+    {
+      "id": "nat_154",
+      "term": "Incentive Zoning",
+      "category": "Land Use",
+      "definition": "Providing developers with rewards (like building higher) if they provide a public benefit (like a park).",
+      "story": "The 'Quid Pro Quo.' The city says, 'If you build a public playground at the base of your building, we'll let you add 5 extra floors to the top.'"
+    },
+    {
+      "id": "nat_155",
+      "term": "Subdivider",
+      "category": "Land Use",
+      "definition": "A person who buys undeveloped land and divides it into smaller lots for sale.",
+      "story": "The 'Land Slicer.' They buy the big cake and cut it into slices, but they don't necessarily build the houses themselves."
+    },
+    {
+      "id": "nat_156",
+      "term": "Developer",
+      "category": "Land Use",
+      "definition": "A person who improves land by adding buildings, roads, and utilities.",
+      "story": "The 'Home Maker.' They take the slices of land and actually build the roads, the sewers, and the houses on top of them."
+    },
+    {
+      "id": "nat_157",
+      "term": "Impact Fees",
+      "category": "Land Use",
+      "definition": "Charges to developers to help pay for the cost of public services required by a new development (schools, roads).",
+      "story": "The 'Pay to Play' fee. If you build 500 new houses, the city makes you pay for the extra traffic lights and the new wing of the elementary school."
+    },
+    {
+      "id": "nat_158",
+      "term": "Restrictive Covenants",
+      "category": "Land Use",
+      "definition": "Private agreements that affect land use; they 'run with the land' and are binding on future owners.",
+      "story": "The 'Permanent Rules.' These are usually written by the developer and say you can't have a purple roof or a chain-link fence, no matter who owns the house."
+    },
+    {
+      "id": "nat_159",
+      "term": "Laches",
+      "category": "Land Use",
+      "definition": "A legal principle where a right is lost because of a delay in asserting it.",
+      "story": "The 'Use It or Lose It' rule. If your neighbor breaks a deed restriction and you wait 5 years to complain, the court might say you waited too long to care."
+    },
+    {
+      "id": "nat_160",
+      "term": "Interstate Land Sales Full Disclosure Act",
+      "category": "Land Use",
+      "definition": "A federal law regulating the sale of land across state lines to prevent fraud.",
+      "story": "The 'Don't Buy a Swamp' law. If you're selling lots in Florida to people in Texas, you have to give them a detailed 'Property Report' first."
     }
   ],
   "state": [
