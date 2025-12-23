@@ -1,0 +1,282 @@
+[
+  {
+    "id": "nat_211",
+    "term": "Executory Contract",
+    "category": "Contracts",
+    "definition": "A contract in which something remains to be done by one or both parties.",
+    "story": "The 'In-Progress' deal. From the moment the seller accepts the offer until the day of closing, the contract is executory. It's a work in progress."
+  },
+  {
+    "id": "nat_212",
+    "term": "Executed Contract",
+    "category": "Contracts",
+    "definition": "A contract in which all parties have fulfilled their promises and performed the contract.",
+    "story": "The 'Done Deal.' After the keys are handed over and the money is wired, the contract is executed. Everyone did what they said they would do."
+  },
+  {
+    "id": "nat_213",
+    "term": "Void Contract",
+    "category": "Contracts",
+    "definition": "A contract that has no legal force or effect because it lacks an essential element or is for an illegal purpose.",
+    "story": "The 'Dead on Arrival.' A contract to sell a house for illegal drugs is void. It never legally existed in the eyes of the court."
+  },
+  {
+    "id": "nat_214",
+    "term": "Voidable Contract",
+    "category": "Contracts",
+    "definition": "A contract that appears valid but may be rescinded or disaffirmed by one of the parties based on a legal principle.",
+    "story": "The 'Choice to Cancel.' If a minor signs a contract, they can choose to walk away. It’s valid *unless* the person with the legal 'out' decides to kill it."
+  },
+  {
+    "id": "nat_215",
+    "term": "Unenforceable Contract",
+    "category": "Contracts",
+    "definition": "A contract that may be valid between the parties but the court will not force them to perform it.",
+    "story": "The 'Oral Agreement' trap. In real estate, if it isn't in writing, a judge won't help you enforce it. It's a 'handshake' that the law won't back up."
+  },
+  {
+    "id": "nat_216",
+    "term": "Assignment of Contract",
+    "category": "Contracts",
+    "definition": "The transfer of rights and duties under a contract to a third party.",
+    "story": "The 'Contract Flip.' If I have a contract to buy a house but I decide to let my brother buy it instead, I 'assign' my rights to him."
+  },
+  {
+    "id": "nat_217",
+    "term": "Novation",
+    "category": "Contracts",
+    "definition": "The substitution of a new contract for an old one, or the substitution of a new party for an old one.",
+    "story": "The 'Clean Slate.' Instead of just handing over duties, you rip up the old contract and sign a brand new one. The old person is totally off the hook."
+  },
+  {
+    "id": "nat_218",
+    "term": "Breach of Contract",
+    "category": "Contracts",
+    "definition": "The failure, without legal excuse, of a promisor to perform the obligations of a contract.",
+    "story": "The 'Broken Promise.' If the buyer just decides not to show up on closing day with the money, they have breached the contract."
+  },
+  {
+    "id": "nat_219",
+    "term": "Specific Performance",
+    "category": "Contracts",
+    "definition": "A legal action to compel a party to carry out the terms of a contract.",
+    "story": "The 'Force the Sale.' A buyer sues a seller who tried to back out, asking the judge to make the seller sign the deed because money isn't a good enough substitute."
+  },
+  {
+    "id": "nat_220",
+    "term": "Liquidated Damages",
+    "category": "Contracts",
+    "definition": "An amount of money, agreed to in advance, that will serve as compensation if one party breaches.",
+    "story": "The 'Earnest Money' rule. The contract says if the buyer flakes, the seller gets to keep the deposit and nothing more. It settles the 'debt' in advance."
+  },
+  {
+    "id": "nat_221",
+    "term": "Statute of Frauds",
+    "category": "Contracts",
+    "definition": "A state law that requires certain instruments, such as deeds and purchase agreements, to be in writing to be legally enforceable.",
+    "story": "The 'Ink or It's Fake' law. Its whole purpose is to prevent fraud by making sure big deals like land sales are documented on paper."
+  },
+  {
+    "id": "nat_222",
+    "term": "Equitable Title",
+    "category": "Contracts",
+    "definition": "The interest held by a vendee (buyer) under a contract for deed or an installment contract.",
+    "story": "The 'Future Ownership' right. Even if you don't have the deed yet, you have the right to get it once you finish your payments. You are the owner 'in equity.'"
+  },
+  {
+    "id": "nat_223",
+    "term": "Contingency",
+    "category": "Contracts",
+    "definition": "A condition in a contract that must be met before the contract is legally binding.",
+    "story": "The 'Escape Hatch.' 'I will buy this house *if* I can get a loan' or '*if* the inspection is good.' If the condition fails, I can walk away safely."
+  },
+  {
+    "id": "nat_224",
+    "term": "Option Contract",
+    "category": "Contracts",
+    "definition": "An agreement to keep open for a set period an offer to sell or purchase property.",
+    "story": "The 'Right to Decide.' I pay you $5,000 to keep the house off the market for 30 days while I decide if I want to buy it. You can't sell to anyone else, but I don't *have* to buy."
+  },
+  {
+    "id": "nat_225",
+    "term": "Right of First Refusal",
+    "category": "Contracts",
+    "definition": "The right to have the first opportunity to purchase or lease a property if the owner decides to sell or lease.",
+    "story": "The 'Cut in Line' pass. The owner doesn't have to sell, but if they *do* get an offer from someone else, they have to ask me if I want to match it first."
+  },
+  {
+    "id": "nat_226",
+    "term": "Listing Agreement",
+    "category": "Agency",
+    "definition": "An employment contract between a broker and a seller.",
+    "story": "The 'Help Wanted' sign. The seller is hiring the broker to find a buyer. This is a personal service contract, not a land contract."
+  },
+  {
+    "id": "nat_227",
+    "term": "Promissory Note",
+    "category": "Finance",
+    "definition": "A financing instrument that states the terms of the underlying obligation, is signed by its maker, and is negotiable (transferable to a third party).",
+    "story": "The 'IOU.' It’s the actual promise to pay the money back. The mortgage is the security, but the Note is the debt itself."
+  },
+  {
+    "id": "nat_228",
+    "term": "Mortgage",
+    "category": "Finance",
+    "definition": "A conditional transfer or pledge of real estate as security for the payment of a debt.",
+    "story": " The 'Collateral Tag.' It tells the world: 'If this person doesn't pay their IOU, the bank can take this specific house.'"
+  },
+  {
+    "id": "nat_229",
+    "term": "Mortgagor",
+    "category": "Finance",
+    "definition": "A borrower in a mortgage loan (the one who gives the mortgage to the lender).",
+    "story": "The 'Giver.' The borrower (Mortgag-OR) gives the bank a lien on their house. Remember: 'OR' = Giver, 'EE' = Receiver."
+  },
+  {
+    "id": "nat_230",
+    "term": "Mortgagee",
+    "category": "Finance",
+    "definition": "A lender in a mortgage loan (the one who receives the mortgage/lien).",
+    "story": "The 'Receiver.' The bank (Mortgag-EE) receives the security interest from the homeowner."
+  },
+  {
+    "id": "nat_231",
+    "term": "Deed of Trust",
+    "category": "Finance",
+    "definition": "An instrument used to create a mortgage lien by which the borrower conveys title to a trustee, who holds it as security for the benefit of the lender (beneficiary).",
+    "story": "The 'Three-Way' Loan. In many states (like Texas), the bank doesn't hold the lien; a neutral 'Trustee' does. If you stop paying, the Trustee handles the foreclosure."
+  },
+  {
+    "id": "nat_232",
+    "term": "Trustor",
+    "category": "Finance",
+    "definition": "A borrower in a deed of trust.",
+    "story": "The 'Borrower.' You are trusting the Trustee to hold onto your 'title' while you pay back your loan."
+  },
+  {
+    "id": "nat_233",
+    "term": "Trustee",
+    "category": "Finance",
+    "definition": "The third party who holds 'naked' or 'bare' title in a deed of trust for the benefit of the lender.",
+    "story": "The 'Middle-Man.' They don't live in the house and they don't get the interest. They just wait to see if you pay. If you don't, they sell the house for the bank."
+  },
+  {
+    "id": "nat_234",
+    "term": "Beneficiary",
+    "category": "Finance",
+    "definition": "The lender in a deed of trust.",
+    "story": "The 'Profit Taker.' The bank is the beneficiary because they 'benefit' from the interest you pay."
+  },
+  {
+    "id": "nat_235",
+    "term": "Acceleration Clause",
+    "category": "Finance",
+    "definition": "The clause in a mortgage or deed of trust that can be enforced to make the entire debt due immediately if the borrower defaults.",
+    "story": "The 'Pedal to the Metal.' If you miss too many payments, the bank 'accelerates' the schedule and says, 'You owe us the whole $300,000 right now, not just this month's payment.'"
+  },
+  {
+    "id": "nat_236",
+    "term": "Alienation Clause (Due-on-Sale)",
+    "category": "Finance",
+    "definition": "A provision in a mortgage that entitles the lender to the full payment of the loan if the property is sold.",
+    "story": "The 'Anti-Transfer' rule. You can't just sell your house and let the new guy keep your low interest rate. The bank wants their money back as soon as you 'alienate' (sell) the property."
+  },
+  {
+    "id": "nat_237",
+    "term": "Defeasance Clause",
+    "category": "Finance",
+    "definition": "A clause in a mortgage that requires the lender to execute a satisfaction (release) of the lien when the debt has been paid in full.",
+    "story": "The 'Victory Clause.' Once you pay off the loan, the bank's power is 'defeated' and they must clear your title."
+  },
+  {
+    "id": "nat_238",
+    "term": "Prepayment Penalty",
+    "category": "Finance",
+    "definition": "A charge imposed on a borrower who pays off the loan principal early.",
+    "story": "The 'Lost Interest' fee. The bank was counting on 30 years of interest. If you pay early, they make you pay a fee to make up for their lost profit."
+  },
+  {
+    "id": "nat_239",
+    "term": "Point (Discount Point)",
+    "category": "Finance",
+    "definition": "A unit of measurement used for various loan charges; one point equals 1% of the loan amount.",
+    "story": "The 'Rate Buyer.' You pay 1% of the loan upfront (a point) to the bank in exchange for a lower interest rate over the life of the loan."
+  },
+  {
+    "id": "nat_240",
+    "term": "Loan Origination Fee",
+    "category": "Finance",
+    "definition": "A fee charged by a lender to cover the administrative costs of making a loan.",
+    "story": "The 'Setup Fee.' It’s the cost of the bank doing the paperwork and checking your credit to get the loan started."
+  },
+  {
+    "id": "nat_241",
+    "term": "Amortized Loan",
+    "category": "Finance",
+    "definition": "A loan in which the principal as well as the interest is payable in monthly or other periodic installments over the term of the loan.",
+    "story": " The 'Killing the Debt' loan. Every month, your payment 'kills' a little bit of the interest and a little bit of the principal until the balance is zero."
+  },
+  {
+    "id": "nat_242",
+    "term": "Balloon Payment",
+    "category": "Finance",
+    "definition": "A final payment of a mortgage loan that is considerably larger than the required periodic payments.",
+    "story": "The 'Big Finish.' You pay small amounts for 5 years, and then suddenly you owe a massive 'balloon' of cash at the very end."
+  },
+  {
+    "id": "nat_243",
+    "term": "Straight Loan (Interest-Only)",
+    "category": "Finance",
+    "definition": "A loan in which only interest is paid during the term of the loan, with the entire principal amount due with the final interest payment.",
+    "story": "The 'Rent-a-Loan.' You aren't paying down the debt at all; you're just paying the 'rent' (interest) to use the bank's money until you pay the whole chunk back later."
+  },
+  {
+    "id": "nat_244",
+    "term": "Adjustable-Rate Mortgage (ARM)",
+    "category": "Finance",
+    "definition": "A loan characterized by a fluctuating interest rate, usually one tied to a bank or savings and loan association cost-of-funds index.",
+    "story": "The 'Rollercoaster' loan. Your payment might be cheap today, but if the market rates go up, your monthly payment goes up with them."
+  },
+  {
+    "id": "nat_245",
+    "term": "Negative Amortization",
+    "category": "Finance",
+    "definition": "An increase in the loan balance that occurs when the monthly payment is less than the interest due.",
+    "story": "The 'Growing Debt' trap. If your payment is so small it doesn't even cover the interest, that leftover interest gets added to your principal. You're actually getting *deeper* in debt every month."
+  },
+  {
+    "id": "nat_246",
+    "term": "PITI (Principal, Interest, Taxes, Insurance)",
+    "category": "Finance",
+    "definition": "The four components of a monthly mortgage payment.",
+    "story": "The 'Full Check.' When you say 'my mortgage is $2,000,' you usually mean this combo of everything required to keep the house."
+  },
+  {
+    "id": "nat_247",
+    "term": "Judicial Foreclosure",
+    "category": "Finance",
+    "definition": "A foreclosure that allows the property to be sold by court order after the mortgagee has given sufficient public notice.",
+    "story": "The 'Courtroom' route. The bank has to sue you in court to get permission to sell your house. Common in 'Lien Theory' states."
+  },
+  {
+    "id": "nat_248",
+    "term": "Non-Judicial Foreclosure",
+    "category": "Finance",
+    "definition": "A foreclosure process that does not require court action; used when a power-of-sale clause is in the mortgage/deed of trust.",
+    "story": "The 'Express' route. Because you signed a Deed of Trust with a 'Power of Sale,' the Trustee can sell your house without waiting for a judge to weigh in."
+  },
+  {
+    "id": "nat_249",
+    "term": "Equity of Redemption",
+    "category": "Finance",
+    "definition": "The right of a borrower in default to stop a foreclosure by paying off the entire debt plus costs BEFORE the sale.",
+    "story": "The 'Last Minute Save.' You win the lottery the day before the auction and pay the bank everything you owe. You get to keep your house."
+  },
+  {
+    "id": "nat_250",
+    "term": "Statutory Right of Redemption",
+    "category": "Finance",
+    "definition": "The right of a defaulted borrower to recover property AFTER a foreclosure sale.",
+    "story": "The 'Post-Auction Replay.' In some states (but not usually for home mortgages in TX), you can show up months *after* the house was sold, pay the new owner, and take the house back."
+  }
+]
