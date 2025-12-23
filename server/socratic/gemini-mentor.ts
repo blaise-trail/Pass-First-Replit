@@ -228,14 +228,14 @@ const TEACHING_METAPHORS: Record<string, { metaphor: string; type: 'visual' | 'a
     { metaphor: 'Earnest money is like putting your hand on the table - a physical commitment that shows you are in the game.', type: 'kinesthetic' },
   ],
   'flood': [
-    { metaphor: 'Picture a flood map as a color-coded warning sign - red zones mean mandatory insurance, yellow means caution, green means clear.', type: 'visual' },
-    { metaphor: 'A flood zone disclosure sounds like a weather report - the agent reads the map, but only FEMA can declare the official forecast.', type: 'auditory' },
-    { metaphor: 'Think of it like Pilot vs. Air Traffic Controller: the agent can SEE the weather (flood map), but only the Controller (Surveyor/FEMA) can clear the plane for landing (certify the zone). The agent observes and discloses; the surveyor certifies.', type: 'kinesthetic' },
+    { metaphor: 'The Map vs The Fortune: agents show historical flood data (The Map). Guaranteeing future flood status (The Fortune) is outside your license.', type: 'visual' },
+    { metaphor: 'The Map vs The Fortune: your license lets you read FEMA records (The Map). Future flood guarantees (The Fortune) are fortune-telling.', type: 'auditory' },
+    { metaphor: 'The Map vs The Fortune: agents provide historical data (The Map). Future guarantees (The Fortune) cross the line from disclosure to prediction.', type: 'kinesthetic' },
   ],
   'flood zone': [
-    { metaphor: 'Picture a flood map as a color-coded warning sign - red zones mean mandatory insurance, yellow means caution, green means clear.', type: 'visual' },
-    { metaphor: 'A flood zone disclosure sounds like a weather report - the agent reads the map, but only FEMA can declare the official forecast.', type: 'auditory' },
-    { metaphor: 'Think of it like Pilot vs. Air Traffic Controller: the agent can SEE the weather (flood map), but only the Controller (Surveyor/FEMA) can clear the plane for landing (certify the zone). The agent observes and discloses; the surveyor certifies.', type: 'kinesthetic' },
+    { metaphor: 'The Map vs The Fortune: agents show historical flood data (The Map). Guaranteeing future flood status (The Fortune) is outside your license.', type: 'visual' },
+    { metaphor: 'The Map vs The Fortune: your license lets you read FEMA records (The Map). Future flood guarantees (The Fortune) are fortune-telling.', type: 'auditory' },
+    { metaphor: 'The Map vs The Fortune: agents provide historical data (The Map). Future guarantees (The Fortune) cross the line from disclosure to prediction.', type: 'kinesthetic' },
   ],
   'surveyor': [
     { metaphor: 'A surveyor\'s report is like a photograph with measurements - precise boundaries frozen in time.', type: 'visual' },
@@ -278,11 +278,35 @@ const SECTION_METAPHORS: Record<string, { metaphor: string; type: 'visual' | 'au
   ],
 };
 
-// === BUNDLE OF STICKS FALLBACK (when no specific metaphor available) ===
-const BUNDLE_OF_STICKS_FALLBACK = `Property rights are like a bundle of sticks - each stick is a separate right: possession, control, enjoyment, exclusion, disposition. Which stick does this question ask you to identify?`;
+// === STRICT METAPHOR DEFINITIONS ===
+// Each metaphor is hardcoded to prevent any possibility of mismatch
+const METAPHOR_BUNDLE_OF_STICKS = {
+  visual: 'Picture property rights as five colored ribbons tied together - possession, control, enjoyment, exclusion, disposition. Each ribbon is a distinct right.',
+  auditory: 'Property rights sound like a chord - five notes together: possession, control, enjoyment, exclusion, disposition. Remove one note, the harmony changes.',
+  kinesthetic: 'Property rights are a bundle of sticks. Each stick is a right: possession, control, enjoyment, exclusion, disposition. Remove one, the bundle shrinks.',
+};
 
-// Get relevant metaphor for a question's topic/subtopic, prioritizing SECTION-based matching
-// STRICT METAPHOR REQUIREMENT: When learnerMethod is 'metaphors', MUST return a metaphor (fallback to Bundle of Sticks)
+const METAPHOR_GPS_VS_FORTUNE_TELLER = {
+  visual: 'GPS vs Fortune Teller: agents have The Map (historical data, disclosures). Predicting future values is The Fortune - outside your license boundaries.',
+  auditory: 'GPS vs Fortune Teller: your license lets you read The Map (facts, history). Predicting The Fortune (future prices) is beyond your legal authority.',
+  kinesthetic: 'GPS vs Fortune Teller: agents follow The Map (contracts, historical data). Predicting The Fortune (future values) is fortune-telling - not navigation.',
+};
+
+const METAPHOR_SAFETY_NET = {
+  visual: 'The Safety Net: check your units (dollars, percentages, years) at each step. If units don\'t match, you\'ve made an error.',
+  auditory: 'The Safety Net: listen for numbers that echo back. If the question says 6% annually, your answer must reflect 6% - not 60% or 0.6%.',
+  kinesthetic: 'The Safety Net: before selecting, physically trace through each calculation step. If a number appears unchanged, you may have skipped a step.',
+};
+
+const METAPHOR_MAP_VS_FORTUNE = {
+  visual: 'The Map vs The Fortune: agents can show historical data (The Map). Predicting future guarantees (The Fortune) is outside your license.',
+  auditory: 'The Map vs The Fortune: your license lets you read existing records (The Map). Future guarantees (The Fortune) are fortune-telling, not advising.',
+  kinesthetic: 'The Map vs The Fortune: agents provide historical data (The Map). Future guarantees (The Fortune) cross the line from navigation to prediction.',
+};
+
+// === STRICT SECTION-BASED METAPHOR SELECTOR ===
+// Uses switch statement to GUARANTEE correct metaphor for each section
+// NO FALLBACK TO BUNDLE OF STICKS - returns null for unknown sections
 function getTeachingMetaphor(
   question: Question, 
   learnerType?: 'visual' | 'auditory' | 'kinesthetic',
@@ -293,54 +317,61 @@ function getTeachingMetaphor(
     return null;
   }
   
-  // === PRIORITY 1: SECTION-BASED MATCHING (National Exam Section ID) ===
-  // This ensures the CORRECT metaphor is used based on exam structure
   const section = (question.section || '').toUpperCase().trim();
-  
-  if (section && SECTION_METAPHORS[section]) {
-    const sectionMetaphors = SECTION_METAPHORS[section];
-    console.log(`[METAPHOR MATCH] Section ${section} found - using section-based metaphor`);
-    
-    // If we have a learner type preference, find matching metaphor
-    if (learnerType) {
-      const matchingMetaphor = sectionMetaphors.find(m => m.type === learnerType);
-      if (matchingMetaphor) {
-        return matchingMetaphor.metaphor;
-      }
-    }
-    // Fallback to first metaphor if no learner type or no match
-    return sectionMetaphors[0]?.metaphor || null;
-  }
-  
-  // === PRIORITY 2: TOPIC/KEYWORD-BASED MATCHING (fallback if section unavailable) ===
-  const topic = (question.topic || '').toLowerCase();
-  const subtopic = (question.subtopic || '').toLowerCase();
   const questionText = (question.questionText || '').toLowerCase();
+  const type = learnerType || 'kinesthetic'; // Default to kinesthetic if not specified
   
-  // Check for matching metaphor keywords
-  for (const [keyword, metaphors] of Object.entries(TEACHING_METAPHORS)) {
-    if (topic.includes(keyword) || subtopic.includes(keyword) || questionText.includes(keyword)) {
-      console.log(`[METAPHOR MATCH] Keyword '${keyword}' found - using topic-based metaphor`);
-      // If we have a learner type preference, find matching metaphor
-      if (learnerType) {
-        const matchingMetaphor = metaphors.find(m => m.type === learnerType);
-        if (matchingMetaphor) {
-          return matchingMetaphor.metaphor;
-        }
-      }
-      // Fallback to first metaphor if no learner type or no match
-      return metaphors[0]?.metaphor || null;
-    }
+  // === TOPIC-CHECK GUARDRAIL ===
+  // If question contains 'value', 'agent', or 'client', BLOCK Bundle of Sticks and force GPS
+  const agencyKeywords = ['value', 'agent', 'client', 'predict', 'future', 'guarantee', 'appreciate', 'depreciate'];
+  const hasAgencyKeywords = agencyKeywords.some(keyword => questionText.includes(keyword));
+  
+  if (hasAgencyKeywords) {
+    console.log(`[GUARDRAIL TRIGGERED] Keywords detected: forcing GPS vs Fortune Teller`);
+    console.log(`[Metaphor Triggered: GPS_VS_FORTUNE_TELLER] for [Section: ${section || 'UNKNOWN'}]`);
+    return METAPHOR_GPS_VS_FORTUNE_TELLER[type];
   }
   
-  // STRICT METAPHOR REQUIREMENT: If learnerMethod is 'metaphors' but no specific metaphor found,
-  // ALWAYS return the Bundle of Sticks fallback - never return null
-  if (learnerMethod === 'metaphors') {
-    console.log(`[METAPHOR FALLBACK] No section/topic match - using Bundle of Sticks fallback`);
-    return BUNDLE_OF_STICKS_FALLBACK;
+  // === STRICT SECTION SWITCH STATEMENT ===
+  let selectedMetaphor: string | null = null;
+  let metaphorName = 'NONE';
+  
+  switch (section) {
+    case 'I':
+      // Section I: Property Characteristics → Bundle of Sticks ONLY
+      selectedMetaphor = METAPHOR_BUNDLE_OF_STICKS[type];
+      metaphorName = 'BUNDLE_OF_STICKS';
+      break;
+      
+    case 'IV':
+      // Section IV: Agency → GPS vs Fortune Teller (agency duties)
+      selectedMetaphor = METAPHOR_GPS_VS_FORTUNE_TELLER[type];
+      metaphorName = 'GPS_VS_FORTUNE_TELLER';
+      break;
+      
+    case 'V':
+      // Section V: Contracts → GPS vs Fortune Teller ONLY
+      selectedMetaphor = METAPHOR_GPS_VS_FORTUNE_TELLER[type];
+      metaphorName = 'GPS_VS_FORTUNE_TELLER';
+      break;
+      
+    case 'VII':
+      // Section VII: Math → Safety Net ONLY
+      selectedMetaphor = METAPHOR_SAFETY_NET[type];
+      metaphorName = 'SAFETY_NET';
+      break;
+      
+    default:
+      // UNKNOWN SECTION: Return null - AI will use generic Socratic question
+      // DO NOT default to Bundle of Sticks
+      console.log(`[Metaphor Triggered: NONE] for [Section: ${section || 'UNKNOWN'}] - using generic Socratic question`);
+      return null;
   }
   
-  return null;
+  // === VERIFICATION LOGGING ===
+  console.log(`[Metaphor Triggered: ${metaphorName}] for [Section: ${section}]`);
+  
+  return selectedMetaphor;
 }
 
 // === ENFORCE 40-WORD LIMIT ===
@@ -814,9 +845,9 @@ The student confused this choice with the correct legal principle.`;
     
     let responseText = response.text?.trim();
     if (!responseText || responseText.length < 20) {
-      // NO GENERIC FALLBACKS: Use Bundle of Sticks Socratic question instead
+      // NO BUNDLE OF STICKS FALLBACK: Use generic Socratic question instead
       return { 
-        prompt: BUNDLE_OF_STICKS_FALLBACK,
+        prompt: `The correct answer differs from your choice. What legal principle distinguishes them?`,
         cognitiveDetection: cognitiveDetection.type !== 'none' ? cognitiveDetection : undefined,
       };
     }
@@ -845,9 +876,9 @@ The student confused this choice with the correct legal principle.`;
     };
   } catch (error) {
     console.error('Error generating initial prompt:', error);
-    // NO GENERIC FALLBACKS: Use Bundle of Sticks Socratic question instead
+    // NO BUNDLE OF STICKS FALLBACK: Use generic Socratic question instead
     return { 
-      prompt: BUNDLE_OF_STICKS_FALLBACK,
+      prompt: `The correct answer differs from your choice. What legal principle distinguishes them?`,
       cognitiveDetection: cognitiveDetection.type !== 'none' ? cognitiveDetection : undefined,
     };
   }
