@@ -1,9 +1,9 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Search, RotateCcw, BookOpen, ChevronDown } from "lucide-react";
+import { ArrowLeft, RotateCcw, BookOpen, AlertCircle, ListChecks, Trophy } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import vocabData from "@/data/vocabData.json";
@@ -20,16 +20,28 @@ interface LeitnerStatus {
   [termId: string]: "needsWork" | "mastered";
 }
 
-type StudyMode = "national" | "state";
+type StudyMode = "weak" | "full" | "mastery";
+type ContentMode = "national" | "state";
+
+function shuffleArray<T>(array: T[]): T[] {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
 
 export default function VocabularyVault() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   
-  const [studyMode, setStudyMode] = useState<StudyMode>("national");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [contentMode, setContentMode] = useState<ContentMode>("national");
+  const [studyMode, setStudyMode] = useState<StudyMode | null>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isFlipped, setIsFlipped] = useState(false);
   const [leitnerStatus, setLeitnerStatus] = useState<LeitnerStatus>({});
+  const [sessionCards, setSessionCards] = useState<VocabTerm[]>([]);
 
   useEffect(() => {
     const stored = localStorage.getItem("passfirst_vocab_leitner");
@@ -42,32 +54,80 @@ export default function VocabularyVault() {
     localStorage.setItem("passfirst_vocab_leitner", JSON.stringify(leitnerStatus));
   }, [leitnerStatus]);
 
-  const terms: VocabTerm[] = studyMode === "national" 
+  const allTerms: VocabTerm[] = contentMode === "national" 
     ? (vocabData.national as VocabTerm[]) 
     : (vocabData.state as VocabTerm[]);
 
-  const filteredTerms = terms.filter(term => {
-    const matchesSearch = searchQuery === "" || 
-      term.term.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      term.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      term.definition.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesSearch;
-  });
+  const weakCount = useMemo(() => 
+    allTerms.filter(t => leitnerStatus[t.id] === "needsWork").length,
+    [allTerms, leitnerStatus]
+  );
+  
+  const masteredCount = useMemo(() => 
+    allTerms.filter(t => leitnerStatus[t.id] === "mastered").length,
+    [allTerms, leitnerStatus]
+  );
 
-  const toggleExpand = useCallback((termId: string) => {
-    setExpandedId(prev => prev === termId ? null : termId);
+  const startSession = useCallback((mode: StudyMode) => {
+    let cards: VocabTerm[] = [];
+    
+    if (mode === "weak") {
+      cards = allTerms.filter(t => leitnerStatus[t.id] === "needsWork");
+    } else if (mode === "mastery") {
+      cards = allTerms.filter(t => leitnerStatus[t.id] === "mastered");
+    } else {
+      cards = [...allTerms];
+    }
+    
+    if (cards.length === 0) {
+      toast({
+        title: "No cards available",
+        description: mode === "weak" 
+          ? "You haven't marked any cards as 'Needs Work' yet."
+          : mode === "mastery"
+          ? "You haven't mastered any cards yet."
+          : "No cards available.",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    setSessionCards(shuffleArray(cards));
+    setCurrentIndex(0);
+    setIsFlipped(false);
+    setStudyMode(mode);
+  }, [allTerms, leitnerStatus, toast]);
+
+  const flipCard = useCallback(() => {
+    setIsFlipped(true);
   }, []);
 
-  const markStatus = useCallback((termId: string, status: "needsWork" | "mastered", e: { stopPropagation: () => void }) => {
-    e.stopPropagation();
-    setLeitnerStatus(prev => ({ ...prev, [termId]: status }));
-    toast({
-      title: status === "mastered" ? "Marked as Mastered" : "Added to Priority",
-      description: status === "mastered" 
-        ? "Great job! This term is now in your mastered list."
-        : "This term will appear highlighted for review.",
-    });
-  }, [toast]);
+  const markAndAdvance = useCallback((status: "needsWork" | "mastered") => {
+    const currentCard = sessionCards[currentIndex];
+    if (currentCard) {
+      setLeitnerStatus(prev => ({ ...prev, [currentCard.id]: status }));
+    }
+    
+    if (currentIndex < sessionCards.length - 1) {
+      setCurrentIndex(prev => prev + 1);
+      setIsFlipped(false);
+    } else {
+      toast({
+        title: "Session Complete",
+        description: `You reviewed ${sessionCards.length} cards.`,
+      });
+      setStudyMode(null);
+      setSessionCards([]);
+      setCurrentIndex(0);
+    }
+  }, [currentIndex, sessionCards, toast]);
+
+  const exitSession = useCallback(() => {
+    setStudyMode(null);
+    setSessionCards([]);
+    setCurrentIndex(0);
+    setIsFlipped(false);
+  }, []);
 
   const resetProgress = useCallback(() => {
     setLeitnerStatus({});
@@ -78,12 +138,104 @@ export default function VocabularyVault() {
     });
   }, [toast]);
 
-  const masteredCount = Object.values(leitnerStatus).filter(s => s === "mastered").length;
-  const needsWorkCount = Object.values(leitnerStatus).filter(s => s === "needsWork").length;
+  const currentCard = sessionCards[currentIndex];
+
+  if (studyMode && currentCard) {
+    return (
+      <div className="min-h-screen bg-background text-foreground p-4 sm:p-6 flex flex-col">
+        <div className="flex items-center justify-between gap-2 mb-4">
+          <Button 
+            variant="ghost" 
+            onClick={exitSession}
+            className="flex items-center gap-2"
+            data-testid="button-exit-session"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Exit
+          </Button>
+          <span className="text-sm font-medium text-muted-foreground" data-testid="text-progress">
+            Card {currentIndex + 1} of {sessionCards.length}
+          </span>
+        </div>
+
+        <div className="flex-1 flex items-center justify-center">
+          <div className="w-full max-w-md perspective-1000">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={currentCard.id + currentIndex}
+                initial={{ opacity: 0, x: 100 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -100 }}
+                transition={{ duration: 0.3 }}
+                className="w-full"
+              >
+                <div
+                  className={`relative w-full aspect-[3/4] cursor-pointer transform-style-preserve-3d transition-transform duration-500 ${
+                    isFlipped ? "rotate-y-180" : ""
+                  }`}
+                  onClick={!isFlipped ? flipCard : undefined}
+                  data-testid={`card-vocab-${currentCard.id}`}
+                >
+                  <Card
+                    className="absolute inset-0 backface-hidden p-6 flex flex-col items-center justify-center text-center"
+                  >
+                    <Badge variant="secondary" className="mb-4 text-xs">
+                      {currentCard.category}
+                    </Badge>
+                    <h2 className="text-2xl sm:text-3xl font-display font-bold text-[#1E3A5F] dark:text-slate-100 mb-8">
+                      {currentCard.term}
+                    </h2>
+                    <p className="text-sm text-muted-foreground">
+                      Tap to flip
+                    </p>
+                  </Card>
+
+                  <Card
+                    className="absolute inset-0 backface-hidden rotate-y-180 p-6 flex flex-col overflow-hidden"
+                  >
+                    <div className="flex-1 overflow-y-auto space-y-4">
+                      <div>
+                        <p className="text-xs font-semibold text-muted-foreground uppercase mb-2">Definition</p>
+                        <p className="text-sm leading-relaxed">{currentCard.definition}</p>
+                      </div>
+                      
+                      <div className="bg-accent/10 rounded-lg p-4 border border-accent/30">
+                        <p className="text-xs font-semibold text-accent uppercase mb-2">PassFirst Story</p>
+                        <p className="text-sm leading-relaxed">{currentCard.story}</p>
+                      </div>
+                    </div>
+
+                    <div className="flex gap-3 pt-4 border-t mt-4">
+                      <Button
+                        variant="outline"
+                        onClick={() => markAndAdvance("needsWork")}
+                        className="flex-1 border-destructive text-destructive"
+                        data-testid="button-needs-work"
+                      >
+                        Needs Work
+                      </Button>
+                      <Button
+                        variant="outline"
+                        onClick={() => markAndAdvance("mastered")}
+                        className="flex-1 border-[#22C55E] text-[#22C55E]"
+                        data-testid="button-mastered"
+                      >
+                        Mastered
+                      </Button>
+                    </div>
+                  </Card>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background text-foreground p-4 sm:p-6 lg:p-8">
-      <div className="max-w-3xl mx-auto space-y-6">
+      <div className="max-w-xl mx-auto space-y-8">
         <div className="flex items-center justify-between gap-2 flex-wrap">
           <Button 
             variant="ghost" 
@@ -111,23 +263,23 @@ export default function VocabularyVault() {
             <BookOpen className="inline-block w-8 h-8 mr-2 text-accent" />
             Vocabulary Vault
           </h1>
-          <p className="text-muted-foreground">Master real estate terms with memorable stories</p>
+          <p className="text-muted-foreground">Choose your study mode to begin</p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <div className="flex bg-secondary rounded-lg p-1" data-testid="toggle-study-mode">
+        <div className="flex justify-center">
+          <div className="flex bg-secondary rounded-lg p-1" data-testid="toggle-content-mode">
             <Button
-              variant={studyMode === "national" ? "default" : "ghost"}
+              variant={contentMode === "national" ? "default" : "ghost"}
               size="sm"
-              onClick={() => { setStudyMode("national"); setExpandedId(null); }}
+              onClick={() => setContentMode("national")}
               data-testid="button-national"
             >
               National
             </Button>
             <Button
-              variant={studyMode === "state" ? "default" : "ghost"}
+              variant={contentMode === "state" ? "default" : "ghost"}
               size="sm"
-              onClick={() => { setStudyMode("state"); setExpandedId(null); }}
+              onClick={() => setContentMode("state")}
               data-testid="button-state"
             >
               Texas
@@ -142,126 +294,59 @@ export default function VocabularyVault() {
           </span>
           <span className="flex items-center gap-1">
             <span className="w-3 h-3 rounded-full bg-destructive"></span>
-            Needs Work: {needsWorkCount}
+            Needs Work: {weakCount}
           </span>
         </div>
 
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-          <Input
-            type="text"
-            placeholder="Search terms..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10"
-            data-testid="input-search"
-          />
+        <div className="space-y-3">
+          <Card 
+            className="p-5 hover-elevate cursor-pointer"
+            onClick={() => startSession("weak")}
+            data-testid="button-study-weak"
+          >
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-lg bg-destructive/10 flex items-center justify-center shrink-0">
+                <AlertCircle className="w-6 h-6 text-destructive" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-semibold text-[#1E3A5F] dark:text-slate-100">Master Weak Areas</h3>
+                <p className="text-sm text-muted-foreground">Focus on cards marked "Needs Work" ({weakCount} cards)</p>
+              </div>
+            </div>
+          </Card>
+
+          <Card 
+            className="p-5 hover-elevate cursor-pointer"
+            onClick={() => startSession("full")}
+            data-testid="button-study-full"
+          >
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center shrink-0">
+                <ListChecks className="w-6 h-6 text-accent" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-semibold text-[#1E3A5F] dark:text-slate-100">Full Rundown</h3>
+                <p className="text-sm text-muted-foreground">Review all vocabulary cards ({allTerms.length} cards)</p>
+              </div>
+            </div>
+          </Card>
+
+          <Card 
+            className="p-5 hover-elevate cursor-pointer"
+            onClick={() => startSession("mastery")}
+            data-testid="button-study-mastery"
+          >
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-lg bg-[#22C55E]/10 flex items-center justify-center shrink-0">
+                <Trophy className="w-6 h-6 text-[#22C55E]" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-semibold text-[#1E3A5F] dark:text-slate-100">Mastery Lap</h3>
+                <p className="text-sm text-muted-foreground">Quick review of mastered terms ({masteredCount} cards)</p>
+              </div>
+            </div>
+          </Card>
         </div>
-
-        <div className="space-y-2">
-          <AnimatePresence mode="popLayout">
-            {filteredTerms.map((term) => {
-              const status = leitnerStatus[term.id];
-              const isExpanded = expandedId === term.id;
-              
-              return (
-                <motion.div
-                  key={term.id}
-                  layout
-                  initial={{ opacity: 0, y: -10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  className={`border rounded-lg overflow-hidden transition-colors ${
-                    status === "needsWork" 
-                      ? "border-destructive/50 bg-destructive/5" 
-                      : status === "mastered"
-                      ? "border-[#22C55E]/50 bg-[#22C55E]/5"
-                      : "border-border bg-card"
-                  }`}
-                >
-                  <button
-                    onClick={() => toggleExpand(term.id)}
-                    className="w-full flex items-center justify-between gap-3 p-4 text-left hover-elevate"
-                    data-testid={`row-vocab-${term.id}`}
-                  >
-                    <div className="flex items-center gap-3 min-w-0">
-                      <span className="font-semibold text-[#1E3A5F] dark:text-slate-100 truncate">
-                        {term.term}
-                      </span>
-                      <Badge variant="secondary" className="text-xs shrink-0">
-                        {term.category}
-                      </Badge>
-                    </div>
-                    <ChevronDown 
-                      className={`w-5 h-5 text-muted-foreground shrink-0 transition-transform ${
-                        isExpanded ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-
-                  <AnimatePresence>
-                    {isExpanded && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="px-4 pb-4 space-y-4 border-t pt-4">
-                          <div>
-                            <p className="text-xs font-semibold text-muted-foreground uppercase mb-1">Definition</p>
-                            <p className="text-sm">{term.definition}</p>
-                          </div>
-                          
-                          <div className="bg-accent/10 rounded-lg p-3 border border-accent/30">
-                            <p className="text-xs font-semibold text-accent uppercase mb-1">Memory Story</p>
-                            <p className="text-sm">{term.story}</p>
-                          </div>
-
-                          <div className="flex gap-2 pt-2">
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={(e) => markStatus(term.id, "needsWork", e)}
-                              className={`flex-1 ${
-                                status === "needsWork" 
-                                  ? "bg-destructive text-destructive-foreground border-destructive" 
-                                  : "border-destructive text-destructive"
-                              }`}
-                              data-testid={`button-needs-work-${term.id}`}
-                            >
-                              Needs Work
-                            </Button>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={(e) => markStatus(term.id, "mastered", e)}
-                              className={`flex-1 ${
-                                status === "mastered" 
-                                  ? "bg-[#22C55E] text-white border-[#22C55E]" 
-                                  : "border-[#22C55E] text-[#22C55E]"
-                              }`}
-                              data-testid={`button-mastered-${term.id}`}
-                            >
-                              Mastered
-                            </Button>
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
-              );
-            })}
-          </AnimatePresence>
-        </div>
-
-        {filteredTerms.length === 0 && (
-          <div className="text-center py-12 text-muted-foreground">
-            No terms match your search.
-          </div>
-        )}
       </div>
     </div>
   );
