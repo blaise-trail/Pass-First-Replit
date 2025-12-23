@@ -200,9 +200,16 @@ CRITICAL RULES:
 3. Analyze the specific logical gap between what the student chose and why the correct answer is different.
 4. ${styleInstruction}
 5. Keep the teaching content to 2-3 sentences maximum. Be concise and direct.
-6. End with a probing Socratic question on its OWN LINE, wrapped in **bold markers** like this:
+6. End with a SHORT, SIMPLE Socratic question on its OWN LINE, wrapped in **bold markers**.
+   - Use everyday language (6th-8th grade reading level)
+   - Maximum 12 words
+   - Use simple stems like: "So what's the real difference between...?", "Why would that matter to a buyer?", "What changes if we swap those two?"
+   - AVOID academic phrasing like "What principle distinguishes..." or "What fundamental difference does this highlight..."
 
-**What principle distinguishes these two concepts?**
+Example good questions:
+**So what's the key difference between these two contract types?**
+**Why would a seller care about that distinction?**
+**What happens if the broker skips that step?**
 
 You must understand:
 - The student chose option ${context.userChoiceLetter}: "${context.userChoiceText}"
@@ -254,7 +261,7 @@ Analyze the student's specific mistake. Create a fresh kinesthetic analogy that 
   } catch (error) {
     console.error('[GEMINI ERROR]', error);
     return {
-      response: "What principle were you applying when you chose that answer? Walk me through your thought process.",
+      response: "Walk me through your thinking. Why did that answer feel right to you?",
       isFirstPrompt: true,
       cognitiveDetection,
     };
@@ -287,6 +294,9 @@ RULES:
 5. ${styleInstruction}
 6. Keep teaching content to 2-3 sentences.
 7. If you ask a follow-up question, put it on its OWN LINE wrapped in **bold markers**.
+   - Use SIMPLE, everyday language (6th-8th grade level, max 12 words)
+   - Good: "So why would that matter to the client?" 
+   - Bad: "What fundamental distinction does this analogy illuminate?"
 8. OFF-TOPIC GUARD: If the student's message is NOT about real estate, licensing, contracts, or exam topics, respond with: "I'm here to help you pass the Texas Real Estate exam. Let's stay focused - what about this question is still unclear?"
 
 Previous conversation context - the student is working through why their answer was wrong.`;
