@@ -264,11 +264,11 @@ const SECTION_METAPHORS: Record<string, { metaphor: string; type: 'visual' | 'au
     { metaphor: 'Agency is like an echo - every action you take bounces back to your client. Loyalty, disclosure, confidentiality - you hear each duty returned.', type: 'auditory' },
     { metaphor: 'Agency is like wearing your client\'s shoes - you feel every step they take. Your fiduciary duty means their interests become your footsteps.', type: 'kinesthetic' },
   ],
-  // Section V: Contracts → GPS vs Fortune Teller (ALL variants must use this metaphor)
+  // Section V: Contracts → GPS vs Fortune Teller (ALL variants must use narrative format)
   'V': [
-    { metaphor: 'GPS vs Fortune Teller: your license is a GPS showing legal routes (contracts, disclosures). Predicting property values is fortune-telling - outside your navigation system.', type: 'visual' },
-    { metaphor: 'GPS vs Fortune Teller: agents have a legal GPS (contracts, facts). Predicting future prices is fortune-telling - your license doesn\'t cover crystal balls.', type: 'auditory' },
-    { metaphor: 'GPS vs Fortune Teller: agents follow the legal map (contracts, disclosures). Predicting future prices is fortune-telling - outside your license boundaries.', type: 'kinesthetic' },
+    { metaphor: 'Think of this situation like a GPS vs. a Fortune Teller. A GPS shows you where roads actually exist right now. A Fortune Teller claims to see roads that might appear in the future. Your license is a GPS - it lets you show buyers what the property records and disclosures reveal today.', type: 'visual' },
+    { metaphor: 'Think of this situation like a GPS vs. a Fortune Teller. A GPS speaks facts: turn left here, the road is paved. A Fortune Teller whispers predictions about where the road might go next year. Your license gives you the GPS voice, not the crystal ball.', type: 'auditory' },
+    { metaphor: 'Think of this situation like a GPS vs. a Fortune Teller. Imagine holding two tools: a GPS in one hand showing real roads, and a crystal ball in the other claiming to predict traffic five years from now. Your license puts the GPS in your hand - you can show buyers the existing map of comparable sales, disclosures, and property records. The moment you start predicting what a property will be worth in the future, you have dropped the GPS and picked up the crystal ball.', type: 'kinesthetic' },
   ],
   // Section VII: Math → The Safety Net (error-catching)
   'VII': [
@@ -287,9 +287,9 @@ const METAPHOR_BUNDLE_OF_STICKS = {
 };
 
 const METAPHOR_GPS_VS_FORTUNE_TELLER = {
-  visual: 'GPS vs Fortune Teller: agents have The Map (historical data, disclosures). Predicting future values is The Fortune - outside your license boundaries.',
-  auditory: 'GPS vs Fortune Teller: your license lets you read The Map (facts, history). Predicting The Fortune (future prices) is beyond your legal authority.',
-  kinesthetic: 'GPS vs Fortune Teller: agents follow The Map (contracts, historical data). Predicting The Fortune (future values) is fortune-telling - not navigation.',
+  visual: 'Think of this situation like a GPS vs. a Fortune Teller. A GPS shows you where roads actually exist right now. A Fortune Teller claims to see roads that might appear in the future. Your license is a GPS - it lets you show buyers what the property records and disclosures reveal today.',
+  auditory: 'Think of this situation like a GPS vs. a Fortune Teller. A GPS speaks facts: turn left here, the road is paved. A Fortune Teller whispers predictions about where the road might go next year. Your license gives you the GPS voice, not the crystal ball.',
+  kinesthetic: 'Think of this situation like a GPS vs. a Fortune Teller. Imagine holding two tools: a GPS in one hand showing real roads, and a crystal ball in the other claiming to predict traffic five years from now. Your license puts the GPS in your hand - you can show buyers the existing map of comparable sales, disclosures, and property records. The moment you start predicting what a property will be worth in the future, you have dropped the GPS and picked up the crystal ball.',
 };
 
 const METAPHOR_SAFETY_NET = {
@@ -299,9 +299,9 @@ const METAPHOR_SAFETY_NET = {
 };
 
 const METAPHOR_MAP_VS_FORTUNE = {
-  visual: 'The Map vs The Fortune: agents can show historical data (The Map). Predicting future guarantees (The Fortune) is outside your license.',
-  auditory: 'The Map vs The Fortune: your license lets you read existing records (The Map). Future guarantees (The Fortune) are fortune-telling, not advising.',
-  kinesthetic: 'The Map vs The Fortune: agents provide historical data (The Map). Future guarantees (The Fortune) cross the line from navigation to prediction.',
+  visual: 'Think of this situation like holding a detailed map in one hand and a crystal ball in the other. The map shows real terrain - comparable sales, property records, neighborhood history. The crystal ball claims to show what the terrain will look like years from now. Your license authorizes you to read the map, not gaze into the crystal ball.',
+  auditory: 'Think of this situation like two different voices in your ear. One voice reads from a map of recorded facts - past sales, current conditions, documented history. The other voice whispers predictions about an unknowable future. Your license amplifies the map-reader, not the fortune teller.',
+  kinesthetic: 'Think of this situation like a GPS vs. a Fortune Teller. Imagine physically handing a buyer two documents: one is a stack of comparable sales and property disclosures, the other is a crystal ball promise about future appreciation. Your license lets you hand over the documents. The moment you hand over crystal ball promises, you have crossed the line.',
 };
 
 // === STRICT SECTION-BASED METAPHOR SELECTOR ===
@@ -447,6 +447,77 @@ Example format: "Correct. Remember, in Texas, [relevant fact]. Ready for the nex
     console.error('Error generating reinforcement fact:', error);
     return `Correct. Remember this principle for the exam. Ready for the next one?`;
   }
+}
+
+// === KINESTHETIC CALL-TO-ACTION QUESTIONS ===
+// Physical action questions for kinesthetic learners
+const KINESTHETIC_CALL_TO_ACTIONS = [
+  'If you were the agent right now, what physical document would you hand this buyer to show them the "map" of the area instead of guessing the future?',
+  'If you were sitting across from this buyer, what stack of papers would you slide across the table to give them facts, not fortune-telling?',
+  'Picture yourself at the closing table. What document would you physically point to that shows historical data rather than future predictions?',
+];
+
+// === NARRATIVE FORMAT HELPER ===
+// Formats metaphor into proper narrative with kinesthetic call-to-action
+function formatNarrativeResponse(
+  metaphor: string, 
+  learnerType?: 'visual' | 'auditory' | 'kinesthetic'
+): string {
+  // Pick a kinesthetic call-to-action based on content hash for consistency
+  const callToAction = KINESTHETIC_CALL_TO_ACTIONS[0];
+  
+  // Combine narrative metaphor with kinesthetic question
+  return `${metaphor}\n\n${callToAction}`;
+}
+
+// === RESPONSE VERIFICATION & CLEANING ===
+// Ensures response contains story + question, removes code artifacts
+function verifyAndCleanResponse(
+  responseText: string, 
+  teachingMetaphor: string | null,
+  learnerType?: 'visual' | 'auditory' | 'kinesthetic'
+): string {
+  // === CODE LEAK DETECTION: Remove parentheses with technical labels ===
+  // Pattern: (word, word) or (word/word) - these are code-style labels
+  const codePatterns = [
+    /\([a-z]+,\s*[a-z\s]+\)/gi,  // (contracts, historical data)
+    /\([a-z]+\/[a-z]+\)/gi,      // (facts/history)
+    /\s*-\s*\(/g,                // " - (" separator before labels
+    /The Map vs\.? The Fortune:?\s*/gi,  // Remove raw label prefix
+    /GPS vs\.? Fortune Teller:?\s*/gi,   // Remove raw label prefix when at start
+  ];
+  
+  let cleanedText = responseText;
+  for (const pattern of codePatterns) {
+    cleanedText = cleanedText.replace(pattern, ' ').trim();
+  }
+  
+  // Clean up double spaces
+  cleanedText = cleanedText.replace(/\s{2,}/g, ' ').trim();
+  
+  // === STORY VERIFICATION: Check for narrative indicators ===
+  const storyIndicators = ['think of', 'imagine', 'picture', 'like a', 'as if', 'holding', 'hand', 'sitting'];
+  const hasStory = storyIndicators.some(ind => cleanedText.toLowerCase().includes(ind));
+  
+  // === QUESTION VERIFICATION: Must end with a question ===
+  const hasQuestion = cleanedText.includes('?');
+  
+  // If missing story or question, rebuild with narrative metaphor
+  if (!hasStory || !hasQuestion) {
+    if (teachingMetaphor) {
+      console.log('VERIFICATION: Response missing story or question, rebuilding with narrative');
+      return formatNarrativeResponse(teachingMetaphor, learnerType);
+    }
+  }
+  
+  // === KINESTHETIC ENHANCEMENT: Add call-to-action if missing for kinesthetic learners ===
+  if (learnerType === 'kinesthetic' && !cleanedText.toLowerCase().includes('document')) {
+    if (!cleanedText.includes(KINESTHETIC_CALL_TO_ACTIONS[0].substring(0, 20))) {
+      cleanedText = `${cleanedText}\n\n${KINESTHETIC_CALL_TO_ACTIONS[0]}`;
+    }
+  }
+  
+  return cleanedText;
 }
 
 // === ANTI-HALLUCINATION: Fallback when explanation is empty ===
@@ -732,12 +803,14 @@ ${systemPromptWithCognitive}
       );
       
       if (!hasMetaphorContent) {
-        // OVERRIDE: Replace with guaranteed metaphor response (use full metaphor, don't truncate)
-        console.log('METAPHOR ENFORCEMENT: Response missing metaphor, overriding with metaphor-based response');
-        responseText = `${teachingMetaphor} What concept does this question test?`;
-        responseText = enforceWordLimit(responseText, 50); // Allow extra words for full metaphor
+        // OVERRIDE: Replace with guaranteed metaphor response (use full narrative)
+        console.log('METAPHOR ENFORCEMENT: Response missing metaphor, overriding with narrative metaphor');
+        responseText = formatNarrativeResponse(teachingMetaphor, learnerType);
       }
     }
+    
+    // === STRICT VERIFICATION: Ensure response contains story + question, not just terms ===
+    responseText = verifyAndCleanResponse(responseText, teachingMetaphor, learnerType);
     
     return {
       response: responseText,
@@ -747,10 +820,10 @@ ${systemPromptWithCognitive}
     };
   } catch (error) {
     console.error('Error generating Socratic response:', error);
-    // STRICT FALLBACK: Use metaphor if required, otherwise Bundle of Sticks (use full metaphor)
+    // STRICT FALLBACK: Use narrative metaphor if required
     if (learnerMethod === 'metaphors' && teachingMetaphor) {
       return {
-        response: enforceWordLimit(`${teachingMetaphor} What concept does this question test?`, 50),
+        response: formatNarrativeResponse(teachingMetaphor, learnerType),
         isFirstPrompt,
         cognitiveDetection: cognitiveDetection.type !== 'none' ? cognitiveDetection : undefined,
       };
@@ -857,11 +930,11 @@ The student confused this choice with the correct legal principle.`;
     
     let responseText = response.text?.trim();
     if (!responseText || responseText.length < 20) {
-      // FALLBACK: Use teaching metaphor if available, otherwise use Socratic question
+      // FALLBACK: Use narrative metaphor if available
       const fallbackText = teachingMetaphor 
-        ? `${teachingMetaphor} What legal principle does this illuminate?`
+        ? formatNarrativeResponse(teachingMetaphor, 'kinesthetic')
         : `What legal boundary separates your choice from the correct answer?`;
-      console.log(`DEBUG: AI response too short, using fallback: ${fallbackText.substring(0, 50)}...`);
+      console.log(`DEBUG: AI response too short, using narrative fallback`);
       return { 
         prompt: fallbackText,
         cognitiveDetection: cognitiveDetection.type !== 'none' ? cognitiveDetection : undefined,
@@ -883,8 +956,8 @@ The student confused this choice with the correct legal principle.`;
       responseText = responseText.charAt(0).toUpperCase() + responseText.slice(1);
     }
     
-    // Enforce 40-word limit
-    responseText = enforceWordLimit(responseText, 40);
+    // === VERIFY AND CLEAN: Ensure proper narrative format ===
+    responseText = verifyAndCleanResponse(responseText, teachingMetaphor, 'kinesthetic');
     
     return { 
       prompt: responseText,
@@ -892,11 +965,11 @@ The student confused this choice with the correct legal principle.`;
     };
   } catch (error) {
     console.error('Error generating initial prompt:', error);
-    // FALLBACK: Use teaching metaphor if available, otherwise use Socratic question
+    // FALLBACK: Use narrative metaphor if available
     const fallbackText = teachingMetaphor 
-      ? `${teachingMetaphor} What legal principle does this illuminate?`
+      ? formatNarrativeResponse(teachingMetaphor, 'kinesthetic')
       : `What legal boundary separates your choice from the correct answer?`;
-    console.log(`DEBUG: AI error, using fallback: ${fallbackText.substring(0, 50)}...`);
+    console.log(`DEBUG: AI error, using narrative fallback`);
     return { 
       prompt: fallbackText,
       cognitiveDetection: cognitiveDetection.type !== 'none' ? cognitiveDetection : undefined,
