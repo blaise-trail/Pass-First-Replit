@@ -1,0 +1,84 @@
+{
+    "id": "nat_189",
+    "term": "Incentive Zoning",
+    "category": "Land Use",
+    "definition": "Rewarding developers with higher density if they provide a public benefit like a park.",
+    "story": "The 'Bonus' rule. 'If you build a subway entrance in your lobby, we will let you add 10 extra floors to your skyscraper.'"
+  },
+  {
+    "id": "nat_190",
+    "term": "Subdivider",
+    "category": "Land Use",
+    "definition": "One who buys undeveloped land and divides it into smaller lots for sale.",
+    "story": "The 'Land Slicer.' They buy the big plot and cut it into pieces, but don't necessarily build anything on them."
+  },
+  {
+    "id": "nat_191",
+    "term": "Developer",
+    "category": "Land Use",
+    "definition": "One who improves land by adding buildings, roads, and utilities.",
+    "story": "The 'Land Improver.' They take the slices and actually build the neighborhood."
+  },
+  {
+    "id": "nat_192",
+    "term": "Impact Fees",
+    "category": "Land Use",
+    "definition": "Charges to developers to pay for the cost of public services required by a new development.",
+    "story": "The 'Infrastructure Check.' If you build 500 homes, the city makes you pay for the extra traffic lights and water pipes those homes will need."
+  },
+  {
+    "id": "nat_193",
+    "term": "Covenants, Conditions, and Restrictions (CC&Rs)",
+    "category": "Land Use",
+    "definition": "Private rules established by a developer to maintain the look and value of a neighborhood.",
+    "story": "The 'Neighborhood Lawbook.' Rules that say no chain-link fences or pink houses."
+  },
+  {
+    "id": "nat_194",
+    "term": "Laches",
+    "category": "Land Use",
+    "definition": "A legal principle where a right is lost because of a delay in asserting it.",
+    "story": "The 'Snooze and Lose' rule. If you wait 2 years to complain about your neighbor's illegal fence, the court might say you waited too long to care."
+  },
+  {
+    "id": "nat_195",
+    "term": "Special Agency",
+    "category": "Agency",
+    "definition": "Relationship where the agent is authorized to represent the principal in one specific transaction.",
+    "story": "The 'Listing Agent' role. You are hired for one specific dance (selling the house), and then the relationship ends."
+  },
+  {
+    "id": "nat_196",
+    "term": "General Agency",
+    "category": "Agency",
+    "definition": "Relationship where the agent is authorized to represent the principal in a broad range of matters related to a business.",
+    "story": "The 'Property Manager' role. You handle many tasks continuously—leasing, repairs, and collecting rent."
+  },
+  {
+    "id": "nat_197",
+    "term": "Universal Agency",
+    "category": "Agency",
+    "definition": "Full power to act on behalf of the principal in all matters.",
+    "story": "The 'Body Double.' You have a Power of Attorney to sign for everything in the client's life. Rarely seen in real estate."
+  },
+  {
+    "id": "nat_198",
+    "term": "Express Agency",
+    "category": "Agency",
+    "definition": "An agency relationship created by an oral or written agreement between the parties.",
+    "story": "The 'Official Start.' We sat down and signed a contract that says, 'You are my agent.'"
+  },
+  {
+    "id": "nat_199",
+    "term": "Implied Agency",
+    "category": "Agency",
+    "definition": "An agency relationship created by the actions or conduct of the parties rather than a written agreement.",
+    "story": "The 'Accidental Agent.' You start giving advice and acting like their agent without a contract. It's dangerous because you have all the liability but no official agreement."
+  },
+  {
+    "id": "nat_200",
+    "term": "Fiduciary Duties (OLD CAR)",
+    "category": "Agency",
+    "definition": "The legal obligations an agent owes to a principal: Obedience, Loyalty, Disclosure, Confidentiality, Accounting, Reasonable Care.",
+    "story": " The 'Agent's Code.' These 6 letters are your compass. If you follow OLD CAR, you stay out of trouble."
+  }

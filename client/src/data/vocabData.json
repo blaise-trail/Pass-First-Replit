@@ -1315,6 +1315,27 @@
       "category": "Agency",
       "definition": "Full power to act on behalf of the principal in all matters.",
       "story": "The 'Power of Attorney' role. You can sign checks, sell property, even make medical decisions—it's total control."
+    },
+    {
+      "id": "nat_189",
+      "term": "Express Agency",
+      "category": "Agency",
+      "definition": "An agency relationship created by an oral or written agreement between the parties.",
+      "story": "The 'Official Start.' We sat down and signed a contract that says, 'You are my agent.'"
+    },
+    {
+      "id": "nat_190",
+      "term": "Implied Agency",
+      "category": "Agency",
+      "definition": "An agency relationship created by the actions or conduct of the parties rather than a written agreement.",
+      "story": "The 'Accidental Agent.' You start giving advice and acting like their agent without a contract. It's dangerous because you have all the liability but no official agreement."
+    },
+    {
+      "id": "nat_191",
+      "term": "Fiduciary Duties (OLD CAR)",
+      "category": "Agency",
+      "definition": "The legal obligations an agent owes to a principal: Obedience, Loyalty, Disclosure, Confidentiality, Accounting, Reasonable Care.",
+      "story": "The 'Agent's Code.' These 6 letters are your compass. If you follow OLD CAR, you stay out of trouble."
     }
   ],
   "state": [
