@@ -1336,6 +1336,62 @@
       "category": "Agency",
       "definition": "The legal obligations an agent owes to a principal: Obedience, Loyalty, Disclosure, Confidentiality, Accounting, Reasonable Care.",
       "story": "The 'Agent's Code.' These 6 letters are your compass. If you follow OLD CAR, you stay out of trouble."
+    },
+    {
+      "id": "nat_192",
+      "term": "Puffing",
+      "category": "Agency",
+      "definition": "Exaggerated or superlative comments or opinions not intended to be representations of fact.",
+      "story": "The 'Salesman Talk.' Saying 'This is the most beautiful view in the world!' isn't a lie—it's just an opinion. But saying 'This roof is new' when it's 20 years old is fraud."
+    },
+    {
+      "id": "nat_193",
+      "term": "Latent Defect",
+      "category": "Disclosure",
+      "definition": "A hidden structural defect that could not be discovered by an ordinary inspection.",
+      "story": "The 'Hidden Trap.' Like a cracked foundation hidden behind a new wall. If the seller knows about it, they HAVE to disclose it."
+    },
+    {
+      "id": "nat_194",
+      "term": "Stigmatized Property",
+      "category": "Disclosure",
+      "definition": "A property that has acquired an undesirable reputation due to an event like a crime or death.",
+      "story": "The 'Spooky House.' Nothing is physically wrong with the plumbing, but people are afraid to buy it because of its history."
+    },
+    {
+      "id": "nat_195",
+      "term": "Exclusive Right-to-Sell Listing",
+      "category": "Agency",
+      "definition": "A listing agreement where the broker is paid regardless of who finds the buyer.",
+      "story": "The 'Broker's Favorite.' Even if the seller's cousin buys the house, the broker still gets the commission because they have the exclusive right."
+    },
+    {
+      "id": "nat_196",
+      "term": "Exclusive Agency Listing",
+      "category": "Agency",
+      "definition": "A listing agreement where the broker only gets paid if they (or another broker) find the buyer; the seller pays no commission if they find the buyer themselves.",
+      "story": "The 'Split Odds.' The seller says, 'I'll hire you, but if I find a buyer at my church first, I don't owe you a dime.'"
+    },
+    {
+      "id": "nat_197",
+      "term": "Procuring Cause",
+      "category": "Agency",
+      "definition": "The effort that brings about the desired result (the sale).",
+      "story": "The 'Who Started It?' rule. If three different agents showed the buyer the house, the one who actually convinced them to write the offer is the procuring cause."
+    },
+    {
+      "id": "nat_198",
+      "term": "Ready, Willing, and Able Buyer",
+      "category": "Agency",
+      "definition": "A person who is prepared to buy on the seller's terms and has the financial resources to do so.",
+      "story": "The 'Perfect Match.' Once you find this person, you have earned your commission, even if the seller suddenly decides not to sell!"
+    },
+    {
+      "id": "nat_199",
+      "term": "Counteroffer",
+      "category": "Contracts",
+      "definition": "A new offer made in response to an offer received; it automatically voids the original offer.",
+      "story": "The 'Table Turner.' If you change even one tiny thing in an offer, the original offer is dead. You can't go back and 'accept' it later if the buyer changes their mind."
     }
   ],
   "state": [

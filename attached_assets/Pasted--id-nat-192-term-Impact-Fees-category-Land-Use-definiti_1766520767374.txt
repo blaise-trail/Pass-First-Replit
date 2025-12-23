@@ -1,0 +1,135 @@
+[
+  {
+    "id": "nat_192",
+    "term": "Impact Fees",
+    "category": "Land Use",
+    "definition": "Charges to developers to help pay for the cost of public services required by a new development (schools, roads).",
+    "story": "The 'Pay to Play' fee. If you build 500 new houses, the city makes you pay for the extra traffic lights and the new wing of the elementary school."
+  },
+  {
+    "id": "nat_193",
+    "term": "Restrictive Covenants",
+    "category": "Land Use",
+    "definition": "Private agreements that affect land use; they 'run with the land' and are binding on future owners.",
+    "story": "The 'Permanent Rules.' These are usually written by the developer and say you can't have a purple roof or a chain-link fence, no matter who owns the house."
+  },
+  {
+    "id": "nat_194",
+    "term": "Laches",
+    "category": "Land Use",
+    "definition": "A legal principle where a right is lost because of a delay in asserting it.",
+    "story": "The 'Snooze and Lose' rule. If your neighbor breaks a deed restriction and you wait 5 years to complain, the court might say you waited too long to care."
+  },
+  {
+    "id": "nat_195",
+    "term": "Special Agency",
+    "category": "Agency",
+    "definition": "Relationship where the agent is authorized to represent the principal in one specific transaction.",
+    "story": "The 'Listing Agent' role. You are hired for one specific dance (selling the house), and then the relationship ends."
+  },
+  {
+    "id": "nat_196",
+    "term": "General Agency",
+    "category": "Agency",
+    "definition": "Relationship where the agent is authorized to represent the principal in a broad range of matters related to a business.",
+    "story": "The 'Property Manager' role. You handle many tasks continuously—leasing, repairs, and collecting rent for an owner."
+  },
+  {
+    "id": "nat_197",
+    "term": "Universal Agency",
+    "category": "Agency",
+    "definition": "Full power to act on behalf of the principal in all matters.",
+    "story": "The 'Body Double.' You have a Power of Attorney to sign for everything in the client's life. Rarely seen in real estate."
+  },
+  {
+    "id": "nat_198",
+    "term": "Express Agency",
+    "category": "Agency",
+    "definition": "An agency relationship created by an oral or written agreement between the parties.",
+    "story": "The 'Official Start.' We sat down and signed a contract that says, 'You are my agent.'"
+  },
+  {
+    "id": "nat_199",
+    "term": "Implied Agency",
+    "category": "Agency",
+    "definition": "An agency relationship created by the actions or conduct of the parties rather than a written agreement.",
+    "story": "The 'Accidental Agent.' You start giving advice and acting like their agent without a contract. It's dangerous because you have all the liability but no official agreement."
+  },
+  {
+    "id": "nat_200",
+    "term": "Fiduciary Duties (OLD CAR)",
+    "category": "Agency",
+    "definition": "The legal obligations an agent owes to a principal: Obedience, Loyalty, Disclosure, Confidentiality, Accounting, Reasonable Care.",
+    "story": " The 'Agent's Code.' These 6 letters are your compass. If you follow OLD CAR, you stay out of trouble."
+  },
+  {
+    "id": "nat_201",
+    "term": "Puffing",
+    "category": "Agency",
+    "definition": "Exaggerated or superlative comments or opinions not intended to be representations of fact.",
+    "story": "The 'Salesman Talk.' Saying 'This is the most beautiful view in the world!' isn't a lie—it's just an opinion. But saying 'This roof is new' when it's 20 years old is fraud."
+  },
+  {
+    "id": "nat_202",
+    "term": "Latent Defect",
+    "category": "Disclosure",
+    "definition": "A hidden structural defect that could not be discovered by an ordinary inspection.",
+    "story": "The 'Hidden Trap.' Like a cracked foundation hidden behind a new wall. If the seller knows about it, they HAVE to disclose it."
+  },
+  {
+    "id": "nat_203",
+    "term": "Stigmatized Property",
+    "category": "Disclosure",
+    "definition": "A property that has acquired an undesirable reputation due to an event like a crime or death.",
+    "story": "The 'Spooky House.' Nothing is physically wrong with the plumbing, but people are afraid to buy it because of its history."
+  },
+  {
+    "id": "nat_204",
+    "term": "Exclusive Right-to-Sell Listing",
+    "category": "Agency",
+    "definition": "A listing agreement where the broker is paid regardless of who finds the buyer.",
+    "story": "The 'Broker's Favorite.' Even if the seller's cousin buys the house, the broker still gets the commission because they have the exclusive right."
+  },
+  {
+    "id": "nat_205",
+    "term": "Exclusive Agency Listing",
+    "category": "Agency",
+    "definition": "A listing agreement where the broker only gets paid if they (or another broker) find the buyer; the seller pays no commission if they find the buyer themselves.",
+    "story": "The 'Split Odds.' The seller says, 'I'll hire you, but if I find a buyer at my church first, I don't owe you a dime.'"
+  },
+  {
+    "id": "nat_206",
+    "term": "Open Listing",
+    "category": "Agency",
+    "definition": "A listing where the seller can hire multiple brokers and only pays the one who brings the 'ready, willing, and able' buyer.",
+    "story": "The 'Race to the Finish.' It’s a free-for-all. Only the winner gets paid."
+  },
+  {
+    "id": "nat_207",
+    "term": "Net Listing",
+    "category": "Agency",
+    "definition": "A listing where the broker keeps everything above a certain sales price set by the seller (Illegal in many states, discouraged in TX).",
+    "story": "The 'Keep the Change' deal. If the seller wants $200k and the agent sells it for $250k, the agent pocketing the $50k is often seen as taking advantage of the client."
+  },
+  {
+    "id": "nat_208",
+    "term": "Procuring Cause",
+    "category": "Agency",
+    "definition": "The effort that brings about the desired result (the sale).",
+    "story": "The 'Who Started It?' rule. If three different agents showed the buyer the house, the one who actually convinced them to write the offer is the procuring cause."
+  },
+  {
+    "id": "nat_209",
+    "term": "Ready, Willing, and Able Buyer",
+    "category": "Agency",
+    "definition": "A person who is prepared to buy on the seller's terms and has the financial resources to do so.",
+    "story": "The 'Perfect Match.' Once you find this person, you have earned your commission, even if the seller suddenly decides not to sell!"
+  },
+  {
+    "id": "nat_210",
+    "term": "Counteroffer",
+    "category": "Contracts",
+    "definition": "A new offer made in response to an offer received; it automatically voids the original offer.",
+    "story": " The 'Table Turner.' If you change even one tiny thing in an offer, the original offer is dead. You can't go back and 'accept' it later if the buyer changes their mind."
+  }
+]
