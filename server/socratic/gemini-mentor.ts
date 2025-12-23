@@ -39,6 +39,7 @@ export interface SocraticMentorRequest {
   sessionHistory?: SessionMistake[];
   learnerType?: 'visual' | 'auditory' | 'kinesthetic';
   learnerMethod?: 'metaphors' | 'logic' | 'repetition';
+  displayedLabel?: string; // The letter shown to user (A/B/C/D) after shuffle
 }
 
 export interface SocraticMentorResponse {
@@ -50,7 +51,7 @@ export interface SocraticMentorResponse {
 }
 
 // === EXTRACT FULL QUESTION CONTEXT ===
-function extractFullQuestionContext(question: Question, userSelectedAnswer: string): {
+function extractFullQuestionContext(question: Question, userSelectedAnswer: string, displayedLabel?: string): {
   questionText: string;
   allOptions: Record<string, string>;
   userChoiceLetter: string;
@@ -61,10 +62,14 @@ function extractFullQuestionContext(question: Question, userSelectedAnswer: stri
   topic: string;
   section: string;
   isMathQuestion: boolean;
+  displayLabel: string;
 } {
   const options = question.options as Record<string, string>;
   const userLetter = userSelectedAnswer.toLowerCase();
   const correctLetter = question.correctAnswer.toLowerCase();
+  
+  // displayLabel is what the student saw (A/B/C/D in display order), or fall back to the database key
+  const displayLabelValue = displayedLabel?.toUpperCase() || userLetter.toUpperCase();
   
   return {
     questionText: question.questionText,
@@ -80,6 +85,7 @@ function extractFullQuestionContext(question: Question, userSelectedAnswer: stri
                      question.questionText?.toLowerCase().includes('percent') ||
                      question.questionText?.toLowerCase().includes('%') ||
                      question.topic?.toLowerCase().includes('math')) || false,
+    displayLabel: displayLabelValue,
   };
 }
 
@@ -148,10 +154,10 @@ function detectRepeatedError(
 
 // === MAIN SOCRATIC HINT GENERATOR (LIVE GEMINI REASONING) ===
 export async function generateSocraticHint(request: SocraticMentorRequest): Promise<SocraticMentorResponse> {
-  const { question, userSelectedAnswer, isCorrect, learnerType, sessionHistory, timeSpent } = request;
+  const { question, userSelectedAnswer, isCorrect, learnerType, sessionHistory, timeSpent, displayedLabel } = request;
   
-  // Extract full question context
-  const context = extractFullQuestionContext(question, userSelectedAnswer);
+  // Extract full question context (pass displayedLabel for proper letter mapping)
+  const context = extractFullQuestionContext(question, userSelectedAnswer, displayedLabel);
   
   // Run cognitive detections
   let cognitiveDetection: CognitiveDetection = { type: 'none' };
@@ -199,9 +205,9 @@ LANGUAGE REQUIREMENT: Write at a 6th grade reading level. Use short sentences. U
 YOUR RESPONSE MUST FOLLOW THIS EXACT 3-PART STRUCTURE:
 
 PART 1 - FIX THE CONFUSION (1 short sentence):
-Start with "You picked *[their answer]*." Then say what's actually true in plain English.
-- BAD: "Express contracts can be oral OR written - what makes them 'express' is that the terms are stated explicitly."
-- GOOD: "But express just means you SAY the deal out loud or write it down. Both count."
+Start with "You picked *[their answer text]*" using single asterisks around the answer text for emphasis.
+Then say what's actually true in plain English.
+EXAMPLE: "You picked *express contracts must be written*. But express just means you SAY the deal out loud or write it down. Both count."
 
 PART 2 - SIMPLE REAL-LIFE EXAMPLE (1-2 short sentences):
 ${styleInstruction}
@@ -225,7 +231,7 @@ BAD QUESTIONS (too formal):
 - "How do the parties communicate their agreement?"
 
 CONTEXT:
-- Student chose: ${context.userChoiceLetter}) "${context.userChoiceText}"
+- Student chose: ${context.displayLabel}) "${context.userChoiceText}"
 - Correct answer: ${context.correctLetter}) "${context.correctText}"
 - Your job: Illuminate WHY their choice reflects a misunderstanding without revealing the answer.${cognitiveContext}`;
 
@@ -238,7 +244,7 @@ B) ${context.allOptions['b'] || ''}
 C) ${context.allOptions['c'] || ''}
 D) ${context.allOptions['d'] || ''}
 
-STUDENT'S WRONG ANSWER: ${context.userChoiceLetter}) ${context.userChoiceText}
+STUDENT'S WRONG ANSWER: ${context.displayLabel}) ${context.userChoiceText}
 
 CORRECT ANSWER (for your analysis only - do NOT reveal): ${context.correctLetter}) ${context.correctText}
 
@@ -290,9 +296,10 @@ export async function generateFollowUpResponse(
   question: Question,
   userSelectedAnswer: string,
   conversationHistory: { role: 'user' | 'model'; text: string }[],
-  learnerType?: 'visual' | 'auditory' | 'kinesthetic'
+  learnerType?: 'visual' | 'auditory' | 'kinesthetic',
+  displayedLabel?: string
 ): Promise<string> {
-  const context = extractFullQuestionContext(question, userSelectedAnswer);
+  const context = extractFullQuestionContext(question, userSelectedAnswer, displayedLabel);
   
   const styleInstruction = learnerType === 'visual' 
     ? 'Use visual imagery.'
@@ -303,7 +310,7 @@ export async function generateFollowUpResponse(
   const systemPrompt = `You are a master Real Estate Mentor continuing a Socratic dialogue. 
 
 RULES:
-1. The student originally chose ${context.userChoiceLetter} (wrong). Correct is ${context.correctLetter}.
+1. The student originally chose ${context.displayLabel} (wrong). The correct answer text is: "${context.correctText}".
 2. If the student demonstrates understanding of the correct principle, acknowledge it briefly and encourage them to move on.
 3. If they're still confused, create a NEW analogy (never repeat yourself).
 4. NEVER directly state the correct answer letter.
@@ -411,7 +418,8 @@ export async function generateInitialReasoningPrompt(
   selectedAnswer: string,
   timeSpent?: number,
   sessionHistory?: SessionMistake[],
-  learnerType?: 'visual' | 'auditory' | 'kinesthetic'
+  learnerType?: 'visual' | 'auditory' | 'kinesthetic',
+  displayedLabel?: string
 ): Promise<{ prompt: string; cognitiveDetection: CognitiveDetection }> {
   const result = await generateSocraticHint({
     question,
@@ -420,6 +428,7 @@ export async function generateInitialReasoningPrompt(
     timeSpent,
     sessionHistory,
     learnerType,
+    displayedLabel,
   });
   
   return {

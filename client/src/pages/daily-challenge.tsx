@@ -407,7 +407,7 @@ export default function DailyChallenge() {
               if (showFeedback) {
                 if (option.key === selectedAnswer) {
                   optionClass += isCorrect 
-                    ? "border-[#28A745] bg-[#28A745]/10" 
+                    ? "border-[#22C55E] bg-[#22C55E]/10" 
                     : "border-[#1E3A5F] bg-slate-100 dark:bg-slate-800";
                 } else {
                   optionClass += "border-gray-200 opacity-50";
@@ -430,7 +430,7 @@ export default function DailyChallenge() {
                     <span className="text-foreground">{option.text}</span>
                     {showFeedback && option.key === selectedAnswer && (
                       isCorrect ? (
-                        <CheckCircle className="w-5 h-5 text-[#28A745] ml-auto" />
+                        <CheckCircle className="w-5 h-5 text-[#22C55E] ml-auto" />
                       ) : (
                         <XCircle className="w-5 h-5 text-[#1E3A5F] dark:text-slate-300 ml-auto" />
                       )
@@ -486,7 +486,9 @@ export default function DailyChallenge() {
         ref={socraticDrawerRef}
         userId={user?.id || 0}
         questionId={question?.id || 0}
+        questionText={question?.questionText}
         selectedAnswer={selectedAnswer || ''}
+        displayedLabel={selectedAnswer?.toUpperCase()}
         isCorrect={isCorrect}
       />
     </div>

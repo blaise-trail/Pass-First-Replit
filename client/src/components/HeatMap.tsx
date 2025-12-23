@@ -16,7 +16,7 @@ export function HeatMap({ data }: HeatMapProps) {
     switch(status) {
       case 'mastered':
       case 'green': 
-        return 'bg-accent'; // Gold for mastered
+        return 'bg-[#22C55E]'; // Mastery Green for mastered
       case 'proficient':
         return 'bg-blue-500'; // Blue for proficient
       case 'developing':

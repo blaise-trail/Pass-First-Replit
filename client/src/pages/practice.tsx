@@ -141,7 +141,7 @@ export default function Practice() {
 
   // Mutation to get initial reasoning prompt from Socratic mentor
   const getInitialPrompt = useMutation({
-    mutationFn: async (data: { questionId: number; selectedAnswer: string }) => {
+    mutationFn: async (data: { questionId: number; selectedAnswer: string; displayedLabel?: string }) => {
       const response = await apiRequest("POST", "/api/socratic/initial-prompt", data);
       return response.json();
     },
@@ -278,12 +278,19 @@ export default function Practice() {
     // User can click "Help on this question" button to request help
   };
 
+  // Helper to find the displayed label for a selected answer key
+  const getDisplayedLabel = (key: string) => {
+    const option = answerOptions.find(opt => opt.key === key);
+    return option?.label || key.toUpperCase();
+  };
+
   // Handler for opt-in mentor help
   const handleRequestHelp = () => {
     if (!question || !selectedAnswer) return;
     getInitialPrompt.mutate({
       questionId: question.id,
       selectedAnswer,
+      displayedLabel: getDisplayedLabel(selectedAnswer),
     });
   };
 
@@ -371,11 +378,11 @@ export default function Practice() {
                   ${selectedAnswer === key
                     ? answered
                       ? isCorrect
-                        ? 'border-accent bg-accent/10'
+                        ? 'border-[#22C55E] bg-[#22C55E]/10'
                         : 'border-destructive bg-destructive/10'
                       : 'border-primary bg-primary/5'
                     : answered && key === question.correctAnswer
-                      ? 'border-accent bg-accent/10'
+                      ? 'border-[#22C55E] bg-[#22C55E]/10'
                       : 'border-border hover:border-muted-foreground/50'}
                 `}
                 data-testid={`button-option-${label}`}
@@ -388,7 +395,7 @@ export default function Practice() {
                   {answered && (
                     <div className="flex-shrink-0">
                       {key === question.correctAnswer ? (
-                        <CheckCircle className="w-5 h-5 text-accent" />
+                        <CheckCircle className="w-5 h-5 text-[#22C55E]" />
                       ) : selectedAnswer === key && !isCorrect ? (
                         <XCircle className="w-5 h-5 text-destructive" />
                       ) : null}
@@ -407,11 +414,11 @@ export default function Practice() {
                 animate={{ opacity: 1, height: "auto" }}
                 exit={{ opacity: 0, height: 0 }}
                 className={`p-4 rounded-xl mb-6 ${
-                  isCorrect ? 'bg-accent/10 border border-accent/30' : 'bg-destructive/10 border border-destructive/30'
+                  isCorrect ? 'bg-[#22C55E]/10 border border-[#22C55E]/30' : 'bg-destructive/10 border border-destructive/30'
                 }`}
               >
                 <div className="flex gap-3">
-                  <HelpCircle className={`w-5 h-5 flex-shrink-0 mt-0.5 ${isCorrect ? 'text-accent' : 'text-destructive'}`} />
+                  <HelpCircle className={`w-5 h-5 flex-shrink-0 mt-0.5 ${isCorrect ? 'text-[#22C55E]' : 'text-destructive'}`} />
                   <div>
                     {isCorrect && graduationMessage ? (
                       <>
@@ -491,6 +498,7 @@ export default function Practice() {
           questionId={question.id}
           questionText={question.questionText}
           selectedAnswer={selectedAnswer || undefined}
+          displayedLabel={selectedAnswer ? getDisplayedLabel(selectedAnswer) : undefined}
           isCorrect={isCorrect}
           studyTrack={user?.studyTrack || undefined}
           userProfile={{

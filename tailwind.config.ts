@@ -15,6 +15,11 @@ export default {
         "deep-slate": "#121417",
         "off-white": "#F9F9F9",
         "success-green": "#00D084",
+        // Mastery Green for correct answers and mastery indicators
+        mastery: {
+          DEFAULT: "hsl(var(--mastery) / <alpha-value>)",
+          foreground: "hsl(var(--mastery-foreground) / <alpha-value>)",
+        },
         
         // Flat / base colors (regular buttons)
         background: "hsl(var(--background) / <alpha-value>)",

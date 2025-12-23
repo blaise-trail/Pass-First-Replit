@@ -25,9 +25,13 @@
   --primary: 211 52% 24%;
   --primary-foreground: 0 0% 100%;
   
-  /* Success = Gold (achievement color) */
-  --success: 39 90% 45%;
-  --success-foreground: 211 52% 18%;
+  /* Mastery Green = #22C55E = hsl(142, 71%, 45%) - for correct answers and mastery */
+  --mastery: 142 71% 45%;
+  --mastery-foreground: 0 0% 100%;
+  
+  /* Success = Mastery Green (correct answers, mastered topics) */
+  --success: 142 71% 45%;
+  --success-foreground: 0 0% 100%;
 
   /* Card and Popover */
   --card: 0 0% 100%;

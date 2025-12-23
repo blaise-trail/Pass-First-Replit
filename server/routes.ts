@@ -330,7 +330,7 @@ export async function registerRoutes(
 
   // Socratic Chat with Advanced Engine (Gemini 2.5 Pro)
   app.post(api.chat.socratic.path, async (req, res) => {
-    const { userId, message, context, userProfile, questionContext, questionId, selectedAnswer, isCorrect, conversationHistory, isGlobalMode } = req.body;
+    const { userId, message, context, userProfile, questionContext, questionId, selectedAnswer, isCorrect, conversationHistory, isGlobalMode, displayedLabel } = req.body;
     
     // Save user message
     await storage.addChatMessage(userId, 'user', message, context);
@@ -384,7 +384,8 @@ export async function registerRoutes(
             question,
             selectedAnswer || 'a',
             conversationHistory,
-            learnerType
+            learnerType,
+            displayedLabel
           );
           
           await storage.addChatMessage(userId, 'assistant', aiResponseText, context);
@@ -476,7 +477,7 @@ export async function registerRoutes(
   // Generate initial reasoning prompt when user gets wrong answer (auto-opens drawer)
   app.post("/api/socratic/initial-prompt", async (req, res) => {
     try {
-      const { questionId, selectedAnswer, timeSpent, sessionHistory } = req.body;
+      const { questionId, selectedAnswer, displayedLabel, timeSpent, sessionHistory } = req.body;
       
       if (!questionId || !selectedAnswer) {
         return res.status(400).json({ message: "questionId and selectedAnswer are required" });
@@ -488,7 +489,8 @@ export async function registerRoutes(
       }
 
       // Pass cognitive layer parameters (timeSpent, sessionHistory)
-      const result = await generateInitialReasoningPrompt(question, selectedAnswer, timeSpent, sessionHistory);
+      // displayedLabel is the letter shown to user (A/B/C/D) after shuffle, vs selectedAnswer which is the original key (a/b/c/d)
+      const result = await generateInitialReasoningPrompt(question, selectedAnswer, timeSpent, sessionHistory, undefined, displayedLabel);
       
       res.json({ 
         prompt: result.prompt,

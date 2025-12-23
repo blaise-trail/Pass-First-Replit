@@ -50,6 +50,7 @@ interface SocraticDrawerProps {
   questionId?: number;
   questionText?: string;
   selectedAnswer?: string;
+  displayedLabel?: string; // The displayed letter (A/B/C/D) after shuffle
   isCorrect?: boolean;
   studyTrack?: string;
   userProfile?: Record<string, unknown>;
@@ -73,6 +74,7 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
   questionId,
   questionText,
   selectedAnswer,
+  displayedLabel,
   isCorrect,
   studyTrack,
   userProfile,
@@ -144,6 +146,7 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
         context: questionText,
         questionId,
         selectedAnswer,
+        displayedLabel, // Pass displayed letter for correct reference in follow-ups
         isCorrect,
         studyTrack,
         userProfile,
