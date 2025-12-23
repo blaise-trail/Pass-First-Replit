@@ -340,15 +340,30 @@ Previous conversation context - the student is working through why their answer 
       config: {
         systemInstruction: systemPrompt,
         temperature: 0.7,
-        maxOutputTokens: 2048, // Increased further to prevent truncation
+        maxOutputTokens: 2048,
       },
     });
     
-    return result.text?.trim() || "Tell me more about what you're thinking. What makes that principle important here?";
+    let responseText = result.text?.trim() || "I see what you mean. Keep that principle in mind as you continue.";
+    
+    // Post-processing: Strip any questions from follow-up responses
+    // Remove sentences ending with ? and bold blocks (which are typically questions)
+    responseText = responseText
+      .replace(/\*\*[^*]+\*\*/g, '') // Remove bold blocks (typically questions)
+      .replace(/[^.!?]*\?/g, '')    // Remove sentences/phrases ending with ?
+      .replace(/\s+/g, ' ')          // Normalize whitespace
+      .trim();
+    
+    // If stripping removed everything, provide a neutral closing
+    if (!responseText || responseText.length < 10) {
+      responseText = "Good thinking. Keep that concept in mind as you work through the next questions.";
+    }
+    
+    return responseText;
     
   } catch (error) {
     console.error('[GEMINI FOLLOW-UP ERROR]', error);
-    return "I see your point. What specific aspect of this concept still feels unclear?";
+    return "I see your point. Keep working through the material.";
   }
 }
 

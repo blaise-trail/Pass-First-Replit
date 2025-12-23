@@ -313,9 +313,9 @@ export default function Practice() {
           </div>
         </div>
 
-        {/* Sticky Section Header - Visible above drawer overlay (z-60 > sheet z-50) */}
+        {/* Sticky Section Header - Below drawer overlay (z-40 < sheet z-50) */}
         <div 
-          className="sticky top-0 z-[60] bg-background/95 backdrop-blur-sm py-4 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+          className="sticky top-0 z-40 bg-background/95 backdrop-blur-sm py-4 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
           data-testid="section-header"
         >
           <div className="flex items-center justify-between gap-4">
