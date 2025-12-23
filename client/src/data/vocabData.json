@@ -1812,6 +1812,293 @@
       "category": "Professional Practice",
       "definition": "The guiding principle of the NAR Code of Ethics: 'Do unto others as you would have them do unto you.'",
       "story": "The 'Foundation.' If you treat every client and every other agent with the same respect you want, you'll never violate the Code of Ethics."
+    },
+    {
+      "id": "nat_260",
+      "term": "Regulation Z (TILA)",
+      "category": "Finance",
+      "definition": "Implements the Truth in Lending Act, requiring credit institutions to inform borrowers of the true cost of obtaining credit.",
+      "story": "The 'True Cost' law. It forces lenders to show you the APR (Annual Percentage Rate) so you can compare the real price of different loans."
+    },
+    {
+      "id": "nat_261",
+      "term": "APR (Annual Percentage Rate)",
+      "category": "Finance",
+      "definition": "The relationship of the total finance charges to the total amount to be financed.",
+      "story": "The 'Real Interest Rate.' It includes the interest PLUS the fees and points. It's the most honest number in lending."
+    },
+    {
+      "id": "nat_262",
+      "term": "RESPA (Real Estate Settlement Procedures Act)",
+      "category": "Finance",
+      "definition": "Federal law that requires certain disclosures about the mortgage and settlement process and prohibits kickbacks.",
+      "story": "The 'Anti-Kickback' law. It stops title companies from giving 'bribes' to agents for referrals, keeping the costs down for the consumer."
+    },
+    {
+      "id": "nat_263",
+      "term": "Loan Estimate (LE)",
+      "category": "Finance",
+      "definition": "A TRID-required form that must be provided to the borrower within three business days of loan application.",
+      "story": "The 'Price Tag.' It tells the buyer exactly what their closing costs and payments are likely to be before they get too deep into the deal."
+    },
+    {
+      "id": "nat_264",
+      "term": "Closing Disclosure (CD)",
+      "category": "Finance",
+      "definition": "A TRID-required form that must be provided to the borrower at least three business days before closing.",
+      "story": "The 'Final Receipt.' You compare this to your Loan Estimate to make sure the bank didn't sneak in any new fees at the last minute."
+    },
+    {
+      "id": "nat_265",
+      "term": "Commingling",
+      "category": "Finance",
+      "definition": "The illegal act by a real estate professional of mixing client funds with personal funds.",
+      "story": "The 'Forbidden Mix.' You cannot put a client's deposit into your personal checking account. It's a fast way to lose your license."
+    },
+    {
+      "id": "nat_266",
+      "term": "Conversion",
+      "category": "Finance",
+      "definition": "The illegal use of money received on behalf of a principal for the professional's own use.",
+      "story": "The 'Theft.' This is actually spending the client's money to pay your own bills. Criminal and career-ending."
+    },
+    {
+      "id": "nat_267",
+      "term": "Market Value",
+      "category": "Appraisal",
+      "definition": "The most probable price a property would bring in an arm's-length transaction under normal conditions.",
+      "story": "The 'Fair Price.' What a willing buyer would pay a willing seller when neither is being forced to move."
+    },
+    {
+      "id": "nat_268",
+      "term": "Highest and Best Use",
+      "category": "Appraisal",
+      "definition": "The possible use of a property that would produce the greatest net income and thereby develop the highest value.",
+      "story": "The 'Potential' test. Is this land more valuable as a parking lot or a skyscraper? The appraiser must decide what makes the most financial sense."
+    },
+    {
+      "id": "nat_269",
+      "term": "Physical Deterioration",
+      "category": "Appraisal",
+      "definition": "A reduction in a property's value resulting from a decline in physical condition.",
+      "story": "The 'Crumbles.' The house is falling apart because the roof leaked and the paint peeled."
+    },
+    {
+      "id": "nat_270",
+      "term": "Functional Obsolescence",
+      "category": "Appraisal",
+      "definition": "A loss of value because the property is outmoded or has a design that is not as useful as modern replacements.",
+      "story": "The 'Bad Layout.' A 5-bedroom house with only 1 bathroom is 'functionally' broken for modern families."
+    },
+    {
+      "id": "nat_271",
+      "term": "External Obsolescence",
+      "category": "Appraisal",
+      "definition": "Reduction in value caused by factors outside the property itself.",
+      "story": "The 'Bad Neighborhood' change. Your house is perfect, but they built a noisy highway or a landfill next door. You can't fix that."
+    },
+    {
+      "id": "nat_272",
+      "term": "Depreciation",
+      "category": "Appraisal",
+      "definition": "In appraisal, a loss of value in property due to any cause.",
+      "story": "The 'Wear and Tear.' A 20-year-old house is usually worth less than a brand-new version of the same house."
+    },
+    {
+      "id": "nat_273",
+      "term": "Capitalization Rate (Cap Rate)",
+      "category": "Appraisal",
+      "definition": "The rate of return a property will produce on the owner's investment.",
+      "story": "The 'Yield.' Net Operating Income divided by Value. If I buy for $1M and make $100k/year, my Cap Rate is 10%."
+    },
+    {
+      "id": "nat_274",
+      "term": "GRM (Gross Rent Multiplier)",
+      "category": "Appraisal",
+      "definition": "A figure used as an indicator of value; sales price divided by monthly gross rent.",
+      "story": "The 'Quick Math.' A shortcut for small rental houses (1-4 units) to see if the price is fair compared to the rent."
+    },
+    {
+      "id": "nat_275",
+      "term": "Novation",
+      "category": "Contracts",
+      "definition": "The substitution of a new contract for an old one, or the substitution of a new party for an old one.",
+      "story": "The 'Clean Slate.' Instead of just handing over duties, you rip up the old contract and sign a brand new one. The old person is totally off the hook."
+    },
+    {
+      "id": "nat_276",
+      "term": "Specific Performance",
+      "category": "Contracts",
+      "definition": "A legal action to compel a party to carry out the terms of a contract.",
+      "story": "The 'Force the Sale.' A buyer sues a seller who tried to back out, asking the judge to make the seller sign the deed because money isn't a good enough substitute."
+    },
+    {
+      "id": "nat_277",
+      "term": "Liquidated Damages",
+      "category": "Contracts",
+      "definition": "An amount of money, agreed to in advance, that will serve as compensation if one party breaches.",
+      "story": "The 'Earnest Money' rule. The contract says if the buyer flakes, the seller gets to keep the deposit and nothing more. It settles the 'debt' in advance."
+    },
+    {
+      "id": "nat_278",
+      "term": "Statute of Frauds",
+      "category": "Contracts",
+      "definition": "A state law that requires certain instruments, such as deeds and purchase agreements, to be in writing to be legally enforceable.",
+      "story": "The 'Ink or It's Fake' law. Its whole purpose is to prevent fraud by making sure big deals like land sales are documented on paper."
+    },
+    {
+      "id": "nat_279",
+      "term": "Equitable Title",
+      "category": "Contracts",
+      "definition": "The interest held by a vendee (buyer) under a contract for deed or an installment contract.",
+      "story": "The 'Future Ownership' right. Even if you don't have the deed yet, you have the right to get it once you finish your payments. You are the owner 'in equity.'"
+    },
+    {
+      "id": "nat_280",
+      "term": "Contingency",
+      "category": "Contracts",
+      "definition": "A condition in a contract that must be met before the contract is legally binding.",
+      "story": "The 'Escape Hatch.' 'I will buy this house *if* I can get a loan' or '*if* the inspection is good.' If the condition fails, I can walk away safely."
+    },
+    {
+      "id": "nat_281",
+      "term": "Option Contract",
+      "category": "Contracts",
+      "definition": "An agreement to keep open for a set period an offer to sell or purchase property.",
+      "story": "The 'Right to Decide.' I pay you $5,000 to keep the house off the market for 30 days while I decide if I want to buy it. You can't sell to anyone else, but I don't *have* to buy."
+    },
+    {
+      "id": "nat_282",
+      "term": "Secondary Mortgage Market",
+      "category": "Finance",
+      "definition": "A market for the purchase and sale of existing mortgages, designed to provide liquidity to primary lenders.",
+      "story": "The 'Warehouse.' After your local bank gives you a loan, they sell it here to places like Fannie Mae so they can get their cash back and lend it to the next person."
+    },
+    {
+      "id": "nat_283",
+      "term": "Usury",
+      "category": "Finance",
+      "definition": "Charging interest at a higher rate than the maximum rate established by state law.",
+      "story": "The 'Illegal Interest.' It's like being a loan shark. States set limits so banks can't charge 50% interest."
+    },
+    {
+      "id": "nat_284",
+      "term": "Discount Points",
+      "category": "Finance",
+      "definition": "A one-time charge by a lender to increase the yield on a loan; one point equals 1% of the loan amount.",
+      "story": "The 'Rate Buyer.' You pay the bank cash upfront in exchange for a lower interest rate over the life of the loan. It's prepaying interest."
+    },
+    {
+      "id": "nat_285",
+      "term": "Loan-to-Value Ratio (LTV)",
+      "category": "Finance",
+      "definition": "The ratio of the mortgage loan amount to the property's appraised value.",
+      "story": "The 'Risk Gauge.' If you borrow $80k on a $100k house, your LTV is 80%. Higher LTV = riskier loan for the bank."
+    },
+    {
+      "id": "nat_286",
+      "term": "Private Mortgage Insurance (PMI)",
+      "category": "Finance",
+      "definition": "Insurance required by lenders when the borrower's down payment is less than 20% of the purchase price.",
+      "story": "The 'Backup Plan.' It protects the bank if you default. You pay for it, but it lets you buy with a smaller down payment."
+    },
+    {
+      "id": "nat_287",
+      "term": "Equity",
+      "category": "Finance",
+      "definition": "The interest or value an owner has in real estate over and above the liens against it.",
+      "story": "The 'What's Mine' number. If your house is worth $300k and you owe $200k, your equity is $100k. That's your money."
+    },
+    {
+      "id": "nat_288",
+      "term": "Title Insurance",
+      "category": "Closing",
+      "definition": "Insurance that protects the insured against loss arising from defects in the title.",
+      "story": "The 'Hidden Claim' shield. If someone shows up claiming they own part of the land because of a 50-year-old error, the insurance company pays."
+    },
+    {
+      "id": "nat_289",
+      "term": "Abstract of Title",
+      "category": "Closing",
+      "definition": "A condensed history of the title to a particular parcel of real estate.",
+      "story": "The 'Story of Ownership.' It lists everyone who ever owned the land and every lien or claim made against it."
+    },
+    {
+      "id": "nat_290",
+      "term": "Chain of Title",
+      "category": "Closing",
+      "definition": "The record of a property's ownership from the original owner to the present owner.",
+      "story": "The 'Family Tree.' You can trace who sold to whom all the way back in time. A break in the chain is a big problem."
+    },
+    {
+      "id": "nat_291",
+      "term": "Quiet Title Action",
+      "category": "Closing",
+      "definition": "A court action to remove a cloud or claim on the title of property.",
+      "story": "The 'Clear the Fog.' If there's a weird old claim on your property, you sue to get a judge to officially say it's invalid."
+    },
+    {
+      "id": "nat_292",
+      "term": "Marketable Title",
+      "category": "Closing",
+      "definition": "A title that is free from significant defects and that a court would force a buyer to accept.",
+      "story": "The 'Clean Title.' It's good enough that any reasonable person would accept it without worry."
+    },
+    {
+      "id": "nat_293",
+      "term": "Recording",
+      "category": "Closing",
+      "definition": "The act of entering documents affecting title to real estate in the public record.",
+      "story": "The 'Public Notice.' You file your deed at the county office so the whole world knows you own this land."
+    },
+    {
+      "id": "nat_294",
+      "term": "Constructive Notice",
+      "category": "Closing",
+      "definition": "Notice given to the world by recorded documents.",
+      "story": "The 'No Excuses' rule. Once it's recorded, everyone is legally assumed to know about it, whether they actually read it or not."
+    },
+    {
+      "id": "nat_295",
+      "term": "Actual Notice",
+      "category": "Closing",
+      "definition": "Direct knowledge of a fact.",
+      "story": "The 'You Saw It' rule. If you visited the property and saw someone living there, you have actual notice they might have a claim."
+    },
+    {
+      "id": "nat_296",
+      "term": "Survey",
+      "category": "Closing",
+      "definition": "The process by which boundaries are measured and land areas are determined.",
+      "story": "The 'Where Are the Lines?' check. A professional measures exactly where your property starts and ends."
+    },
+    {
+      "id": "nat_297",
+      "term": "Plat Map",
+      "category": "Closing",
+      "definition": "A map of a town, section, or subdivision indicating the location and boundaries of individual properties.",
+      "story": "The 'Neighborhood Blueprint.' It shows where every lot is, like looking at a giant puzzle from above."
+    },
+    {
+      "id": "nat_298",
+      "term": "Metes and Bounds",
+      "category": "Closing",
+      "definition": "A legal description of land using direction and distance.",
+      "story": "The 'Treasure Map.' It starts at a point and says 'go 100 feet north, then turn east for 200 feet' until you trace the whole boundary."
+    },
+    {
+      "id": "nat_299",
+      "term": "Lot and Block",
+      "category": "Closing",
+      "definition": "A legal description that refers to a recorded plat map.",
+      "story": "The 'Address' style. Instead of a treasure map, you just say 'Lot 5, Block 3, of the Sunset Subdivision.' Simple."
+    },
+    {
+      "id": "nat_300",
+      "term": "Government Survey System",
+      "category": "Closing",
+      "definition": "A system of land description that uses principal meridians and base lines.",
+      "story": "The 'Grid.' Used in the western states. The whole country is divided into giant squares, and your land is described by its position in that grid."
     }
   ],
   "state": [
