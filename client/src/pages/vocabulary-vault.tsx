@@ -58,7 +58,7 @@ export default function VocabularyVault() {
     setExpandedId(prev => prev === termId ? null : termId);
   }, []);
 
-  const markStatus = useCallback((termId: string, status: "needsWork" | "mastered", e: React.MouseEvent) => {
+  const markStatus = useCallback((termId: string, status: "needsWork" | "mastered", e: { stopPropagation: () => void }) => {
     e.stopPropagation();
     setLeitnerStatus(prev => ({ ...prev, [termId]: status }));
     toast({
