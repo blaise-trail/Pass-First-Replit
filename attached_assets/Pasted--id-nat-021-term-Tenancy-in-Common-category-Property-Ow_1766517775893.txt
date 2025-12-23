@@ -1,0 +1,142 @@
+[
+    {
+      "id": "nat_021",
+      "term": "Tenancy in Common",
+      "category": "Property Ownership",
+      "definition": "Co-ownership where each owner holds an undivided interest and rights can be inherited.",
+      "story": "Think of a 'Shared Pizza' where everyone owns a slice; you can leave your slice to your kids in your will, and the other owners don't get a say."
+    },
+    {
+      "id": "nat_022",
+      "term": "Joint Tenancy",
+      "category": "Property Ownership",
+      "definition": "Co-ownership with right of survivorship; if one owner dies, their interest passes to the remaining owners.",
+      "story": "It's a 'Last Man Standing' agreement. When one partner dies, their share doesn't go to their family—it automatically vanishes into the pockets of the survivors."
+    },
+    {
+      "id": "nat_023",
+      "term": "Lien",
+      "category": "Taxes & Liens",
+      "definition": "A legal claim against property that must be paid when the property is sold.",
+      "story": " A lien is like a 'Financial Handcuff' on the house; the house can't move to a new owner until the debt is unlocked with cash."
+    },
+    {
+      "id": "nat_024",
+      "term": "Easement Appurtenant",
+      "category": "Property Rights",
+      "definition": "A right to use a neighbor's land that 'runs with the land' and benefits a dominant tenement.",
+      "story": "It's a 'Permanent Hallway' through your neighbor's yard. Even if both houses are sold, that hallway stays open for the next owner."
+    },
+    {
+      "id": "nat_025",
+      "term": "Easement in Gross",
+      "category": "Property Rights",
+      "definition": "An individual or company's right to use property, not tied to a neighboring parcel (e.g., utility lines).",
+      "story": "Think of the Power Company as a 'Professional Trespasser.' They have the right to be on your land to fix wires, but they don't own the house next door."
+    },
+    {
+      "id": "nat_026",
+      "term": "Encroachment",
+      "category": "Property Rights",
+      "definition": "An unauthorized physical intrusion onto a neighbor's property.",
+      "story": " It's a 'Space Invader.' Whether it's a fence or a roof overhang, if it's over the line, it's an encroachment."
+    },
+    {
+      "id": "nat_027",
+      "term": "Fee Simple Absolute",
+      "category": "Property Ownership",
+      "definition": "The highest form of ownership; complete ownership with no restrictions.",
+      "story": "You are the 'King of the Castle.' No strings attached, no expiration date—you own the dirt all the way down to the center of the earth."
+    },
+    {
+      "id": "nat_028",
+      "term": "Life Estate",
+      "category": "Property Ownership",
+      "definition": "Ownership limited to the duration of a person's lifetime.",
+      "story": "It's a 'Long-Term Rental' that you own. You can live there as long as you're breathing, but the moment you stop, the keys go to someone else (the remainderman)."
+    },
+    {
+      "id": "nat_029",
+      "term": "Metes and Bounds",
+      "category": "Land Description",
+      "definition": "A legal description of land using distances (metes) and directions/angles (bounds).",
+      "story": "It's like giving 'Pirate Map' directions: 'Walk 50 paces North to the big oak tree, then turn 90 degrees toward the creek.'"
+    },
+    {
+      "id": "nat_030",
+      "term": "Plat Map",
+      "category": "Land Description",
+      "definition": "A map showing the boundaries of individual lots in a subdivision.",
+      "story": " Think of it as the 'Seating Chart' for a neighborhood. It shows exactly where your 'seat' (lot) is compared to everyone else's."
+    },
+    {
+      "id": "nat_031",
+      "term": "Constructive Notice",
+      "category": "Transfer of Title",
+      "definition": "The legal presumption that info is available to the public via recorded documents.",
+      "story": "It's the 'You Should Have Known' rule. If a deed is recorded at the courthouse, the law says you 'know' about it, even if you never actually went and looked."
+    },
+    {
+      "id": "nat_032",
+      "term": "Actual Notice",
+      "category": "Transfer of Title",
+      "definition": "Direct knowledge of a fact, such as being told or seeing a document.",
+      "story": "This is 'Eye-Witness Knowledge.' You didn't just hear it was recorded; you actually saw the fence or read the paper with your own eyes."
+    },
+    {
+      "id": "nat_033",
+      "term": "General Warranty Deed",
+      "category": "Transfer of Title",
+      "definition": "The best deed for a buyer; provides the greatest protection and warranties.",
+      "story": "It's a 'Platinum Insurance Policy' for a house. The seller is saying, 'I own this, I have the right to sell it, and if anyone ever challenges you—even from 100 years ago—I’ll defend you.'"
+    },
+    {
+      "id": "nat_034",
+      "term": "Quitclaim Deed",
+      "category": "Transfer of Title",
+      "definition": "A deed that conveys whatever interest the grantor has, but makes no warranties.",
+      "story": "It's the 'I’m Not Saying I Own It' deed. It basically says, 'Whatever rights I might have (which might be zero), I’m giving them to you. Good luck!'"
+    },
+    {
+      "id": "nat_035",
+      "term": "Abstract of Title",
+      "category": "Transfer of Title",
+      "definition": "A condensed history of all recorded documents affecting a property's title.",
+      "story": "It's the house's 'Biography.' It lists every marriage, divorce, death, and debt that has ever touched the property since it was first carved out."
+    },
+    {
+      "id": "nat_036",
+      "term": "Amortization",
+      "category": "Financing",
+      "definition": "The gradual repayment of a debt in regular installments of principal and interest.",
+      "story": "Think of it as 'Killing the Debt.' Every monthly payment is a small bite that slowly eats the giant 'Loan Monster' until it's completely gone."
+    },
+    {
+      "id": "nat_037",
+      "term": "Acceleration Clause",
+      "category": "Financing",
+      "definition": "A provision in a mortgage that allows the lender to demand full payment if the borrower defaults.",
+      "story": "It’s the 'Game Over' button. If you miss too many payments, the bank pushes the button and says, 'I don't want monthly payments anymore; I want the whole $300k right now.'"
+    },
+    {
+      "id": "nat_038",
+      "term": "Due-on-Sale Clause",
+      "category": "Financing",
+      "definition": "A clause requiring the loan to be paid in full when the property is sold.",
+      "story": "It's the 'No Tag-Alongs' rule. You can't just give your low-interest loan to the person buying your house; when you sell, the bank wants their money back immediately."
+    },
+    {
+      "id": "nat_039",
+      "term": "LTV (Loan to Value)",
+      "category": "Financing",
+      "definition": "The ratio of the loan amount to the property's appraised value or sale price.",
+      "story": "It's the bank's 'Skin in the Game' meter. If you buy a $100k house and the bank lends you $80k, the LTV is 80%—meaning the bank owns 80% of the risk."
+    },
+    {
+      "id": "nat_040",
+      "term": "Equity",
+      "category": "Financing",
+      "definition": "The difference between the market value of a property and the amount still owed on it.",
+      "story": "Equity is the 'Piggy Bank' inside your walls. If your house is worth $400k and you owe $300k, that $100k difference is cash you can actually touch when you sell."
+    }
+]
