@@ -239,9 +239,32 @@ export default function DailyChallenge() {
       // Mark daily challenge as complete for today
       const today = new Date().toISOString().split('T')[0];
       localStorage.setItem("passfirst_daily_completed_date", today);
-      // Set persistent flag for Ribbon trophy (first daily challenge ever completed)
-      if (localStorage.getItem("passfirst_daily_completed_once") !== "true") {
-        localStorage.setItem("passfirst_daily_completed_once", "true");
+      
+      // Update streak counter (simple and reliable approach)
+      const lastDate = localStorage.getItem("passfirst_streak_last_date");
+      const storedCount = localStorage.getItem("passfirst_streak_count");
+      
+      // Only update if not already completed today
+      if (lastDate !== today) {
+        let newStreak = 1;
+        
+        if (lastDate && storedCount) {
+          const lastCompleted = new Date(lastDate);
+          lastCompleted.setHours(0, 0, 0, 0);
+          
+          const todayDate = new Date(today);
+          todayDate.setHours(0, 0, 0, 0);
+          
+          const daysDiff = Math.floor((todayDate.getTime() - lastCompleted.getTime()) / (1000 * 60 * 60 * 24));
+          
+          // If yesterday, increment streak; otherwise start fresh
+          if (daysDiff === 1) {
+            newStreak = (parseInt(storedCount, 10) || 0) + 1;
+          }
+        }
+        
+        localStorage.setItem("passfirst_streak_last_date", today);
+        localStorage.setItem("passfirst_streak_count", String(newStreak));
       }
     } else {
       setCurrentIndex(currentIndex + 1);

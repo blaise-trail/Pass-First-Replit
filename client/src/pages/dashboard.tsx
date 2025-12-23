@@ -247,13 +247,36 @@ export default function Dashboard() {
     return lastCompleted === today;
   }, []);
   
-  // Check if daily challenge was ever completed (persistent for Ribbon trophy)
-  const hasDailyCompletedOnce = useCallback(() => {
-    return localStorage.getItem("passfirst_daily_completed_once") === "true";
+  // Calculate current streak from localStorage (simple counter approach)
+  // Stores: passfirst_streak_count (number) and passfirst_streak_last_date (YYYY-MM-DD)
+  const calculateStreak = useCallback(() => {
+    const lastDate = localStorage.getItem("passfirst_streak_last_date");
+    const storedCount = localStorage.getItem("passfirst_streak_count");
+    
+    if (!lastDate || !storedCount) return 0;
+    
+    const count = parseInt(storedCount, 10) || 0;
+    
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    
+    const lastCompleted = new Date(lastDate);
+    lastCompleted.setHours(0, 0, 0, 0);
+    
+    const daysDiff = Math.floor((today.getTime() - lastCompleted.getTime()) / (1000 * 60 * 60 * 24));
+    
+    // If last completion was today, streak is current
+    if (daysDiff === 0) return count;
+    
+    // If last completion was yesterday, streak is still valid (waiting for today)
+    if (daysDiff === 1) return count;
+    
+    // If more than 1 day gap, streak is broken
+    return 0;
   }, []);
   
   const [dailyComplete, setDailyComplete] = useState(isDailyChallengeComplete());
-  const [dailyCompletedOnce, setDailyCompletedOnce] = useState(hasDailyCompletedOnce());
+  const [currentStreak, setCurrentStreak] = useState(calculateStreak());
 
   useEffect(() => {
     const stored = localStorage.getItem("passfirst_user");
@@ -264,27 +287,18 @@ export default function Dashboard() {
     }
   }, [setLocation]);
   
-  // Refresh daily challenge status when returning to dashboard
+  // Refresh daily challenge status and streak when returning to dashboard
   useEffect(() => {
-    const completedToday = isDailyChallengeComplete();
-    setDailyComplete(completedToday);
-    
-    // If completed today and never completed before, mark as completed once (persistent)
-    if (completedToday && !hasDailyCompletedOnce()) {
-      localStorage.setItem("passfirst_daily_completed_once", "true");
-      setDailyCompletedOnce(true);
-    }
-    
-    // Also sync from localStorage in case it was set elsewhere
-    setDailyCompletedOnce(hasDailyCompletedOnce());
-  }, [isDailyChallengeComplete, hasDailyCompletedOnce]);
+    setDailyComplete(isDailyChallengeComplete());
+    setCurrentStreak(calculateStreak());
+  }, [isDailyChallengeComplete, calculateStreak]);
   
   // Close milestone modal and mark as acknowledged
   const handleMilestoneClose = useCallback(() => {
     if (activeMilestone) {
       const key = activeMilestone.id;
       localStorage.setItem(key, "true");
-      setAcknowledgedMilestones(prev => new Set([...prev, key]));
+      setAcknowledgedMilestones(prev => new Set(Array.from(prev).concat(key)));
     }
     setShowMilestoneModal(false);
     setActiveMilestone(null);
@@ -318,10 +332,10 @@ export default function Dashboard() {
     return {
       starMedal: masteredCount >= 10,
       shield: hasStableSections, // At least one section is not At Risk with progress
-      ribbon: dailyCompletedOnce, // Ribbon unlocks permanently after first daily challenge
+      ribbon: currentStreak >= 3, // Ribbon unlocks at 3-day streak
       grandTrophy: overallReadiness >= 100,
     };
-  }, [groupedData, dailyCompletedOnce, overallReadiness]);
+  }, [groupedData, currentStreak, overallReadiness]);
   
   // Multi-milestone detection: Check for newly unlocked milestones
   useEffect(() => {
@@ -354,10 +368,10 @@ export default function Dashboard() {
         unlocked: trophyUnlocks.ribbon,
         data: {
           id: MILESTONE_KEYS.RIBBON,
-          title: "Daily Warrior!",
-          message: "You completed your first Daily Challenge. Consistency is the key to passing.",
+          title: "Streak Warrior!",
+          message: "3 days of consistent growth. You're building the habits of a winner.",
           icon: <Ribbon isLocked={false} size="w-40 h-40" />,
-          buttonText: "STAY CONSISTENT!",
+          buttonText: "KEEP THE STREAK ALIVE!",
         },
       },
       {
@@ -579,7 +593,7 @@ export default function Dashboard() {
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-sm text-muted-foreground">Current Streak</span>
                   <span className="text-lg font-bold text-[#DB8B0D]" data-testid="text-current-streak">
-                    3 days
+                    {currentStreak} {currentStreak === 1 ? "day" : "days"}
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-4">
