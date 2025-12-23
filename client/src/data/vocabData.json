@@ -559,6 +559,286 @@
       "category": "Financing",
       "definition": "A clause used in leases and mortgages that cancels a specified right upon the occurrence of a certain condition.",
       "story": "The 'Victory' clause. Once you pay that last mortgage payment, this clause kicks in and 'defeats' the bank's claim on your house. It's yours!"
+    },
+    {
+      "id": "nat_081",
+      "term": "Market Value",
+      "category": "Valuation",
+      "definition": "The most probable price a property should bring in a competitive and open market.",
+      "story": "The 'Fair Fight' price. It's not what you *want* or what you *paid*; it's what a random buyer and seller would agree on if neither was in a rush and both knew the facts."
+    },
+    {
+      "id": "nat_082",
+      "term": "Market Price",
+      "category": "Valuation",
+      "definition": "The actual price at which a property is sold.",
+      "story": "The 'Receipt.' Value is an opinion; Price is a fact. It's the number written on the final check at the end of the deal."
+    },
+    {
+      "id": "nat_083",
+      "term": "Highest and Best Use",
+      "category": "Valuation",
+      "definition": "The most profitable, legally permitted, and physically possible use of a property.",
+      "story": "The 'Potential Peak.' If you have a vacant lot downtown, its highest and best use is likely a skyscraper, not a single-car parking spot."
+    },
+    {
+      "id": "nat_084",
+      "term": "Substitution",
+      "category": "Valuation",
+      "definition": "The principle that a buyer will not pay more for a property than the cost of an equally desirable alternative.",
+      "story": "The 'Generic Brand' rule. If two houses are identical, you're going to buy the cheaper one. Why pay $500k for House A if House B is exactly the same for $450k?"
+    },
+    {
+      "id": "nat_085",
+      "term": "Conformity",
+      "category": "Valuation",
+      "definition": "The principle that maximum value is realized when a property is in harmony with its surroundings.",
+      "story": "The 'Fit In' rule. Your house is worth the most when it looks like the other houses on the block. Building a castle in a neighborhood of ranch-style homes usually hurts your value."
+    },
+    {
+      "id": "nat_086",
+      "term": "Regression",
+      "category": "Valuation",
+      "definition": "The value of a superior property is pulled down by the presence of lower-quality properties nearby.",
+      "story": "The 'Bad Influence.' If you build a $1M mansion next to a row of $100k shacks, your mansion's value will drop because of its neighbors."
+    },
+    {
+      "id": "nat_087",
+      "term": "Progression",
+      "category": "Valuation",
+      "definition": "The value of an inferior property is increased by the presence of higher-quality properties nearby.",
+      "story": "The 'Lucky Neighbor.' If you own the smallest, cheapest house in a neighborhood of luxury estates, your value goes UP just because you're near them."
+    },
+    {
+      "id": "nat_088",
+      "term": "Anticipation",
+      "category": "Valuation",
+      "definition": "The expectation of future benefits or value increases.",
+      "story": "The 'Rumor Mill.' You buy a house today for $300k because you *anticipate* that a new Google headquarters opening nearby next year will make it worth $500k."
+    },
+    {
+      "id": "nat_089",
+      "term": "Sales Comparison Approach",
+      "category": "Valuation",
+      "definition": "Estimating value by comparing the subject property to similar properties that recently sold.",
+      "story": "The 'Copy-Paste' method. This is what agents use for residential homes. 'House X sold for $300k, and yours is just like it, so yours is worth $300k.'"
+    },
+    {
+      "id": "nat_090",
+      "term": "Cost Approach",
+      "category": "Valuation",
+      "definition": "Estimating value by calculating the cost to build the structure new, minus depreciation, plus the land value.",
+      "story": "The 'Rebuild' method. Used for unique buildings like churches or libraries where there are no 'comparable' sales. 'How much would it cost to build this exact library from scratch today?'"
+    },
+    {
+      "id": "nat_091",
+      "term": "Income Approach",
+      "category": "Valuation",
+      "definition": "Estimating value based on the amount of net income a property produces.",
+      "story": "The 'Investor's Math.' If a building makes $100k a year in rent, an investor will pay a certain price based on that 'paycheck' it provides."
+    },
+    {
+      "id": "nat_092",
+      "term": "Physical Deterioration",
+      "category": "Valuation",
+      "definition": "Loss of value due to wear and tear or neglect.",
+      "story": "The 'Peeling Paint' problem. The house is losing value because the roof is old and the porch is rotting."
+    },
+    {
+      "id": "nat_093",
+      "term": "Functional Obsolescence",
+      "category": "Valuation",
+      "definition": "Loss of value due to outdated design or features.",
+      "story": "The 'Dinosaur Layout.' A 5-bedroom house with only 1 bathroom is 'obsolete.' It's in good shape physically, but nobody wants that layout anymore."
+    },
+    {
+      "id": "nat_094",
+      "term": "External (Economic) Obsolescence",
+      "category": "Valuation",
+      "definition": "Loss of value due to factors outside the property lines (always incurable).",
+      "story": "The 'Airport Runway' problem. Your house is beautiful, but they just built a highway in your backyard. You can't fix that, no matter how much paint you buy."
+    },
+    {
+      "id": "nat_095",
+      "term": "Depreciation",
+      "category": "Valuation",
+      "definition": "A loss in value from any cause.",
+      "story": "In real estate, this is the 'Aging' process. Everything but the land gets less valuable as time goes on."
+    },
+    {
+      "id": "nat_096",
+      "term": "Capitalization Rate (Cap Rate)",
+      "category": "Valuation",
+      "definition": "The rate of return an investor expects to receive on an investment property.",
+      "story": "The 'Interest Rate of a Building.' If you put your money in a building instead of a savings account, what percentage 'interest' is that building paying you back in rent?"
+    },
+    {
+      "id": "nat_097",
+      "term": "Gross Rent Multiplier (GRM)",
+      "category": "Valuation",
+      "definition": "A simple ratio used to estimate the value of 1-4 unit residential income properties.",
+      "story": "The 'Quick Math' for rentals. You take the Price and divide it by the Rent. If the GRM in the neighborhood is 100, you just multiply the rent by 100 to guess the price."
+    },
+    {
+      "id": "nat_098",
+      "term": "Comparative Market Analysis (CMA)",
+      "category": "Valuation",
+      "definition": "An estimate of value performed by a real estate agent to help a seller set a listing price.",
+      "story": "The 'Agent's Homework.' It's like an appraisal-lite. You look at what sold recently to give your client a 'ballpark' price."
+    },
+    {
+      "id": "nat_099",
+      "term": "Plottage",
+      "category": "Valuation",
+      "definition": "The increased value resulting from combining two or more adjacent lots into one larger lot.",
+      "story": "The 'Bulk Bonus.' Two small lots might be worth $10k each, but if you combine them, the big lot might be worth $30k because you can build something bigger on it."
+    },
+    {
+      "id": "nat_100",
+      "term": "Assemblage",
+      "category": "Valuation",
+      "definition": "The actual act of combining adjacent lots into one.",
+      "story": "The 'Merging' process. Assemblage is the *action*; Plottage is the *result* (the extra money)."
+    },
+    {
+      "id": "nat_101",
+      "term": "Net Operating Income (NOI)",
+      "category": "Valuation",
+      "definition": "Gross income minus operating expenses (but before mortgage payments).",
+      "story": "The 'Pure Profit.' It's what's left in the bucket after you pay the light bill and the taxes, but before you pay your own bank loan."
+    },
+    {
+      "id": "nat_102",
+      "term": "Potential Gross Income",
+      "category": "Valuation",
+      "definition": "The total amount of rent a property would produce if it were 100% occupied with no bad debt.",
+      "story": "The 'Best Case Scenario.' If every apartment was full and everyone paid on time, this is the mountain of cash you'd have."
+    },
+    {
+      "id": "nat_103",
+      "term": "Effective Gross Income",
+      "category": "Valuation",
+      "definition": "Potential gross income minus vacancy and collection losses.",
+      "story": "The 'Real World' income. You subtract the 'empty room' loss from the 'Best Case Scenario' to see what's actually coming in."
+    },
+    {
+      "id": "nat_104",
+      "term": "Reconciliation",
+      "category": "Valuation",
+      "definition": "The final step in an appraisal where the appraiser weighs the results from different approaches to reach one final value.",
+      "story": "The 'Final Verdict.' The appraiser looks at the Cost, Income, and Sales methods and decides which one is the most 'trustworthy' for this specific house."
+    },
+    {
+      "id": "nat_105",
+      "term": "Appraisal",
+      "category": "Valuation",
+      "definition": "An unbiased estimate or opinion of a property's value on a specific date.",
+      "story": "The 'Professional Opinion.' It's not a guess; it's a data-backed conclusion made by a licensed expert."
+    },
+    {
+      "id": "nat_106",
+      "term": "Escrow Account",
+      "category": "Finance",
+      "definition": "An account held by a lender to pay property taxes and insurance on behalf of the borrower.",
+      "story": "The 'Holding Tank.' You pay a little extra every month, and the bank keeps it in this tank to pay your big tax bill at the end of the year."
+    },
+    {
+      "id": "nat_107",
+      "term": "Loan-to-Value Ratio (LTV)",
+      "category": "Finance",
+      "definition": "The relationship between the amount of the mortgage loan and the value of the real estate being pledged as collateral.",
+      "story": "The 'Bank's Risk' Meter. If you buy a $100k house and the bank lends you $80k, your LTV is 80%. The higher the LTV, the more 'nervous' the bank is."
+    },
+    {
+      "id": "nat_108",
+      "term": "Private Mortgage Insurance (PMI)",
+      "category": "Finance",
+      "definition": "Insurance that protects a conventional lender against loss if a borrower defaults on a high-LTV loan.",
+      "story": "The 'Low Down-Payment Tax.' If you don't put 20% down, the bank makes you pay for this insurance to protect *them* if you stop paying."
+    },
+    {
+      "id": "nat_109",
+      "term": "Secondary Mortgage Market",
+      "category": "Finance",
+      "definition": "A market where existing mortgages are bought and sold by investors (Fannie Mae, Freddie Mac).",
+      "story": "The 'Loan Recycling Center.' Your local bank sells your mortgage to Fannie Mae so the bank can get its cash back to lend to the next person."
+    },
+    {
+      "id": "nat_110",
+      "term": "Fannie Mae (FNMA)",
+      "category": "Finance",
+      "definition": "A government-sponsored enterprise that buys mortgages on the secondary market.",
+      "story": "The 'Giant Sponge.' She 'soaks up' loans from local banks, giving them fresh cash to keep the housing market moving."
+    },
+    {
+      "id": "nat_111",
+      "term": "Freddie Mac (FHLMC)",
+      "category": "Finance",
+      "definition": "Similar to Fannie Mae, it primarily buys conventional loans from savings and loan associations.",
+      "story": "Fannie's 'Brother.' He does the same job—buying loans to keep the money flowing—but he historically focused more on smaller 'thrifts' and savings banks."
+    },
+    {
+      "id": "nat_112",
+      "term": "Ginnie Mae (GNMA)",
+      "category": "Finance",
+      "definition": "A government agency that guarantees mortgage-backed securities for FHA and VA loans.",
+      "story": "The 'Government Bodyguard.' Unlike Fannie and Freddie, Ginnie is a true government agency that backs loans for veterans and low-income families."
+    },
+    {
+      "id": "nat_113",
+      "term": "Primary Mortgage Market",
+      "category": "Finance",
+      "definition": "The market where borrowers and mortgage lenders come together to create a loan.",
+      "story": "The 'First Stop.' This is your local bank or credit union where you sit down and fill out the application."
+    },
+    {
+      "id": "nat_114",
+      "term": "Regulation Z (TILA)",
+      "category": "Finance",
+      "definition": "Federal law requiring lenders to disclose the true cost of credit (APR) to borrowers.",
+      "story": "The 'Tell the Truth' law. Lenders can't hide fees in small print; they have to tell you exactly how much the loan costs over the long run."
+    },
+    {
+      "id": "nat_115",
+      "term": "Annual Percentage Rate (APR)",
+      "category": "Finance",
+      "definition": "The total cost of a loan including interest, points, and lender fees, expressed as a yearly percentage.",
+      "story": "The 'All-In' Interest Rate. Don't just look at the 'Interest Rate'; look at the APR to see the *real* price of the loan including the hidden fees."
+    },
+    {
+      "id": "nat_116",
+      "term": "Equal Credit Opportunity Act (ECOA)",
+      "category": "Finance",
+      "definition": "Federal law prohibiting discrimination in the granting of credit based on race, religion, sex, etc.",
+      "story": "The 'Fair Loan' act. A bank can't say no to you just because of who you are; they can only say no if your credit score or income is too low."
+    },
+    {
+      "id": "nat_117",
+      "term": "Real Estate Settlement Procedures Act (RESPA)",
+      "category": "Finance",
+      "definition": "Law designed to ensure that buyers and sellers are fully informed of all settlement costs.",
+      "story": "The 'No Kickbacks' law. It stops lenders and title companies from giving each other 'under-the-table' cash for referrals."
+    },
+    {
+      "id": "nat_118",
+      "term": "TRID (TILA-RESPA Integrated Disclosure)",
+      "category": "Finance",
+      "definition": "The modern rules requiring the Loan Estimate and Closing Disclosure forms.",
+      "story": "The 'Know Before You Owe' rule. It forces the bank to give you a clear 3-page summary of your loan so you aren't surprised at the closing table."
+    },
+    {
+      "id": "nat_119",
+      "term": "Loan Estimate (LE)",
+      "category": "Finance",
+      "definition": "A form given to borrowers within 3 days of loan application showing estimated closing costs.",
+      "story": "The 'First Quote.' It's the bank's way of saying, 'Based on what you told us, here is what we think your deal will look like.'"
+    },
+    {
+      "id": "nat_120",
+      "term": "Closing Disclosure (CD)",
+      "category": "Finance",
+      "definition": "A final form given to borrowers 3 days before closing showing the actual final costs.",
+      "story": "The 'Final Receipt.' You get this 72 hours before you sign. If the numbers changed too much from the 'Loan Estimate,' you have the right to ask why."
     }
   ],
   "state": [

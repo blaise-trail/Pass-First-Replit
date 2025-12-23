@@ -1,0 +1,56 @@
+{
+    "id": "nat_113",
+    "term": "Primary Mortgage Market",
+    "category": "Finance",
+    "definition": "The market where borrowers and mortgage lenders come together to create a loan.",
+    "story": "The 'First Stop.' This is your local bank or credit union where you sit down and fill out the application."
+  },
+  {
+    "id": "nat_114",
+    "term": "Regulation Z (TILA)",
+    "category": "Finance",
+    "definition": "Federal law requiring lenders to disclose the true cost of credit (APR) to borrowers.",
+    "story": "The 'Tell the Truth' law. Lenders can't hide fees in small print; they have to tell you exactly how much the loan costs over the long run."
+  },
+  {
+    "id": "nat_115",
+    "term": "Annual Percentage Rate (APR)",
+    "category": "Finance",
+    "definition": "The total cost of a loan including interest, points, and lender fees, expressed as a yearly percentage.",
+    "story": "The 'All-In' Interest Rate. Don't just look at the 'Interest Rate'; look at the APR to see the *real* price of the loan including the hidden fees."
+  },
+  {
+    "id": "nat_116",
+    "term": "Equal Credit Opportunity Act (ECOA)",
+    "category": "Finance",
+    "definition": "Federal law prohibiting discrimination in the granting of credit based on race, religion, sex, etc.",
+    "story": "The 'Fair Loan' act. A bank can't say no to you just because of who you are; they can only say no if your credit score or income is too low."
+  },
+  {
+    "id": "nat_117",
+    "term": "Real Estate Settlement Procedures Act (RESPA)",
+    "category": "Finance",
+    "definition": "Law designed to ensure that buyers and sellers are fully informed of all settlement costs.",
+    "story": "The 'No Kickbacks' law. It stops lenders and title companies from giving each other 'under-the-table' cash for referrals."
+  },
+  {
+    "id": "nat_118",
+    "term": "TRID (TILA-RESPA Integrated Disclosure)",
+    "category": "Finance",
+    "definition": "The modern rules requiring the Loan Estimate and Closing Disclosure forms.",
+    "story": "The 'Know Before You Owe' rule. It forces the bank to give you a clear 3-page summary of your loan so you aren't surprised at the closing table."
+  },
+  {
+    "id": "nat_119",
+    "term": "Loan Estimate (LE)",
+    "category": "Finance",
+    "definition": "A form given to borrowers within 3 days of loan application showing estimated closing costs.",
+    "story": "The 'First Quote.' It's the bank's way of saying, 'Based on what you told us, here is what we think your deal will look like.'"
+  },
+  {
+    "id": "nat_120",
+    "term": "Closing Disclosure (CD)",
+    "category": "Finance",
+    "definition": "A final form given to borrowers 3 days before closing showing the actual final costs.",
+    "story": "The 'Final Receipt.' You get this 72 hours before you sign. If the numbers changed too much from the 'Loan Estimate,' you have the right to ask why."
+  }
