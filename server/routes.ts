@@ -355,60 +355,31 @@ export async function registerRoutes(
         });
       }
       
-      // === FOLLOW-UP DETECTION: Check if this is a user reply (not initial prompt) ===
+      // === FOLLOW-UP: Use live Gemini reasoning for all follow-ups ===
       const isFollowUp = conversationHistory && conversationHistory.length > 0;
       
-      if (isFollowUp && message) {
-        const lowerMessage = message.toLowerCase();
+      if (isFollowUp && message && questionId) {
+        // Get question and user for context
+        const question = await storage.getQuestion(questionId);
+        const user = await storage.getUser(userId);
         
-        // === CORRECT ANSWER KEYWORDS for GPS/Fortune Teller metaphor ===
-        const correctKeywords = [
-          'cma', 'comparative market analysis', 'comparable', 'comparables',
-          'historical data', 'historical sales', 'market data',
-          'disclosure', 'disclosures', 'property records',
-          'sales data', 'past sales', 'recent sales',
-          'facts', 'documented', 'records'
-        ];
-        
-        const hasCorrectKeyword = correctKeywords.some(keyword => lowerMessage.includes(keyword));
-        
-        if (hasCorrectKeyword) {
-          // === ACKNOWLEDGMENT: User gave correct answer! ===
-          isAcknowledged = true;
+        if (question) {
+          const { generateFollowUpResponse } = await import("./socratic/gemini-mentor");
+          const learnerType = user?.learnerType as 'visual' | 'auditory' | 'kinesthetic' | undefined;
           
-          // Determine which keyword they used for personalized response
-          if (lowerMessage.includes('cma') || lowerMessage.includes('comparative market analysis')) {
-            aiResponseText = "Spot on! That CMA is your GPS - it shows buyers where the market actually is, not where you guess it might go. You've grasped the legal boundary perfectly. Click 'Next Question' to apply this principle to a new scenario.";
-          } else if (lowerMessage.includes('historical') || lowerMessage.includes('past sales') || lowerMessage.includes('sales data')) {
-            aiResponseText = "Exactly right! Historical data is your GPS showing the real roads. You're navigating within your license now. Click 'Next Question' to test this understanding with a fresh scenario.";
-          } else if (lowerMessage.includes('disclosure') || lowerMessage.includes('records')) {
-            aiResponseText = "That's it! Disclosures and records are the documented facts - your GPS showing what exists today. Fortune-telling territory avoided. Hit 'Next Question' when you're ready.";
-          } else {
-            aiResponseText = "You've got it! You're thinking like an agent who knows the legal boundaries. Facts and documentation keep you in GPS territory. Click 'Next Question' to reinforce this with another scenario.";
-          }
-          
-          // Save AI response and return early
-          await storage.addChatMessage(userId, 'assistant', aiResponseText, context);
-          return res.json({ 
-            response: aiResponseText,
-            isAcknowledged: true
-          });
-        } else {
-          // === FOLLOW-UP HINT: User replied but didn't hit correct keywords ===
-          // Give a nudge without repeating the full metaphor
-          const wrongKeywords = ['price', 'value', 'worth', 'appreciate', 'increase', 'predict', 'future'];
-          const hasWrongKeyword = wrongKeywords.some(kw => lowerMessage.includes(kw));
-          
-          if (hasWrongKeyword) {
-            aiResponseText = "You're drifting toward the crystal ball. Think about what documents you already have access to - what shows where the market IS, not where it might GO?";
-          } else {
-            aiResponseText = "Good thinking, but let's get specific. If you walked into a closing right now, what physical paperwork would show the buyer factual market data?";
-          }
+          // Use live Gemini reasoning for follow-up - no hardcoded responses
+          aiResponseText = await generateFollowUpResponse(
+            message,
+            question,
+            selectedAnswer || 'a',
+            conversationHistory,
+            learnerType
+          );
           
           await storage.addChatMessage(userId, 'assistant', aiResponseText, context);
           return res.json({ 
             response: aiResponseText,
-            isAcknowledged: false
+            isFollowUp: true
           });
         }
       }
