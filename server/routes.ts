@@ -8,7 +8,7 @@ import path from "path";
 import { SocraticEngineOrchestrator, type UserBehaviorProfile, type QuestionContext } from "./prompts/orchestrator";
 import { validateQuestionBatch, detectMathInvolved } from "./utils/admin-utils";
 import { normalizeSectionData } from "./utils/pearson-vue-mapping";
-import { generateSocraticResponse, generateInitialReasoningPrompt, generateVocabStory } from "./socratic/gemini-mentor";
+import { generateSocraticResponse, generateInitialReasoningPrompt } from "./socratic/gemini-mentor";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -599,26 +599,6 @@ Example format: "Correct. Remember, in Texas, [relevant fact]. Ready for the nex
     } catch (err) {
       console.error("Error generating reinforcement fact:", err);
       res.json({ reinforcement: null, triggered: false });
-    }
-  });
-
-  // === VOCABULARY VAULT ROUTES ===
-
-  // Generate AI story for vocabulary term
-  app.post("/api/vocab-story", async (req, res) => {
-    try {
-      const { term, definition, learnerType } = req.body;
-      
-      if (!term || !definition) {
-        return res.status(400).json({ message: "term and definition are required" });
-      }
-
-      const story = await generateVocabStory(term, definition, learnerType);
-      
-      res.json({ story, term });
-    } catch (err) {
-      console.error("Error generating vocab story:", err);
-      res.status(500).json({ message: "Failed to generate story" });
     }
   });
 

@@ -5,35 +5,70 @@
       "term": "Ad Valorem",
       "category": "Taxation",
       "definition": "A tax based on the assessed value of property. The Latin phrase means 'according to value.'",
-      "example": "Property taxes are ad valorem taxes because they are calculated as a percentage of the property's assessed value."
+      "story": "Your property tax is like a restaurant bill - the bigger your meal (home value), the bigger the tip (tax) they expect."
     },
     {
       "id": "n2",
       "term": "Appurtenance",
       "category": "Property Rights",
       "definition": "A right, privilege, or improvement that belongs to and passes with the land, but is not necessarily a part of the land itself.",
-      "example": "An easement allowing access across a neighbor's property is an appurtenance that transfers with the sale of the dominant estate."
+      "story": "Like a key on a keychain - sell the keychain, the key goes with it. Sell the land, the easement stays attached."
     },
     {
       "id": "n3",
       "term": "Fiduciary",
       "category": "Agency",
       "definition": "A person who holds a position of trust and confidence, acting in the best interest of another party.",
-      "example": "A real estate agent has a fiduciary duty to their client, meaning they must put the client's interests above their own."
+      "story": "Your fiduciary is like your best friend holding your wallet at the beach - they could run off, but they're sworn to protect it."
     },
     {
       "id": "n4",
       "term": "Statute of Frauds",
       "category": "Contracts",
       "definition": "A law requiring certain contracts to be in writing to be enforceable, including real estate contracts.",
-      "example": "A verbal agreement to sell a house is not enforceable because the Statute of Frauds requires real estate contracts to be written."
+      "story": "Shaking hands over a house deal is like texting 'I'll pay you back' - nice gesture, but the court wants a signed receipt."
     },
     {
       "id": "n5",
       "term": "Hypothecation",
       "category": "Finance",
       "definition": "Pledging property as collateral for a loan without giving up possession of it.",
-      "example": "When you get a mortgage, you hypothecate your home - the bank holds the lien, but you still live in and control the property."
+      "story": "You hand the bank your car title but keep driving the car - they hold the paper, you hold the keys."
+    },
+    {
+      "id": "n6",
+      "term": "Alienation",
+      "category": "Property Rights",
+      "definition": "The transfer of ownership of property from one person to another, voluntarily or involuntarily.",
+      "story": "Handing over your house keys forever - whether you chose to sell or the bank forced a foreclosure, the property left your hands."
+    },
+    {
+      "id": "n7",
+      "term": "Escheat",
+      "category": "Property Rights",
+      "definition": "The reversion of property to the state when an owner dies without heirs or a will.",
+      "story": "No family, no will? The government becomes your unexpected heir, like a distant cousin you never knew showing up to claim everything."
+    },
+    {
+      "id": "n8",
+      "term": "Encumbrance",
+      "category": "Title",
+      "definition": "Any claim, lien, charge, or liability attached to property that may diminish its value or affect its use.",
+      "story": "Buying a house with an encumbrance is like adopting a dog that comes with vet bills attached - you get the pet, but also its baggage."
+    },
+    {
+      "id": "n9",
+      "term": "Novation",
+      "category": "Contracts",
+      "definition": "The substitution of a new contract or party for an existing one, releasing the original party from liability.",
+      "story": "Swapping out the original borrower on a loan like changing drivers mid-race - the old driver exits, the new one takes full responsibility."
+    },
+    {
+      "id": "n10",
+      "term": "Rescission",
+      "category": "Contracts",
+      "definition": "The cancellation of a contract that returns all parties to their original positions before the contract was made.",
+      "story": "Hitting the undo button on a deal - everyone gives back what they got, like returning a sweater and getting your money back."
     }
   ],
   "state": [
@@ -42,35 +77,70 @@
       "term": "TREC",
       "category": "Licensing",
       "definition": "Texas Real Estate Commission - the state agency that regulates the real estate industry in Texas.",
-      "example": "All real estate license applications in Texas must be submitted to and approved by TREC."
+      "story": "TREC is the referee of Texas real estate - they hand out licenses, blow whistles on bad agents, and set the rules of the game."
     },
     {
       "id": "s2",
       "term": "TALCB",
       "category": "Licensing",
       "definition": "Texas Appraiser Licensing and Certification Board - regulates real estate appraisers in Texas.",
-      "example": "If you want to become a licensed appraiser in Texas, you must apply through TALCB."
+      "story": "While TREC watches the agents, TALCB watches the people who put dollar signs on properties - the appraisers."
     },
     {
       "id": "s3",
       "term": "Homestead Exemption",
       "category": "Taxation",
       "definition": "A Texas tax benefit that reduces the taxable value of a primary residence, protecting it from certain creditors.",
-      "example": "Texas homeowners can claim a homestead exemption to reduce their school district property taxes by at least $100,000."
+      "story": "Texas puts an invisible shield around your home - creditors can see it, but most can't touch it."
     },
     {
       "id": "s4",
       "term": "DTPA",
       "category": "Consumer Protection",
       "definition": "Deceptive Trade Practices Act - Texas law protecting consumers from false, misleading, or deceptive business practices.",
-      "example": "A buyer who was misled about a property's condition may sue under the DTPA for damages."
+      "story": "The DTPA is Texas's lie detector for business deals - get caught fibbing to a buyer, and the penalties triple."
     },
     {
       "id": "s5",
       "term": "Intermediary",
       "category": "Agency",
       "definition": "A Texas-specific brokerage relationship where a broker represents both buyer and seller in the same transaction with limited duties.",
-      "example": "When a listing agent's brokerage also represents the buyer, the broker may act as an intermediary with written consent from both parties."
+      "story": "Like a referee who works for both teams at once - they can't play favorites, so they just keep the game fair and their mouth shut."
+    },
+    {
+      "id": "s6",
+      "term": "Mold Disclosure",
+      "category": "Disclosures",
+      "definition": "Texas law requiring sellers to disclose known mold conditions that may affect health or property value.",
+      "story": "Texas says if your walls are growing science experiments, you better tell the buyer before they move their family in."
+    },
+    {
+      "id": "s7",
+      "term": "Option Period",
+      "category": "Contracts",
+      "definition": "A negotiated period in Texas contracts where the buyer can terminate for any reason, typically for a non-refundable fee.",
+      "story": "Pay a small fee for the right to walk away no-questions-asked - it's like a 'get out of jail free' card with a price tag."
+    },
+    {
+      "id": "s8",
+      "term": "TRELA",
+      "category": "Licensing",
+      "definition": "Texas Real Estate License Act - the state law that governs real estate licensing and agent conduct in Texas.",
+      "story": "TRELA is the rulebook TREC enforces - break the rules, and TREC shows up with penalties."
+    },
+    {
+      "id": "s9",
+      "term": "Broker-Lawyer Committee",
+      "category": "Licensing",
+      "definition": "A joint committee of brokers and lawyers that drafts and revises the standard contract forms used in Texas.",
+      "story": "Lawyers and brokers sit at the same table to write the contracts everyone uses - so neither side can claim the forms are unfair."
+    },
+    {
+      "id": "s10",
+      "term": "Recovery Fund",
+      "category": "Licensing",
+      "definition": "A TREC-administered fund that compensates consumers harmed by licensed agents when the agent cannot pay.",
+      "story": "If a crooked agent empties your wallet and skips town, TREC's recovery fund steps in like insurance you never knew you had."
     }
   ]
 }
