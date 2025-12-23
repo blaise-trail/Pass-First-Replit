@@ -3,7 +3,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetClose } from "@/comp
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Send, Sparkles, X } from "lucide-react";
+import { Send, Sparkles, X, MessageCircleQuestion, BookOpen } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { motion } from "framer-motion";
@@ -55,6 +55,7 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
   const [conversationHistory, setConversationHistory] = useState<{ role: 'user' | 'model'; text: string }[]>([]);
   const [isNewSessionFlag, setIsNewSessionFlag] = useState(false);
   const [hasCognitiveAlert, setHasCognitiveAlert] = useState(false);
+  const [isGlobalMode, setIsGlobalMode] = useState(false);
   
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -117,7 +118,8 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
         studyTrack,
         userProfile,
         conversationHistory,
-        isNewSession: isNewSessionFlag, // Pass session reset flag to API
+        isNewSession: isNewSessionFlag,
+        isGlobalMode, // Pass Global Mode flag to API
       });
       return response.json();
     },
@@ -226,7 +228,7 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
           </div>
         </ScrollArea>
 
-        <div className="px-10 py-6 bg-background rounded-bl-[40px]">
+        <div className="px-10 py-6 bg-background rounded-bl-[40px] space-y-3">
           <form 
             onSubmit={(e) => { e.preventDefault(); handleSend(); }}
             className="flex gap-4 items-center"
@@ -234,7 +236,7 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
             <Input 
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask a question..."
+              placeholder={isGlobalMode ? "Ask any real estate question..." : "Ask a question..."}
               className="flex-1 h-12 rounded-2xl border-border/30 bg-muted/30 text-[15px] font-sans placeholder:text-muted-foreground/50 focus-visible:ring-[#DB8B0D]/30"
               disabled={sendMessage.isPending || !userId}
               data-testid="input-socratic-message"
@@ -249,6 +251,40 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
               <Send className="h-4 w-4" />
             </Button>
           </form>
+          
+          {/* Global Mode Toggle */}
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              setIsGlobalMode(!isGlobalMode);
+              if (!isGlobalMode) {
+                // Switching to Global Mode - add welcome message
+                setMessages(prev => [...prev, { 
+                  role: 'ai', 
+                  text: "I'm now in General Question mode. Ask me anything about Texas real estate - licensing, contracts, property law, or exam topics. I'll explain it using stories and metaphors to help you understand." 
+                }]);
+              }
+            }}
+            className={`w-full h-10 rounded-xl text-sm font-medium transition-colors ${
+              isGlobalMode 
+                ? 'bg-[#DB8B0D]/10 text-[#DB8B0D] border border-[#DB8B0D]/30' 
+                : 'text-muted-foreground'
+            }`}
+            data-testid="button-toggle-global-mode"
+          >
+            {isGlobalMode ? (
+              <>
+                <BookOpen className="w-4 h-4 mr-2" />
+                Back to Question Mode
+              </>
+            ) : (
+              <>
+                <MessageCircleQuestion className="w-4 h-4 mr-2" />
+                Ask a General Question
+              </>
+            )}
+          </Button>
         </div>
       </SheetContent>
     </Sheet>

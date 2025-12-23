@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useLocation, useParams } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,18 @@ import { motion, AnimatePresence } from "framer-motion";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import confetti from "canvas-confetti";
+
+// Fisher-Yates shuffle for randomizing answer positions
+function shuffleArray<T>(array: T[], seed: number): T[] {
+  const shuffled = [...array];
+  let currentSeed = seed;
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    currentSeed = (currentSeed * 1103515245 + 12345) & 0x7fffffff;
+    const j = currentSeed % (i + 1);
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
 
 const SECTION_TITLES: Record<string, string> = {
   "I": "National I: Real Property Characteristics & Legal Descriptions",
@@ -190,12 +202,23 @@ export default function Challenge() {
   const totalQuestions = questions.length;
   const isLastQuestion = currentIndex === totalQuestions - 1;
 
-  const answerOptions = [
-    { key: 'a', label: 'A', text: question?.options?.a || '' },
-    { key: 'b', label: 'B', text: question?.options?.b || '' },
-    { key: 'c', label: 'C', text: question?.options?.c || '' },
-    { key: 'd', label: 'D', text: question?.options?.d || '' },
-  ];
+  // Shuffle answer options using question ID as seed for consistency
+  const answerOptions = useMemo(() => {
+    if (!question?.options) return [];
+    const baseOptions = [
+      { key: 'a', label: 'A', text: question.options.a || '' },
+      { key: 'b', label: 'B', text: question.options.b || '' },
+      { key: 'c', label: 'C', text: question.options.c || '' },
+      { key: 'd', label: 'D', text: question.options.d || '' },
+    ];
+    // Use question ID as seed so same question always shows same shuffle
+    const shuffled = shuffleArray(baseOptions, question.id);
+    // Reassign labels A, B, C, D to shuffled positions
+    return shuffled.map((opt, idx) => ({
+      ...opt,
+      label: String.fromCharCode(65 + idx), // A, B, C, D
+    }));
+  }, [question?.options, question?.id]);
 
   const handleSelectAnswer = (key: string) => {
     setSelectedAnswer(key);

@@ -327,14 +327,16 @@ function getTeachingMetaphor(
   const questionText = (question.questionText || '').toLowerCase();
   const type = learnerType || 'kinesthetic'; // Default to kinesthetic if not specified
   
-  // === TOPIC-CHECK GUARDRAIL ===
-  // If question contains 'value', 'agent', or 'client', BLOCK Bundle of Sticks and force GPS
-  const agencyKeywords = ['value', 'agent', 'client', 'predict', 'future', 'guarantee', 'appreciate', 'depreciate'];
+  // === TOPIC-CHECK GUARDRAIL (Section-Aware) ===
+  // Only apply GPS guardrail for Sections IV and V (Agency/Contracts), NOT Section I
+  // Section I should ALWAYS use Bundle of Sticks for property rights questions
+  const agencyKeywords = ['predict', 'future value', 'guarantee', 'appreciate', 'depreciate', 'investment advice'];
   const hasAgencyKeywords = agencyKeywords.some(keyword => questionText.includes(keyword));
   
-  if (hasAgencyKeywords) {
-    console.log(`[GUARDRAIL TRIGGERED] Keywords detected: forcing GPS vs Fortune Teller`);
-    console.log(`[Metaphor Triggered: GPS_VS_FORTUNE_TELLER] for [Section: ${section || 'UNKNOWN'}]`);
+  // Only force GPS for agency-related sections (IV, V), not property sections (I, II)
+  if (hasAgencyKeywords && (section === 'IV' || section === 'V')) {
+    console.log(`[GUARDRAIL TRIGGERED] Agency keywords detected in Section ${section}: forcing GPS vs Fortune Teller`);
+    console.log(`[Metaphor Triggered: GPS_VS_FORTUNE_TELLER] for [Section: ${section}]`);
     return METAPHOR_GPS_VS_FORTUNE_TELLER[type];
   }
   
@@ -998,5 +1000,69 @@ export async function generateGraduationPraise(question: Question, topicName: st
   } catch (error) {
     console.error('Error generating graduation praise:', error);
     return `Solid understanding of ${topicName}. You're ready for the next level.`;
+  }
+}
+
+// === GLOBAL MODE: Handle general real estate questions with narrative style ===
+export async function generateGlobalModeResponse(
+  userQuestion: string,
+  learnerType?: 'visual' | 'auditory' | 'kinesthetic'
+): Promise<string> {
+  const type = learnerType || 'kinesthetic';
+  
+  // Build a narrative-focused system prompt
+  const systemPrompt = `You are a Texas Real Estate exam mentor who teaches through storytelling and metaphors.
+
+RESPONSE STYLE REQUIREMENTS:
+1. Start every explanation with "Think of it like..." or "Imagine..." to create a narrative
+2. Use vivid, relatable analogies (GPS vs Fortune Teller, Bundle of Sticks, Safety Net)
+3. Connect abstract legal concepts to physical, tangible experiences
+4. Keep responses conversational and under 100 words
+5. End with a thought-provoking question to deepen understanding
+6. NEVER use bullet points, numbered lists, or academic formatting
+7. NEVER give generic definitions - always use metaphors
+
+LEARNER TYPE: ${type.toUpperCase()}
+- Visual learners: Use imagery and "picture this" scenarios
+- Auditory learners: Use dialogue and "listen to this" scenarios  
+- Kinesthetic learners: Use "imagine holding" and physical action scenarios
+
+You are answering a general question about Texas real estate. Explain the concept using your narrative storytelling style.`;
+
+  const userPrompt = `Student asks: "${userQuestion}"
+
+Explain this concept using a narrative metaphor. Start with "Think of it like..." and end with a question.`;
+
+  try {
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+      config: {
+        systemInstruction: systemPrompt,
+        maxOutputTokens: 200,
+        temperature: 0.6,
+      },
+    });
+    
+    let responseText = response.text?.trim();
+    if (!responseText || responseText.length < 20) {
+      return "Think of Texas real estate law like a recipe book - each chapter has specific ingredients and steps. What specific ingredient would you like to explore?";
+    }
+    
+    // Ensure response starts with narrative opener
+    if (!responseText.toLowerCase().startsWith('think of') && 
+        !responseText.toLowerCase().startsWith('imagine')) {
+      responseText = `Think of it this way: ${responseText}`;
+    }
+    
+    // Ensure response ends with a question
+    if (!responseText.includes('?')) {
+      responseText += " What aspect of this would you like to explore further?";
+    }
+    
+    return responseText;
+  } catch (error) {
+    console.error('Error generating global mode response:', error);
+    return "Think of Texas real estate law like a map with many roads. Each topic leads to different destinations. What specific path would you like to explore?";
   }
 }

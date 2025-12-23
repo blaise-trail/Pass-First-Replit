@@ -1,5 +1,5 @@
-import { useEffect, useState, useRef } from "react";
-import { useLocation } from "wouter";
+import { useEffect, useState, useRef, useMemo } from "react";
+import { useLocation, useSearch } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -12,6 +12,18 @@ import { formatSlug } from "@/lib/format-utils";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import confetti from "canvas-confetti";
 import { useToast } from "@/hooks/use-toast";
+
+// Fisher-Yates shuffle for randomizing answer positions
+function shuffleArray<T>(array: T[], seed: number): T[] {
+  const shuffled = [...array];
+  let currentSeed = seed;
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    currentSeed = (currentSeed * 1103515245 + 12345) & 0x7fffffff;
+    const j = currentSeed % (i + 1);
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
 
 // Full Section Titles
 const SECTION_TITLES: Record<string, string> = {
@@ -63,6 +75,7 @@ type QuestionOptions = { a: string; b: string; c: string; d: string };
 export default function Practice() {
   const [username, setUsername] = useState<string | null>(null);
   const [, setLocation] = useLocation();
+  const searchString = useSearch();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [showExplanation, setShowExplanation] = useState(false);
@@ -71,6 +84,12 @@ export default function Practice() {
   const [graduationMessage, setGraduationMessage] = useState<string | null>(null);
   const socraticDrawerRef = useRef<SocraticDrawerHandle>(null);
   const { toast } = useToast();
+
+  // Parse section from URL query params (e.g., /practice?section=I)
+  const urlSection = useMemo(() => {
+    const params = new URLSearchParams(searchString);
+    return params.get('section');
+  }, [searchString]);
 
   useEffect(() => {
     const stored = localStorage.getItem("passfirst_user");
@@ -83,8 +102,18 @@ export default function Practice() {
 
   const { data: user } = useUser(username || "");
 
+  // Fetch questions - optionally filtered by section from URL
   const { data: allQuestions = [], isLoading } = useQuery<Question[]>({
-    queryKey: ["/api/questions"],
+    queryKey: ["/api/questions", urlSection],
+    queryFn: async () => {
+      let url = "/api/questions";
+      if (urlSection) {
+        url += `?section=${encodeURIComponent(urlSection)}`;
+      }
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("Failed to fetch questions");
+      return res.json();
+    },
     enabled: !!username,
   });
 
@@ -154,12 +183,23 @@ export default function Practice() {
   const question = questions[currentIndex];
   const options = question?.options as QuestionOptions | undefined;
   const isCorrect = selectedAnswer === question?.correctAnswer;
-  const answerOptions = options ? [
-    { key: 'a', label: 'A', text: options.a },
-    { key: 'b', label: 'B', text: options.b },
-    { key: 'c', label: 'C', text: options.c },
-    { key: 'd', label: 'D', text: options.d },
-  ] : [];
+  // Shuffle answer options using question ID as seed for consistency
+  const answerOptions = useMemo(() => {
+    if (!options) return [];
+    const baseOptions = [
+      { key: 'a', label: 'A', text: options.a },
+      { key: 'b', label: 'B', text: options.b },
+      { key: 'c', label: 'C', text: options.c },
+      { key: 'd', label: 'D', text: options.d },
+    ];
+    // Use question ID as seed so same question always shows same shuffle
+    const shuffled = shuffleArray(baseOptions, question?.id || 0);
+    // Reassign labels A, B, C, D to shuffled positions
+    return shuffled.map((opt, idx) => ({
+      ...opt,
+      label: String.fromCharCode(65 + idx), // A, B, C, D
+    }));
+  }, [options, question?.id]);
 
   const handleNext = () => {
     if (currentIndex < questions.length - 1) {

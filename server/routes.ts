@@ -330,7 +330,7 @@ export async function registerRoutes(
 
   // Socratic Chat with Advanced Engine (Gemini 2.5 Pro)
   app.post(api.chat.socratic.path, async (req, res) => {
-    const { userId, message, context, userProfile, questionContext, questionId, selectedAnswer, isCorrect, conversationHistory } = req.body;
+    const { userId, message, context, userProfile, questionContext, questionId, selectedAnswer, isCorrect, conversationHistory, isGlobalMode } = req.body;
     
     // Save user message
     await storage.addChatMessage(userId, 'user', message, context);
@@ -340,6 +340,21 @@ export async function registerRoutes(
     let isAcknowledged = false; // Track if user gave correct answer in chat
 
     try {
+      // === GLOBAL MODE: Handle general real estate questions ===
+      if (isGlobalMode && message) {
+        // Use Gemini to generate a narrative-style explanation for any topic
+        const { generateGlobalModeResponse } = await import("./socratic/gemini-mentor");
+        const user = await storage.getUser(userId);
+        const learnerType = user?.learnerType as 'visual' | 'auditory' | 'kinesthetic' | undefined;
+        
+        const globalResponse = await generateGlobalModeResponse(message, learnerType);
+        await storage.addChatMessage(userId, 'assistant', globalResponse, 'global_mode');
+        return res.json({ 
+          response: globalResponse,
+          isGlobalMode: true
+        });
+      }
+      
       // === FOLLOW-UP DETECTION: Check if this is a user reply (not initial prompt) ===
       const isFollowUp = conversationHistory && conversationHistory.length > 0;
       
