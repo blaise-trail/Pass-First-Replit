@@ -1,0 +1,268 @@
+[
+  {
+    "id": "tx_041",
+    "term": "Non-Judicial Foreclosure",
+    "category": "TX Financing",
+    "definition": "A foreclosure process used in Texas that does not require court action due to the 'Power of Sale' clause.",
+    "story": "The 'Express Lane.' Because of the Deed of Trust, the lender doesn't have to sue you in court; they just follow a specific countdown and sell the house on the courthouse steps."
+  },
+  {
+    "id": "tx_042",
+    "term": "Equitable Redemption",
+    "category": "TX Financing",
+    "definition": "The right to save a property BEFORE the foreclosure sale by paying the entire debt.",
+    "story": "The 'Buzzer Beater.' You have until the very moment the auctioneer's hammer falls to show up with the cash and cancel the foreclosure."
+  },
+  {
+    "id": "tx_043",
+    "term": "Statutory Redemption (Homestead)",
+    "category": "TX Taxes",
+    "definition": "A 2-year period for a homeowner to buy back their property after a tax foreclosure on a homestead.",
+    "story": "The 'Two-Year Shield.' If you lose your home to property taxes, Texas gives you a 24-month window to 'buy it back' from the person who bought it at auction."
+  },
+  {
+    "id": "tx_044",
+    "term": "Deceptive Trade Practices Act (DTPA)",
+    "category": "TX Consumer Protection",
+    "definition": "Allows consumers to sue for triple damages if a business intentionally misleads them.",
+    "story": "The 'Triple Threat.' If you knowingly lie to a buyer, this law allows a judge to multiply the damages by three as a punishment for being dishonest."
+  },
+  {
+    "id": "tx_045",
+    "term": "TREC Consumer Protection Notice",
+    "category": "TX Licensing",
+    "definition": "A mandatory notice that must be prominently displayed in every real estate office in Texas.",
+    "story": "The 'Whistleblower Poster.' It tells clients exactly where to go and who to call if their agent starts acting shady."
+  },
+  {
+    "id": "tx_046",
+    "term": "Mineral Rights",
+    "category": "TX Property Rights",
+    "definition": "The right to the oil, gas, and other minerals beneath the surface of the land.",
+    "story": " In Texas, the 'Dirt' and the 'Oil' are two different bank accounts. You can sell the house but keep the oil rights for yourself."
+  },
+  {
+    "id": "tx_047",
+    "term": "Surface Rights",
+    "category": "TX Property Rights",
+    "definition": "The right to use the surface of the land, including the right to build structures.",
+    "story": "This is 'The Top Layer.' You own the grass and the trees, but in Texas, a mineral owner might still have the right to come onto your grass to get to their oil."
+  },
+  {
+    "id": "tx_048",
+    "term": "Addendum for Sale of Other Property",
+    "category": "TX Contracts",
+    "definition": "Used when a buyer's purchase is dependent on them selling their current home first.",
+    "story": "The 'Domino Effect' paper. It tells the seller: 'I'll buy your house as soon as someone buys mine. If my deal falls through, this one does too.'"
+  },
+  {
+    "id": "tx_049",
+    "term": "Backup Addendum",
+    "category": "TX Contracts",
+    "definition": "Used when a seller wants to accept a second offer while they are already under contract with another buyer.",
+    "story": "The 'Waiting in the Wings' contract. You are in second place. If the first buyer gets cold feet and leaves, you automatically move into the lead spot."
+  },
+  {
+    "id": "tx_050",
+    "term": "Notice of Termination of Contract",
+    "category": "TX Contracts",
+    "definition": "The formal TREC form used when a party exercises their right to end a contract.",
+    "story": "The 'Official Breakup Letter.' You don't just send a text; you send this form to make the split-up legal and final."
+  },
+  {
+    "id": "tx_051",
+    "term": "Property Management",
+    "category": "TX Licensing",
+    "definition": "The business of managing, leasing, and maintaining property for an owner for a fee.",
+    "story": "The 'Professional Landlord.' You handle the toilets, the tenants, and the trash so the owner can just sit back and collect a check."
+  },
+  {
+    "id": "tx_052",
+    "term": "Security Deposit",
+    "category": "TX Landlord-Tenant",
+    "definition": "Money held by a landlord to cover damages beyond normal wear and tear.",
+    "story": "The 'Oopsie' Fund. It's the tenant's money, but the landlord holds it as a hostage to make sure the walls don't have holes when the tenant leaves."
+  },
+  {
+    "id": "tx_053",
+    "term": "30-Day Rule (Security Deposits)",
+    "category": "TX Landlord-Tenant",
+    "definition": "The requirement that a Texas landlord must return or account for a security deposit within 30 days of the tenant moving out.",
+    "story": "The 'Return Clock.' Once the tenant hands over the keys, the landlord has exactly 30 ticks of the calendar to pay up or explain why they're keeping the cash."
+  },
+  {
+    "id": "tx_054",
+    "term": "Right to Repair and Deduct",
+    "category": "TX Landlord-Tenant",
+    "definition": "A tenant's limited right in Texas to fix a condition affecting health/safety and subtract it from the rent.",
+    "story": "The 'DIY Emergency' rule. If the heater is out in winter and the landlord won't fix it, the tenant can pay for the repair themselves and take it out of next month's check."
+  },
+  {
+    "id": "tx_055",
+    "term": "Lead-Based Paint Disclosure",
+    "category": "TX Disclosure",
+    "definition": "Mandatory notice for any residential property built before 1978.",
+    "story": "The 'Old House Warning.' If the house was built before disco ended (1978), you HAVE to warn the buyer that there might be toxic lead paint on the walls."
+  },
+  {
+    "id": "tx_056",
+    "term": "Texas Freehold Estate",
+    "category": "TX Property Rights",
+    "definition": "Ownership of real property for an indefinite period of time.",
+    "story": "The 'Forever Ownership.' Unlike a lease, there is no expiration date on your right to the property."
+  },
+  {
+    "id": "tx_057",
+    "term": "Leasehold Estate",
+    "category": "TX Property Rights",
+    "definition": "The right to possess property for a set period without owning it.",
+    "story": "The 'Temporary Pass.' You have the right to be there, but you don't own the dirt, and eventually, you have to give the keys back."
+  },
+  {
+    "id": "tx_058",
+    "term": "Intestate Succession",
+    "category": "TX Transfer of Title",
+    "definition": "The process of distributing assets when someone dies without a valid will.",
+    "story": "The 'State's Plan.' If you didn't leave a map (a will), the Texas government has a pre-set list of who gets your stuff (spouse first, then kids, etc.)."
+  },
+  {
+    "id": "tx_059",
+    "term": "Descent and Distribution",
+    "category": "TX Transfer of Title",
+    "definition": "The specific Texas laws that determine who inherits property when there is no will.",
+    "story": "The 'Inheritance Ladder.' It’s the step-by-step guide the court uses to see which family member is next in line for the property."
+  },
+  {
+    "id": "tx_060",
+    "term": "Probate",
+    "category": "TX Transfer of Title",
+    "definition": "The legal process of proving a will is valid and distributing the deceased person's assets.",
+    "story": "The 'Legal Car Wash.' The property goes in messy (belonging to a dead person) and comes out clean (officially belonging to the heirs)."
+  },
+  {
+    "id": "tx_061",
+    "term": "Administrative Penalty",
+    "category": "TX Licensing",
+    "definition": "A fine of up to $5,000 per day that TREC can charge for violations of the License Act.",
+    "story": "The 'TREC Parking Ticket.' If you break the rules, they can charge you $5,000 every single day until you fix it. It adds up fast!"
+  },
+  {
+    "id": "tx_062",
+    "term": "Broker Lawyer Committee",
+    "category": "TX Licensing",
+    "definition": "A group of 13 members (6 brokers, 6 lawyers, 1 public) who write the promulgated contract forms.",
+    "story": "The 'Contract Chefs.' They are the ones in the kitchen mixing the legal and real estate ingredients to create the forms you use every day."
+  },
+  {
+    "id": "tx_063",
+    "term": "Real Estate Center",
+    "category": "TX Licensing",
+    "definition": "Located at Texas A&M University; provides research and data for the industry.",
+    "story": "The 'Brain of Texas Real Estate.' This is where the smart folks at A&M study the market and tell us where the economy is heading."
+  },
+  {
+    "id": "tx_064",
+    "term": "Unlicensed Assistant",
+    "category": "TX Licensing",
+    "definition": "A person who can perform clerical tasks but cannot host open houses or negotiate deals.",
+    "story": "The 'Back Office' helper. They can file papers and answer phones, but they can't 'sell' anything. If they start acting like an agent, you're both in trouble."
+  },
+  {
+    "id": "tx_065",
+    "term": "Coming Soon Listing",
+    "category": "TX Agency",
+    "definition": "Marketing a property before it is officially active on the MLS.",
+    "story": "The 'Movie Trailer.' You're building hype before the 'feature film' (the listing) officially hits the theaters."
+  },
+  {
+    "id": "tx_066",
+    "term": "Net Price",
+    "category": "TX Agency",
+    "definition": "The amount a seller wants to walk away with after all costs are paid.",
+    "story": "The 'Take Home Pay.' This is the number the seller actually cares about—what hits their bank account after everyone else is paid."
+  },
+  {
+    "id": "tx_067",
+    "term": "Stigmatized Property",
+    "category": "TX Disclosure",
+    "definition": "A property that is less desirable because of an event that happened there (e.g., a crime).",
+    "story": "A house with a 'Bad Reputation.' Nothing is physically broken, but people are creeped out because of its history."
+  },
+  {
+    "id": "tx_068",
+    "term": "Megan's Law",
+    "category": "TX Disclosure",
+    "definition": "Federal law requiring the registration of sex offenders; agents should refer buyers to the public database.",
+    "story": "The 'Check the Map' rule. You shouldn't tell a buyer who lives where, but you should tell them exactly where the website is so they can check for themselves."
+  },
+  {
+    "id": "tx_069",
+    "term": "Mold Remediator",
+    "category": "TX Disclosure",
+    "definition": "A person licensed by the state to clean up mold and provide a 'Certificate of Mold Remediation.'",
+    "story": "The 'Mold Doctor.' If they fix a mold problem, they give you a 'Clean Bill of Health' that you must give to any buyer for the next 5 years."
+  },
+  {
+    "id": "tx_070",
+    "term": "Certificate of Mold Remediation",
+    "category": "TX Disclosure",
+    "definition": "A document proving mold was properly cleaned; must be provided to buyers for 5 years after the fix.",
+    "story": "The '5-Year Warning.' If the house had a mold 'surgery,' you have to show the receipt to every buyer for the next half-decade."
+  },
+  {
+    "id": "tx_071",
+    "term": "Encumbrance",
+    "category": "TX Property Rights",
+    "definition": "A claim or liability attached to a property that restricts its use or transfer.",
+    "story": "The 'Ball and Chain.' It’s a debt or a rule that stays attached to the house, making it harder to move or sell freely."
+  },
+  {
+    "id": "tx_072",
+    "term": "Equitable Title",
+    "category": "TX Contracts",
+    "definition": "The interest a buyer has in a property after the contract is signed but before closing.",
+    "story": "The 'Owner-in-Waiting.' You don't have the deed yet, but the law says you have a 'stake' in the property that nobody can ignore."
+  },
+  {
+    "id": "tx_073",
+    "term": "Title Insurance",
+    "category": "TX Transfer of Title",
+    "definition": "Insurance that protects the owner or lender against losses from title defects.",
+    "story": "The 'History Insurance.' It doesn't protect you from future fires; it protects you from the past, like a secret heir showing up from 40 years ago."
+  },
+  {
+    "id": "tx_074",
+    "term": "General Warranty Deed",
+    "category": "TX Transfer of Title",
+    "definition": "The deed that offers the most protection to a buyer in Texas.",
+    "story": "The 'Golden Ticket.' The seller is guaranteeing that the title is clean all the way back to the beginning of time."
+  },
+  {
+    "id": "tx_075",
+    "term": "Special Warranty Deed",
+    "category": "TX Transfer of Title",
+    "definition": "The seller only guarantees that the title was clean during the time they owned it.",
+    "story": "The 'My Watch' guarantee. The seller says, 'I didn't break the title while I was here, but I can't speak for the guy who owned it before me.'"
+  },
+  {
+    "id": "tx_076",
+    "term": "Recording",
+    "category": "TX Transfer of Title",
+    "definition": "The act of placing a document in the public records at the county clerk's office.",
+    "story": "The 'Megaphone' move. By recording the deed, you are shouting to the whole world, 'THIS HOUSE IS MINE!'"
+  },
+  {
+    "id": "tx_077",
+    "term": "Chain of Title",
+    "category": "TX Transfer of Title",
+    "definition": "A history of all owners of a specific property.",
+    "story": " The 'Hand-off History.' It shows exactly how the property was handed from Owner A to B to C, without any broken links."
+  },
+  {
+    "id": "tx_080",
+    "term": "Point of Beginning (POB)",
+    "category": "TX Land Description",
+    "definition": "The starting and ending point in a metes and bounds legal description.",
+    "story": "The 'Home Base.' In a treasure map description, this is where you start walking, and it's exactly where you must end up for the map to work."
+  }
+]
