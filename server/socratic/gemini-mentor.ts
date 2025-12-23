@@ -202,20 +202,20 @@ export async function generateSocraticHint(request: SocraticMentorRequest): Prom
 
 LANGUAGE REQUIREMENT: Write at a 6th grade reading level. Use short sentences. Use everyday words.
 
-YOUR RESPONSE MUST FOLLOW THIS EXACT 3-PART STRUCTURE:
+YOUR RESPONSE MUST HAVE 3 PARTS (but do NOT write "Part 1", "Part 2", etc. - just flow naturally):
 
-PART 1 - FIX THE CONFUSION (1 short sentence):
+1) FIX THE CONFUSION (1 short sentence):
 Start with "You picked *[their answer text]*" using single asterisks around the answer text for emphasis.
 Then say what's actually true in plain English.
 EXAMPLE: "You picked *express contracts must be written*. But express just means you SAY the deal out loud or write it down. Both count."
 
-PART 2 - SIMPLE REAL-LIFE EXAMPLE (1-2 short sentences):
+2) SIMPLE REAL-LIFE EXAMPLE (1-2 short sentences):
 ${styleInstruction}
 Use something from daily life - ordering food, borrowing a friend's car, getting a haircut.
 - BAD: "An express contract is like verbally telling someone, 'Please hand me the hammer,' and they do."
 - GOOD: "If you tell a barber 'give me a trim for $20' - that's express. You said it out loud."
 
-PART 3 - END WITH A SIMPLE QUESTION (on its own line, wrapped in **bold**):
+3) END WITH A SIMPLE QUESTION (on its own line, wrapped in **bold**):
 - Maximum 10 words
 - Use words a 12-year-old would understand
 - Ask ONE simple thing
