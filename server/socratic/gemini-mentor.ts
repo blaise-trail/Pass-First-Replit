@@ -242,11 +242,14 @@ Analyze the student's specific mistake. Create a fresh kinesthetic analogy that 
       config: {
         systemInstruction: systemPrompt,
         temperature: 0.8, // Higher for creative analogies
-        maxOutputTokens: 1024, // Increased to prevent truncation
+        maxOutputTokens: 2048, // Increased further to prevent truncation
       },
     });
     
     const responseText = result.text?.trim() || "Walk me through your reasoning - what principle were you applying when you selected that answer?";
+    
+    // Debug: Log full response to verify it's complete
+    console.log(`[GEMINI RESPONSE LENGTH] ${responseText.length} chars`);
     
     console.log(`[LIVE GEMINI] Generated fresh response for Q${question.id}`);
     console.log(`[LIVE GEMINI] User chose: ${context.userChoiceLetter}, Correct: ${context.correctLetter}`);
@@ -320,7 +323,7 @@ Previous conversation context - the student is working through why their answer 
       config: {
         systemInstruction: systemPrompt,
         temperature: 0.7,
-        maxOutputTokens: 1024, // Increased to prevent truncation
+        maxOutputTokens: 2048, // Increased further to prevent truncation
       },
     });
     
