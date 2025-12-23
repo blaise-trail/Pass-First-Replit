@@ -236,6 +236,9 @@ export default function DailyChallenge() {
   const handleNext = () => {
     if (isLastQuestion) {
       setShowResults(true);
+      // Mark daily challenge as complete for today
+      const today = new Date().toISOString().split('T')[0];
+      localStorage.setItem("passfirst_daily_completed_date", today);
     } else {
       setCurrentIndex(currentIndex + 1);
       setSelectedAnswer(answers[questions[currentIndex + 1]?.id] || null);

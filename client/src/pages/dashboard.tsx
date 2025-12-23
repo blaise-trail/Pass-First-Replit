@@ -21,7 +21,9 @@ import {
   AlertTriangle,
   CheckCircle2,
   Clock,
-  Calendar
+  Calendar,
+  Sparkles,
+  X
 } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -203,6 +205,19 @@ export default function Dashboard() {
   const [openSections, setOpenSections] = useState<Set<string>>(new Set());
   const [showExamDatePicker, setShowExamDatePicker] = useState(false);
   const [selectedExamDate, setSelectedExamDate] = useState("");
+  const [showMilestoneModal, setShowMilestoneModal] = useState(false);
+  const [milestoneAcknowledged, setMilestoneAcknowledged] = useState(() => {
+    return localStorage.getItem("passfirst_milestone_10_acknowledged") === "true";
+  });
+  
+  // Check if daily challenge was completed today
+  const isDailyChallengeComplete = () => {
+    const lastCompleted = localStorage.getItem("passfirst_daily_completed_date");
+    const today = new Date().toISOString().split('T')[0];
+    return lastCompleted === today;
+  };
+  
+  const [dailyComplete, setDailyComplete] = useState(isDailyChallengeComplete());
 
   useEffect(() => {
     const stored = localStorage.getItem("passfirst_user");
@@ -212,6 +227,17 @@ export default function Dashboard() {
       setUsername(stored);
     }
   }, [setLocation]);
+  
+  // Refresh daily challenge status when returning to dashboard
+  useEffect(() => {
+    setDailyComplete(isDailyChallengeComplete());
+  }, []);
+  
+  const handleMilestoneClose = () => {
+    setShowMilestoneModal(false);
+    setMilestoneAcknowledged(true);
+    localStorage.setItem("passfirst_milestone_10_acknowledged", "true");
+  };
 
   const { data: user, isLoading: userLoading, refetch: refetchUser } = useUser(username || "");
   
@@ -226,6 +252,14 @@ export default function Dashboard() {
     queryKey: ["/api/activity/last-7-days", user?.id],
     enabled: !!user?.id,
   });
+  
+  // Mastery Milestone detection: Show modal when reaching 10 mastered questions (first time only)
+  useEffect(() => {
+    const masteredCount = groupedData?.trueMasteredQuestionCount || 0;
+    if (masteredCount >= 10 && !milestoneAcknowledged) {
+      setShowMilestoneModal(true);
+    }
+  }, [groupedData?.trueMasteredQuestionCount, milestoneAcknowledged]);
 
   // Mutation to update exam date
   const updateExamDate = useMutation({
@@ -411,11 +445,19 @@ export default function Dashboard() {
 
               {/* Right: Quick Stats */}
               <div className="flex flex-col gap-4">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-sm text-muted-foreground">Questions Mastered</span>
-                  <span className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-questions-mastered">
-                    {groupedData?.trueMasteredQuestionCount || 0}
-                  </span>
+                <div className="flex flex-col gap-1">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="text-sm text-muted-foreground">Questions Mastered</span>
+                    <span className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-questions-mastered">
+                      {groupedData?.trueMasteredQuestionCount || 0}
+                    </span>
+                  </div>
+                  {/* Visual Guidance Hint - Feature 4 */}
+                  {(groupedData?.trueMasteredQuestionCount || 0) < 10 && (
+                    <p className="text-xs text-[#DB8B0D] font-medium" data-testid="text-badge-hint">
+                      Get {10 - (groupedData?.trueMasteredQuestionCount || 0)} more right to unlock your first Mastery Badge!
+                    </p>
+                  )}
                 </div>
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-sm text-muted-foreground">Current Streak</span>
@@ -476,14 +518,51 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* Welcome Banner */}
-            <div className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-700 text-center">
-              <h1 className="text-xl sm:text-2xl font-bold text-[#1E3A5F] dark:text-slate-100">
-                Welcome back, {user?.displayName || username}
-              </h1>
-              <p className="text-sm text-muted-foreground mt-1">
-                {groupedData?.masteredCount || 0} sections mastered, {groupedData?.atRiskCount || 0} need attention
-              </p>
+            {/* Welcome Banner with Smart Action Hero - Feature 1 */}
+            <div className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-700">
+              <div className="text-center mb-4">
+                <h1 className="text-xl sm:text-2xl font-bold text-[#1E3A5F] dark:text-slate-100">
+                  Welcome back, {user?.displayName || username}
+                </h1>
+                <p className="text-sm text-muted-foreground mt-1">
+                  {groupedData?.masteredCount || 0} sections mastered, {groupedData?.atRiskCount || 0} need attention
+                </p>
+              </div>
+              
+              {/* Smart Action Hero Button (GPS Logic) */}
+              <div className="flex justify-center mt-4">
+                {!dailyComplete ? (
+                  <Link href="/daily">
+                    <Button 
+                      className="bg-[#DB8B0D] hover:bg-[#DB8B0D]/90 text-white px-8 py-3 rounded-xl text-base font-semibold"
+                      data-testid="button-smart-action"
+                    >
+                      <Zap className="w-5 h-5 mr-2" />
+                      Start Daily Challenge
+                    </Button>
+                  </Link>
+                ) : groupedData?.weakestSection ? (
+                  <Link href={`/practice?section=${groupedData.weakestSection.code}`}>
+                    <Button 
+                      className="bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white px-8 py-3 rounded-xl text-base font-semibold"
+                      data-testid="button-smart-action"
+                    >
+                      <Target className="w-5 h-5 mr-2" />
+                      Attack {SECTION_NAMES[groupedData.weakestSection.code] ? SECTION_NAMES[groupedData.weakestSection.code].split(' ')[0] : `Section ${groupedData.weakestSection.code}`}
+                    </Button>
+                  </Link>
+                ) : (
+                  <Link href="/practice">
+                    <Button 
+                      className="bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white px-8 py-3 rounded-xl text-base font-semibold"
+                      data-testid="button-smart-action"
+                    >
+                      <ArrowRight className="w-5 h-5 mr-2" />
+                      Continue Practice
+                    </Button>
+                  </Link>
+                )}
+              </div>
             </div>
           </Card>
         </motion.div>
@@ -671,6 +750,57 @@ export default function Dashboard() {
       </div>
 
       <SocraticDrawer userId={user?.id} studyTrack={user?.studyTrack || undefined} />
+      
+      {/* Mastery Milestone Modal - Feature 3 */}
+      <AnimatePresence>
+        {showMilestoneModal && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+            onClick={handleMilestoneClose}
+          >
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              transition={{ type: "spring", damping: 20 }}
+              className="bg-white dark:bg-slate-900 rounded-3xl p-8 max-w-md w-full text-center shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+              data-testid="modal-milestone"
+            >
+              {/* Trophy SVG */}
+              <div className="w-24 h-24 mx-auto mb-6 bg-[#DB8B0D]/10 rounded-full flex items-center justify-center">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M48 8H44V4H20V8H16C13.8 8 12 9.8 12 12V16C12 21.5 16.5 26 22 26H22.7C24.3 30.3 27.8 33.6 32 34.8V44H24V52H40V44H32V34.8C36.2 33.6 39.7 30.3 41.3 26H42C47.5 26 52 21.5 52 16V12C52 9.8 50.2 8 48 8ZM16 16V12H20V22H22C19.2 22 16.8 19.9 16.2 17.2C16.1 16.8 16 16.4 16 16ZM48 16C48 16.4 47.9 16.8 47.8 17.2C47.2 19.9 44.8 22 42 22H40V12H44V16H48Z" fill="#DB8B0D"/>
+                  <path d="M32 30C27.6 30 24 26.4 24 22V8H40V22C40 26.4 36.4 30 32 30Z" fill="#DB8B0D"/>
+                </svg>
+              </div>
+              
+              <div className="flex items-center justify-center gap-2 mb-4">
+                <Sparkles className="w-6 h-6 text-[#DB8B0D]" />
+                <h2 className="text-2xl font-bold text-[#1E3A5F] dark:text-slate-100">
+                  Mastery Milestone!
+                </h2>
+                <Sparkles className="w-6 h-6 text-[#DB8B0D]" />
+              </div>
+              
+              <p className="text-muted-foreground mb-6">
+                You've conquered 10 core concepts. Your path to passing is officially open.
+              </p>
+              
+              <Button
+                onClick={handleMilestoneClose}
+                className="bg-[#DB8B0D] hover:bg-[#DB8B0D]/90 text-white px-8 py-3 rounded-xl font-semibold"
+                data-testid="button-milestone-close"
+              >
+                Keep Going!
+              </Button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
@@ -696,7 +826,7 @@ function SectionCard({
   onToggle: () => void;
   getSectionName: (s: GroupedSection) => string;
   getStatusColor: (score: number) => string;
-  getStatusBadge: (s: GroupedSection) => JSX.Element;
+  getStatusBadge: (s: GroupedSection, showFixNow?: boolean) => JSX.Element;
   index: number;
 }) {
   return (
@@ -725,7 +855,7 @@ function SectionCard({
                   <h3 className="font-semibold text-[#1E3A5F] dark:text-slate-100 truncate">
                     {getSectionName(section)}
                   </h3>
-                  <div className="flex items-center gap-3 mt-1">
+                  <div className="flex items-center gap-3 mt-1 flex-wrap">
                     <span className="text-sm text-muted-foreground">
                       {section.subsections.length} topics
                     </span>
@@ -822,8 +952,21 @@ function SectionCard({
                       ))}
                     </div>
 
-                    {/* Challenge Button */}
-                    <div className="mt-4 pt-4 border-t border-border/50 flex justify-end">
+                    {/* Action Buttons */}
+                    <div className="mt-4 pt-4 border-t border-border/50 flex justify-between items-center gap-3 flex-wrap">
+                      {/* Feature 2: At Risk Quick-Fix Button - outside trigger to avoid nesting */}
+                      {section.isAtRisk && (
+                        <Link href={`/practice?section=${section.code}`}>
+                          <Button 
+                            className="rounded-xl bg-[#DB8B0D] hover:bg-[#DB8B0D]/90 text-white"
+                            data-testid={`button-fix-now-${section.code}`}
+                          >
+                            <Target className="w-4 h-4 mr-2" />
+                            Fix Now (5 Questions)
+                          </Button>
+                        </Link>
+                      )}
+                      <div className="flex-1" />
                       <Link href={`/challenge/${section.code}`}>
                         <Button 
                           variant="outline" 
