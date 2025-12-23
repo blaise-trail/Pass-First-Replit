@@ -33,10 +33,6 @@ import {
   GrandTrophy, 
   Shield, 
   Ribbon,
-  LockedTrophy5,
-  LockedTrophy6,
-  LockedTrophy7,
-  LockedTrophy8,
 } from "@/components/trophies/TrophyIcons";
 import { MasteryModal, type MilestoneData } from "@/components/trophies/MasteryModal";
 
@@ -504,8 +500,8 @@ export default function Dashboard() {
   const texasSections = groupedData?.sections.filter(s => s.isTexas) || [];
 
   return (
-    <div className="min-h-screen bg-[#F9FAFB] dark:bg-background text-foreground">
-      <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 space-y-8">
+    <div className="flex-1 min-h-screen bg-[#F9FAFB] dark:bg-background text-foreground">
+      <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
         
         {/* Hero Command Center */}
         <motion.div
@@ -649,25 +645,8 @@ export default function Dashboard() {
               </div>
             </div>
 
-            {/* Trophy Room Preview - 4x2 Grid */}
-            <div className="pt-6 border-t border-border/50">
-              <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-3">Trophy Room</h4>
-              <div className="grid grid-cols-4 gap-3">
-                {/* Row 1 */}
-                <StarMedal isLocked={!trophyUnlocks.starMedal} size="w-12 h-12" />
-                <GrandTrophy isLocked={!trophyUnlocks.grandTrophy} size="w-12 h-12" />
-                <Shield isLocked={!trophyUnlocks.shield} size="w-12 h-12" />
-                <Ribbon isLocked={!trophyUnlocks.ribbon} size="w-12 h-12" />
-                {/* Row 2 - Locked Placeholders */}
-                <LockedTrophy5 isLocked={true} size="w-12 h-12" />
-                <LockedTrophy6 isLocked={true} size="w-12 h-12" />
-                <LockedTrophy7 isLocked={true} size="w-12 h-12" />
-                <LockedTrophy8 isLocked={true} size="w-12 h-12" />
-              </div>
-            </div>
-
-            {/* Welcome Banner with Smart Action Hero - Feature 1 */}
-            <div className="mt-6 pt-6 border-t border-slate-200 dark:border-slate-700">
+            {/* Smart Action Hero - Feature 1 */}
+            <div className="pt-6 border-t border-slate-200 dark:border-slate-700">
               <div className="text-center mb-4">
                 <h1 className="text-xl sm:text-2xl font-bold text-[#1E3A5F] dark:text-slate-100">
                   Welcome back, {user?.displayName || username}
@@ -696,7 +675,7 @@ export default function Dashboard() {
                       data-testid="button-smart-action"
                     >
                       <Target className="w-5 h-5 mr-2" />
-                      Attack {SECTION_NAMES[groupedData.weakestSection.code] ? SECTION_NAMES[groupedData.weakestSection.code].split(' ')[0] : `Section ${groupedData.weakestSection.code}`}
+                      Master: {SECTION_NAMES[groupedData.weakestSection.code] || `Section ${groupedData.weakestSection.code}`}
                     </Button>
                   </Link>
                 ) : (
@@ -895,7 +874,7 @@ export default function Dashboard() {
             </Link>
           </Card>
         )}
-      </div>
+        </div>
 
       <SocraticDrawer userId={user?.id} studyTrack={user?.studyTrack || undefined} />
       

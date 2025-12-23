@@ -172,6 +172,62 @@ function buildCognitivePrompt(
   return cognitivePrefix;
 }
 
+// === TEACHING METAPHORS LIBRARY ===
+// Auditory and Kinesthetic metaphors for complex concepts
+const TEACHING_METAPHORS: Record<string, { metaphor: string; type: 'auditory' | 'kinesthetic' }> = {
+  // Auditory Metaphors
+  'ltv': {
+    metaphor: 'Think of LTV as a bass drum in a song - it sets the rhythm for the entire loan. The deeper the beat (higher LTV), the riskier the tune.',
+    type: 'auditory'
+  },
+  'loan-to-value': {
+    metaphor: 'Think of LTV as a bass drum in a song - it sets the rhythm for the entire loan. The deeper the beat (higher LTV), the riskier the tune.',
+    type: 'auditory'
+  },
+  'fiduciary': {
+    metaphor: 'A fiduciary duty is like an echo - every action you take bounces back to your client. You hear it coming back: loyalty, disclosure, confidentiality.',
+    type: 'auditory'
+  },
+  'agency': {
+    metaphor: 'A fiduciary duty is like an echo - every action you take bounces back to your client. You hear it coming back: loyalty, disclosure, confidentiality.',
+    type: 'auditory'
+  },
+  
+  // Kinesthetic Metaphors
+  'bundle of rights': {
+    metaphor: 'Property rights are a bundle of sticks. Each stick represents a right: possession, control, enjoyment, exclusion, disposition. Remove one, and the bundle gets smaller.',
+    type: 'kinesthetic'
+  },
+  'property rights': {
+    metaphor: 'Property rights are a bundle of sticks. Each stick represents a right: possession, control, enjoyment, exclusion, disposition. Remove one, and the bundle gets smaller.',
+    type: 'kinesthetic'
+  },
+  'encroachment': {
+    metaphor: 'An encroachment is like your neighbor building their fence onto your sidewalk. Your sidewalk, their fence - that is a physical intrusion onto your property.',
+    type: 'kinesthetic'
+  },
+  'encroachments': {
+    metaphor: 'An encroachment is like your neighbor building their fence onto your sidewalk. Your sidewalk, their fence - that is a physical intrusion onto your property.',
+    type: 'kinesthetic'
+  },
+};
+
+// Get relevant metaphor for a question's topic/subtopic
+function getTeachingMetaphor(question: Question): string | null {
+  const topic = (question.topic || '').toLowerCase();
+  const subtopic = (question.subtopic || '').toLowerCase();
+  const questionText = (question.questionText || '').toLowerCase();
+  
+  // Check for matching metaphor keywords
+  for (const [keyword, data] of Object.entries(TEACHING_METAPHORS)) {
+    if (topic.includes(keyword) || subtopic.includes(keyword) || questionText.includes(keyword)) {
+      return data.metaphor;
+    }
+  }
+  
+  return null;
+}
+
 // === ENFORCE 40-WORD LIMIT ===
 function enforceWordLimit(text: string, maxWords: number = 40): string {
   const words = text.split(/\s+/).filter(w => w.length > 0);
@@ -332,9 +388,15 @@ export async function generateSocraticResponse(request: SocraticMentorRequest): 
   // Build cognitive-aware prefix if detection occurred
   const cognitivePrefix = buildCognitivePrompt(cognitiveDetection, wrongAnswerText, correctAnswerText, effectiveExplanation);
   
+  // === TEACHING METAPHOR: Get relevant metaphor for this topic ===
+  const teachingMetaphor = getTeachingMetaphor(question);
+  
   // === MODULAR CASCADE: Build 3 SEPARATE blocks ===
   // Block 1 (Fact): The authoritative explanation from the database (or fallback)
-  const block1Fact = `AUTHORITATIVE FACT: ${effectiveExplanation}`;
+  const metaphorAddendum = teachingMetaphor 
+    ? `\n\nTEACHING METAPHOR (use if helpful): ${teachingMetaphor}` 
+    : '';
+  const block1Fact = `AUTHORITATIVE FACT: ${effectiveExplanation}${metaphorAddendum}`;
   
   // Block 2 (Logical Error Analysis): What the student confused
   const block2Analysis = `LOGICAL ERROR ANALYSIS:
