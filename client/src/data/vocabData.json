@@ -1098,8 +1098,22 @@
       "id": "tx_077",
       "term": "Chain of Title",
       "category": "TX Transfer of Title",
-      "definition": "A history of all owners of a specific property.",
+      "definition": "A chronological record of all recorded documents affecting the ownership of a specific parcel of real property.",
       "story": "The 'Hand-off History.' It shows exactly how the property was handed from Owner A to B to C, without any broken links."
+    },
+    {
+      "id": "tx_078",
+      "term": "Marketable Title",
+      "category": "TX Transfer of Title",
+      "definition": "A title that is free from reasonable doubt as to who the owner is and free from any significant encumbrances.",
+      "story": "The 'Buyable Title.' It's like a used car with a clean title—no surprise owners or hidden debts that would make a sane person afraid to buy it."
+    },
+    {
+      "id": "tx_079",
+      "term": "Cloud on Title",
+      "category": "TX Transfer of Title",
+      "definition": "Any claim, lien, or encumbrance that impairs the title to real property or makes it unmarketable until cleared.",
+      "story": "The 'Red Flag.' Maybe a former spouse never signed off, or an old tax bill was never paid. It 'clouds' the ownership until a judge or a lawyer can clear it away."
     },
     {
       "id": "tx_080",
