@@ -813,6 +813,34 @@
       "category": "TX Contracts",
       "definition": "A contract provision (Paragraph 23) that allows a buyer to cancel for any reason within a set period for a fee.",
       "story": "The 'Change of Heart' fee. You pay the seller a little cash (like $200) for the right to walk away for any reason during the first week."
+    },
+    {
+      "id": "tx_037",
+      "term": "Earnest Money",
+      "category": "TX Contracts",
+      "definition": "A 'good faith' deposit made by the buyer to show they are serious about the contract.",
+      "story": "It's your 'Deposit to Prove You're Serious.' If you walk away for no reason, the seller gets to keep this 'I'm sorry' money."
+    },
+    {
+      "id": "tx_038",
+      "term": "Third Party Financing Addendum",
+      "category": "TX Contracts",
+      "definition": "A form used when a buyer is getting a loan from an outside lender to buy the property.",
+      "story": "The 'If I Get a Loan' paper. It tells the seller, 'I'm buying this, but only if my bank says yes to the mortgage.'"
+    },
+    {
+      "id": "tx_039",
+      "term": "Short Sale",
+      "category": "TX Contracts",
+      "definition": "A sale where the lender agrees to accept less than the full balance owed on the mortgage.",
+      "story": "The 'Debt Haircut.' The bank agrees to take a loss and take what they can get because the house is worth less than the loan."
+    },
+    {
+      "id": "tx_040",
+      "term": "Escrow",
+      "category": "TX Contracts",
+      "definition": "The process where a neutral third party holds documents and funds until all contract conditions are met.",
+      "story": "The 'Waiting Room.' It's that period between signing the contract and getting the keys where everyone makes sure the money and the title are clean."
     }
   ]
 }
