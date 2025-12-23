@@ -19,19 +19,15 @@ interface TChartProps {
 
 function TChart({ name, top, left, right }: TChartProps) {
   return (
-    <div className="flex flex-col items-center">
-      <span className="text-xs font-medium text-muted-foreground mb-1">{name}</span>
-      <div className="relative w-32 h-20">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 text-center">
-          <span className="text-xs font-semibold text-[#1E3A5F] dark:text-[#4A90D9]">{top}</span>
-        </div>
-        <div className="absolute top-8 left-0 right-0 h-[2px] bg-[#1E3A5F] dark:bg-[#4A90D9]" />
-        <div className="absolute top-8 left-1/2 -translate-x-1/2 w-[2px] h-12 bg-[#1E3A5F] dark:bg-[#4A90D9]" />
-        <div className="absolute bottom-0 left-2 text-center">
-          <span className="text-[10px] font-medium text-muted-foreground">{left}</span>
-        </div>
-        <div className="absolute bottom-0 right-2 text-center">
-          <span className="text-[10px] font-medium text-muted-foreground">{right}</span>
+    <div className="flex flex-col items-center bg-muted/30 rounded-md p-3">
+      <span className="text-xs font-semibold text-[#1E3A5F] dark:text-[#4A90D9] mb-2">{name}</span>
+      <div className="flex flex-col items-center w-full">
+        <span className="text-xs font-medium text-foreground mb-1 text-center">{top}</span>
+        <div className="w-full h-[2px] bg-[#1E3A5F] dark:bg-[#4A90D9]" />
+        <div className="flex w-full justify-between mt-2 gap-2">
+          <span className="text-[10px] text-muted-foreground text-left flex-1">{left}</span>
+          <div className="w-[2px] bg-[#1E3A5F] dark:bg-[#4A90D9] self-stretch" />
+          <span className="text-[10px] text-muted-foreground text-right flex-1">{right}</span>
         </div>
       </div>
     </div>
@@ -95,7 +91,7 @@ export function MathReferenceModal() {
             <h3 className="font-semibold text-sm mb-3 text-[#1E3A5F] dark:text-[#4A90D9]">
               Formula Applications
             </h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 gap-3">
               {mathFormulas.formulas.map((formula) => (
                 <TChart
                   key={formula.name}
