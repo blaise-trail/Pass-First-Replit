@@ -1,146 +1,145 @@
 {
   "national": [
     {
-      "id": "n1",
+      "id": "nat_001",
       "term": "Ad Valorem",
-      "category": "Taxation",
-      "definition": "A tax based on the assessed value of property. The Latin phrase means 'according to value.'",
-      "story": "Your property tax is like a restaurant bill - the bigger your meal (home value), the bigger the tip (tax) they expect."
+      "category": "Taxes & Liens",
+      "definition": "Taxes calculated 'according to value' of the property.",
+      "story": "Think of it like a grocery store scale: the heavier (more valuable) the steak, the more you pay at the register."
     },
     {
-      "id": "n2",
-      "term": "Appurtenance",
-      "category": "Property Rights",
-      "definition": "A right, privilege, or improvement that belongs to and passes with the land, but is not necessarily a part of the land itself.",
-      "story": "Like a key on a keychain - sell the keychain, the key goes with it. Sell the land, the easement stays attached."
+      "id": "nat_002",
+      "term": "Escheat",
+      "category": "Government Powers",
+      "definition": "Reversion of property to the state when there are no heirs or a valid will.",
+      "story": "Think of the state as a 'safety net' catcher; if a property falls without an owner to grab it, the state catches it."
     },
     {
-      "id": "n3",
+      "id": "nat_003",
+      "term": "Eminent Domain",
+      "category": "Government Powers",
+      "definition": "The right of the government to take private property for public use with just compensation.",
+      "story": "The government has a 'Master Key' to every door—they can use it for the public good, but they have to pay you for the inconvenience."
+    },
+    {
+      "id": "nat_004",
       "term": "Fiduciary",
       "category": "Agency",
-      "definition": "A person who holds a position of trust and confidence, acting in the best interest of another party.",
-      "story": "Your fiduciary is like your best friend holding your wallet at the beach - they could run off, but they're sworn to protect it."
+      "definition": "A relationship of trust and confidence between an agent and a client (OLD CAR).",
+      "story": "You are a 'Human Vault'—you hold your client's secrets and best interests locked safely inside you."
     },
     {
-      "id": "n4",
+      "id": "nat_005",
       "term": "Statute of Frauds",
       "category": "Contracts",
-      "definition": "A law requiring certain contracts to be in writing to be enforceable, including real estate contracts.",
-      "story": "Shaking hands over a house deal is like texting 'I'll pay you back' - nice gesture, but the court wants a signed receipt."
+      "definition": "Law requiring real estate contracts to be in writing to be enforceable.",
+      "story": "If it's not on paper, it's just 'vapor.' A handshake is like writing in the sand; the law only recognizes what's carved in stone."
     },
     {
-      "id": "n5",
-      "term": "Hypothecation",
-      "category": "Finance",
-      "definition": "Pledging property as collateral for a loan without giving up possession of it.",
-      "story": "You hand the bank your car title but keep driving the car - they hold the paper, you hold the keys."
-    },
-    {
-      "id": "n6",
-      "term": "Alienation",
-      "category": "Property Rights",
-      "definition": "The transfer of ownership of property from one person to another, voluntarily or involuntarily.",
-      "story": "Handing over your house keys forever - whether you chose to sell or the bank forced a foreclosure, the property left your hands."
-    },
-    {
-      "id": "n7",
-      "term": "Escheat",
-      "category": "Property Rights",
-      "definition": "The reversion of property to the state when an owner dies without heirs or a will.",
-      "story": "No family, no will? The government becomes your unexpected heir, like a distant cousin you never knew showing up to claim everything."
-    },
-    {
-      "id": "n8",
-      "term": "Encumbrance",
-      "category": "Title",
-      "definition": "Any claim, lien, charge, or liability attached to property that may diminish its value or affect its use.",
-      "story": "Buying a house with an encumbrance is like adopting a dog that comes with vet bills attached - you get the pet, but also its baggage."
-    },
-    {
-      "id": "n9",
+      "id": "nat_006",
       "term": "Novation",
       "category": "Contracts",
-      "definition": "The substitution of a new contract or party for an existing one, releasing the original party from liability.",
-      "story": "Swapping out the original borrower on a loan like changing drivers mid-race - the old driver exits, the new one takes full responsibility."
+      "definition": "Substituting a new contract or party for an old one, releasing the original liability.",
+      "story": "It's like 'trading in' your old car for a new lease—the old deal is shredded, and a brand new one starts fresh."
     },
     {
-      "id": "n10",
-      "term": "Rescission",
+      "id": "nat_007",
+      "term": "Assignment",
       "category": "Contracts",
-      "definition": "The cancellation of a contract that returns all parties to their original positions before the contract was made.",
-      "story": "Hitting the undo button on a deal - everyone gives back what they got, like returning a sweater and getting your money back."
+      "definition": "Transferring rights/duties under a contract to a third party, though the original party remains liable.",
+      "story": "It's like a relay race: you hand the baton to the next runner, but if they trip, you're the one who gets disqualified."
+    },
+    {
+      "id": "nat_008",
+      "term": "Usury",
+      "category": "Financing",
+      "definition": "Charging an illegal or excessive rate of interest.",
+      "story": "There is a 'speed limit' for interest; if a lender goes over that limit, they are getting a ticket for usury."
+    },
+    {
+      "id": "nat_009",
+      "term": "Hypothecation",
+      "category": "Financing",
+      "definition": "Pledging property as collateral without giving up possession.",
+      "story": "You get to keep the keys to the house, but the bank holds the 'leash' (the mortgage) just in case."
+    },
+    {
+      "id": "nat_010",
+      "term": "Appurtenance",
+      "category": "Property Rights",
+      "definition": "A right or privilege that 'runs with the land' (like an easement or a barn).",
+      "story": "Think of it as a 'permanent accessory' to the house, like a built-in pool—whoever buys the house gets it automatically."
+    },
+    {
+      "id": "nat_011",
+      "term": "Encumbrance",
+      "category": "Property Rights",
+      "definition": "A claim, lien, or liability attached to a property that may lessen its value.",
+      "story": "Imagine walking with a heavy backpack; you can still move forward (sell), but the weight (the lien) makes it harder."
+    },
+    {
+      "id": "nat_012",
+      "term": "Specific Performance",
+      "category": "Contracts",
+      "definition": "A legal action to force a party to carry out the specific terms of a contract.",
+      "story": "It's a 'No Excuses' court order: the judge tells the seller, 'You can't just pay a fine; you HAVE to hand over the keys.'"
+    },
+    {
+      "id": "nat_013",
+      "term": "Cloud on Title",
+      "category": "Transfer of Title",
+      "definition": "Any document or claim that invalidates or impairs a title, like an unreleased lien.",
+      "story": "It's like a 'smudge' on a window—you can still see through it, but it has to be cleaned before the view is perfect."
+    },
+    {
+      "id": "nat_014",
+      "term": "Net Listing",
+      "category": "Agency",
+      "definition": "Broker keeps everything above a certain net price (illegal in many states).",
+      "story": "Think of it as 'The Tip is the Whole Meal'—the broker only gets paid if they sell it for more than the owner's set price."
+    },
+    {
+      "id": "nat_015",
+      "term": "Steering",
+      "category": "Fair Housing",
+      "definition": "Channeling home seekers to or away from areas based on protected class.",
+      "story": "It's like a 'Human Traffic Controller' pushing people into specific lanes based on how they look."
+    },
+    {
+      "id": "nat_016",
+      "term": "Blockbusting",
+      "category": "Fair Housing",
+      "definition": "Inducing owners to sell by claiming a protected class is moving into the neighborhood.",
+      "story": "Think of it as 'Spreading a Fire Rumor'—scaring people into running so you can buy their homes for cheap."
+    },
+    {
+      "id": "nat_017",
+      "term": "Redlining",
+      "category": "Fair Housing",
+      "definition": "Refusing to make loans in certain areas based on protected class.",
+      "story": "Imagine a bank drawing a 'Do Not Enter' circle around a neighborhood on a map with a red marker."
+    },
+    {
+      "id": "nat_018",
+      "term": "Avulsion",
+      "category": "Property Rights",
+      "definition": "The sudden loss of land by an act of nature, like a flash flood.",
+      "story": "It's a 'Geological Mugging'—the river suddenly rips a piece of your yard away in a single night."
+    },
+    {
+      "id": "nat_019",
+      "term": "Accretion",
+      "category": "Property Rights",
+      "definition": "The gradual increase of land through soil deposits by water.",
+      "story": "Think of it as 'The River's Gift'—the water slowly leaves tiny bits of soil as 'tips' until you have a bigger yard."
+    },
+    {
+      "id": "nat_020",
+      "term": "Testate",
+      "category": "Transfer of Title",
+      "definition": "Dying with a valid will in place.",
+      "story": "You left a 'Map' for your money; the court just has to follow the directions you already drew."
     }
   ],
-  "state": [
-    {
-      "id": "s1",
-      "term": "TREC",
-      "category": "Licensing",
-      "definition": "Texas Real Estate Commission - the state agency that regulates the real estate industry in Texas.",
-      "story": "TREC is the referee of Texas real estate - they hand out licenses, blow whistles on bad agents, and set the rules of the game."
-    },
-    {
-      "id": "s2",
-      "term": "TALCB",
-      "category": "Licensing",
-      "definition": "Texas Appraiser Licensing and Certification Board - regulates real estate appraisers in Texas.",
-      "story": "While TREC watches the agents, TALCB watches the people who put dollar signs on properties - the appraisers."
-    },
-    {
-      "id": "s3",
-      "term": "Homestead Exemption",
-      "category": "Taxation",
-      "definition": "A Texas tax benefit that reduces the taxable value of a primary residence, protecting it from certain creditors.",
-      "story": "Texas puts an invisible shield around your home - creditors can see it, but most can't touch it."
-    },
-    {
-      "id": "s4",
-      "term": "DTPA",
-      "category": "Consumer Protection",
-      "definition": "Deceptive Trade Practices Act - Texas law protecting consumers from false, misleading, or deceptive business practices.",
-      "story": "The DTPA is Texas's lie detector for business deals - get caught fibbing to a buyer, and the penalties triple."
-    },
-    {
-      "id": "s5",
-      "term": "Intermediary",
-      "category": "Agency",
-      "definition": "A Texas-specific brokerage relationship where a broker represents both buyer and seller in the same transaction with limited duties.",
-      "story": "Like a referee who works for both teams at once - they can't play favorites, so they just keep the game fair and their mouth shut."
-    },
-    {
-      "id": "s6",
-      "term": "Mold Disclosure",
-      "category": "Disclosures",
-      "definition": "Texas law requiring sellers to disclose known mold conditions that may affect health or property value.",
-      "story": "Texas says if your walls are growing science experiments, you better tell the buyer before they move their family in."
-    },
-    {
-      "id": "s7",
-      "term": "Option Period",
-      "category": "Contracts",
-      "definition": "A negotiated period in Texas contracts where the buyer can terminate for any reason, typically for a non-refundable fee.",
-      "story": "Pay a small fee for the right to walk away no-questions-asked - it's like a 'get out of jail free' card with a price tag."
-    },
-    {
-      "id": "s8",
-      "term": "TRELA",
-      "category": "Licensing",
-      "definition": "Texas Real Estate License Act - the state law that governs real estate licensing and agent conduct in Texas.",
-      "story": "TRELA is the rulebook TREC enforces - break the rules, and TREC shows up with penalties."
-    },
-    {
-      "id": "s9",
-      "term": "Broker-Lawyer Committee",
-      "category": "Licensing",
-      "definition": "A joint committee of brokers and lawyers that drafts and revises the standard contract forms used in Texas.",
-      "story": "Lawyers and brokers sit at the same table to write the contracts everyone uses - so neither side can claim the forms are unfair."
-    },
-    {
-      "id": "s10",
-      "term": "Recovery Fund",
-      "category": "Licensing",
-      "definition": "A TREC-administered fund that compensates consumers harmed by licensed agents when the agent cannot pay.",
-      "story": "If a crooked agent empties your wallet and skips town, TREC's recovery fund steps in like insurance you never knew you had."
-    }
-  ]
+  "state": []
 }

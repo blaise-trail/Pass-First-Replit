@@ -1,0 +1,145 @@
+{
+  "national": [
+    {
+      "id": "nat_001",
+      "term": "Ad Valorem",
+      "category": "Taxes & Liens",
+      "definition": "Taxes calculated 'according to value' of the property.",
+      "story": "Think of it like a grocery store scale: the heavier (more valuable) the steak, the more you pay at the register."
+    },
+    {
+      "id": "nat_002",
+      "term": "Escheat",
+      "category": "Government Powers",
+      "definition": "Reversion of property to the state when there are no heirs or a valid will.",
+      "story": "Think of the state as a 'safety net' catcher; if a property falls without an owner to grab it, the state catches it."
+    },
+    {
+      "id": "nat_003",
+      "term": "Eminent Domain",
+      "category": "Government Powers",
+      "definition": "The right of the government to take private property for public use with just compensation.",
+      "story": "The government has a 'Master Key' to every door—they can use it for the public good, but they have to pay you for the inconvenience."
+    },
+    {
+      "id": "nat_004",
+      "term": "Fiduciary",
+      "category": "Agency",
+      "definition": "A relationship of trust and confidence between an agent and a client (OLD CAR).",
+      "story": "You are a 'Human Vault'—you hold your client's secrets and best interests locked safely inside you."
+    },
+    {
+      "id": "nat_005",
+      "term": "Statute of Frauds",
+      "category": "Contracts",
+      "definition": "Law requiring real estate contracts to be in writing to be enforceable.",
+      "story": "If it's not on paper, it's just 'vapor.' A handshake is like writing in the sand; the law only recognizes what's carved in stone."
+    },
+    {
+      "id": "nat_006",
+      "term": "Novation",
+      "category": "Contracts",
+      "definition": "Substituting a new contract or party for an old one, releasing the original liability.",
+      "story": "It's like 'trading in' your old car for a new lease—the old deal is shredded, and a brand new one starts fresh."
+    },
+    {
+      "id": "nat_007",
+      "term": "Assignment",
+      "category": "Contracts",
+      "definition": "Transferring rights/duties under a contract to a third party, though the original party remains liable.",
+      "story": "It's like a relay race: you hand the baton to the next runner, but if they trip, you're the one who gets disqualified."
+    },
+    {
+      "id": "nat_008",
+      "term": "Usury",
+      "category": "Financing",
+      "definition": "Charging an illegal or excessive rate of interest.",
+      "story": "There is a 'speed limit' for interest; if a lender goes over that limit, they are getting a ticket for usury."
+    },
+    {
+      "id": "nat_009",
+      "term": "Hypothecation",
+      "category": "Financing",
+      "definition": "Pledging property as collateral without giving up possession.",
+      "story": "You get to keep the keys to the house, but the bank holds the 'leash' (the mortgage) just in case."
+    },
+    {
+      "id": "nat_010",
+      "term": "Appurtenance",
+      "category": "Property Rights",
+      "definition": "A right or privilege that 'runs with the land' (like an easement or a barn).",
+      "story": "Think of it as a 'permanent accessory' to the house, like a built-in pool—whoever buys the house gets it automatically."
+    },
+    {
+      "id": "nat_011",
+      "term": "Encumbrance",
+      "category": "Property Rights",
+      "definition": "A claim, lien, or liability attached to a property that may lessen its value.",
+      "story": "Imagine walking with a heavy backpack; you can still move forward (sell), but the weight (the lien) makes it harder."
+    },
+    {
+      "id": "nat_012",
+      "term": "Specific Performance",
+      "category": "Contracts",
+      "definition": "A legal action to force a party to carry out the specific terms of a contract.",
+      "story": "It's a 'No Excuses' court order: the judge tells the seller, 'You can't just pay a fine; you HAVE to hand over the keys.'"
+    },
+    {
+      "id": "nat_013",
+      "term": "Cloud on Title",
+      "category": "Transfer of Title",
+      "definition": "Any document or claim that invalidates or impairs a title, like an unreleased lien.",
+      "story": "It's like a 'smudge' on a window—you can still see through it, but it has to be cleaned before the view is perfect."
+    },
+    {
+      "id": "nat_014",
+      "term": "Net Listing",
+      "category": "Agency",
+      "definition": "Broker keeps everything above a certain net price (illegal in many states).",
+      "story": "Think of it as 'The Tip is the Whole Meal'—the broker only gets paid if they sell it for more than the owner's set price."
+    },
+    {
+      "id": "nat_015",
+      "term": "Steering",
+      "category": "Fair Housing",
+      "definition": "Channeling home seekers to or away from areas based on protected class.",
+      "story": "It's like a 'Human Traffic Controller' pushing people into specific lanes based on how they look."
+    },
+    {
+      "id": "nat_016",
+      "term": "Blockbusting",
+      "category": "Fair Housing",
+      "definition": "Inducing owners to sell by claiming a protected class is moving into the neighborhood.",
+      "story": "Think of it as 'Spreading a Fire Rumor'—scaring people into running so you can buy their homes for cheap."
+    },
+    {
+      "id": "nat_017",
+      "term": "Redlining",
+      "category": "Fair Housing",
+      "definition": "Refusing to make loans in certain areas based on protected class.",
+      "story": "Imagine a bank drawing a 'Do Not Enter' circle around a neighborhood on a map with a red marker."
+    },
+    {
+      "id": "nat_018",
+      "term": "Avulsion",
+      "category": "Property Rights",
+      "definition": "The sudden loss of land by an act of nature, like a flash flood.",
+      "story": "It's a 'Geological Mugging'—the river suddenly rips a piece of your yard away in a single night."
+    },
+    {
+      "id": "nat_019",
+      "term": "Accretion",
+      "category": "Property Rights",
+      "definition": "The gradual increase of land through soil deposits by water.",
+      "story": "Think of it as 'The River's Gift'—the water slowly leaves tiny bits of soil as 'tips' until you have a bigger yard."
+    },
+    {
+      "id": "nat_020",
+      "term": "Testate",
+      "category": "Transfer of Title",
+      "definition": "Dying with a valid will in place.",
+      "story": "You left a 'Map' for your money; the court just has to follow the directions you already drew."
+    }
+  ],
+  "state": []
+}
