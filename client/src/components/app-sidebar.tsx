@@ -1,7 +1,7 @@
 import { Link, useLocation } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState, useEffect, useMemo } from "react";
-import { LayoutDashboard, BookOpen, MessageSquare, LogOut } from "lucide-react";
+import { LayoutDashboard, BookOpen, MessageSquare, LogOut, Library } from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -39,6 +39,7 @@ interface GroupedMasteryData {
 const navItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "Practice Exams", url: "/practice", icon: BookOpen },
+  { title: "Vocabulary Vault", url: "/vocabulary", icon: Library },
   { title: "Chat History", url: "/chat-history", icon: MessageSquare },
 ];
 

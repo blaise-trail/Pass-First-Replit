@@ -16,6 +16,7 @@ import AdminImport from "@/pages/admin-import";
 import Challenge from "@/pages/challenge";
 import DailyChallenge from "@/pages/daily-challenge";
 import ChatHistory from "@/pages/chat-history";
+import VocabularyVault from "@/pages/vocabulary-vault";
 
 function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
   const [showQuiz, setShowQuiz] = useState(false);
@@ -84,6 +85,7 @@ function Router() {
         <Route path="/daily" component={DailyChallenge} />
         <Route path="/challenge/:section" component={Challenge} />
         <Route path="/chat-history" component={ChatHistory} />
+        <Route path="/vocabulary" component={VocabularyVault} />
         <Route path="/admin/import" component={AdminImport} />
         <Route component={NotFound} />
       </Switch>

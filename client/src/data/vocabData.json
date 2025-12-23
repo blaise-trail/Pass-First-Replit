@@ -1,0 +1,76 @@
+{
+  "national": [
+    {
+      "id": "n1",
+      "term": "Ad Valorem",
+      "category": "Taxation",
+      "definition": "A tax based on the assessed value of property. The Latin phrase means 'according to value.'",
+      "example": "Property taxes are ad valorem taxes because they are calculated as a percentage of the property's assessed value."
+    },
+    {
+      "id": "n2",
+      "term": "Appurtenance",
+      "category": "Property Rights",
+      "definition": "A right, privilege, or improvement that belongs to and passes with the land, but is not necessarily a part of the land itself.",
+      "example": "An easement allowing access across a neighbor's property is an appurtenance that transfers with the sale of the dominant estate."
+    },
+    {
+      "id": "n3",
+      "term": "Fiduciary",
+      "category": "Agency",
+      "definition": "A person who holds a position of trust and confidence, acting in the best interest of another party.",
+      "example": "A real estate agent has a fiduciary duty to their client, meaning they must put the client's interests above their own."
+    },
+    {
+      "id": "n4",
+      "term": "Statute of Frauds",
+      "category": "Contracts",
+      "definition": "A law requiring certain contracts to be in writing to be enforceable, including real estate contracts.",
+      "example": "A verbal agreement to sell a house is not enforceable because the Statute of Frauds requires real estate contracts to be written."
+    },
+    {
+      "id": "n5",
+      "term": "Hypothecation",
+      "category": "Finance",
+      "definition": "Pledging property as collateral for a loan without giving up possession of it.",
+      "example": "When you get a mortgage, you hypothecate your home - the bank holds the lien, but you still live in and control the property."
+    }
+  ],
+  "state": [
+    {
+      "id": "s1",
+      "term": "TREC",
+      "category": "Licensing",
+      "definition": "Texas Real Estate Commission - the state agency that regulates the real estate industry in Texas.",
+      "example": "All real estate license applications in Texas must be submitted to and approved by TREC."
+    },
+    {
+      "id": "s2",
+      "term": "TALCB",
+      "category": "Licensing",
+      "definition": "Texas Appraiser Licensing and Certification Board - regulates real estate appraisers in Texas.",
+      "example": "If you want to become a licensed appraiser in Texas, you must apply through TALCB."
+    },
+    {
+      "id": "s3",
+      "term": "Homestead Exemption",
+      "category": "Taxation",
+      "definition": "A Texas tax benefit that reduces the taxable value of a primary residence, protecting it from certain creditors.",
+      "example": "Texas homeowners can claim a homestead exemption to reduce their school district property taxes by at least $100,000."
+    },
+    {
+      "id": "s4",
+      "term": "DTPA",
+      "category": "Consumer Protection",
+      "definition": "Deceptive Trade Practices Act - Texas law protecting consumers from false, misleading, or deceptive business practices.",
+      "example": "A buyer who was misled about a property's condition may sue under the DTPA for damages."
+    },
+    {
+      "id": "s5",
+      "term": "Intermediary",
+      "category": "Agency",
+      "definition": "A Texas-specific brokerage relationship where a broker represents both buyer and seller in the same transaction with limited duties.",
+      "example": "When a listing agent's brokerage also represents the buyer, the broker may act as an intermediary with written consent from both parties."
+    }
+  ]
+}
