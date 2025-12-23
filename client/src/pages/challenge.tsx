@@ -168,6 +168,31 @@ export default function Challenge() {
     },
   });
 
+  // Derive values before any early returns (React hooks rule)
+  const questions = challengeData?.questions || [];
+  const question = questions[currentIndex];
+  const totalQuestions = questions.length;
+  const isLastQuestion = currentIndex === totalQuestions - 1;
+
+  // Shuffle answer options using question ID as seed for consistency
+  // Must be called before any early returns to maintain hook order
+  const answerOptions = useMemo(() => {
+    if (!question?.options) return [];
+    const baseOptions = [
+      { key: 'a', label: 'A', text: question.options.a || '' },
+      { key: 'b', label: 'B', text: question.options.b || '' },
+      { key: 'c', label: 'C', text: question.options.c || '' },
+      { key: 'd', label: 'D', text: question.options.d || '' },
+    ];
+    // Use question ID as seed so same question always shows same shuffle
+    const shuffled = shuffleArray(baseOptions, question.id);
+    // Reassign labels A, B, C, D to shuffled positions
+    return shuffled.map((opt, idx) => ({
+      ...opt,
+      label: String.fromCharCode(65 + idx), // A, B, C, D
+    }));
+  }, [question?.options, question?.id]);
+
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -196,29 +221,6 @@ export default function Challenge() {
       </div>
     );
   }
-
-  const questions = challengeData.questions;
-  const question = questions[currentIndex];
-  const totalQuestions = questions.length;
-  const isLastQuestion = currentIndex === totalQuestions - 1;
-
-  // Shuffle answer options using question ID as seed for consistency
-  const answerOptions = useMemo(() => {
-    if (!question?.options) return [];
-    const baseOptions = [
-      { key: 'a', label: 'A', text: question.options.a || '' },
-      { key: 'b', label: 'B', text: question.options.b || '' },
-      { key: 'c', label: 'C', text: question.options.c || '' },
-      { key: 'd', label: 'D', text: question.options.d || '' },
-    ];
-    // Use question ID as seed so same question always shows same shuffle
-    const shuffled = shuffleArray(baseOptions, question.id);
-    // Reassign labels A, B, C, D to shuffled positions
-    return shuffled.map((opt, idx) => ({
-      ...opt,
-      label: String.fromCharCode(65 + idx), // A, B, C, D
-    }));
-  }, [question?.options, question?.id]);
 
   const handleSelectAnswer = (key: string) => {
     setSelectedAnswer(key);
