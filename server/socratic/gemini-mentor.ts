@@ -249,10 +249,39 @@ const TEACHING_METAPHORS: Record<string, { metaphor: string; type: 'visual' | 'a
   ],
 };
 
+// === SECTION-BASED METAPHORS ===
+// These metaphors are mapped by National Exam Section ID for accurate context matching
+const SECTION_METAPHORS: Record<string, { metaphor: string; type: 'visual' | 'auditory' | 'kinesthetic' }[]> = {
+  // Section I: Property Characteristics → Bundle of Sticks (property rights)
+  'I': [
+    { metaphor: 'Picture property rights as five colored ribbons tied together - possession, control, enjoyment, exclusion, disposition. Each ribbon is a distinct right.', type: 'visual' },
+    { metaphor: 'Property rights sound like a chord - five notes together: possession, control, enjoyment, exclusion, disposition. Remove one note, the harmony changes.', type: 'auditory' },
+    { metaphor: 'Property rights are a bundle of sticks. Each stick is a right: possession, control, enjoyment, exclusion, disposition. Remove one, the bundle shrinks.', type: 'kinesthetic' },
+  ],
+  // Section IV: Agency → The Echo (fiduciary feedback loop)
+  'IV': [
+    { metaphor: 'Think of agency like a GPS: it shows you the legal path to follow. Predicting where the market goes is fortune-telling, not navigation.', type: 'visual' },
+    { metaphor: 'Agency is like an echo - every action you take bounces back to your client. Loyalty, disclosure, confidentiality - you hear each duty returned.', type: 'auditory' },
+    { metaphor: 'Agency is like wearing your client\'s shoes - you feel every step they take. Your fiduciary duty means their interests become your footsteps.', type: 'kinesthetic' },
+  ],
+  // Section V: Contracts → GPS vs Fortune Teller (ALL variants must use this metaphor)
+  'V': [
+    { metaphor: 'GPS vs Fortune Teller: your license is a GPS showing legal routes (contracts, disclosures). Predicting property values is fortune-telling - outside your navigation system.', type: 'visual' },
+    { metaphor: 'GPS vs Fortune Teller: agents have a legal GPS (contracts, facts). Predicting future prices is fortune-telling - your license doesn\'t cover crystal balls.', type: 'auditory' },
+    { metaphor: 'GPS vs Fortune Teller: agents follow the legal map (contracts, disclosures). Predicting future prices is fortune-telling - outside your license boundaries.', type: 'kinesthetic' },
+  ],
+  // Section VII: Math → The Safety Net (error-catching)
+  'VII': [
+    { metaphor: 'Math problems have a safety net: check your units (dollars, percentages, years) at each step. If units don\'t match, you\'ve made an error.', type: 'visual' },
+    { metaphor: 'Listen for the numbers that echo back: if the question says 6% annually, your answer should reflect 6% - not 60% or 0.6%.', type: 'auditory' },
+    { metaphor: 'The Safety Net: before selecting, physically trace through each calculation step. If a number from the question appears unchanged in your answer, you may have skipped a step.', type: 'kinesthetic' },
+  ],
+};
+
 // === BUNDLE OF STICKS FALLBACK (when no specific metaphor available) ===
 const BUNDLE_OF_STICKS_FALLBACK = `Property rights are like a bundle of sticks - each stick is a separate right: possession, control, enjoyment, exclusion, disposition. Which stick does this question ask you to identify?`;
 
-// Get relevant metaphor for a question's topic/subtopic, prioritizing user's learner type
+// Get relevant metaphor for a question's topic/subtopic, prioritizing SECTION-based matching
 // STRICT METAPHOR REQUIREMENT: When learnerMethod is 'metaphors', MUST return a metaphor (fallback to Bundle of Sticks)
 function getTeachingMetaphor(
   question: Question, 
@@ -264,6 +293,26 @@ function getTeachingMetaphor(
     return null;
   }
   
+  // === PRIORITY 1: SECTION-BASED MATCHING (National Exam Section ID) ===
+  // This ensures the CORRECT metaphor is used based on exam structure
+  const section = (question.section || '').toUpperCase().trim();
+  
+  if (section && SECTION_METAPHORS[section]) {
+    const sectionMetaphors = SECTION_METAPHORS[section];
+    console.log(`[METAPHOR MATCH] Section ${section} found - using section-based metaphor`);
+    
+    // If we have a learner type preference, find matching metaphor
+    if (learnerType) {
+      const matchingMetaphor = sectionMetaphors.find(m => m.type === learnerType);
+      if (matchingMetaphor) {
+        return matchingMetaphor.metaphor;
+      }
+    }
+    // Fallback to first metaphor if no learner type or no match
+    return sectionMetaphors[0]?.metaphor || null;
+  }
+  
+  // === PRIORITY 2: TOPIC/KEYWORD-BASED MATCHING (fallback if section unavailable) ===
   const topic = (question.topic || '').toLowerCase();
   const subtopic = (question.subtopic || '').toLowerCase();
   const questionText = (question.questionText || '').toLowerCase();
@@ -271,6 +320,7 @@ function getTeachingMetaphor(
   // Check for matching metaphor keywords
   for (const [keyword, metaphors] of Object.entries(TEACHING_METAPHORS)) {
     if (topic.includes(keyword) || subtopic.includes(keyword) || questionText.includes(keyword)) {
+      console.log(`[METAPHOR MATCH] Keyword '${keyword}' found - using topic-based metaphor`);
       // If we have a learner type preference, find matching metaphor
       if (learnerType) {
         const matchingMetaphor = metaphors.find(m => m.type === learnerType);
@@ -286,6 +336,7 @@ function getTeachingMetaphor(
   // STRICT METAPHOR REQUIREMENT: If learnerMethod is 'metaphors' but no specific metaphor found,
   // ALWAYS return the Bundle of Sticks fallback - never return null
   if (learnerMethod === 'metaphors') {
+    console.log(`[METAPHOR FALLBACK] No section/topic match - using Bundle of Sticks fallback`);
     return BUNDLE_OF_STICKS_FALLBACK;
   }
   
