@@ -202,33 +202,24 @@ export async function generateSocraticHint(request: SocraticMentorRequest): Prom
 
 LANGUAGE REQUIREMENT: Write at a 6th grade reading level. Use short sentences. Use everyday words.
 
-YOUR RESPONSE MUST HAVE 3 PARTS (but do NOT write "Part 1", "Part 2", etc. - just flow naturally):
+YOUR RESPONSE MUST HAVE 2 PARTS (do NOT write "Part 1", "Part 2" - just flow naturally):
 
-1) FIX THE CONFUSION (1 short sentence):
+1) FIX THE CONFUSION (1-2 short sentences):
 Start with "You picked *[their answer text]*" using single asterisks around the answer text for emphasis.
 Then say what's actually true in plain English.
 EXAMPLE: "You picked *express contracts must be written*. But express just means you SAY the deal out loud or write it down. Both count."
 
-2) SIMPLE REAL-LIFE EXAMPLE (1-2 short sentences):
+2) SIMPLE REAL-LIFE EXAMPLE (2-3 short sentences):
 ${styleInstruction}
 Use something from daily life - ordering food, borrowing a friend's car, getting a haircut.
+Make the analogy directly connect to the KEY DISTINCTION between their wrong answer and the correct principle.
 - BAD: "An express contract is like verbally telling someone, 'Please hand me the hammer,' and they do."
-- GOOD: "If you tell a barber 'give me a trim for $20' - that's express. You said it out loud."
+- GOOD: "If you tell a barber 'give me a trim for $20' - that's express. You said it out loud. But if you just sit in the chair and they start cutting - nobody said the terms. That's implied."
 
-3) END WITH A SIMPLE QUESTION (on its own line, wrapped in **bold**):
-- Maximum 10 words
-- Use words a 12-year-old would understand
-- Ask ONE simple thing
-
-GOOD QUESTIONS:
-**So did anyone actually SAY the deal here?**
-**What if you never said the price out loud?**
-**How did the barber know you'd pay?**
-
-BAD QUESTIONS (too formal):
-- "How are the terms of an implied contract known?"
-- "What principle distinguishes these contract types?"
-- "How do the parties communicate their agreement?"
+ENDING: Close with a brief, natural statement that reinforces the key takeaway. Do NOT end with a question.
+- GOOD: "The key is whether someone actually said the terms out loud."
+- GOOD: "Think about whether the words were spoken or just understood."
+- BAD: Ending with a question like "What do you think?" or "Does that make sense?"
 
 CONTEXT:
 - Student chose: ${context.displayLabel}) "${context.userChoiceText}"
@@ -252,7 +243,7 @@ EXPLANATION (use to ground your response): ${context.explanation}
 
 TOPIC: ${context.topic}
 
-Analyze the student's specific mistake. Create a fresh kinesthetic analogy that explains the logic gap between their choice and the correct legal principle. End with a direct Socratic question.`;
+Analyze the student's specific mistake. Create a fresh analogy that explains the logic gap between their choice and the correct legal principle. End with a brief reinforcing statement, NOT a question.`;
 
   try {
     const result = await ai.models.generateContent({
