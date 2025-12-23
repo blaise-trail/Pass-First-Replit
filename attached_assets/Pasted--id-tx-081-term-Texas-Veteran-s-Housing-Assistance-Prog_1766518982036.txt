@@ -1,0 +1,492 @@
+[
+  {
+    "id": "tx_081",
+    "term": "Texas Veteran's Housing Assistance Program",
+    "category": "TX Financing",
+    "definition": "A program that allows Texas veterans to buy a home with low interest and little to no down payment.",
+    "story": "The 'Vets-Only VIP Lane.' Texas rewards its veterans by acting as a special lender that offers deals your local big-name bank simply can't match."
+  },
+  {
+    "id": "tx_082",
+    "term": "Equitable Right of Redemption",
+    "category": "TX Financing",
+    "definition": "The right to redeem a property before a foreclosure sale by paying the full debt plus costs.",
+    "story": "The 'Last-Second Save.' You have until the auctioneer's gavel hits the table to show up with the cash and keep your house."
+  },
+  {
+    "id": "tx_083",
+    "term": "Deficiency Judgment",
+    "category": "TX Financing",
+    "definition": "A personal judgment against a borrower for the balance of a debt not fully satisfied by a foreclosure sale.",
+    "story": "The 'Leftover Debt.' If the house sells for $200k at auction but you owed $250k, the bank can come after you personally for that missing $50k."
+  },
+  {
+    "id": "tx_084",
+    "term": "Short Sale Addendum",
+    "category": "TX Contracts",
+    "definition": "TREC form used when a seller's net proceeds at closing will be less than the amount needed to pay off their mortgage.",
+    "story": "The 'Bank's Permission Slip.' It tells the buyer, 'We have a deal, but only if my bank agrees to take less money than I actually owe them.'"
+  },
+  {
+    "id": "tx_085",
+    "term": "Addendum for Property Subject to Mandatory Membership in a Property Owners Association",
+    "category": "TX Contracts",
+    "definition": "TREC form used to disclose HOA requirements and fees to a buyer.",
+    "story": "The 'HOA Warning.' It lays out the rules of the neighborhood 'Club' so the buyer knows exactly how much the dues are and what the rules are before they move in."
+  },
+  {
+    "id": "tx_086",
+    "term": "Resale Certificate",
+    "category": "TX Contracts",
+    "definition": "A document from an HOA outlining the financial status of the association and any active lawsuits.",
+    "story": "The 'Association's Report Card.' It tells the buyer if the HOA has enough money in the bank or if there are 'hidden' legal problems waiting to explode."
+  },
+  {
+    "id": "tx_087",
+    "term": "Subdivision Plat",
+    "category": "TX Land Description",
+    "definition": "A map of a subdivision filed in the county records showing the location and boundaries of individual lots.",
+    "story": "The 'Neighborhood Blueprint.' It’s the official drawing that turns a big empty field into 'Lot 5, Block B' of your new neighborhood."
+  },
+  {
+    "id": "tx_088",
+    "term": "Rule of Capture",
+    "category": "TX Water Rights",
+    "definition": "Texas law that allows a landowner to pump as much groundwater as they choose, even if it drains a neighbor's well.",
+    "story": " The 'First Drink' rule. If you can pump it from under your land, it's yours—even if you're 'stealing' the water from your neighbor's side of the line."
+  },
+  {
+    "id": "tx_089",
+    "term": "Littoral Rights",
+    "category": "TX Water Rights",
+    "definition": "Landowners' claim to use water in large, non-flowing 'standing' bodies, such as lakes and oceans.",
+    "story": "The 'Lakefront Perk.' If your backyard touches a lake, you have the right to enjoy that water, but you don't own the ground underneath it."
+  },
+  {
+    "id": "tx_090",
+    "term": "Riparian Rights",
+    "category": "TX Water Rights",
+    "definition": "Landowners' claim to use water in flowing bodies, such as rivers and streams.",
+    "story": "The 'Riverbank Rights.' If a stream runs through your property, you can use the water, but you can't dam it up and stop it from reaching your neighbors downstream."
+  },
+  {
+    "id": "tx_091",
+    "term": "Accretion",
+    "category": "TX Property Rights",
+    "definition": "The increase of land by the gradual deposit of soil by water.",
+    "story": "The 'Water's Tip.' The river slowly leaves a little extra dirt on your bank every year until your yard is actually bigger than it started."
+  },
+  {
+    "id": "tx_092",
+    "term": "Alluvion",
+    "category": "TX Property Rights",
+    "definition": "The actual soil or sand deposits created by accretion.",
+    "story": "The 'Free Dirt.' This is the physical stuff the river dropped off to make your yard bigger."
+  },
+  {
+    "id": "tx_093",
+    "term": "Erosion",
+    "category": "TX Property Rights",
+    "definition": "The gradual wearing away of land by water, wind, or ice.",
+    "story": "The 'Slow Thief.' Nature is slowly taking bites out of your shoreline, making your property smaller inch by inch over time."
+  },
+  {
+    "id": "tx_094",
+    "term": "Avulsion",
+    "category": "TX Property Rights",
+    "definition": "The sudden and perceptible loss of land by water (e.g., a flood changing a river's course).",
+    "story": "The 'Nature Heist.' A massive flood rips a chunk of your backyard away overnight. In Texas, you might still own that land if you can identify it!"
+  },
+  {
+    "id": "tx_095",
+    "term": "Open Beach Act",
+    "category": "TX Property Rights",
+    "definition": "Texas law stating the public has the perpetual right to use the area between the seawall and the water.",
+    "story": "The 'No Private Beaches' rule. In Texas, you can own the house, but you can't stop the public from walking on the sand in front of it."
+  },
+  {
+    "id": "tx_096",
+    "term": "Groundwater Conservation Districts (GCDs)",
+    "category": "TX Water Rights",
+    "definition": "Local government entities in Texas that provide for the conservation and protection of groundwater.",
+    "story": "The 'Water Police.' While the Rule of Capture exists, these districts can put a 'speed limit' on how much you pump to keep the aquifer from going dry."
+  },
+  {
+    "id": "tx_097",
+    "term": "Prior Appropriation",
+    "category": "TX Water Rights",
+    "definition": "A water rights system where the first person to use water for a beneficial purpose has the right to keep using it.",
+    "story": "The 'I Was Here First' rule. If you've been using the creek for your cows for 50 years, a new neighbor can't come in and take it all."
+  },
+  {
+    "id": "tx_098",
+    "term": "Texas Department of Housing and Community Affairs (TDHCA)",
+    "category": "TX Financing",
+    "definition": "Agency responsible for affordable housing and community development programs.",
+    "story": "The 'Affordable Housing Hero.' They help lower-income Texans find safe places to live through tax credits and special loans."
+  },
+  {
+    "id": "tx_099",
+    "term": "Texas Fair Housing Act",
+    "category": "TX Consumer Protection",
+    "definition": "State law that mirrors the Federal Fair Housing Act, prohibiting discrimination in housing.",
+    "story": "The 'Texas-Sized Equality' law. It’s the state's way of saying: 'We don't care who you are; everyone in Texas gets a fair shot at the home they want.'"
+  },
+  {
+    "id": "tx_100",
+    "term": "Texas Workforce Commission (TWC)",
+    "category": "TX Consumer Protection",
+    "definition": "The agency that investigates fair housing complaints in Texas.",
+    "story": "The 'Housing Referees.' If someone feels they were discriminated against, these are the folks who show up to investigate and throw the flag."
+  },
+  {
+    "id": "tx_101",
+    "term": "Landlord's Lien",
+    "category": "TX Landlord-Tenant",
+    "definition": "A statutory lien that allows a landlord to seize a tenant's non-exempt personal property if rent is unpaid.",
+    "story": "The 'Furniture Ransom.' If you don't pay rent, a Texas landlord can (carefully) take your TV or couch until you pay up—but they can't take your clothes or bed!"
+  },
+  {
+    "id": "tx_102",
+    "term": "Lockout",
+    "category": "TX Landlord-Tenant",
+    "definition": "A landlord's right to change locks on a tenant who hasn't paid rent, provided specific notices are given.",
+    "story": "The 'Locked Out, Not Kicked Out' move. The landlord changes the locks to get your attention, but they HAVE to give you a key as soon as you show up, even if you still haven't paid."
+  },
+  {
+    "id": "tx_103",
+    "term": "Writ of Possession",
+    "category": "TX Landlord-Tenant",
+    "definition": "A court order authorizing a sheriff to remove a tenant and their belongings from a property.",
+    "story": "The 'Final Eviction.' This is the end of the road. A man with a badge shows up and physically moves your stuff to the curb."
+  },
+  {
+    "id": "tx_104",
+    "term": "Security Bars Disclosure",
+    "category": "TX Disclosure",
+    "definition": "Requirement to disclose if a home has burglar bars with no interior release mechanism.",
+    "story": "The 'Fire Trap' warning. If the windows are barred shut and you can't get out in a fire, the seller MUST tell the buyer so they don't get trapped."
+  },
+  {
+    "id": "tx_105",
+    "term": "Smoke Alarms (Texas Tenant Law)",
+    "category": "TX Landlord-Tenant",
+    "definition": "Landlords in Texas must provide smoke alarms in every bedroom and on every level of a rental unit.",
+    "story": "The 'Life-Saver' rule. A landlord can't skimp on safety; if there's a bed, there better be a beeping alarm nearby."
+  },
+  {
+    "id": "tx_106",
+    "term": "Subdivision Information Addendum",
+    "category": "TX Contracts",
+    "definition": "TREC form used to request the resale certificate and other HOA documents.",
+    "story": "The 'HOA Info Request.' This is the official way a buyer says, 'Hey HOA, show me your bank statements and your rulebook before I buy this house.'"
+  },
+  {
+    "id": "tx_107",
+    "term": "Consumer Information Notice (Form 1-1)",
+    "category": "TX Licensing",
+    "definition": "Mandatory TREC form displayed in offices that explains how to file a complaint and mentions the Recovery Trust Account.",
+    "story": "The 'Public Complaint' sign. It’s like a 'How’s My Driving?' sticker on a truck, but for real estate agents."
+  },
+  {
+    "id": "tx_108",
+    "term": "Probate Court",
+    "category": "TX Transfer of Title",
+    "definition": "A specialized court that oversees the distribution of a deceased person's estate.",
+    "story": "The 'Inheritance Referee.' This judge makes sure the will is real and that the right family members get the right houses."
+  },
+  {
+    "id": "tx_109",
+    "term": "Testator",
+    "category": "TX Transfer of Title",
+    "definition": "A person who has made a valid will.",
+    "story": "The 'Will Writer.' This is the person who sat down and decided where their property goes after they're gone."
+  },
+  {
+    "id": "tx_110",
+    "term": "Codicil",
+    "category": "TX Transfer of Title",
+    "definition": "An amendment or addition to an existing will.",
+    "story": "The 'Will P.S.' You don't want to rewrite the whole will, so you just add a 'P.S. I also want my nephew to have the lake house.'"
+  },
+  {
+    "id": "tx_111",
+    "term": "Inverse Condemnation",
+    "category": "TX Property Rights",
+    "definition": "A lawsuit initiated by a property owner against the government for 'taking' their property without just compensation.",
+    "story": "The 'Sue Me? No, I'll Sue You!' move. The government ruined your land's value (like building a runway over it), and you're suing them to make them pay for it."
+  },
+  {
+    "id": "tx_112",
+    "term": "Deed Restrictions (Covenants)",
+    "category": "TX Property Rights",
+    "definition": "Private agreements that affect the use of land, often created by developers.",
+    "story": "The 'Neighborhood Laws.' Even if the city says it's okay, these private rules can stop you from painting your house neon pink or parking a boat in the driveway."
+  },
+  {
+    "id": "tx_113",
+    "term": "Abstract of Title with Attorney's Opinion",
+    "category": "TX Transfer of Title",
+    "definition": "A historical summary of title documents combined with a legal professional's view on the title's validity.",
+    "story": "The 'House Background Check.' It’s a list of every owner ever, plus a lawyer’s 'Thumbs Up' saying the chain is unbroken."
+  },
+  {
+    "id": "tx_114",
+    "term": "Owner's Title Policy",
+    "category": "TX Transfer of Title",
+    "definition": "Insurance that protects the buyer from losses due to title defects that existed before the purchase.",
+    "story": "The 'History Shield.' If a long-lost cousin shows up 5 years after you buy the house claiming they own it, this insurance pays for the lawyers."
+  },
+  {
+    "id": "tx_115",
+    "term": "Commitment for Title Insurance",
+    "category": "TX Transfer of Title",
+    "definition": "A document issued by a title company promising to issue a policy if certain conditions are met.",
+    "story": "The 'Promise to Insure.' It’s the title company saying, 'We've checked the records; if you fix these 3 things, we'll give you the history shield.'"
+  },
+  {
+    "id": "tx_116",
+    "term": "T-47 Residential Real Property Affidavit",
+    "category": "TX Transfer of Title",
+    "definition": "A notarized statement by the seller confirming that no major changes have been made to property boundaries since the last survey.",
+    "story": "The 'Nothing Has Changed' swear-in. The seller tells the title company, 'I haven't added any fences or pools since my last survey, so you can trust the old map.'"
+  },
+  {
+    "id": "tx_117",
+    "term": "Appraisal District (CAD)",
+    "category": "TX Taxes",
+    "definition": "The county entity responsible for determining the value of all taxable property in the county.",
+    "story": "The 'Value Benchmarks.' These folks decide how much your house is worth so the county knows how much to bill you in property taxes."
+  },
+  {
+    "id": "tx_118",
+    "term": "Rollback Taxes",
+    "category": "TX Taxes",
+    "definition": "Taxes that can be charged when a property's use changes from agricultural to residential/commercial.",
+    "story": "The 'Ag-to-City' penalty. If you turn a farm into a subdivision, the state 'rolls back' the clock and makes you pay the difference in taxes for the last few years."
+  },
+  {
+    "id": "tx_119",
+    "term": "Tax Sale",
+    "category": "TX Taxes",
+    "definition": "The public auction of a property to recover unpaid property taxes.",
+    "story": "The 'Tax Man's Auction.' If you don't pay your property taxes, the county will eventually sell your house on the courthouse steps to get their money."
+  },
+  {
+    "id": "tx_120",
+    "term": "Tax Lien",
+    "category": "TX Taxes",
+    "definition": "An automatic lien placed on property on January 1st of each year to ensure taxes are paid.",
+    "story": "The 'New Year's Debt.' Every January 1st, a 'invisible debt' is born. It doesn't go away until you pay your taxes at the end of the year."
+  },
+  {
+    "id": "tx_121",
+    "term": "Equitable Interest",
+    "category": "TX Contracts",
+    "definition": "A person's right to obtain full ownership of a property (e.g., a buyer under a signed contract).",
+    "story": "The 'Owner-in-Spirit.' You aren't on the deed yet, but because you signed the contract, you have a legal right to the property that can't be ignored."
+  },
+  {
+    "id": "tx_122",
+    "term": "Statute of Limitations (Texas Contracts)",
+    "category": "TX Contracts",
+    "definition": "The time limit to file a lawsuit (usually 4 years for written contracts in Texas).",
+    "story": "The 'Expiration Date on Suing.' If the other person broke the contract, you have 4 years to complain to a judge. After that, you're out of luck."
+  },
+  {
+    "id": "tx_123",
+    "term": "Reasonable Time",
+    "category": "TX Contracts",
+    "definition": "A legal term for the amount of time that is appropriate to perform a task when a specific deadline isn't mentioned.",
+    "story": "The 'Common Sense' clock. If the contract doesn't say exactly when something is due, the court expects it to be done in a time that makes sense to a normal person."
+  },
+  {
+    "id": "tx_124",
+    "term": "Time is of the Essence",
+    "category": "TX Contracts",
+    "definition": "A phrase in a contract (like the Option Period) that means every second counts and deadlines are strict.",
+    "story": "The 'No Excuses' Clock. If the deadline is 5:00 PM, and you show up at 5:01 PM, you are officially too late. No 'I was in traffic' allowed."
+  },
+  {
+    "id": "tx_125",
+    "term": "Addendum for Sale of Other Property by Buyer",
+    "category": "TX Contracts",
+    "definition": "Used when the buyer needs to sell their current home to have the money to buy the new one.",
+    "story": "The 'Domino' paper. I'll buy your house, but only if someone buys mine first. If my domino doesn't fall, yours doesn't either."
+  },
+  {
+    "id": "tx_126",
+    "term": "Seller's Temporary Residential Lease",
+    "category": "TX Contracts",
+    "definition": "TREC form used when the seller stays in the house for up to 90 days after closing.",
+    "story": "The 'Seller-turned-Tenant' deal. The deal is done, but the seller needs a few extra weeks to move, so they rent their old house back from the new owner."
+  },
+  {
+    "id": "tx_127",
+    "term": "Buyer's Temporary Residential Lease",
+    "category": "TX Contracts",
+    "definition": "TREC form used when the buyer moves in up to 90 days BEFORE the closing.",
+    "story": "The 'Early Bird' move-in. The buyer needs a place to stay now, so they pay the seller rent until the closing actually happens."
+  },
+  {
+    "id": "tx_128",
+    "term": "Loan Assumption Addendum",
+    "category": "TX Contracts",
+    "definition": "TREC form used when a buyer takes over the seller's existing mortgage.",
+    "story": "The 'Mortgage Hand-off.' The buyer doesn't get a new loan; they just step into the seller's shoes and keep making the same payments."
+  },
+  {
+    "id": "tx_129",
+    "term": "Non-Realty Items Addendum",
+    "category": "TX Contracts",
+    "definition": "Used to include personal property like refrigerators or patio furniture in the sale.",
+    "story": "The 'Don't Forget the Fridge' paper. It lists all the 'stuff' that isn't part of the house but the buyer wants to keep anyway."
+  },
+  {
+    "id": "tx_130",
+    "term": "Mineral Estate",
+    "category": "TX Property Rights",
+    "definition": "The rights to the oil, gas, and other minerals beneath the surface of the land.",
+    "story": "The 'Underground Bank Account.' In Texas, you can own the grass but have no right to the oil 2 miles below it."
+  },
+  {
+    "id": "tx_131",
+    "term": "Surface Estate",
+    "category": "TX Property Rights",
+    "definition": "The rights to the surface of the land, as opposed to the mineral rights below.",
+    "story": "The 'Top-Soil Ownership.' You own what you can stand on, but someone else might own what's underneath."
+  },
+  {
+    "id": "tx_132",
+    "term": "Executive Rights (Minerals)",
+    "category": "TX Property Rights",
+    "definition": "The right to negotiate and sign a mineral lease on behalf of other mineral owners.",
+    "story": "The 'Underground Manager.' Even if 5 people own the oil, only the one with 'Executive Rights' gets to sign the deal with the oil company."
+  },
+  {
+    "id": "tx_133",
+    "term": "Royalty Interest",
+    "category": "TX Property Rights",
+    "definition": "A share of the production or profit from mineral extraction, paid to the owner of the mineral rights.",
+    "story": "The 'Oil Paycheck.' When the oil company pumps a barrel of oil, you get a small slice of that barrel's value as a 'thank you' for letting them pump it."
+  },
+  {
+    "id": "tx_134",
+    "term": "Notice of Information from Other Sources",
+    "category": "TX Disclosure",
+    "definition": "A TREC form where an agent tells a buyer that info provided by the seller might be wrong and they should verify it.",
+    "story": "The 'Don't Take Their Word For It' paper. The agent is telling the buyer, 'I'm passing this info to you, but you should probably call an expert to double-check it.'"
+  },
+  {
+    "id": "tx_135",
+    "term": "Environmental Assessment Addendum",
+    "category": "TX Contracts",
+    "definition": "Used when a buyer wants to test the property for hazardous substances like toxic waste or endangered species.",
+    "story": "The 'Green Check-up.' The buyer wants to make sure they aren't buying a 'poisoned' lot or a place where a rare bird will stop them from building."
+  },
+  {
+    "id": "tx_136",
+    "term": "TREC Education Standards Advisory Committee (ESAC)",
+    "category": "TX Licensing",
+    "definition": "The group that reviews and recommends the education requirements for real estate licenses.",
+    "story": "The 'School Board' of Real Estate. They decide how many hours you have to study to get (and keep) your license."
+  },
+  {
+    "id": "tx_137",
+    "term": "Probated Will",
+    "category": "TX Transfer of Title",
+    "definition": "A will that has been verified and approved by a court.",
+    "story": "The 'Court-Approved' Map. It’s no longer just a piece of paper; the judge has stamped it as the official guide for who gets the property."
+  },
+  {
+    "id": "tx_138",
+    "term": "Independent Executor",
+    "category": "TX Transfer of Title",
+    "definition": "A person named in a will to manage the estate without constant court supervision.",
+    "story": "The 'Untethered Manager.' The court trusts this person to handle the dead person's houses and cash without having to ask the judge for permission every 5 minutes."
+  },
+  {
+    "id": "tx_139",
+    "term": "Small Estate Affidavit",
+    "category": "TX Transfer of Title",
+    "definition": "A simplified way to transfer property from someone who died without a will, if the estate value is low.",
+    "story": "The 'Express Lane' for small inheritance. If the person didn't leave much behind, the family can use this simple paper instead of a long, expensive court battle."
+  },
+  {
+    "id": "tx_140",
+    "term": "Community Property with Right of Survivorship",
+    "category": "TX Property Rights",
+    "definition": "A type of co-ownership for spouses where the property automatically passes to the survivor without probate.",
+    "story": "The 'Spouse's Safety Net.' If one spouse dies, the house skips the court process and instantly belongs 100% to the other spouse."
+  },
+  {
+    "id": "tx_141",
+    "term": "Texas Department of Insurance (TDI)",
+    "category": "TX Transfer of Title",
+    "definition": "The agency that regulates title insurance companies and rates in Texas.",
+    "story": "The 'Insurance Referee.' They make sure title companies aren't overcharging you and that they have enough money to pay up if a title problem is found."
+  },
+  {
+    "id": "tx_142",
+    "term": "Title Search",
+    "category": "TX Transfer of Title",
+    "definition": "An examination of public records to determine the current state of a property's title.",
+    "story": "The 'History Deep Dive.' A professional digger looks through 100 years of courthouse records to make sure there are no 'hidden' owners or debts."
+  },
+  {
+    "id": "tx_143",
+    "term": "Encroachment (Texas Law)",
+    "category": "TX Property Rights",
+    "definition": "The physical intrusion of a structure onto another's land (e.g., a fence over the property line).",
+    "story": "The 'Space Invader.' If your neighbor's new pool house is 2 feet onto your grass, it's an encroachment and it needs to be fixed or paid for."
+  },
+  {
+    "id": "tx_144",
+    "term": "Adverse Possession (Texas)",
+    "category": "TX Property Rights",
+    "definition": "Gaining ownership of land by openly and continuously occupying it for a certain period of time (3, 5, 10, or 25 years in TX).",
+    "story": "The 'Squatter's Victory.' If you live on someone else's land openly, treat it as your own, and they don't stop you for a decade, you might just end up owning it legally."
+  },
+  {
+    "id": "tx_145",
+    "term": "Notice to Vacate",
+    "category": "TX Landlord-Tenant",
+    "definition": "The first step in the eviction process; usually requires 3 days' notice for non-payment of rent.",
+    "story": "The 'Final Warning.' It’s the landlord saying, 'You have 72 hours to leave voluntarily before I involve the sheriff and the courts.'"
+  },
+  {
+    "id": "tx_146",
+    "term": "Repair and Deduct Limit",
+    "category": "TX Landlord-Tenant",
+    "definition": "A tenant can only deduct the greater of one month's rent or $500 for emergency repairs in Texas.",
+    "story": "The 'DIY Cap.' You can fix the heater yourself, but you can't spend more than one month's rent and expect the landlord to pay the bill."
+  },
+  {
+    "id": "tx_147",
+    "term": "Intermediary with Appointments",
+    "category": "TX Agency",
+    "definition": "A broker representing both sides who appoints one agent to the seller and another to the buyer to provide advice/opinions.",
+    "story": "The 'Team Referees.' The broker is the head ref, but he gives each team their own personal coach so everyone gets the best advice."
+  },
+  {
+    "id": "tx_148",
+    "term": "Intermediary without Appointments",
+    "category": "TX Agency",
+    "definition": "A broker representing both sides but providing NO advice or opinions to either party.",
+    "story": "The 'Silent Referee.' You can't tell the buyer what to offer or the seller what to accept. You're just there to shuffle the paperwork."
+  },
+  {
+    "id": "tx_149",
+    "term": "Substantive Dialogue",
+    "category": "TX Agency",
+    "definition": "A meeting or communication that involves a serious discussion about a specific real property.",
+    "story": "The 'Relationship Starter.' As soon as the conversation turns from 'nice weather' to 'I want to buy this specific house,' you MUST give them the IABS form."
+  },
+  {
+    "id": "tx_150",
+    "term": "Texas Real Estate License Act (TRELA) Section 1101",
+    "category": "TX Licensing",
+    "definition": "The specific part of Texas law that contains the majority of regulations for agents and brokers.",
+    "story": "The 'Agent's Bible.' If you want to know if something is legal or if it will get you fined, this is the chapter and verse you look up."
+  }
+]
