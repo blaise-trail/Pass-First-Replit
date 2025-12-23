@@ -561,5 +561,258 @@
       "story": "The 'Victory' clause. Once you pay that last mortgage payment, this clause kicks in and 'defeats' the bank's claim on your house. It's yours!"
     }
   ],
-  "state": []
+  "state": [
+    {
+      "id": "tx_001",
+      "term": "Homestead",
+      "category": "TX Property Rights",
+      "definition": "A legal life estate in Texas that protects the primary residence from forced sale by most creditors.",
+      "story": "Think of your house as a 'Fortress.' As long as it's your main home, most people you owe money to can't take it away to pay your debts."
+    },
+    {
+      "id": "tx_002",
+      "term": "Community Property",
+      "category": "TX Property Rights",
+      "definition": "Property acquired during marriage where each spouse owns an undivided one-half interest.",
+      "story": "It's the 'Team Effort' rule. In Texas, if you buy it while married, it's 50/50, no matter whose name is on the paycheck or the deed."
+    },
+    {
+      "id": "tx_003",
+      "term": "Separate Property",
+      "category": "TX Property Rights",
+      "definition": "Property owned before marriage, or acquired during marriage by gift or inheritance.",
+      "story": "This is 'What's Mine is Mine.' If you had it before the wedding or it was a gift specifically for you, it stays in your private 'treasure chest' and isn't split 50/50."
+    },
+    {
+      "id": "tx_004",
+      "term": "DTPA (Deceptive Trade Practices Act)",
+      "category": "TX Consumer Protection",
+      "definition": "Texas law that protects consumers against false, misleading, or deceptive business practices.",
+      "story": "The 'Anti-Sleazy' law. If a broker lies or hides a defect to make a sale, this law gives the buyer a 'Big Stick' to sue for triple damages."
+    },
+    {
+      "id": "tx_005",
+      "term": "TREC (Texas Real Estate Commission)",
+      "category": "TX Licensing",
+      "definition": "The state agency that adopts rules and enforces the Texas Real Estate License Act (TRELA).",
+      "story": "Think of TREC as the 'Real Estate Police.' They give you your badge (license) and they can take it away if you don't follow the state's playbook."
+    },
+    {
+      "id": "tx_006",
+      "term": "TRELA (Texas Real Estate License Act)",
+      "category": "TX Licensing",
+      "definition": "The law passed by the Texas Legislature that governs the activities of real estate licensees.",
+      "story": "This is the 'Rulebook' for the game. Every move you make as an agent must follow the plays written in this act."
+    },
+    {
+      "id": "tx_007",
+      "term": "Promulgated Contracts",
+      "category": "TX Contracts",
+      "definition": "Contract forms mandatory for use by license holders in most Texas residential transactions.",
+      "story": "The 'No-Guesswork' forms. TREC has pre-written the contracts so you don't have to play lawyer; you just fill in the blanks."
+    },
+    {
+      "id": "tx_008",
+      "term": "Information About Brokerage Services (IABS)",
+      "category": "TX Agency",
+      "definition": "A mandatory written notice in Texas explaining how agency works; given at the first substantive dialogue.",
+      "story": "It's the 'Relationship Warning.' Before we talk business, I have to give you this paper so you know who I'm actually playing for."
+    },
+    {
+      "id": "tx_009",
+      "term": "Intermediary",
+      "category": "TX Agency",
+      "definition": "A Texas broker who represents both the buyer and seller in the same transaction with written consent.",
+      "story": "The 'Neutral Referee.' You aren't taking sides; you're just making sure both teams follow the rules and the deal gets to the finish line."
+    },
+    {
+      "id": "tx_010",
+      "term": "Deed of Trust",
+      "category": "TX Financing",
+      "definition": "The primary security instrument for real estate loans in Texas, involving a three-party system.",
+      "story": "It's a 'Three-Way Handshake.' You (the borrower) give the 'keys' to a neutral Trustee, who holds them for the Lender until you pay the loan off."
+    },
+    {
+      "id": "tx_011",
+      "term": "Right of Redemption (Statutory)",
+      "category": "TX Taxes",
+      "definition": "The right of a homeowner to buy back their property after a tax foreclosure sale.",
+      "story": "The 'Second Chance' rule. Even if the state sells your house for taxes, you have a limited window to show up with the cash plus a penalty and take your house back."
+    },
+    {
+      "id": "tx_012",
+      "term": "Veteran's Land Board (VLB)",
+      "category": "TX Financing",
+      "definition": "A Texas program providing low-interest loans to veterans for land and home improvements.",
+      "story": "A 'Thank You' from Texas. It's a special bank just for those who served, offering better deals than they could find anywhere else."
+    },
+    {
+      "id": "tx_013",
+      "term": "Statutory Lien",
+      "category": "TX Taxes & Liens",
+      "definition": "A lien created by law, such as a property tax lien (which always takes priority in Texas).",
+      "story": "The 'First in Line' debt. Property taxes are like the VIPs at a club; they always get to the front of the line before any other lenders."
+    },
+    {
+      "id": "tx_014",
+      "term": "Urban Homestead",
+      "category": "TX Property Rights",
+      "definition": "A homestead on up to 10 acres of land in a city/town, regardless of the value of improvements.",
+      "story": "Think of it as 'The City Shield.' You can build a gold-plated mansion on those 10 acres, and it's still protected from your creditors."
+    },
+    {
+      "id": "tx_015",
+      "term": "Rural Homestead",
+      "category": "TX Property Rights",
+      "definition": "A homestead on up to 100 acres for an individual or 200 acres for a family.",
+      "story": "The 'Country Shield.' Texas gives families more room to breathe in the country—protecting up to 200 acres of land from most lawsuits."
+    },
+    {
+      "id": "tx_016",
+      "term": "Holographic Will",
+      "category": "TX Transfer of Title",
+      "definition": "A will that is entirely handwritten and signed by the testator.",
+      "story": "It's the 'D.I.Y. Will.' No lawyers, no computers; if you write it in your own handwriting and sign it, Texas courts will listen."
+    },
+    {
+      "id": "tx_017",
+      "term": "Seller's Disclosure Notice",
+      "category": "TX Disclosure",
+      "definition": "A mandatory form where the seller states the known condition of the property.",
+      "story": "It's the 'No Secrets' sheet. The seller is essentially handing over a 'Medical Record' for the house's physical health."
+    },
+    {
+      "id": "tx_018",
+      "term": "Real Estate Recovery Trust Account",
+      "category": "TX Licensing",
+      "definition": "A fund managed by TREC to reimburse consumers who have been harmed by a license holder.",
+      "story": "The 'Safety Net Fund.' If an agent steals money and has no cash left to pay the victim, this state fund steps in to pay the bill."
+    },
+    {
+      "id": "tx_019",
+      "term": "Notice to Prospective Buyer",
+      "category": "TX Agency",
+      "definition": "A notice advising buyers to have an abstract of title or a title insurance policy examined.",
+      "story": "The 'Cover Your Assets' warning. It's the agent telling the buyer, 'Don't just take the seller's word; get professional title insurance!'"
+    },
+    {
+      "id": "tx_020",
+      "term": "Non-Homestead Property",
+      "category": "TX Property Rights",
+      "definition": "Property that is not the primary residence, such as investment property or a second home.",
+      "story": "This is 'Fair Game.' Since it's not your primary 'fortress,' creditors can snatch this property to pay off your debts."
+    },
+    {
+      "id": "tx_021",
+      "term": "Brokerage",
+      "category": "TX Licensing",
+      "definition": "The business of bringing parties together for the purpose of a real estate transaction.",
+      "story": "Think of it as the 'Matchmaking Office.' You are the professional matchmaker for people and houses."
+    },
+    {
+      "id": "tx_022",
+      "term": "Subagent",
+      "category": "TX Agency",
+      "definition": "A license holder who represents a principal through the principal's broker, but is not with that broker.",
+      "story": "The 'Free Agent' helper. I don't work for your broker, but I'm helping your broker sell the house while still representing the seller's interests."
+    },
+    {
+      "id": "tx_023",
+      "term": "Special Agency",
+      "category": "TX Agency",
+      "definition": "An agency relationship limited to one specific task, like listing a home.",
+      "story": "It's a 'One-Time Gig.' You aren't the client's life-long assistant; you're just hired to do this one specific dance (sell the house)."
+    },
+    {
+      "id": "tx_024",
+      "term": "General Agency",
+      "category": "TX Agency",
+      "definition": "Broad authority to perform a range of tasks, usually within a property management or broker-salesperson relationship.",
+      "story": "The 'Shift Manager' role. You have the power to sign leases and spend some money, acting on behalf of the owner in a continuous loop."
+    },
+    {
+      "id": "tx_025",
+      "term": "Universal Agency",
+      "category": "TX Agency",
+      "definition": "Authority to represent the principal in all matters; rarely used in real estate.",
+      "story": "The 'Body Double.' You can do everything the client can do, including signing away their life savings. It's almost too much power!"
+    },
+    {
+      "id": "tx_026",
+      "term": "Listing Agreement",
+      "category": "TX Agency",
+      "definition": "An employment contract between a seller and a broker.",
+      "story": "It's the 'Hiring Papers.' The seller is officially putting you on the payroll to get the job done."
+    },
+    {
+      "id": "tx_027",
+      "term": "Buyer Representation Agreement",
+      "category": "TX Agency",
+      "definition": "An employment contract between a buyer and a broker.",
+      "story": "The 'Loyalty Oath.' The buyer is promising to work only with you, and you're promising to find them the best deal."
+    },
+    {
+      "id": "tx_028",
+      "term": "Canons of Professional Ethics",
+      "category": "TX Licensing",
+      "definition": "The five ethical rules established by TREC (Fidelity, Integrity, Competency, Consumer Information, Discriminatory Practices).",
+      "story": "The 'Five Commandments' of Texas Real Estate. If you break these, you aren't just being rude—you're losing your license."
+    },
+    {
+      "id": "tx_029",
+      "term": "Fidelity",
+      "category": "TX Licensing",
+      "definition": "The primary duty of a license holder to represent the interests of the client above all others.",
+      "story": "The 'Client First' rule. You have to put your client's wallet and wishes ahead of your own commission check every single time."
+    },
+    {
+      "id": "tx_030",
+      "term": "Integrity",
+      "category": "TX Licensing",
+      "definition": "The duty to avoid misrepresentation through commission or omission.",
+      "story": "The 'Straight Shooter' rule. You don't lie, and you don't 'forget' to mention the truth just to make the deal go through."
+    },
+    {
+      "id": "tx_031",
+      "term": "Competency",
+      "category": "TX Licensing",
+      "definition": "The duty to be knowledgeable and informed about the real estate business and market conditions.",
+      "story": "The 'Know Your Stuff' rule. You can't just wing it; you have to actually understand the laws and the market to protect your client."
+    },
+    {
+      "id": "tx_032",
+      "term": "Commingling",
+      "category": "TX Licensing",
+      "definition": "Mixing a client's money with the broker's personal or business funds (illegal).",
+      "story": "The 'Don't Cross the Streams' rule. Your money goes in your pocket; the client's earnest money goes in the trust account. Never let them touch!"
+    },
+    {
+      "id": "tx_033",
+      "term": "Conversion",
+      "category": "TX Licensing",
+      "definition": "Using a client's money for personal or business expenses (worse than commingling).",
+      "story": "This is 'Spending What Isn't Yours.' It's not just mixing the money; it's taking the client's earnest money to pay your office rent."
+    },
+    {
+      "id": "tx_034",
+      "term": "Trust Account",
+      "category": "TX Licensing",
+      "definition": "A separate bank account for holding client funds, such as earnest money or security deposits.",
+      "story": "The 'Safe Zone.' It's a special bucket that belongs to neither you nor the client until the deal is done."
+    },
+    {
+      "id": "tx_035",
+      "term": "TREC No. 1-4",
+      "category": "TX Contracts",
+      "definition": "The One to Four Family Residential Contract (Resale); the most common promulgated form.",
+      "story": "The 'Daily Bread' contract. This is the 10-page giant you will fill out more than any other form in your career."
+    },
+    {
+      "id": "tx_036",
+      "term": "Termination Option",
+      "category": "TX Contracts",
+      "definition": "A contract provision (Paragraph 23) that allows a buyer to cancel for any reason within a set period for a fee.",
+      "story": "The 'Change of Heart' fee. You pay the seller a little cash (like $200) for the right to walk away for any reason during the first week."
+    }
+  ]
 }
