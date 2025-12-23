@@ -1,0 +1,49 @@
+{
+    "id": "nat_074",
+    "term": "Secondary Mortgage Market",
+    "category": "Financing",
+    "definition": "Where existing mortgages are bought and sold (Fannie Mae, Freddie Mac).",
+    "story": "It's the 'Pawn Shop' for banks. Local banks sell your loan to big companies so the local bank can get cash back to lend to the next person."
+  },
+  {
+    "id": "nat_075",
+    "term": "Blanket Mortgage",
+    "category": "Financing",
+    "definition": "A mortgage covering more than one parcel of real estate.",
+    "story": "One 'Giant Tarp' covering multiple houses. Developers use this so they can sell off one lot at a time and slowly pull the tarp back."
+  },
+  {
+    "id": "nat_076",
+    "term": "Package Mortgage",
+    "category": "Financing",
+    "definition": "A mortgage that includes both real and personal property (like appliances).",
+    "story": "The 'All-in-One' loan. You aren't just financing the house; you're financing the fridge, the stove, and the washer/dryer in the same payment."
+  },
+  {
+    "id": "nat_077",
+    "term": "Balloon Payment",
+    "category": "Financing",
+    "definition": "A final payment of a mortgage loan that is considerably larger than the required periodic payments.",
+    "story": "The 'Finale.' You make small payments for years, but at the very end, the loan 'balloons' into one giant final payment that you have to pay all at once."
+  },
+  {
+    "id": "nat_078",
+    "term": "Usury",
+    "category": "Financing",
+    "definition": "Charging interest at a higher rate than the maximum rate established by state law.",
+    "story": "It's 'Loan Sharking.' If a lender goes over the legal speed limit for interest, they are guilty of usury."
+  },
+  {
+    "id": "nat_079",
+    "term": "Alienation Clause",
+    "category": "Financing",
+    "definition": "Also known as a due-on-sale clause; prevents the assumption of a loan.",
+    "story": "The 'Clean Break' clause. When you sell the house, you can't leave the loan behind—it has to be paid off immediately."
+  },
+  {
+    "id": "nat_080",
+    "term": "Defeasance Clause",
+    "category": "Financing",
+    "definition": "A clause used in leases and mortgages that cancels a specified right upon the occurrence of a certain condition.",
+    "story": "The 'Victory' clause. Once you pay that last mortgage payment, this clause kicks in and 'defeats' the bank's claim on your house. It's yours!"
+  }

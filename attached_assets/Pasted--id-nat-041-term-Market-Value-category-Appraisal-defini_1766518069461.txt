@@ -1,0 +1,282 @@
+[
+  {
+    "id": "nat_041",
+    "term": "Market Value",
+    "category": "Appraisal",
+    "definition": "The most probable price a property should bring in a competitive and open market.",
+    "story": "It's the 'Sweet Spot'—the price where a willing seller and a willing buyer finally shake hands without anyone being forced."
+  },
+  {
+    "id": "nat_042",
+    "term": "Highest and Best Use",
+    "category": "Appraisal",
+    "definition": "The legally permitted and physically possible use of a property that yields the highest net return.",
+    "story": "If you have a tiny house on a lot zoned for a skyscraper, the 'Highest and Best Use' is the skyscraper, not the house."
+  },
+  {
+    "id": "nat_043",
+    "term": "Substitution",
+    "category": "Appraisal",
+    "definition": "The principle that a buyer will not pay more for a property than the cost of an equally desirable alternative.",
+    "story": "It's the 'Comparison Shopper' rule. If two identical TVs are for sale, you’re going to buy the cheaper one. Houses work the same way."
+  },
+  {
+    "id": "nat_044",
+    "term": "Conformity",
+    "category": "Appraisal",
+    "definition": "The principle that maximum value is realized when a property is similar to its surroundings.",
+    "story": "Think of it as 'Fitting In.' A mansion loses value if it’s built in a neighborhood of tiny trailers; it needs to be around other mansions to keep its price."
+  },
+  {
+    "id": "nat_045",
+    "term": "Depreciation",
+    "category": "Appraisal",
+    "definition": "The loss of value in a property due to any cause.",
+    "story": "It's the 'New Car Smell' fading away. Whether the roof is leaking or the neighborhood went downhill, it's a 'Value Leak' dripping away your profit."
+  },
+  {
+    "id": "nat_046",
+    "term": "Physical Deterioration",
+    "category": "Appraisal",
+    "definition": "Loss of value due to wear and tear, or deferred maintenance.",
+    "story": "This is 'The House is Tired.' It’s the peeling paint and the saggy porch—things you can actually touch and fix."
+  },
+  {
+    "id": "nat_047",
+    "term": "Functional Obsolescence",
+    "category": "Appraisal",
+    "definition": "Loss of value due to outdated design or features (e.g., a 5-bedroom house with 1 bathroom).",
+    "story": "It's a 'Flip Phone in an iPhone World.' The house is in great shape, but the layout is weird or outdated."
+  },
+  {
+    "id": "nat_048",
+    "term": "External Obsolescence",
+    "category": "Appraisal",
+    "definition": "Loss of value due to factors outside the property lines (e.g., a new airport runway).",
+    "story": "This is the 'Bad Neighbor' effect. Your house is perfect, but they built a noisy highway next door, so your value plummeted."
+  },
+  {
+    "id": "nat_049",
+    "term": "Gross Rent Multiplier (GRM)",
+    "category": "Appraisal",
+    "definition": "A simple method for estimating value based on gross rent.",
+    "story": "It's 'Quick Investor Math.' You're just asking, 'How many months of rent would it take to pay for this whole building?'"
+  },
+  {
+    "id": "nat_050",
+    "term": "Cap Rate",
+    "category": "Appraisal",
+    "definition": "The rate of return an investor expects to receive on a real estate investment.",
+    "story": "Think of it as the 'Interest Rate' of the building. If you put your money here instead of a bank, what's your annual 'paycheck' percentage?"
+  },
+  {
+    "id": "nat_051",
+    "term": "Nonconforming Use",
+    "category": "Land Use Controls",
+    "definition": "A use of property that was allowed under previous zoning but is now prohibited ('Grandfathered').",
+    "story": "It's the 'Old School' rule. If you had a store before the area became residential, the city lets you stay, but you’re the last of your kind."
+  },
+  {
+    "id": "nat_052",
+    "term": "Variance",
+    "category": "Land Use Controls",
+    "definition": "Permission to build a structure that violates current zoning due to special circumstances.",
+    "story": "It’s a 'Legal Hall Pass.' You're asking the city for a one-time exception because your lot is shaped weirdly."
+  },
+  {
+    "id": "nat_053",
+    "term": "Buffer Zone",
+    "category": "Land Use Controls",
+    "definition": "A strip of land, usually a park, separating two differently zoned areas.",
+    "story": "Think of it as the 'Neutral Zone.' It’s a row of trees acting as a pillow between a noisy factory and a quiet neighborhood."
+  },
+  {
+    "id": "nat_054",
+    "term": "Estate for Years",
+    "category": "Leasing",
+    "definition": "A lease with a specific starting and ending date.",
+    "story": "It's a 'Scheduled Flight.' You know exactly when it takes off and exactly when it lands. When the date hits, you're out."
+  },
+  {
+    "id": "nat_055",
+    "term": "Periodic Tenancy",
+    "category": "Leasing",
+    "definition": "A lease that automatically renews for successive periods (e.g., month-to-month).",
+    "story": "It's a 'Subscription Service' for a house. Like Netflix, it keeps renewing until one of you hits 'Cancel.'"
+  },
+  {
+    "id": "nat_056",
+    "term": "Estate at Will",
+    "category": "Leasing",
+    "definition": "A leasehold estate that can be terminated by either party at any time.",
+    "story": "The 'Stay as long as you want' deal. No set end date, but either of you can end the deal whenever you feel like it."
+  },
+  {
+    "id": "nat_057",
+    "term": "Estate at Sufferance",
+    "category": "Leasing",
+    "definition": "Tenant remains after the lease expires without consent.",
+    "story": "The 'Uninvited Guest.' Your lease is over, but you’re still sitting on the couch. You’re 'suffering' the landlord's patience."
+  },
+  {
+    "id": "nat_058",
+    "term": "Net Lease",
+    "category": "Leasing",
+    "definition": "Tenant pays base rent plus property expenses like taxes and insurance.",
+    "story": "Think of it as 'Rent + Utilities on Steroids.' You aren't just paying for space; you’re paying the landlord's bills, too."
+  },
+  {
+    "id": "nat_059",
+    "term": "Percentage Lease",
+    "category": "Leasing",
+    "definition": "Rent is based on a percentage of the tenant's gross sales (retail).",
+    "story": "The 'Partner Landlord.' The landlord takes a small slice of every sale you make at the cash register."
+  },
+  {
+    "id": "nat_060",
+    "term": "Constructive Eviction",
+    "category": "Leasing",
+    "definition": "Actions by a landlord that force a tenant to leave because the property is uninhabitable.",
+    "story": "The 'Invisible Boot.' The landlord didn't lock you out, but they turned off the water until you had no choice but to run away."
+  },
+  {
+    "id": "nat_061",
+    "term": "Open Listing",
+    "category": "Agency",
+    "definition": "Non-exclusive listing; the seller can hire multiple brokers and only pays the one who brings the buyer.",
+    "story": "It's a 'Wild West' race. Multiple brokers are hunting for the same buyer, and only the one who pulls the trigger first gets the gold."
+  },
+  {
+    "id": "nat_062",
+    "term": "Exclusive Agency",
+    "category": "Agency",
+    "definition": "One broker is hired, but the seller retains the right to sell the property themselves without paying commission.",
+    "story": "The broker is your 'Backup Plan.' You give them the exclusive right to help, but if you find a buyer at church on Sunday, you don't owe the broker a dime."
+  },
+  {
+    "id": "nat_063",
+    "term": "Exclusive Right-to-Sell",
+    "category": "Agency",
+    "definition": "The broker gets paid no matter who finds the buyer.",
+    "story": "The 'Marriage' of listings. You are fully committed. Even if your brother-in-law buys the house, the broker still gets their full commission."
+  },
+  {
+    "id": "nat_064",
+    "term": "Dual Agency",
+    "category": "Agency",
+    "definition": "Representing both the buyer and the seller in the same transaction.",
+    "story": "It's like a 'Referee' trying to play for both teams at once. It's tricky and requires total honesty so nobody gets fouled."
+  },
+  {
+    "id": "nat_065",
+    "term": "Puffing",
+    "category": "Agency",
+    "definition": "Exaggerated comments or opinions about a property's excellence (not fraud).",
+    "story": "It's 'Salesman Talk.' Saying 'This is the most beautiful view in the world' isn't a lie—it's just puffing up the property's ego."
+  },
+  {
+    "id": "nat_066",
+    "term": "Material Fact",
+    "category": "Disclosure",
+    "definition": "Information that might cause a reasonable person to change their mind about a deal.",
+    "story": "This is a 'Deal Breaker.' If knowing the basement floods would make a buyer walk away, you HAVE to tell them. No secrets."
+  },
+  {
+    "id": "nat_067",
+    "term": "Latent Defect",
+    "category": "Disclosure",
+    "definition": "A hidden structural defect that is not discoverable by ordinary inspection.",
+    "story": "The 'Hidden Gremlin.' It's a crack in the foundation behind a finished wall. You can't see it, but it’s lurking there."
+  },
+  {
+    "id": "nat_068",
+    "term": "Liquidated Damages",
+    "category": "Contracts",
+    "definition": "An amount of money agreed upon in advance that will serve as compensation if one party breaches.",
+    "story": "It's a 'Pre-Paid Penalty.' In real estate, this is usually the Earnest Money. If the buyer walks, the seller keeps the cash as a 'sorry' gift."
+  },
+  {
+    "id": "nat_069",
+    "term": "Contingency",
+    "category": "Contracts",
+    "definition": "A condition in a contract that must be met for the contract to be binding.",
+    "story": "It's an 'Escape Hatch.' I'll buy your house *unless* my bank says no or the inspection shows termites. If the hatch opens, I can jump out safely."
+  },
+  {
+    "id": "nat_070",
+    "term": "Option Contract",
+    "category": "Contracts",
+    "definition": "An agreement to keep open for a set period an offer to sell or purchase property.",
+    "story": "It's 'Buying Time.' You pay a fee for the right to say 'Yes' or 'No' later. The seller is locked in, but the buyer can still walk away."
+  },
+  {
+    "id": "nat_071",
+    "term": "Equitable Title",
+    "category": "Contracts",
+    "definition": "The interest held by a vendee under a contract for deed or installment contract.",
+    "story": "You have 'Half-Ownership.' You don't have the deed yet, but you have the right to get it once you finish your payments. You're the owner in spirit."
+  },
+  {
+    "id": "nat_072",
+    "term": "Regulation Z",
+    "category": "Financing",
+    "definition": "Implements the Truth in Lending Act, requiring disclosure of the true cost of credit (APR).",
+    "story": "The 'Price Tag' law. It forces lenders to show you the 'Real' interest rate including all fees, so you aren't surprised by hidden costs."
+  },
+  {
+    "id": "nat_073",
+    "term": "RESPA",
+    "category": "Financing",
+    "definition": "Real Estate Settlement Procedures Act; prevents kickbacks and ensures buyers know closing costs.",
+    "story": "The 'Anti-Bribery' law. It keeps lenders and title companies from giving each other secret 'thank you' cash for sending business their way."
+  },
+  {
+    "id": "nat_074",
+    "term": "Secondary Mortgage Market",
+    "category": "Financing",
+    "definition": "Where existing mortgages are bought and sold (Fannie Mae, Freddie Mac).",
+    "story": "It's the 'Pawn Shop' for banks. Local banks sell your loan to big companies so the local bank can get cash back to lend to the next person."
+  },
+  {
+    "id": "nat_075",
+    "term": "Blanket Mortgage",
+    "category": "Financing",
+    "definition": "A mortgage covering more than one parcel of real estate.",
+    "story": "One 'Giant Tarp' covering multiple houses. Developers use this so they can sell off one lot at a time and slowly pull the tarp back."
+  },
+  {
+    "id": "nat_076",
+    "term": "Package Mortgage",
+    "category": "Financing",
+    "definition": "A mortgage that includes both real and personal property (like appliances).",
+    "story": "The 'All-in-One' loan. You aren't just financing the house; you're financing the fridge, the stove, and the washer/dryer in the same payment."
+  },
+  {
+    "id": "nat_077",
+    "term": "Balloon Payment",
+    "category": "Financing",
+    "definition": "A final payment of a mortgage loan that is considerably larger than the required periodic payments.",
+    "story": "The 'Finale.' You make small payments for years, but at the very end, the loan 'balloons' into one giant final payment that you have to pay all at once."
+  },
+  {
+    "id": "nat_078",
+    "term": "Usury",
+    "category": "Financing",
+    "definition": "Charging interest at a higher rate than the maximum rate established by state law.",
+    "story": "It's 'Loan Sharking.' If a lender goes over the legal speed limit for interest, they are guilty of usury."
+  },
+  {
+    "id": "nat_079",
+    "term": "Alienation Clause",
+    "category": "Financing",
+    "definition": "Also known as a due-on-sale clause; prevents the assumption of a loan.",
+    "story": "The 'Clean Break' clause. When you sell the house, you can't leave the loan behind—it has to be paid off immediately."
+  },
+  {
+    "id": "nat_080",
+    "term": "Defeasance Clause",
+    "category": "Financing",
+    "definition": "A clause used in leases and mortgages that cancels a specified right upon the occurrence of a certain condition.",
+    "story": "The 'Victory' clause. Once you pay that last mortgage payment, this clause kicks in and 'defeats' the bank's claim on your house. It's yours!"
+  }
+]
