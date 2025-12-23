@@ -1,0 +1,352 @@
+[
+  {
+    "id": "nat_251",
+    "term": "Primary Mortgage Market",
+    "category": "Finance",
+    "definition": "The mortgage market in which loans are originated, consisting of lenders such as commercial banks and savings associations.",
+    "story": "The 'Front Counter.' This is where you go as a human being to sit across from a loan officer and ask for money."
+  },
+  {
+    "id": "nat_252",
+    "term": "Secondary Mortgage Market",
+    "category": "Finance",
+    "definition": "A market for the purchase and sale of existing mortgages, designed to provide liquidity to primary lenders.",
+    "story": "The 'Warehouse.' After your local bank gives you a loan, they sell it here to places like Fannie Mae so they can get their cash back and lend it to the next person."
+  },
+  {
+    "id": "nat_253",
+    "term": "Fannie Mae (FNMA)",
+    "category": "Finance",
+    "definition": "The Federal National Mortgage Association; a government-sponsored enterprise that buys conventional, FHA, and VA loans.",
+    "story": "The 'Big Buyer.' They are the largest player in the secondary market, ensuring there is always money available for home loans."
+  },
+  {
+    "id": "nat_254",
+    "term": "Freddie Mac (FHLMC)",
+    "category": "Finance",
+    "definition": "The Federal Home Loan Mortgage Corporation; primarily buys conventional loans from savings associations.",
+    "story": "Fannie's 'Little Brother.' They do mostly the same thing—buying loans to keep the money flowing."
+  },
+  {
+    "id": "nat_255",
+    "term": "Ginnie Mae (GNMA)",
+    "category": "Finance",
+    "definition": "Government National Mortgage Association; a government agency that administers special-assistance programs and guarantees mortgage-backed securities.",
+    "story": "The 'Government Safety Net.' They deal specifically with 'high-risk' government loans like FHA and VA."
+  },
+  {
+    "id": "nat_256",
+    "term": "Conventional Loan",
+    "category": "Finance",
+    "definition": "A loan that is not backed (insured or guaranteed) by a government agency.",
+    "story": "The 'Standard Deal.' It’s just between you and the bank. Because the government isn't helping, the bank usually wants a higher down payment (20%)."
+  },
+  {
+    "id": "nat_257",
+    "term": "FHA Loan",
+    "category": "Finance",
+    "definition": "A loan insured by the Federal Housing Administration, protecting the lender against loss.",
+    "story": "The 'Low Down Payment' helper. The FHA doesn't lend the money; they just 'insure' it so banks feel safe letting you buy with only 3.5% down."
+  },
+  {
+    "id": "nat_258",
+    "term": "VA Loan",
+    "category": "Finance",
+    "definition": "A mortgage loan available to qualified veterans and their spouses, guaranteed by the Department of Veterans Affairs.",
+    "story": "The 'Zero Down' benefit. A thank-you to veterans. The government guarantees the loan, so the veteran often doesn't need a down payment at all."
+  },
+  {
+    "id": "nat_259",
+    "term": "Package Loan",
+    "category": "Finance",
+    "definition": "A real estate loan used to finance the purchase of both real property and personal property (like appliances).",
+    "story": "The 'Furnished Deal.' You aren't just buying the house; you're financing the fridge, the stove, and the washer all in one mortgage."
+  },
+  {
+    "id": "nat_260",
+    "term": "Blanket Loan",
+    "category": "Finance",
+    "definition": "A mortgage covering more than one parcel of real estate.",
+    "story": "The 'Developer's Choice.' A builder uses one loan to buy 10 lots. As they sell one house, the bank releases just that lot from the loan (Partial Release)."
+  },
+  {
+    "id": "nat_261",
+    "term": "Purchase Money Mortgage (PMM)",
+    "category": "Finance",
+    "definition": "A note and mortgage given by the buyer to the seller as part of the purchase price.",
+    "story": "The 'Seller Financing.' The buyer says, 'I can't get a bank loan, will you be the bank?' The seller holds the 'Note' and collects the interest."
+  },
+  {
+    "id": "nat_262",
+    "term": "Wrap-Around Loan",
+    "category": "Finance",
+    "definition": "A method of refinancing in which the new mortgage is placed in a secondary or subordinate position to an existing mortgage.",
+    "story": "The 'Loan on top of a Loan.' The new loan 'wraps' around the old one. The buyer pays the seller, and the seller uses part of that to pay their original bank."
+  },
+  {
+    "id": "nat_263",
+    "term": "Regulation Z (TILA)",
+    "category": "Finance",
+    "definition": "Implements the Truth in Lending Act, requiring credit institutions to inform borrowers of the true cost of obtaining credit.",
+    "story": "The 'True Cost' law. It forces lenders to show you the APR (Annual Percentage Rate) so you can compare the real price of different loans."
+  },
+  {
+    "id": "nat_264",
+    "term": "APR (Annual Percentage Rate)",
+    "category": "Finance",
+    "definition": "The relationship of the total finance charges to the total amount to be financed.",
+    "story": "The 'Real Interest Rate.' It includes the interest PLUS the fees and points. It's the most honest number in lending."
+  },
+  {
+    "id": "nat_265",
+    "term": "Triggering Terms",
+    "category": "Finance",
+    "definition": "Specific credit terms, such as down payment or monthly payment, that if used in an ad, require full disclosure of all loan terms.",
+    "story": "The 'All or Nothing' ad rule. If you shout 'Only $500 down!' in an ad, you MUST also list the APR and all other details so you don't mislead people."
+  },
+  {
+    "id": "nat_266",
+    "term": "Equal Credit Opportunity Act (ECOA)",
+    "category": "Finance",
+    "definition": "Federal law that prohibits lenders from discriminating based on race, color, religion, national origin, sex, marital status, age, or public assistance.",
+    "story": "The 'Fair Lending' law. A bank cannot deny you a loan just because you are retired (age) or single (marital status)."
+  },
+  {
+    "id": "nat_267",
+    "term": "RESPA (Real Estate Settlement Procedures Act)",
+    "category": "Finance",
+    "definition": "Federal law that requires certain disclosures about the mortgage and settlement process and prohibits kickbacks.",
+    "story": "The 'Anti-Kickback' law. It stops title companies from giving 'bribes' to agents for referrals, keeping the costs down for the consumer."
+  },
+  {
+    "id": "nat_268",
+    "term": "Loan Estimate (LE)",
+    "category": "Finance",
+    "definition": "A TRID-required form that must be provided to the borrower within three business days of loan application.",
+    "story": "The 'Price Tag.' It tells the buyer exactly what their closing costs and payments are likely to be before they get too deep into the deal."
+  },
+  {
+    "id": "nat_269",
+    "term": "Closing Disclosure (CD)",
+    "category": "Finance",
+    "definition": "A TRID-required form that must be provided to the borrower at least three business days before closing.",
+    "story": "The 'Final Receipt.' You compare this to your Loan Estimate to make sure the bank didn't sneak in any new fees at the last minute."
+  },
+  {
+    "id": "nat_270",
+    "term": "Computerized Loan Origination (CLO)",
+    "category": "Finance",
+    "definition": "An electronic network for handling loan applications that provides consumers with list of lenders and loan terms.",
+    "story": "The 'Expedia for Mortgages.' It allows an agent or buyer to pull up multiple loan options on a computer instantly."
+  },
+  {
+    "id": "nat_271",
+    "term": "Escrow Account",
+    "category": "Finance",
+    "definition": "The trust account established by a real estate professional under the provisions of the license law for the purpose of holding funds on behalf of the professional's principal.",
+    "story": "The 'Neutral Bucket.' It holds the earnest money so neither the buyer nor seller can run away with it while the deal is being worked on."
+  },
+  {
+    "id": "nat_272",
+    "term": "Commingling",
+    "category": "Finance",
+    "definition": "The illegal act by a real estate professional of mixing client funds with personal funds.",
+    "story": "The 'Forbidden Mix.' You cannot put a client's deposit into your personal checking account, even for one hour. It’s a fast way to lose your license."
+  },
+  {
+    "id": "nat_273",
+    "term": "Conversion",
+    "category": "Finance",
+    "definition": "The illegal use of money received on behalf of a principal for the professional's own use.",
+    "story": "The 'Theft.' This is worse than commingling. This is actually spending the client's money to pay your own bills."
+  },
+  {
+    "id": "nat_274",
+    "term": "Appraisal",
+    "category": "Appraisal",
+    "definition": "An estimate of the quantity, quality, or value of a specific property as of a specific date.",
+    "story": "The 'Expert Opinion.' A licensed professional gives a cold, hard number based on data, not emotion."
+  },
+  {
+    "id": "nat_275",
+    "term": "Market Value",
+    "category": "Appraisal",
+    "definition": "The most probable price a property would bring in an arm's-length transaction under normal conditions.",
+    "story": "The 'Fair Price.' What a willing buyer would pay a willing seller when neither is being forced to move."
+  },
+  {
+    "id": "nat_276",
+    "term": "Market Price",
+    "category": "Appraisal",
+    "definition": "The actual selling price of a property.",
+    "story": "The 'Final Number.' The appraisal said $300k, but because the buyer fell in love, the *price* ended up being $310k."
+  },
+  {
+    "id": "nat_277",
+    "term": "Highest and Best Use",
+    "category": "Appraisal",
+    "definition": "The possible use of a property that would produce the greatest net income and thereby develop the highest value.",
+    "story": "The 'Potential' test. Is this land more valuable as a parking lot or a skyscraper? The appraiser must decide what makes the most sense."
+  },
+  {
+    "id": "nat_278",
+    "term": "Sales Comparison Approach",
+    "category": "Appraisal",
+    "definition": "The process of estimating the value of a property by examining and comparing actual sales of comparable properties.",
+    "story": "The 'Neighbor Check.' 'If three houses just like yours sold for $200k, yours is probably worth $200k too.' Best for residential homes."
+  },
+  {
+    "id": "nat_279",
+    "term": "Cost Approach",
+    "category": "Appraisal",
+    "definition": "The process of estimating the value of a property by adding the cost of the land to the replacement cost of the buildings, minus depreciation.",
+    "story": "The 'Build It from Scratch' math. Used for unique buildings like libraries or schools where there aren't many 'neighbors' to compare to."
+  },
+  {
+    "id": "nat_280",
+    "term": "Income Approach",
+    "category": "Appraisal",
+    "definition": "The process of estimating the value of an income-producing property through capitalization of the annual net income.",
+    "story": "The 'Investor Math.' The value of an apartment complex is based purely on how much rent it collects."
+  },
+  {
+    "id": "nat_281",
+    "term": "Depreciation",
+    "category": "Appraisal",
+    "definition": "In appraisal, a loss of value in property due to any cause.",
+    "story": "The 'Wear and Tear.' A 20-year-old house is usually worth less than a brand-new version of the same house."
+  },
+  {
+    "id": "nat_282",
+    "term": "Physical Deterioration",
+    "category": "Appraisal",
+    "definition": "A reduction in a property's value resulting from a decline in physical condition (peeling paint, leaky roof).",
+    "story": "The 'Crumbles.' The house is falling apart because no one took care of it."
+  },
+  {
+    "id": "nat_283",
+    "term": "Functional Obsolescence",
+    "category": "Appraisal",
+    "definition": "A loss of value to an improvement because it is outmoded or has a design that is not as useful as a modern replacement.",
+    "story": "The 'Bad Layout.' A 5-bedroom house with only 1 bathroom is 'functionally' broken for modern families."
+  },
+  {
+    "id": "nat_284",
+    "term": "External Obsolescence",
+    "category": "Appraisal",
+    "definition": "Reduction in a property's value caused by factors outside the property itself (e.g., a new noisy airport nearby).",
+    "story": "The 'Bad Neighborhood' change. Your house is perfect, but they built a landfill next door. You can't fix that."
+  },
+  {
+    "id": "nat_285",
+    "term": "Capitalization Rate (Cap Rate)",
+    "category": "Appraisal",
+    "definition": "The rate of return a property will produce on the owner's investment.",
+    "story": "The 'Yield.' If I buy this building for $1M and it makes $100k a year, my Cap Rate is 10%."
+  },
+  {
+    "id": "nat_286",
+    "term": "GRM (Gross Rent Multiplier)",
+    "category": "Appraisal",
+    "definition": "A figure used as an indicator of value; sales price divided by monthly gross rent.",
+    "story": "The 'Quick Math.' A shortcut for small rental houses to see if the price is fair compared to the rent."
+  },
+  {
+    "id": "nat_287",
+    "term": "Reconciliation",
+    "category": "Appraisal",
+    "definition": "The final step in the appraisal process, in which the appraiser combines the estimates of value from the different approaches.",
+    "story": "The 'Final Weigh-in.' The appraiser looks at the results from all three methods and decides which one is the most reliable for this specific house."
+  },
+  {
+    "id": "nat_288",
+    "term": "Closing",
+    "category": "Closing",
+    "definition": "The point at which ownership of a property is transferred in exchange for the selling price.",
+    "story": "The 'Finish Line.' Everyone meets, signs a mountain of paper, and the buyer finally gets the keys."
+  },
+  {
+    "id": "nat_289",
+    "term": "Escrow Closing",
+    "category": "Closing",
+    "definition": "A closing where a disinterested third party (escrow agent) coordinates the closing activities.",
+    "story": "The 'Remote Finish.' Instead of everyone sitting at one table, you all send your papers to one office and they handle the swap for you."
+  },
+  {
+    "id": "nat_290",
+    "term": "Proration",
+    "category": "Closing",
+    "definition": "The division of financial responsibility between the buyer and the seller for such items as taxes and fuel oil.",
+    "story": "The 'Fair Share.' If the seller lived in the house for exactly half the year, they should pay exactly half the year's property taxes."
+  },
+  {
+    "id": "nat_291",
+    "term": "Accrued Items",
+    "category": "Closing",
+    "definition": "On a closing statement, items of expense that are incurred but not yet payable, such as interest on a mortgage or taxes that will be paid in the future.",
+    "story": "The 'Past Debts.' These are bills the seller owes but hasn't paid yet. They show up as a credit to the buyer."
+  },
+  {
+    "id": "nat_292",
+    "term": "Prepaid Items",
+    "category": "Closing",
+    "definition": "On a closing statement, items that have been paid in advance by the seller, such as fuel oil in a tank or insurance premiums.",
+    "story": "The 'Bonus' leftovers. The seller already paid for the full year of insurance, so the buyer has to pay the seller back for the months they didn't use."
+  },
+  {
+    "id": "nat_293",
+    "term": "Debit",
+    "category": "Closing",
+    "definition": "On a closing statement, an amount entered in a person's favor—either an amount the party has paid or an amount for which the party must be reimbursed.",
+    "story": "The 'Charge.' Think of it as a subtraction from your pile of money at the table."
+  },
+  {
+    "id": "nat_294",
+    "term": "Credit",
+    "category": "Closing",
+    "definition": "On a closing statement, an amount entered in a person's favor.",
+    "story": "The 'Addition.' Think of it as more money being added to your side of the ledger."
+  },
+  {
+    "id": "nat_295",
+    "term": "Seller's Net",
+    "category": "Math",
+    "definition": "The amount of money the seller receives after all expenses and the mortgage payoff are deducted.",
+    "story": "The 'Take Home.' This is the only number the seller really cares about at the end of the day."
+  },
+  {
+    "id": "nat_296",
+    "term": "Interest",
+    "category": "Math",
+    "definition": "A charge made by a lender for the use of money.",
+    "story": "The 'Rent' on money. You're paying the bank for the privilege of using their $200k today."
+  },
+  {
+    "id": "nat_297",
+    "term": "Usury",
+    "category": "Finance",
+    "definition": "Charging interest at a higher rate than the maximum rate established by state law.",
+    "story": "The 'Illegal Interest.' It’s like being a loan shark. States set limits so banks can't charge 50% interest."
+  },
+  {
+    "id": "nat_298",
+    "term": "Code of Ethics",
+    "category": "Professional Practice",
+    "definition": "A written system of standards for ethical conduct.",
+    "story": "The 'High Road.' In real estate, this usually refers to the NAR (National Association of Realtors) rules that go above and beyond what the law requires."
+  },
+  {
+    "id": "nat_299",
+    "term": "Arbitration",
+    "category": "Professional Practice",
+    "definition": "A way to settle a dispute without going to court, where a neutral third party makes a binding decision.",
+    "story": "The 'Private Judge.' Realtors often agree to use this to settle commission disputes quickly and quietly."
+  },
+  {
+    "id": "nat_300",
+    "term": "Golden Rule",
+    "category": "Professional Practice",
+    "definition": "The guiding principle of the NAR Code of Ethics: 'Do unto others as you would have them do unto you.'",
+    "story": "The 'Foundation.' If you treat every client and every other agent with the same respect you want, you’ll never violate the Code of Ethics."
+  }
+]

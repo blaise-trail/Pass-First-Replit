@@ -1574,6 +1574,146 @@
       "category": "Finance",
       "definition": "An increase in the loan balance that occurs when the monthly payment is less than the interest due.",
       "story": "The 'Growing Debt' trap. If your payment is so small it doesn't even cover the interest, that leftover interest gets added to your principal. You're actually getting *deeper* in debt every month."
+    },
+    {
+      "id": "nat_226",
+      "term": "Primary Mortgage Market",
+      "category": "Finance",
+      "definition": "The mortgage market in which loans are originated, consisting of lenders such as commercial banks and savings associations.",
+      "story": "The 'Front Counter.' This is where you go as a human being to sit across from a loan officer and ask for money."
+    },
+    {
+      "id": "nat_227",
+      "term": "Fannie Mae (FNMA)",
+      "category": "Finance",
+      "definition": "The Federal National Mortgage Association; a government-sponsored enterprise that buys conventional, FHA, and VA loans.",
+      "story": "The 'Big Buyer.' They are the largest player in the secondary market, ensuring there is always money available for home loans."
+    },
+    {
+      "id": "nat_228",
+      "term": "Freddie Mac (FHLMC)",
+      "category": "Finance",
+      "definition": "The Federal Home Loan Mortgage Corporation; primarily buys conventional loans from savings associations.",
+      "story": "Fannie's 'Little Brother.' They do mostly the same thing—buying loans to keep the money flowing."
+    },
+    {
+      "id": "nat_229",
+      "term": "Ginnie Mae (GNMA)",
+      "category": "Finance",
+      "definition": "Government National Mortgage Association; a government agency that administers special-assistance programs and guarantees mortgage-backed securities.",
+      "story": "The 'Government Safety Net.' They deal specifically with 'high-risk' government loans like FHA and VA."
+    },
+    {
+      "id": "nat_230",
+      "term": "Conventional Loan",
+      "category": "Finance",
+      "definition": "A loan that is not backed (insured or guaranteed) by a government agency.",
+      "story": "The 'Standard Deal.' It's just between you and the bank. Because the government isn't helping, the bank usually wants a higher down payment (20%)."
+    },
+    {
+      "id": "nat_231",
+      "term": "FHA Loan",
+      "category": "Finance",
+      "definition": "A loan insured by the Federal Housing Administration, protecting the lender against loss.",
+      "story": "The 'Low Down Payment' helper. The FHA doesn't lend the money; they just 'insure' it so banks feel safe letting you buy with only 3.5% down."
+    },
+    {
+      "id": "nat_232",
+      "term": "VA Loan",
+      "category": "Finance",
+      "definition": "A mortgage loan available to qualified veterans and their spouses, guaranteed by the Department of Veterans Affairs.",
+      "story": "The 'Zero Down' benefit. A thank-you to veterans. The government guarantees the loan, so the veteran often doesn't need a down payment at all."
+    },
+    {
+      "id": "nat_233",
+      "term": "Package Loan",
+      "category": "Finance",
+      "definition": "A real estate loan used to finance the purchase of both real property and personal property (like appliances).",
+      "story": "The 'Furnished Deal.' You aren't just buying the house; you're financing the fridge, the stove, and the washer all in one mortgage."
+    },
+    {
+      "id": "nat_234",
+      "term": "Blanket Loan",
+      "category": "Finance",
+      "definition": "A mortgage covering more than one parcel of real estate.",
+      "story": "The 'Developer's Choice.' A builder uses one loan to buy 10 lots. As they sell one house, the bank releases just that lot from the loan (Partial Release)."
+    },
+    {
+      "id": "nat_235",
+      "term": "Purchase Money Mortgage (PMM)",
+      "category": "Finance",
+      "definition": "A note and mortgage given by the buyer to the seller as part of the purchase price.",
+      "story": "The 'Seller Financing.' The buyer says, 'I can't get a bank loan, will you be the bank?' The seller holds the 'Note' and collects the interest."
+    },
+    {
+      "id": "nat_236",
+      "term": "Wrap-Around Loan",
+      "category": "Finance",
+      "definition": "A method of refinancing in which the new mortgage is placed in a secondary or subordinate position to an existing mortgage.",
+      "story": "The 'Loan on top of a Loan.' The new loan 'wraps' around the old one. The buyer pays the seller, and the seller uses part of that to pay their original bank."
+    },
+    {
+      "id": "nat_237",
+      "term": "Triggering Terms",
+      "category": "Finance",
+      "definition": "Specific credit terms, such as down payment or monthly payment, that if used in an ad, require full disclosure of all loan terms.",
+      "story": "The 'All or Nothing' ad rule. If you shout 'Only $500 down!' in an ad, you MUST also list the APR and all other details so you don't mislead people."
+    },
+    {
+      "id": "nat_238",
+      "term": "Equal Credit Opportunity Act (ECOA)",
+      "category": "Finance",
+      "definition": "Federal law that prohibits lenders from discriminating based on race, color, religion, national origin, sex, marital status, age, or public assistance.",
+      "story": "The 'Fair Lending' law. A bank cannot deny you a loan just because you are retired (age) or single (marital status)."
+    },
+    {
+      "id": "nat_239",
+      "term": "Computerized Loan Origination (CLO)",
+      "category": "Finance",
+      "definition": "An electronic network for handling loan applications that provides consumers with list of lenders and loan terms.",
+      "story": "The 'Expedia for Mortgages.' It allows an agent or buyer to pull up multiple loan options on a computer instantly."
+    },
+    {
+      "id": "nat_240",
+      "term": "Escrow Account",
+      "category": "Finance",
+      "definition": "The trust account established by a real estate professional under the provisions of the license law for the purpose of holding funds on behalf of the professional's principal.",
+      "story": "The 'Neutral Bucket.' It holds the earnest money so neither the buyer nor seller can run away with it while the deal is being worked on."
+    },
+    {
+      "id": "nat_241",
+      "term": "Appraisal",
+      "category": "Appraisal",
+      "definition": "An estimate of the quantity, quality, or value of a specific property as of a specific date.",
+      "story": "The 'Expert Opinion.' A licensed professional gives a cold, hard number based on data, not emotion."
+    },
+    {
+      "id": "nat_242",
+      "term": "Market Price",
+      "category": "Appraisal",
+      "definition": "The actual selling price of a property.",
+      "story": "The 'Final Number.' The appraisal said $300k, but because the buyer fell in love, the *price* ended up being $310k."
+    },
+    {
+      "id": "nat_243",
+      "term": "Sales Comparison Approach",
+      "category": "Appraisal",
+      "definition": "The process of estimating the value of a property by examining and comparing actual sales of comparable properties.",
+      "story": "The 'Neighbor Check.' 'If three houses just like yours sold for $200k, yours is probably worth $200k too.' Best for residential homes."
+    },
+    {
+      "id": "nat_244",
+      "term": "Cost Approach",
+      "category": "Appraisal",
+      "definition": "The process of estimating the value of a property by adding the cost of the land to the replacement cost of the buildings, minus depreciation.",
+      "story": "The 'Build It from Scratch' math. Used for unique buildings like libraries or schools where there aren't many 'neighbors' to compare to."
+    },
+    {
+      "id": "nat_245",
+      "term": "Income Approach",
+      "category": "Appraisal",
+      "definition": "The process of estimating the value of an income-producing property through capitalization of the annual net income.",
+      "story": "The 'Investor Math.' The value of an apartment complex is based purely on how much rent it collects."
     }
   ],
   "state": [
