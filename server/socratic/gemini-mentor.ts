@@ -233,7 +233,7 @@ Analyze the student's specific mistake. Create a fresh kinesthetic analogy that 
       config: {
         systemInstruction: systemPrompt,
         temperature: 0.8, // Higher for creative analogies
-        maxOutputTokens: 300,
+        maxOutputTokens: 1024, // Increased to prevent truncation
       },
     });
     
@@ -306,7 +306,7 @@ Previous conversation context - the student is working through why their answer 
       config: {
         systemInstruction: systemPrompt,
         temperature: 0.7,
-        maxOutputTokens: 250,
+        maxOutputTokens: 1024, // Increased to prevent truncation
       },
     });
     
@@ -354,7 +354,7 @@ Provide a clear, engaging explanation using a fresh metaphor or analogy. Make it
       config: {
         systemInstruction: systemPrompt,
         temperature: 0.8,
-        maxOutputTokens: 400,
+        maxOutputTokens: 1024, // Increased to prevent truncation
       },
     });
     
@@ -428,7 +428,7 @@ Give brief, direct acknowledgment of their mastery.`;
       config: {
         systemInstruction: systemPrompt,
         temperature: 0.6,
-        maxOutputTokens: 100,
+        maxOutputTokens: 512,
       },
     });
     
@@ -476,7 +476,7 @@ Give brief acknowledgment and reinforce the key concept.`;
       config: {
         systemInstruction: systemPrompt,
         temperature: 0.6,
-        maxOutputTokens: 150,
+        maxOutputTokens: 512,
       },
     });
     
