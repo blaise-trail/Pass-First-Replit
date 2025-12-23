@@ -1,0 +1,282 @@
+[
+  {
+    "id": "nat_121",
+    "term": "Property Management Agreement",
+    "category": "Property Management",
+    "definition": "An employment contract between an owner and a property manager establishing a general agency relationship.",
+    "story": "The 'Manager's Handbook.' It gives you the power to act like the owner—hiring repairmen and signing leases—while the actual owner just waits for the profit."
+  },
+  {
+    "id": "nat_122",
+    "term": "Management Proposal",
+    "category": "Property Management",
+    "definition": "A plan created by a property manager that outlines the owner's goals and how the manager will achieve them.",
+    "story": "The 'Game Plan.' It’s the interview stage where you tell the owner, 'Here is how I will make your building more profitable and keep your tenants happy.'"
+  },
+  {
+    "id": "nat_123",
+    "term": "Operating Budget",
+    "category": "Property Management",
+    "definition": "A projection of income and expenses for the operation of a property over a one-year period.",
+    "story": "The 'Yearly Forecast.' It’s your best guess at how much rent you'll collect versus how many lightbulbs and roof repairs you'll have to pay for."
+  },
+  {
+    "id": "nat_124",
+    "term": "Capital Expenditures",
+    "category": "Property Management",
+    "definition": "Funds used by a company to acquire, upgrade, and maintain physical assets such as property, buildings, or equipment.",
+    "story": "The 'Big Ticket Items.' Unlike buying a new mop, this is spending $20k on a new roof or $50k on a new parking lot. It’s an investment in the building's life."
+  },
+  {
+    "id": "nat_125",
+    "term": "Preventive Maintenance",
+    "category": "Property Management",
+    "definition": "Regularly scheduled inspections and care to prevent costly repairs and keep systems running efficiently.",
+    "story": "The 'Oil Change' for a building. You spend a little money now to service the AC so you don't have to spend a lot of money later when it explodes in July."
+  },
+  {
+    "id": "nat_126",
+    "term": "Corrective Maintenance",
+    "category": "Property Management",
+    "definition": "Actual repairs that keep the building's equipment and utilities functioning.",
+    "story": "The 'Fix It' list. This is reacting to a problem—the toilet is overflowing, the light is out, or the lock is broken. You are 'correcting' a failure."
+  },
+  {
+    "id": "nat_127",
+    "term": "Risk Management",
+    "category": "Property Management",
+    "definition": "The process of identifying and evaluating potential risks to decide how to handle them (Avoid, Control, Transfer, or Retain).",
+    "story": "The 'Safety Shield.' You decide if you should fix the icy sidewalk (Control) or just buy a huge insurance policy (Transfer) to protect the owner's wallet."
+  },
+  {
+    "id": "nat_128",
+    "term": "ADA (Americans with Disabilities Act)",
+    "category": "Land Use",
+    "definition": "A federal law requiring commercial properties to be accessible to people with disabilities.",
+    "story": "The 'Equal Access' law. If you manage a store or office, you must have ramps and wide doors so everyone can get inside and do business."
+  },
+  {
+    "id": "nat_129",
+    "term": "Leasehold Estate",
+    "category": "Leasing",
+    "definition": "A tenant's right to occupy real estate during the term of a lease.",
+    "story": " You don't own the dirt, but you 'own' the right to live there for a specific amount of time. It's temporary ownership."
+  },
+  {
+    "id": "nat_130",
+    "term": "Estate for Years",
+    "category": "Leasing",
+    "definition": "A leasehold interest for a specific period of time with a definite beginning and end date.",
+    "story": "The 'Timed Lease.' It could be for 10 years or 2 days—as long as it has a hard start and stop date, it's an Estate for Years."
+  },
+  {
+    "id": "nat_131",
+    "term": "Periodic Estate (Estate from Period to Period)",
+    "category": "Leasing",
+    "definition": "A lease that automatically renews for the same period (e.g., month-to-month) until notice is given.",
+    "story": "The 'Evergreen Lease.' It just keeps rolling over every month like a subscription until someone says 'cancel.'"
+  },
+  {
+    "id": "nat_132",
+    "term": "Estate at Will",
+    "category": "Leasing",
+    "definition": "An estate that gives the tenant the right to possess property with the landlord's consent for an unspecified duration.",
+    "story": "The 'Handshake Deal.' You can stay as long as we both want you here. Either of us can end it at any time without a long notice."
+  },
+  {
+    "id": "nat_133",
+    "term": "Estate at Sufferance",
+    "category": "Leasing",
+    "definition": "A condition in which a tenant stays in possession of the property after the lease expires without the landlord's consent.",
+    "story": "The 'Unwanted Guest.' Your lease is over, but you haven't moved out. The landlord is 'suffering' your presence until they can evict you."
+  },
+  {
+    "id": "nat_134",
+    "term": "Gross Lease",
+    "category": "Leasing",
+    "definition": "A lease where the tenant pays a fixed rent and the landlord pays all property expenses (taxes, insurance, utilities).",
+    "story": " The 'All-Inclusive' lease. You pay one check, and the landlord worries about the rest of the bills. Common in residential rentals."
+  },
+  {
+    "id": "nat_135",
+    "term": "Net Lease",
+    "category": "Leasing",
+    "definition": "A lease where the tenant pays a base rent plus some or all property expenses (taxes, insurance, maintenance).",
+    "story": "The 'DIY Bills' lease. Common in commercial deals. The landlord gets their rent 'net' of all expenses because you're paying those directly."
+  },
+  {
+    "id": "nat_136",
+    "term": "Percentage Lease",
+    "category": "Leasing",
+    "definition": "A lease where the rent is based on a minimum fixed fee plus a percentage of the tenant's gross income.",
+    "story": "The 'Retail Partnership.' The landlord says, 'If you make more money selling shoes, I make more money in rent.' It aligns the landlord's success with the tenant's."
+  },
+  {
+    "id": "nat_137",
+    "term": "Graduated Lease",
+    "category": "Leasing",
+    "definition": "A lease that provides for specific rent increases at set future dates.",
+    "story": "The 'Step-Up' lease. You pay $1,000 this year, $1,100 next year, and $1,200 the year after. It helps a new business start cheap and pay more as they grow."
+  },
+  {
+    "id": "nat_138",
+    "term": "Ground Lease",
+    "category": "Leasing",
+    "definition": "A lease of land only, on which the tenant usually builds their own building.",
+    "story": "The 'Dirt Only' deal. You rent the land for 99 years, build a hotel on it, and when the lease is up, the landlord gets the land AND the hotel."
+  },
+  {
+    "id": "nat_139",
+    "term": "Assignment",
+    "category": "Leasing",
+    "definition": "The transfer in writing of all interest in a contract or lease to another party.",
+    "story": "The 'Complete Swap.' You hand over your entire lease to a new person. They take over the rights and the responsibilities completely."
+  },
+  {
+    "id": "nat_140",
+    "term": "Sublease",
+    "category": "Leasing",
+    "definition": "The transfer of some of the tenant's interest, but not all, to another party (the original tenant remains liable).",
+    "story": "The 'Middle-Man' deal. You rent your apartment to a friend for the summer. You're still the one the landlord will sue if the rent isn't paid."
+  },
+  {
+    "id": "nat_141",
+    "term": "Actual Eviction",
+    "category": "Leasing",
+    "definition": "The legal process of removing a tenant from the premises for a breach of the lease.",
+    "story": "The 'Formal Boot.' The landlord goes to court, gets a judgment, and the sheriff physically removes the tenant and their stuff."
+  },
+  {
+    "id": "nat_142",
+    "term": "Constructive Eviction",
+    "category": "Leasing",
+    "definition": "When the landlord breaches the lease by providing a property that is uninhabitable, forcing the tenant to leave.",
+    "story": "The 'Unlivable Exit.' The heater is broken in Alaska and the landlord won't fix it. You move out and stop paying because the landlord 'effectively' kicked you out by being negligent."
+  },
+  {
+    "id": "nat_143",
+    "term": "Police Power",
+    "category": "Land Use",
+    "definition": "The government's right to regulate the use of real property for the public's health, safety, and welfare.",
+    "story": "The 'Rule Maker.' This isn't about sirens and badges; it's about the government's right to tell you that you can't build a factory in a neighborhood."
+  },
+  {
+    "id": "nat_144",
+    "term": "Eminent Domain",
+    "category": "Land Use",
+    "definition": "The right of the government to take private property for public use, provided just compensation is paid.",
+    "story": "The 'Forced Sale.' The state needs to build a highway where your house is. They can take it, but they have to pay you a fair market price for it."
+  },
+  {
+    "id": "nat_145",
+    "term": "Condemnation",
+    "category": "Land Use",
+    "definition": "The actual process or act of taking property under eminent domain.",
+    "story": "The 'Act of Taking.' Eminent Domain is the *right*; Condemnation is the *action* of the government actually seizing the house."
+  },
+  {
+    "id": "nat_146",
+    "term": "Taxation",
+    "category": "Land Use",
+    "definition": "The right of the government to charge property owners to pay for public services.",
+    "story": "The 'Membership Fee.' You pay property taxes so the city can have schools, fire trucks, and paved roads."
+  },
+  {
+    "id": "nat_147",
+    "term": "Escheat",
+    "category": "Land Use",
+    "definition": "The transfer of property to the state when an owner dies with no will and no heirs.",
+    "story": "The 'Finder's Keepers' rule. If you die and have zero family and no will, the government takes the property so it doesn't just sit empty forever."
+  },
+  {
+    "id": "nat_148",
+    "term": "Zoning",
+    "category": "Land Use",
+    "definition": "Local laws that control how land is used and what can be built on it.",
+    "story": " The 'City Organizer.' It ensures that a loud nightclub doesn't open up right next to a quiet nursery."
+  },
+  {
+    "id": "nat_149",
+    "term": "Nonconforming Use",
+    "category": "Land Use",
+    "definition": "A property use that was legal before a zoning change but no longer fits the current zoning.",
+    "story": "The 'Grandfathered' shop. You had a corner store for 20 years before the area was zoned 'Residential Only.' The city lets you stay because you were there first."
+  },
+  {
+    "id": "nat_150",
+    "term": "Variance",
+    "category": "Land Use",
+    "definition": "An exception to zoning rules granted to a property owner to prevent hardship.",
+    "story": "The 'Legal Hall Pass.' Your lot is shaped like a triangle, making it impossible to follow the 'setback' rules. You ask the city for a variance to build anyway."
+  },
+  {
+    "id": "nat_151",
+    "term": "Conditional Use Permit (Special Use)",
+    "category": "Land Use",
+    "definition": "Permission for a use that is generally inconsistent with zoning but provides a public benefit (e.g., a daycare in a residential zone).",
+    "story": "The 'Public Good' pass. The neighborhood is for houses only, but the city allows a small church or daycare because the neighbors actually need it."
+  },
+  {
+    "id": "nat_152",
+    "term": "Buffer Zone",
+    "category": "Land Use",
+    "definition": "A strip of land, like a park, that separates two differently zoned areas.",
+    "story": "The 'Neutral Zone.' It’s a row of trees or a playground that acts as a pillow between a noisy mall and a quiet row of houses."
+  },
+  {
+    "id": "nat_153",
+    "term": "Building Codes",
+    "category": "Land Use",
+    "definition": "Rules established by local governments to set minimum standards for construction and safety.",
+    "story": "The 'Safety Blueprint.' They dictate how many fire exits you need and how the electrical wiring must be done so the house doesn't burn down."
+  },
+  {
+    "id": "nat_154",
+    "term": "Certificate of Occupancy (CO)",
+    "category": "Land Use",
+    "definition": "A document issued by a local building department confirming a building is safe for people to live or work in.",
+    "story": "The 'Green Light.' You can't move into a new house or open a new store until the inspector gives you this 'OK' paper."
+  },
+  {
+    "id": "nat_155",
+    "term": "Subdivision",
+    "category": "Land Use",
+    "definition": "The act of dividing a single tract of land into smaller lots for sale or development.",
+    "story": "The 'Pizza Slice' method. A developer buys 100 acres and 'slices' it into 200 small house lots."
+  },
+  {
+    "id": "nat_156",
+    "term": "Plat Map",
+    "category": "Land Use",
+    "definition": "A map showing the boundaries of individual lots, streets, and public areas in a subdivision.",
+    "story": "The 'Neighborhood Seating Chart.' It shows exactly where Lot 7 ends and Lot 8 begins."
+  },
+  {
+    "id": "nat_157",
+    "term": "PUD (Planned Unit Development)",
+    "category": "Land Use",
+    "definition": "A development that mixes different land uses (residential, commercial, recreation) in one contained area.",
+    "story": "The 'Village' model. It's a neighborhood where you can walk from your house to a coffee shop and a park without ever leaving the development."
+  },
+  {
+    "id": "nat_158",
+    "term": "Master Plan",
+    "category": "Land Use",
+    "definition": "A comprehensive 20- or 30-year plan for the future growth and development of a city or county.",
+    "story": "The 'Big Picture.' It’s the city's strategy for where they want to build new schools and highways over the next few decades."
+  },
+  {
+    "id": "nat_159",
+    "term": "Injunction",
+    "category": "Land Use",
+    "definition": "A court order that requires a person to stop doing a specific action (often used to enforce deed restrictions).",
+    "story": "The 'Cease and Desist.' Your neighbor is building a 4-story fence that breaks the neighborhood rules. You get an injunction to make them stop immediately."
+  },
+  {
+    "id": "nat_160",
+    "term": "CC&Rs (Covenants, Conditions, and Restrictions)",
+    "category": "Land Use",
+    "definition": "Private rules established by a developer to maintain the value and look of a neighborhood.",
+    "story": "The 'Neighborhood Lawbook.' These rules tell you that you can't park a boat in your driveway or paint your house neon orange."
+  }
+]
