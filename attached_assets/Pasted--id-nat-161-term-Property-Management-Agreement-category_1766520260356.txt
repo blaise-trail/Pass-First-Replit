@@ -1,0 +1,282 @@
+[
+  {
+    "id": "nat_161",
+    "term": "Property Management Agreement",
+    "category": "Property Management",
+    "definition": "An employment contract between an owner and a property manager establishing a general agency relationship.",
+    "story": "The 'Manager's Handbook.' It gives you the power to act like the owner—hiring repairmen and signing leases—while the actual owner just waits for the profit."
+  },
+  {
+    "id": "nat_162",
+    "term": "Management Proposal",
+    "category": "Property Management",
+    "definition": "A plan created by a property manager that outlines the owner's goals and how the manager will achieve them.",
+    "story": "The 'Game Plan.' It’s the interview stage where you tell the owner, 'Here is how I will make your building more profitable and keep your tenants happy.'"
+  },
+  {
+    "id": "nat_163",
+    "term": "Operating Budget",
+    "category": "Property Management",
+    "definition": "A projection of income and expenses for the operation of a property over a one-year period.",
+    "story": "The 'Yearly Forecast.' It’s your best guess at how much rent you'll collect versus how many lightbulbs and roof repairs you'll have to pay for."
+  },
+  {
+    "id": "nat_164",
+    "term": "Capital Expenditures",
+    "category": "Property Management",
+    "definition": "Funds used by a company to acquire, upgrade, and maintain physical assets such as buildings or equipment.",
+    "story": "The 'Big Ticket Items.' Unlike buying a new mop, this is spending $20k on a new roof. It’s an investment in the building's long-term life."
+  },
+  {
+    "id": "nat_165",
+    "term": "Preventive Maintenance",
+    "category": "Property Management",
+    "definition": "Regularly scheduled inspections and care to prevent costly repairs and keep systems running efficiently.",
+    "story": "The 'Oil Change' for a building. You spend a little money now to service the AC so you don't have to spend a lot of money later when it explodes in July."
+  },
+  {
+    "id": "nat_166",
+    "term": "Corrective Maintenance",
+    "category": "Property Management",
+    "definition": "Actual repairs that keep the building's equipment and utilities functioning.",
+    "story": "The 'Fix It' list. This is reacting to a problem—the toilet is overflowing or the light is out. You are 'correcting' a failure."
+  },
+  {
+    "id": "nat_167",
+    "term": "Risk Management",
+    "category": "Property Management",
+    "definition": "The process of identifying and evaluating potential risks to decide how to handle them (Avoid, Control, Transfer, or Retain).",
+    "story": "The 'Safety Shield.' You decide if you should fix the icy sidewalk (Control) or just buy a huge insurance policy (Transfer) to protect the owner."
+  },
+  {
+    "id": "nat_168",
+    "term": "Estate for Years",
+    "category": "Leasing",
+    "definition": "A leasehold interest for a specific period of time with a definite beginning and end date.",
+    "story": " The 'Timed Lease.' It could be for 10 years or 2 days—as long as it has a hard start and stop date, it's an Estate for Years. No notice is required to terminate."
+  },
+  {
+    "id": "nat_169",
+    "term": "Periodic Estate",
+    "category": "Leasing",
+    "definition": "A lease that automatically renews for the same period (e.g., month-to-month) until notice is given.",
+    "story": "The 'Evergreen Lease.' It just keeps rolling over every month like a subscription until someone says 'cancel.'"
+  },
+  {
+    "id": "nat_170",
+    "term": "Estate at Will",
+    "category": "Leasing",
+    "definition": "A leasehold estate that gives the tenant the right to possess property with the landlord's consent for an unspecified duration.",
+    "story": "The 'Handshake Deal.' You can stay as long as we both want you here. Either of us can end it at any time, but it usually ends if either party dies."
+  },
+  {
+    "id": "nat_171",
+    "term": "Estate at Sufferance",
+    "category": "Leasing",
+    "definition": "A condition in which a tenant stays in possession of the property after the lease expires without the landlord's consent.",
+    "story": "The 'Unwanted Guest.' Your lease is over, but you haven't moved out. The landlord is 'suffering' your presence until they can evict you."
+  },
+  {
+    "id": "nat_172",
+    "term": "Gross Lease",
+    "category": "Leasing",
+    "definition": "A lease where the tenant pays a fixed rent and the landlord pays all property expenses.",
+    "story": "The 'All-Inclusive' lease. Common in apartments. You pay one check, and the landlord pays the taxes, insurance, and repairs."
+  },
+  {
+    "id": "nat_173",
+    "term": "Net Lease",
+    "category": "Leasing",
+    "definition": "A lease where the tenant pays a base rent plus some or all property expenses like taxes and insurance.",
+    "story": "The 'DIY Bills' lease. Common in commercial buildings. The landlord gets their rent 'net' of all expenses because you're paying them directly."
+  },
+  {
+    "id": "nat_174",
+    "term": "Percentage Lease",
+    "category": "Leasing",
+    "definition": "A lease where the rent is based on a minimum fixed fee plus a percentage of the tenant's gross sales.",
+    "story": " The 'Retail Partnership.' The more shoes you sell, the more rent the landlord gets. It's standard for shopping malls."
+  },
+  {
+    "id": "nat_175",
+    "term": "Variable Lease",
+    "category": "Leasing",
+    "definition": "A lease that allows for increases in rent during the lease term.",
+    "story": "The 'Moving Target.' Includes 'Graduated Leases' (set increases) or 'Index Leases' (rent goes up if the cost of living goes up)."
+  },
+  {
+    "id": "nat_176",
+    "term": "Ground Lease",
+    "category": "Leasing",
+    "definition": "A lease of land only, on which the tenant usually builds their own building.",
+    "story": "The 'Dirt Only' deal. You rent the land for 99 years, build a CVS on it, and eventually, the landlord gets the land and the building back."
+  },
+  {
+    "id": "nat_177",
+    "term": "Assignment",
+    "category": "Leasing",
+    "definition": "The transfer in writing of all interest in a lease to another party.",
+    "story": "The 'Complete Swap.' You hand over your entire lease to a new person. They take over all rights and responsibilities."
+  },
+  {
+    "id": "nat_178",
+    "term": "Sublease",
+    "category": "Leasing",
+    "definition": "The transfer of some of the tenant's interest, but not all, to another party (the original tenant remains liable).",
+    "story": "The 'Sandwich Lease.' You rent your room to a friend for the summer. If they don't pay, the landlord still comes after YOU."
+  },
+  {
+    "id": "nat_179",
+    "term": "Actual Eviction",
+    "category": "Leasing",
+    "definition": "The legal process of removing a tenant from the premises for a breach of the lease.",
+    "story": "The 'Formal Boot.' The landlord goes to court, and the sheriff eventually physically removes the tenant's belongings."
+  },
+  {
+    "id": "nat_180",
+    "term": "Constructive Eviction",
+    "category": "Leasing",
+    "definition": "When the landlord breaches the lease by providing a property that is uninhabitable, forcing the tenant to leave.",
+    "story": "The 'Negligence Exit.' If the roof is gone and there’s no water, the landlord has 'effectively' evicted you by failing to keep the place liveable."
+  },
+  {
+    "id": "nat_181",
+    "term": "Police Power",
+    "category": "Government Powers",
+    "definition": "The government's right to regulate the use of real property for the public's health, safety, and welfare.",
+    "story": "The 'Rule Maker.' This includes zoning, building codes, and environmental laws. It's the right to say 'No' to a factory in a backyard."
+  },
+  {
+    "id": "nat_182",
+    "term": "Eminent Domain",
+    "category": "Government Powers",
+    "definition": "The right of the government to take private property for public use with just compensation.",
+    "story": "The 'Public Need' power. If the city needs a hospital where your house is, they can take it—but they have to pay you a fair price."
+  },
+  {
+    "id": "nat_183",
+    "term": "Condemnation",
+    "category": "Government Powers",
+    "definition": "The judicial or administrative process of exercising the power of eminent domain.",
+    "story": "The 'Act of Taking.' Eminent Domain is the *right*; Condemnation is the *action* of seizing the property."
+  },
+  {
+    "id": "nat_184",
+    "term": "Taxation",
+    "category": "Government Powers",
+    "definition": "The right of the government to charge property owners to pay for public services.",
+    "story": "The 'Membership Fee.' Property taxes pay for the roads, schools, and fire departments that make the land valuable."
+  },
+  {
+    "id": "nat_185",
+    "term": "Escheat",
+    "category": "Government Powers",
+    "definition": "The transfer of property to the state when an owner dies without a will or heirs.",
+    "story": "The 'No-Owner' rule. If there is no map (will) and no family, the state takes the land so it can be put back into the economy."
+  },
+  {
+    "id": "nat_186",
+    "term": "Zoning",
+    "category": "Land Use",
+    "definition": "Local laws that control how land is used and what can be built.",
+    "story": " The 'City Organizer.' It keeps residential areas quiet and industrial areas separate."
+  },
+  {
+    "id": "nat_187",
+    "term": "Bulk Zoning",
+    "category": "Land Use",
+    "definition": "Zoning to control density and prevent overcrowding through setbacks, building heights, and open space requirements.",
+    "story": "The 'Anti-Cram' rule. It forces buildings to be a certain distance apart so the neighborhood doesn't feel like a canyon."
+  },
+  {
+    "id": "nat_188",
+    "term": "Aesthetic Zoning",
+    "category": "Land Use",
+    "definition": "Zoning that requires new buildings to conform to specific architectural styles.",
+    "story": "The 'Look and Feel' rule. In some historic towns, you can't build a modern glass box; it has to look like a 19th-century brick building."
+  },
+  {
+    "id": "nat_189",
+    "term": "Incentive Zoning",
+    "category": "Land Use",
+    "definition": "Rewarding developers with higher density if they provide a public benefit like a park.",
+    "story": "The 'Bonus' rule. 'If you build a subway entrance in your lobby, we will let you add 10 extra floors to your skyscraper.'"
+  },
+  {
+    "id": "nat_190",
+    "term": "Subdivider",
+    "category": "Land Use",
+    "definition": "One who buys undeveloped land and divides it into smaller lots for sale.",
+    "story": "The 'Land Slicer.' They buy the big plot and cut it into pieces, but don't necessarily build anything on them."
+  },
+  {
+    "id": "nat_191",
+    "term": "Developer",
+    "category": "Land Use",
+    "definition": "One who improves land by adding buildings, roads, and utilities.",
+    "story": "The 'Land Improver.' They take the slices and actually build the neighborhood."
+  },
+  {
+    "id": "nat_192",
+    "term": "Impact Fees",
+    "category": "Land Use",
+    "definition": "Charges to developers to pay for the cost of public services required by a new development.",
+    "story": "The 'Infrastructure Check.' If you build 500 homes, the city makes you pay for the extra traffic lights and water pipes those homes will need."
+  },
+  {
+    "id": "nat_193",
+    "term": "Covenants, Conditions, and Restrictions (CC&Rs)",
+    "category": "Land Use",
+    "definition": "Private rules established by a developer to maintain the look and value of a neighborhood.",
+    "story": "The 'Neighborhood Lawbook.' Rules that say no chain-link fences or pink houses."
+  },
+  {
+    "id": "nat_194",
+    "term": "Laches",
+    "category": "Land Use",
+    "definition": "A legal principle where a right is lost because of a delay in asserting it.",
+    "story": "The 'Snooze and Lose' rule. If you wait 2 years to complain about your neighbor's illegal fence, the court might say you waited too long to care."
+  },
+  {
+    "id": "nat_195",
+    "term": "Special Agency",
+    "category": "Agency",
+    "definition": "Relationship where the agent is authorized to represent the principal in one specific transaction.",
+    "story": "The 'Listing Agent' role. You are hired for one specific dance (selling the house), and then the relationship ends."
+  },
+  {
+    "id": "nat_196",
+    "term": "General Agency",
+    "category": "Agency",
+    "definition": "Relationship where the agent is authorized to represent the principal in a broad range of matters related to a business.",
+    "story": "The 'Property Manager' role. You handle many tasks continuously—leasing, repairs, and collecting rent."
+  },
+  {
+    "id": "nat_197",
+    "term": "Universal Agency",
+    "category": "Agency",
+    "definition": "Full power to act on behalf of the principal in all matters.",
+    "story": "The 'Body Double.' You have a Power of Attorney to sign for everything in the client's life. Rarely seen in real estate."
+  },
+  {
+    "id": "nat_198",
+    "term": "Express Agency",
+    "category": "Agency",
+    "definition": "An agency relationship created by an oral or written agreement between the parties.",
+    "story": "The 'Official Start.' We sat down and signed a contract that says, 'You are my agent.'"
+  },
+  {
+    "id": "nat_199",
+    "term": "Implied Agency",
+    "category": "Agency",
+    "definition": "An agency relationship created by the actions or conduct of the parties rather than a written agreement.",
+    "story": "The 'Accidental Agent.' You start giving advice and acting like their agent without a contract. It's dangerous because you have all the liability but no official agreement."
+  },
+  {
+    "id": "nat_200",
+    "term": "Fiduciary Duties (OLD CAR)",
+    "category": "Agency",
+    "definition": "The legal obligations an agent owes to a principal: Obedience, Loyalty, Disclosure, Confidentiality, Accounting, Reasonable Care.",
+    "story": " The 'Agent's Code.' These 6 letters are your compass. If you follow OLD CAR, you stay out of trouble."
+  }
+]

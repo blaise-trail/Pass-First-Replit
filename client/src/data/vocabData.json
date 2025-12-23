@@ -1273,6 +1273,48 @@
       "category": "Land Use",
       "definition": "The act of dividing a single tract of land into smaller lots for sale or development.",
       "story": "The 'Pizza Slice' method. A developer buys 100 acres and 'slices' it into 200 small house lots."
+    },
+    {
+      "id": "nat_183",
+      "term": "Bulk Zoning",
+      "category": "Land Use",
+      "definition": "Zoning to control density and prevent overcrowding through setbacks, building heights, and open space requirements.",
+      "story": "The 'Anti-Cram' rule. It forces buildings to be a certain distance apart so the neighborhood doesn't feel like a canyon."
+    },
+    {
+      "id": "nat_184",
+      "term": "Aesthetic Zoning",
+      "category": "Land Use",
+      "definition": "Zoning that requires new buildings to conform to specific architectural styles.",
+      "story": "The 'Look and Feel' rule. In some historic towns, you can't build a modern glass box; it has to look like a 19th-century brick building."
+    },
+    {
+      "id": "nat_185",
+      "term": "CC&Rs (Covenants, Conditions, and Restrictions)",
+      "category": "Land Use",
+      "definition": "Private rules established by a developer to maintain the look and value of a neighborhood.",
+      "story": "The 'Neighborhood Lawbook.' Rules that say no chain-link fences or pink houses."
+    },
+    {
+      "id": "nat_186",
+      "term": "Special Agency",
+      "category": "Agency",
+      "definition": "Relationship where the agent is authorized to represent the principal in one specific transaction.",
+      "story": "The 'Listing Agent' role. You are hired for one specific dance (selling the house), and then the relationship ends."
+    },
+    {
+      "id": "nat_187",
+      "term": "General Agency",
+      "category": "Agency",
+      "definition": "Relationship where the agent is authorized to represent the principal in a broad range of matters related to a business.",
+      "story": "The 'Property Manager' role. You handle many tasks continuously—leasing, repairs, and collecting rent."
+    },
+    {
+      "id": "nat_188",
+      "term": "Universal Agency",
+      "category": "Agency",
+      "definition": "Full power to act on behalf of the principal in all matters.",
+      "story": "The 'Power of Attorney' role. You can sign checks, sell property, even make medical decisions—it's total control."
     }
   ],
   "state": [
