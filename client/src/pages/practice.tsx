@@ -273,13 +273,18 @@ export default function Practice() {
         questionId: question.id,
         topicName: question.topic || question.subsection || 'Real Estate Concepts',
       });
-    } else {
-      // If wrong answer, auto-open Socratic drawer with tailored initial prompt
-      getInitialPrompt.mutate({
-        questionId: question.id,
-        selectedAnswer,
-      });
     }
+    // Note: We no longer auto-trigger mentor on wrong answer
+    // User can click "Help on this question" button to request help
+  };
+
+  // Handler for opt-in mentor help
+  const handleRequestHelp = () => {
+    if (!question || !selectedAnswer) return;
+    getInitialPrompt.mutate({
+      questionId: question.id,
+      selectedAnswer,
+    });
   };
 
   return (
@@ -441,14 +446,29 @@ export default function Practice() {
                 Check Answer
               </Button>
             ) : (
-              <Button
-                onClick={handleNext}
-                disabled={currentIndex === questions.length - 1}
-                className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground rounded-xl"
-                data-testid="button-next-question"
-              >
-                {currentIndex === questions.length - 1 ? "Quiz Complete" : "Next Question"}
-              </Button>
+              <>
+                {/* Show "Help on this question" button for wrong answers */}
+                {!isCorrect && (
+                  <Button
+                    onClick={handleRequestHelp}
+                    disabled={getInitialPrompt.isPending}
+                    variant="outline"
+                    className="flex items-center gap-2 rounded-xl border-primary text-primary"
+                    data-testid="button-request-help"
+                  >
+                    <Sparkles className="w-4 h-4" />
+                    {getInitialPrompt.isPending ? "Thinking..." : "Help on this question"}
+                  </Button>
+                )}
+                <Button
+                  onClick={handleNext}
+                  disabled={currentIndex === questions.length - 1}
+                  className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground rounded-xl"
+                  data-testid="button-next-question"
+                >
+                  {currentIndex === questions.length - 1 ? "Quiz Complete" : "Next Question"}
+                </Button>
+              </>
             )}
           </div>
         </motion.div>
