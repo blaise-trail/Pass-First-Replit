@@ -239,6 +239,10 @@ export default function DailyChallenge() {
       // Mark daily challenge as complete for today
       const today = new Date().toISOString().split('T')[0];
       localStorage.setItem("passfirst_daily_completed_date", today);
+      // Set persistent flag for Ribbon trophy (first daily challenge ever completed)
+      if (localStorage.getItem("passfirst_daily_completed_once") !== "true") {
+        localStorage.setItem("passfirst_daily_completed_once", "true");
+      }
     } else {
       setCurrentIndex(currentIndex + 1);
       setSelectedAnswer(answers[questions[currentIndex + 1]?.id] || null);
