@@ -12,6 +12,11 @@ export const users = pgTable("users", {
   track: text("track").default("salesperson"), // 'salesperson' | 'broker'
   studyTrack: text("study_track").default("full_exam"), // 'full_exam' | 'national_only' | 'state_only'
   learningStyle: text("learning_style"), // 'analyst', 'visionary', 'rapid-fire'
+  // Learning Style Discovery Quiz results
+  learnerType: text("learner_type"), // 'visual' | 'auditory' | 'kinesthetic'
+  learnerHurdle: text("learner_hurdle"), // 'terms' | 'math' | 'timelines'
+  learnerMethod: text("learner_method"), // 'metaphors' | 'logic' | 'repetition'
+  onboardingComplete: boolean("onboarding_complete").default(false),
   examDate: timestamp("exam_date"),
   baselineConfidence: jsonb("baseline_confidence"), // { law: 5, ethics: 8, ... }
   createdAt: timestamp("created_at").defaultNow(),

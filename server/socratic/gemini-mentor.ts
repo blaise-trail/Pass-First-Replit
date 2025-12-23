@@ -48,6 +48,8 @@ export interface SocraticMentorRequest {
   isNewSession?: boolean;
   timeSpent?: number; // Time in seconds to answer the question
   sessionHistory?: SessionMistake[]; // Last 3 mistakes in session
+  learnerType?: 'visual' | 'auditory' | 'kinesthetic'; // From Discovery Quiz
+  learnerMethod?: 'metaphors' | 'logic' | 'repetition'; // From Discovery Quiz
 }
 
 export interface SocraticMentorResponse {
@@ -173,55 +175,87 @@ function buildCognitivePrompt(
 }
 
 // === TEACHING METAPHORS LIBRARY ===
-// Auditory and Kinesthetic metaphors for complex concepts
-const TEACHING_METAPHORS: Record<string, { metaphor: string; type: 'auditory' | 'kinesthetic' }> = {
-  // Auditory Metaphors
-  'ltv': {
-    metaphor: 'Think of LTV as a bass drum in a song - it sets the rhythm for the entire loan. The deeper the beat (higher LTV), the riskier the tune.',
-    type: 'auditory'
-  },
-  'loan-to-value': {
-    metaphor: 'Think of LTV as a bass drum in a song - it sets the rhythm for the entire loan. The deeper the beat (higher LTV), the riskier the tune.',
-    type: 'auditory'
-  },
-  'fiduciary': {
-    metaphor: 'A fiduciary duty is like an echo - every action you take bounces back to your client. You hear it coming back: loyalty, disclosure, confidentiality.',
-    type: 'auditory'
-  },
-  'agency': {
-    metaphor: 'A fiduciary duty is like an echo - every action you take bounces back to your client. You hear it coming back: loyalty, disclosure, confidentiality.',
-    type: 'auditory'
-  },
-  
-  // Kinesthetic Metaphors
-  'bundle of rights': {
-    metaphor: 'Property rights are a bundle of sticks. Each stick represents a right: possession, control, enjoyment, exclusion, disposition. Remove one, and the bundle gets smaller.',
-    type: 'kinesthetic'
-  },
-  'property rights': {
-    metaphor: 'Property rights are a bundle of sticks. Each stick represents a right: possession, control, enjoyment, exclusion, disposition. Remove one, and the bundle gets smaller.',
-    type: 'kinesthetic'
-  },
-  'encroachment': {
-    metaphor: 'An encroachment is like your neighbor building their fence onto your sidewalk. Your sidewalk, their fence - that is a physical intrusion onto your property.',
-    type: 'kinesthetic'
-  },
-  'encroachments': {
-    metaphor: 'An encroachment is like your neighbor building their fence onto your sidewalk. Your sidewalk, their fence - that is a physical intrusion onto your property.',
-    type: 'kinesthetic'
-  },
+// Visual, Auditory and Kinesthetic metaphors for complex concepts
+const TEACHING_METAPHORS: Record<string, { metaphor: string; type: 'visual' | 'auditory' | 'kinesthetic' }[]> = {
+  'ltv': [
+    { metaphor: 'Picture LTV as a thermometer - the higher it rises (more borrowed vs. value), the more risk "heat" the lender feels.', type: 'visual' },
+    { metaphor: 'Think of LTV as a bass drum in a song - it sets the rhythm for the entire loan. The deeper the beat (higher LTV), the riskier the tune.', type: 'auditory' },
+    { metaphor: 'Imagine holding two stacks of bills - one is your equity, one is the loan. LTV measures how heavy the loan stack is compared to the total.', type: 'kinesthetic' },
+  ],
+  'loan-to-value': [
+    { metaphor: 'Picture LTV as a thermometer - the higher it rises (more borrowed vs. value), the more risk "heat" the lender feels.', type: 'visual' },
+    { metaphor: 'Think of LTV as a bass drum in a song - it sets the rhythm for the entire loan. The deeper the beat (higher LTV), the riskier the tune.', type: 'auditory' },
+    { metaphor: 'Imagine holding two stacks of bills - one is your equity, one is the loan. LTV measures how heavy the loan stack is compared to the total.', type: 'kinesthetic' },
+  ],
+  'fiduciary': [
+    { metaphor: 'Visualize a mirror - every action you take reflects directly onto your client. Your loyalty, disclosure, confidentiality - all visible in that reflection.', type: 'visual' },
+    { metaphor: 'A fiduciary duty is like an echo - every action you take bounces back to your client. You hear it coming back: loyalty, disclosure, confidentiality.', type: 'auditory' },
+    { metaphor: 'Think of fiduciary duty as wearing your client\'s shoes - you feel every step they take, making their interests your own.', type: 'kinesthetic' },
+  ],
+  'agency': [
+    { metaphor: 'Visualize a mirror - every action you take reflects directly onto your client. Your loyalty, disclosure, confidentiality - all visible in that reflection.', type: 'visual' },
+    { metaphor: 'A fiduciary duty is like an echo - every action you take bounces back to your client. You hear it coming back: loyalty, disclosure, confidentiality.', type: 'auditory' },
+    { metaphor: 'Think of agency as wearing your client\'s shoes - you feel every step they take, making their interests your own.', type: 'kinesthetic' },
+  ],
+  'bundle of rights': [
+    { metaphor: 'Picture property rights as five colored ribbons tied together. Each color represents: possession, control, enjoyment, exclusion, disposition. Cut one, bundle looks different.', type: 'visual' },
+    { metaphor: 'Property rights sound like a chord - five notes together: possession, control, enjoyment, exclusion, disposition. Remove one note, the harmony changes.', type: 'auditory' },
+    { metaphor: 'Property rights are a bundle of sticks. Each stick represents a right: possession, control, enjoyment, exclusion, disposition. Remove one, and the bundle gets smaller.', type: 'kinesthetic' },
+  ],
+  'property rights': [
+    { metaphor: 'Picture property rights as five colored ribbons tied together. Each color represents: possession, control, enjoyment, exclusion, disposition. Cut one, bundle looks different.', type: 'visual' },
+    { metaphor: 'Property rights sound like a chord - five notes together: possession, control, enjoyment, exclusion, disposition. Remove one note, the harmony changes.', type: 'auditory' },
+    { metaphor: 'Property rights are a bundle of sticks. Each stick represents a right: possession, control, enjoyment, exclusion, disposition. Remove one, and the bundle gets smaller.', type: 'kinesthetic' },
+  ],
+  'encroachment': [
+    { metaphor: 'Draw a line between two properties - an encroachment is when something from one side crosses that line onto the other side.', type: 'visual' },
+    { metaphor: 'An encroachment sounds like someone knocking on your door but never leaving - a persistent intrusion across your boundary.', type: 'auditory' },
+    { metaphor: 'An encroachment is like your neighbor building their fence onto your sidewalk. Your sidewalk, their fence - that is a physical intrusion onto your property.', type: 'kinesthetic' },
+  ],
+  'encroachments': [
+    { metaphor: 'Draw a line between two properties - an encroachment is when something from one side crosses that line onto the other side.', type: 'visual' },
+    { metaphor: 'An encroachment sounds like someone knocking on your door but never leaving - a persistent intrusion across your boundary.', type: 'auditory' },
+    { metaphor: 'An encroachment is like your neighbor building their fence onto your sidewalk. Your sidewalk, their fence - that is a physical intrusion onto your property.', type: 'kinesthetic' },
+  ],
+  'commission': [
+    { metaphor: 'Picture a pie chart - the commission is a slice that gets divided between listing agent, buyer agent, and brokers.', type: 'visual' },
+    { metaphor: 'Commission splits sound like a conversation - "You get this, I get that" - each party hears their share announced.', type: 'auditory' },
+    { metaphor: 'Commission is like cutting a cake - you slice it based on agreed percentages, then each party takes their piece.', type: 'kinesthetic' },
+  ],
+  'earnest money': [
+    { metaphor: 'Visualize earnest money as a colored flag planted in the ground - it shows serious intent, visible to all parties.', type: 'visual' },
+    { metaphor: 'Earnest money is like a handshake that echoes - it reverberates through the deal, saying "I am serious about this purchase."', type: 'auditory' },
+    { metaphor: 'Earnest money is like putting your hand on the table - a physical commitment that shows you are in the game.', type: 'kinesthetic' },
+  ],
 };
 
-// Get relevant metaphor for a question's topic/subtopic
-function getTeachingMetaphor(question: Question): string | null {
+// Get relevant metaphor for a question's topic/subtopic, prioritizing user's learner type
+function getTeachingMetaphor(
+  question: Question, 
+  learnerType?: 'visual' | 'auditory' | 'kinesthetic',
+  learnerMethod?: 'metaphors' | 'logic' | 'repetition'
+): string | null {
+  // If learner prefers logic or repetition over metaphors, skip metaphors entirely
+  if (learnerMethod && learnerMethod !== 'metaphors') {
+    return null;
+  }
+  
   const topic = (question.topic || '').toLowerCase();
   const subtopic = (question.subtopic || '').toLowerCase();
   const questionText = (question.questionText || '').toLowerCase();
   
   // Check for matching metaphor keywords
-  for (const [keyword, data] of Object.entries(TEACHING_METAPHORS)) {
+  for (const [keyword, metaphors] of Object.entries(TEACHING_METAPHORS)) {
     if (topic.includes(keyword) || subtopic.includes(keyword) || questionText.includes(keyword)) {
-      return data.metaphor;
+      // If we have a learner type preference, find matching metaphor
+      if (learnerType) {
+        const matchingMetaphor = metaphors.find(m => m.type === learnerType);
+        if (matchingMetaphor) {
+          return matchingMetaphor.metaphor;
+        }
+      }
+      // Fallback to first metaphor if no learner type or no match
+      return metaphors[0]?.metaphor || null;
     }
   }
   
@@ -324,7 +358,7 @@ Using your knowledge of Texas Real Estate law and the Pearson VUE exam outline, 
 }
 
 export async function generateSocraticResponse(request: SocraticMentorRequest): Promise<SocraticMentorResponse> {
-  const { question, userSelectedAnswer, isCorrect, userMessage, conversationHistory, isNewSession, timeSpent, sessionHistory } = request;
+  const { question, userSelectedAnswer, isCorrect, userMessage, conversationHistory, isNewSession, timeSpent, sessionHistory, learnerType, learnerMethod } = request;
   
   // === SUCCESS STATE: Handle correct answers with occasional reinforcement ===
   if (isCorrect) {
@@ -388,8 +422,8 @@ export async function generateSocraticResponse(request: SocraticMentorRequest): 
   // Build cognitive-aware prefix if detection occurred
   const cognitivePrefix = buildCognitivePrompt(cognitiveDetection, wrongAnswerText, correctAnswerText, effectiveExplanation);
   
-  // === TEACHING METAPHOR: Get relevant metaphor for this topic ===
-  const teachingMetaphor = getTeachingMetaphor(question);
+  // === TEACHING METAPHOR: Get relevant metaphor based on learner profile ===
+  const teachingMetaphor = getTeachingMetaphor(question, learnerType, learnerMethod);
   
   // === MODULAR CASCADE: Build 3 SEPARATE blocks ===
   // Block 1 (Fact): The authoritative explanation from the database (or fallback)

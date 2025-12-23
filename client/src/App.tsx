@@ -1,10 +1,12 @@
+import { useState, useEffect } from "react";
 import { Switch, Route, Redirect, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
-import { QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
+import { LearningStyleModal } from "@/components/onboarding/LearningStyleModal";
 import NotFound from "@/pages/not-found";
 import Dashboard from "@/pages/dashboard";
 import Onboarding from "@/pages/onboarding";
@@ -12,8 +14,26 @@ import Practice from "@/pages/practice";
 import AdminImport from "@/pages/admin-import";
 import Challenge from "@/pages/challenge";
 import DailyChallenge from "@/pages/daily-challenge";
+import ChatHistory from "@/pages/chat-history";
+import type { User } from "@shared/schema";
 
 function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
+  const [showQuiz, setShowQuiz] = useState(false);
+  const { data: user } = useQuery<User>({
+    queryKey: ["/api/users/me"],
+  });
+
+  useEffect(() => {
+    if (user && !user.onboardingComplete && user.id) {
+      setShowQuiz(true);
+    }
+  }, [user]);
+
+  const handleQuizComplete = () => {
+    setShowQuiz(false);
+    queryClient.invalidateQueries({ queryKey: ["/api/users/me"] });
+  };
+
   return (
     <>
       <AppSidebar />
@@ -23,6 +43,13 @@ function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
         </div>
         {children}
       </main>
+      {user && showQuiz && (
+        <LearningStyleModal
+          isOpen={showQuiz}
+          userId={user.id}
+          onComplete={handleQuizComplete}
+        />
+      )}
     </>
   );
 }
@@ -47,6 +74,7 @@ function Router() {
         <Route path="/practice" component={Practice} />
         <Route path="/daily" component={DailyChallenge} />
         <Route path="/challenge/:section" component={Challenge} />
+        <Route path="/chat-history" component={ChatHistory} />
         <Route path="/admin/import" component={AdminImport} />
         <Route component={NotFound} />
       </Switch>

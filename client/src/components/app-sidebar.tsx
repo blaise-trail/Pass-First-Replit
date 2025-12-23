@@ -39,7 +39,7 @@ interface GroupedMasteryData {
 const navItems = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
   { title: "Practice Exams", url: "/practice", icon: BookOpen },
-  { title: "Socratic Chat History", url: "/dashboard", icon: MessageSquare },
+  { title: "Chat History", url: "/chat-history", icon: MessageSquare },
 ];
 
 export function AppSidebar() {

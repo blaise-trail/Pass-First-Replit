@@ -88,7 +88,7 @@ export async function registerRoutes(
     res.json(user);
   });
 
-  // PATCH endpoint for partial user updates (e.g., exam date)
+  // PATCH endpoint for partial user updates (e.g., exam date, learning style)
   const patchUserSchema = z.object({
     examDate: z.string().optional().refine(
       (val) => !val || !isNaN(Date.parse(val)),
@@ -98,6 +98,11 @@ export async function registerRoutes(
     track: z.enum(["salesperson", "broker"]).optional(),
     studyTrack: z.enum(["national_only", "state_only", "full_exam"]).optional(),
     learningStyle: z.string().optional(),
+    // Learning Style Discovery Quiz fields
+    learnerType: z.enum(["visual", "auditory", "kinesthetic"]).optional(),
+    learnerHurdle: z.enum(["terms", "math", "timelines"]).optional(),
+    learnerMethod: z.enum(["metaphors", "logic", "repetition"]).optional(),
+    onboardingComplete: z.boolean().optional(),
   });
 
   app.patch("/api/users/:id", async (req, res) => {
@@ -127,6 +132,11 @@ export async function registerRoutes(
       if (parsed.data.track !== undefined) updates.track = parsed.data.track;
       if (parsed.data.studyTrack !== undefined) updates.studyTrack = parsed.data.studyTrack;
       if (parsed.data.learningStyle !== undefined) updates.learningStyle = parsed.data.learningStyle;
+      // Learning Style Discovery Quiz fields
+      if (parsed.data.learnerType !== undefined) updates.learnerType = parsed.data.learnerType;
+      if (parsed.data.learnerHurdle !== undefined) updates.learnerHurdle = parsed.data.learnerHurdle;
+      if (parsed.data.learnerMethod !== undefined) updates.learnerMethod = parsed.data.learnerMethod;
+      if (parsed.data.onboardingComplete !== undefined) updates.onboardingComplete = parsed.data.onboardingComplete;
       
       if (Object.keys(updates).length === 0) {
         return res.status(400).json({ message: "No valid fields to update" });
@@ -336,6 +346,11 @@ export async function registerRoutes(
       }
       
       if (question) {
+        // Fetch user's learning profile for personalized metaphors
+        const user = await storage.getUser(userId);
+        const learnerType = user?.learnerType as 'visual' | 'auditory' | 'kinesthetic' | undefined;
+        const learnerMethod = user?.learnerMethod as 'metaphors' | 'logic' | 'repetition' | undefined;
+        
         // Use the new Gemini-powered Socratic mentor with explicit data context
         const result = await generateSocraticResponse({
           question,
@@ -344,6 +359,8 @@ export async function registerRoutes(
           userMessage: message,
           conversationHistory: conversationHistory || [],
           isNewSession: req.body.isNewSession || false, // Session memory reset flag
+          learnerType,
+          learnerMethod,
         });
         aiResponseText = result.response;
         
@@ -977,6 +994,19 @@ Example format: "Correct. Remember, in Texas, [relevant fact]. Ready for the nex
     } catch (err) {
       console.error("Error getting activity:", err);
       res.status(500).json({ message: "Failed to get activity data" });
+    }
+  });
+
+  // === CHAT HISTORY ===
+  // Get chat history for a user
+  app.get("/api/chat/history/:userId", async (req, res) => {
+    try {
+      const userId = Number(req.params.userId);
+      const history = await storage.getChatHistory(userId);
+      res.json(history);
+    } catch (err) {
+      console.error("Error getting chat history:", err);
+      res.status(500).json({ message: "Failed to get chat history" });
     }
   });
 
