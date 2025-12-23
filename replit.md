@@ -4,13 +4,20 @@
 PassFirst AI is a Harvard-style Socratic AI mentor platform designed to guide students through the Texas Real Estate Exam preparation. It focuses on helping students understand concepts without providing direct answers. Key features include a Bento Grid dashboard, behavioral pattern detection, spaced repetition learning, and scalable administration for question management. The platform aims to improve learning efficiency and retention, leveraging AI for personalized Socratic guidance.
 
 ## User Preferences
-I want the AI to act as a Harvard-trained mentor—professional, intellectually challenging, and never giving generic encouragement. The mentor should be direct, immediately starting with diagnostic questions if an answer is incorrect, and challenging specific misconceptions. It should acknowledge recurring patterns of mistakes. The AI must never give answers away, even when asked directly, and should enforce a strict "Sundar Standard" for responses: exactly two sentences, with the first contrasting the wrong choice with the correct legal fact, and the second posing a direct Socratic question. The AI should also detect and address biases like anchoring and rushing, providing specific feedback.
+The AI mentor should be direct, intellectually challenging, and never give generic encouragement. It should immediately address misconceptions when a student answers incorrectly, using relatable real-life analogies. The mentor must never give answers away directly. Responses should be written at a 6th grade reading level using everyday words and short sentences.
+
+## Recent Changes (December 2024)
+- **Socratic Mentor Response Structure**: Changed from 3-part to 2-part structure (fix confusion + analogy). Removed mandatory Socratic questions - now ends with reinforcing statements instead.
+- **No Follow-up Questions**: Follow-up responses no longer ask questions. Post-processing strips any questions from AI output. Students can use "Ask a General Question" if they need more help.
+- **Color Scheme Updates**: Student's wrong answer now highlighted in red (destructive color) instead of gold. Success states use Mastery Green (#22C55E).
+- **displayedLabel Fix**: Correct shuffled letter (A/B/C/D) now flows through entire conversation chain.
+- **UI Fix**: Practice Mode header now properly sits behind Socratic Drawer (z-index adjusted from z-60 to z-40).
 
 ## System Architecture
 The platform is built with a React + Vite frontend and an Express + Node.ts backend, using PostgreSQL (Neon) with Drizzle ORM. Styling is handled by Tailwind CSS with shadcn/ui components, adhering to a Navy (#1E3A5F) and Gold (#DB8B0D) theme. Client-side routing is managed by Wouter.
 
 **Key Technical Implementations & Features:**
-- **Socratic AI Mentor**: Integrates Gemini 2.5 Pro via Replit AI Integrations. It employs a Calibrated Socratic Protocol, including diagnostic questions, pattern recognition, and pivot questions, all grounded in question explanations and Pearson VUE metadata. It includes an Advanced Cognitive Layer with features like Bias Detection, Rushing Detection, Persistent Memory for mistakes, and an Anti-Hallucination Check for explanations.
+- **Socratic AI Mentor**: Integrates Gemini 2.5 Flash via Replit AI Integrations. Uses a 2-part response structure: 1) Fix the confusion with the student's specific mistake, 2) Simple real-life analogy connecting to the key distinction. Ends with a reinforcing statement (no questions). Follow-up responses provide explanations only (questions stripped via post-processing). Includes Cognitive Layer with Bias Detection, Rushing Detection, and Repeated Error tracking.
 - **Dashboard**: Features a Pass Probability gauge, a Heat Map for topic scores (green/amber/red), and a Mastery counter, all synchronized with the database.
 - **Mastery Gate System**: A 4-tier system (Mastered ≥90%, Proficient 75-89%, Developing 60-74%, Needs Attention <60%) for tracking topic mastery.
 - **Spaced Repetition System**: Utilizes a 7-level interval system (e.g., 0→3d, 1→7d) for review, with confidence-based overrides.
@@ -31,7 +38,7 @@ The platform is built with a React + Vite frontend and an Express + Node.ts back
 ## External Dependencies
 - **Database**: PostgreSQL (Neon)
 - **ORM**: Drizzle ORM
-- **AI Integration**: Gemini 2.5 Pro (via Replit AI Integrations)
+- **AI Integration**: Gemini 2.5 Flash (via Replit AI Integrations)
 - **Styling**: Tailwind CSS, shadcn/ui
 - **Routing**: Wouter
 - **Animation**: `framer-motion`
