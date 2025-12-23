@@ -200,7 +200,8 @@ CRITICAL RULES:
 3. Analyze the specific logical gap between what the student chose and why the correct answer is different.
 4. ${styleInstruction}
 5. Keep the teaching content to 2-3 sentences maximum. Be concise and direct.
-6. End with a SHORT, SIMPLE Socratic question on its OWN LINE, wrapped in **bold markers**.
+6. When mentioning the student's chosen answer, wrap it in *single asterisks* for emphasis (e.g., "You picked *novation*").
+7. End with a SHORT, SIMPLE Socratic question on its OWN LINE, wrapped in **double asterisks**.
    - Use everyday language (6th-8th grade reading level)
    - Maximum 12 words
    - Use simple stems like: "So what's the real difference between...?", "Why would that matter to a buyer?", "What changes if we swap those two?"

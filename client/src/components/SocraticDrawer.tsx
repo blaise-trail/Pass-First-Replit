@@ -15,10 +15,13 @@ interface CognitiveDetection {
   timeSpent?: number;
 }
 
-function renderMessageWithBold(text: string) {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
-  return parts.map((part, i) => {
+function renderMessageWithFormatting(text: string) {
+  // First split by **bold** (Socratic questions)
+  const boldParts = text.split(/(\*\*[^*]+\*\*)/g);
+  
+  return boldParts.map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**')) {
+      // Bold question - styled block
       const boldText = part.slice(2, -2);
       return (
         <span key={i} className="block mt-3 font-semibold text-[#1E3A5F] dark:text-[#DB8B0D]">
@@ -26,7 +29,19 @@ function renderMessageWithBold(text: string) {
         </span>
       );
     }
-    return <span key={i}>{part}</span>;
+    // Now handle *italics* within non-bold parts (student's chosen answer)
+    const italicParts = part.split(/(\*[^*]+\*)/g);
+    return italicParts.map((subPart, j) => {
+      if (subPart.startsWith('*') && subPart.endsWith('*') && subPart.length > 2) {
+        const italicText = subPart.slice(1, -1);
+        return (
+          <span key={`${i}-${j}`} className="font-medium italic text-[#DB8B0D] dark:text-[#F5C563]">
+            {italicText}
+          </span>
+        );
+      }
+      return <span key={`${i}-${j}`}>{subPart}</span>;
+    });
   });
 }
 
@@ -222,7 +237,7 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
                   `}
                   style={{ lineHeight: '1.6' }}
                 >
-                  {msg.role === 'ai' ? renderMessageWithBold(msg.text) : msg.text}
+                  {msg.role === 'ai' ? renderMessageWithFormatting(msg.text) : msg.text}
                 </div>
               </motion.div>
             ))}
