@@ -1086,6 +1086,27 @@
       "category": "TX Transfer of Title",
       "definition": "The seller only guarantees that the title was clean during the time they owned it.",
       "story": "The 'My Watch' guarantee. The seller says, 'I didn't break the title while I was here, but I can't speak for the guy who owned it before me.'"
+    },
+    {
+      "id": "tx_076",
+      "term": "Recording",
+      "category": "TX Transfer of Title",
+      "definition": "The act of placing a document in the public records at the county clerk's office.",
+      "story": "The 'Megaphone' move. By recording the deed, you are shouting to the whole world, 'THIS HOUSE IS MINE!'"
+    },
+    {
+      "id": "tx_077",
+      "term": "Chain of Title",
+      "category": "TX Transfer of Title",
+      "definition": "A history of all owners of a specific property.",
+      "story": "The 'Hand-off History.' It shows exactly how the property was handed from Owner A to B to C, without any broken links."
+    },
+    {
+      "id": "tx_080",
+      "term": "Point of Beginning (POB)",
+      "category": "TX Land Description",
+      "definition": "The starting and ending point in a metes and bounds legal description.",
+      "story": "The 'Home Base.' In a treasure map description, this is where you start walking, and it's exactly where you must end up for the map to work."
     }
   ]
 }
