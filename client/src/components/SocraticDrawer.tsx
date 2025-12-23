@@ -15,6 +15,21 @@ interface CognitiveDetection {
   timeSpent?: number;
 }
 
+function renderMessageWithBold(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      const boldText = part.slice(2, -2);
+      return (
+        <span key={i} className="block mt-3 font-semibold text-[#1E3A5F] dark:text-[#DB8B0D]">
+          {boldText}
+        </span>
+      );
+    }
+    return <span key={i}>{part}</span>;
+  });
+}
+
 interface SocraticDrawerProps {
   userId?: number;
   questionId?: number;
@@ -207,7 +222,7 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
                   `}
                   style={{ lineHeight: '1.6' }}
                 >
-                  {msg.text}
+                  {msg.role === 'ai' ? renderMessageWithBold(msg.text) : msg.text}
                 </div>
               </motion.div>
             ))}

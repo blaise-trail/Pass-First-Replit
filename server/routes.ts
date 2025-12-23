@@ -358,6 +358,17 @@ export async function registerRoutes(
       // === FOLLOW-UP: Use live Gemini reasoning for all follow-ups ===
       const isFollowUp = conversationHistory && conversationHistory.length > 0;
       
+      // === CONVERSATION THROTTLE: Max 5 back-and-forth exchanges per question ===
+      const MAX_EXCHANGES = 5; // 5 user + 5 AI = 10 messages total
+      if (conversationHistory && conversationHistory.length >= MAX_EXCHANGES * 2) {
+        const throttleResponse = "You've explored this question thoroughly. To keep your study session efficient, let's move on. Click 'Next Question' to continue, or try Global Mode to explore a new topic.";
+        await storage.addChatMessage(userId, 'assistant', throttleResponse, context);
+        return res.json({ 
+          response: throttleResponse,
+          isThrottled: true
+        });
+      }
+      
       if (isFollowUp && message && questionId) {
         // Get question and user for context
         const question = await storage.getQuestion(questionId);
