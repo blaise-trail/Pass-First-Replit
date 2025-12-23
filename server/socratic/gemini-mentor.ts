@@ -227,9 +227,33 @@ const TEACHING_METAPHORS: Record<string, { metaphor: string; type: 'visual' | 'a
     { metaphor: 'Earnest money is like a handshake that echoes - it reverberates through the deal, saying "I am serious about this purchase."', type: 'auditory' },
     { metaphor: 'Earnest money is like putting your hand on the table - a physical commitment that shows you are in the game.', type: 'kinesthetic' },
   ],
+  'flood': [
+    { metaphor: 'Picture a flood map as a color-coded warning sign - red zones mean mandatory insurance, yellow means caution, green means clear.', type: 'visual' },
+    { metaphor: 'A flood zone disclosure sounds like a weather report - the agent reads the map, but only FEMA can declare the official forecast.', type: 'auditory' },
+    { metaphor: 'Think of it like Pilot vs. Air Traffic Controller: the agent can SEE the weather (flood map), but only the Controller (Surveyor/FEMA) can clear the plane for landing (certify the zone). The agent observes and discloses; the surveyor certifies.', type: 'kinesthetic' },
+  ],
+  'flood zone': [
+    { metaphor: 'Picture a flood map as a color-coded warning sign - red zones mean mandatory insurance, yellow means caution, green means clear.', type: 'visual' },
+    { metaphor: 'A flood zone disclosure sounds like a weather report - the agent reads the map, but only FEMA can declare the official forecast.', type: 'auditory' },
+    { metaphor: 'Think of it like Pilot vs. Air Traffic Controller: the agent can SEE the weather (flood map), but only the Controller (Surveyor/FEMA) can clear the plane for landing (certify the zone). The agent observes and discloses; the surveyor certifies.', type: 'kinesthetic' },
+  ],
+  'surveyor': [
+    { metaphor: 'A surveyor\'s report is like a photograph with measurements - precise boundaries frozen in time.', type: 'visual' },
+    { metaphor: 'A surveyor speaks with authority - their measurements are the final word on where your property begins and ends.', type: 'auditory' },
+    { metaphor: 'Think of it like Pilot vs. Air Traffic Controller: the agent can SEE the weather (flood map), but only the Controller (Surveyor/FEMA) can clear the plane for landing (certify the boundaries). The agent observes and discloses; the surveyor certifies.', type: 'kinesthetic' },
+  ],
+  'disclosure': [
+    { metaphor: 'Disclosure is like turning on all the lights in a house - everything becomes visible, nothing hidden.', type: 'visual' },
+    { metaphor: 'Disclosure sounds like reading the full terms aloud - every material fact spoken clearly.', type: 'auditory' },
+    { metaphor: 'Disclosure is like handing over the keys and the manual - everything the buyer needs to know, placed in their hands.', type: 'kinesthetic' },
+  ],
 };
 
+// === BUNDLE OF STICKS FALLBACK (when no specific metaphor available) ===
+const BUNDLE_OF_STICKS_FALLBACK = `Property rights are like a bundle of sticks - each stick is a separate right: possession, control, enjoyment, exclusion, disposition. Which stick does this question ask you to identify?`;
+
 // Get relevant metaphor for a question's topic/subtopic, prioritizing user's learner type
+// STRICT METAPHOR REQUIREMENT: When learnerMethod is 'metaphors', MUST return a metaphor (fallback to Bundle of Sticks)
 function getTeachingMetaphor(
   question: Question, 
   learnerType?: 'visual' | 'auditory' | 'kinesthetic',
@@ -257,6 +281,12 @@ function getTeachingMetaphor(
       // Fallback to first metaphor if no learner type or no match
       return metaphors[0]?.metaphor || null;
     }
+  }
+  
+  // STRICT METAPHOR REQUIREMENT: If learnerMethod is 'metaphors' but no specific metaphor found,
+  // ALWAYS return the Bundle of Sticks fallback - never return null
+  if (learnerMethod === 'metaphors') {
+    return BUNDLE_OF_STICKS_FALLBACK;
   }
   
   return null;
@@ -360,6 +390,16 @@ Using your knowledge of Texas Real Estate law and the Pearson VUE exam outline, 
 export async function generateSocraticResponse(request: SocraticMentorRequest): Promise<SocraticMentorResponse> {
   const { question, userSelectedAnswer, isCorrect, userMessage, conversationHistory, isNewSession, timeSpent, sessionHistory, learnerType, learnerMethod } = request;
   
+  // === PROFILE LOCK: Hard-bind learner profile check for EVERY wrong answer ===
+  // These 3 variables MUST be checked before generating any Socratic response
+  console.log(`╔══════════════════════════════════════════════════════════╗`);
+  console.log(`║ PROFILE LOCK CHECK - Learner Variables                   ║`);
+  console.log(`╠══════════════════════════════════════════════════════════╣`);
+  console.log(`║ learnerType:   ${learnerType || 'NOT SET (will use default)'}`);
+  console.log(`║ learnerMethod: ${learnerMethod || 'NOT SET (will use default)'}`);
+  console.log(`║ Metaphor Required: ${learnerMethod === 'metaphors' ? 'YES - STRICT' : 'NO'}`);
+  console.log(`╚══════════════════════════════════════════════════════════╝`);
+  
   // === SUCCESS STATE: Handle correct answers with occasional reinforcement ===
   if (isCorrect) {
     const reinforcement = await generateReinforcementFact(question);
@@ -427,9 +467,16 @@ export async function generateSocraticResponse(request: SocraticMentorRequest): 
   
   // === MODULAR CASCADE: Build 3 SEPARATE blocks ===
   // Block 1 (Fact): The authoritative explanation from the database (or fallback)
-  const metaphorAddendum = teachingMetaphor 
-    ? `\n\nTEACHING METAPHOR (use if helpful): ${teachingMetaphor}` 
-    : '';
+  // STRICT METAPHOR REQUIREMENT: If learnerMethod is 'metaphors', metaphor is MANDATORY
+  let metaphorAddendum = '';
+  if (teachingMetaphor) {
+    if (learnerMethod === 'metaphors') {
+      // MANDATORY: Must include metaphor in response
+      metaphorAddendum = `\n\n**MANDATORY TEACHING METAPHOR** (YOU MUST USE THIS IN YOUR RESPONSE): ${teachingMetaphor}`;
+    } else {
+      metaphorAddendum = `\n\nTEACHING METAPHOR (use if helpful): ${teachingMetaphor}`;
+    }
+  }
   const block1Fact = `AUTHORITATIVE FACT: ${effectiveExplanation}${metaphorAddendum}`;
   
   // Block 2 (Logical Error Analysis): What the student confused
@@ -585,6 +632,24 @@ ${systemPromptWithCognitive}
     // Enforce 40-word limit
     responseText = enforceWordLimit(responseText, 40);
     
+    // === POST-PROCESSING METAPHOR VERIFICATION ===
+    // STRICT ENFORCEMENT: If learnerMethod is 'metaphors' and we have a teachingMetaphor,
+    // verify the response contains metaphor-like content. If not, REPLACE with metaphor + question.
+    if (learnerMethod === 'metaphors' && teachingMetaphor) {
+      // Check for metaphor keywords that indicate a metaphor was used
+      const metaphorKeywords = ['like', 'imagine', 'picture', 'think of', 'as if', 'similar to', 'bundle', 'sticks', 'pilot', 'controller'];
+      const hasMetaphorContent = metaphorKeywords.some(keyword => 
+        responseText.toLowerCase().includes(keyword)
+      );
+      
+      if (!hasMetaphorContent) {
+        // OVERRIDE: Replace with guaranteed metaphor response (use full metaphor, don't truncate)
+        console.log('METAPHOR ENFORCEMENT: Response missing metaphor, overriding with metaphor-based response');
+        responseText = `${teachingMetaphor} What concept does this question test?`;
+        responseText = enforceWordLimit(responseText, 50); // Allow extra words for full metaphor
+      }
+    }
+    
     return {
       response: responseText,
       isFirstPrompt,
@@ -593,6 +658,14 @@ ${systemPromptWithCognitive}
     };
   } catch (error) {
     console.error('Error generating Socratic response:', error);
+    // STRICT FALLBACK: Use metaphor if required, otherwise Bundle of Sticks (use full metaphor)
+    if (learnerMethod === 'metaphors' && teachingMetaphor) {
+      return {
+        response: enforceWordLimit(`${teachingMetaphor} What concept does this question test?`, 50),
+        isFirstPrompt,
+        cognitiveDetection: cognitiveDetection.type !== 'none' ? cognitiveDetection : undefined,
+      };
+    }
     throw error;
   }
 }
@@ -690,8 +763,9 @@ The student confused this choice with the correct legal principle.`;
     
     let responseText = response.text?.trim();
     if (!responseText || responseText.length < 20) {
+      // NO GENERIC FALLBACKS: Use Bundle of Sticks Socratic question instead
       return { 
-        prompt: `Your selection reflects a misunderstanding of this concept. What specific legal requirement distinguishes this from similar terms?`,
+        prompt: BUNDLE_OF_STICKS_FALLBACK,
         cognitiveDetection: cognitiveDetection.type !== 'none' ? cognitiveDetection : undefined,
       };
     }
@@ -720,8 +794,9 @@ The student confused this choice with the correct legal principle.`;
     };
   } catch (error) {
     console.error('Error generating initial prompt:', error);
+    // NO GENERIC FALLBACKS: Use Bundle of Sticks Socratic question instead
     return { 
-      prompt: `Your answer involves a specific legal principle. What requirement must be met for that principle to apply?`,
+      prompt: BUNDLE_OF_STICKS_FALLBACK,
       cognitiveDetection: cognitiveDetection.type !== 'none' ? cognitiveDetection : undefined,
     };
   }
