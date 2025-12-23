@@ -26,6 +26,7 @@ import {
   LockedTrophy7,
   LockedTrophy8,
 } from "@/components/trophies/TrophyIcons";
+import { MathReferenceModal } from "@/components/MathReferenceModal";
 
 interface GroupedMasteryData {
   sections: Array<{
@@ -143,6 +144,17 @@ export function AppSidebar() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Tools</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <MathReferenceModal />
+              </SidebarMenuItem>
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

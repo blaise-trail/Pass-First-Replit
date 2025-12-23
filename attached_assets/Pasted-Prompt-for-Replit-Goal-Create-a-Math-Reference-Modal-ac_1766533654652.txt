@@ -1,0 +1,59 @@
+Prompt for Replit
+Goal: Create a "Math Reference Modal" accessible from the Sidebar or Dashboard.
+
+1. New Data Asset: Create a file named math_formulas.json with this content:
+
+JSON
+
+{
+  "universal_rule": {
+    "title": "The Universal T-Chart",
+    "instructions": "Top ÷ Bottom = Other Bottom; Bottom × Bottom = Top",
+    "variables": ["Part (Top)", "Total (Bottom Left)", "Rate (Bottom Right)"]
+  },
+  "formulas": [
+    {
+      "name": "Commissions",
+      "top": "Commission $",
+      "left": "Sales Price",
+      "right": "Commission %"
+    },
+    {
+      "name": "Interest",
+      "top": "Annual Interest $",
+      "left": "Loan Balance",
+      "right": "Interest Rate %"
+    },
+    {
+      "name": "Income Value (Cap Rate)",
+      "top": "Net Operating Income",
+      "left": "Market Value",
+      "right": "Cap Rate %"
+    }
+  ],
+  "texas_specific": [
+    { "name": "Property Taxes", "formula": "(Assessed Value / 100) × Tax Rate" },
+    { "name": "Prorations", "note": "Use 360-day statutory year (30 days/month)" },
+    { "name": "Seller's Net", "formula": "(Sales Price × (100% - Commission %)) - Costs - Payoff" }
+  ]
+}
+2. UI Implementation Instructions:
+
+Trigger: Add a button in the Navigation Sidebar labeled "Math Cheat Sheet" with a calculator icon.
+
+Component: Create a Modal component that overlay's the screen. It should be dismissible (X button or clicking outside).
+
+Layout:
+
+Header: "Real Estate Math Reference"
+
+Section 1: The T-Chart Visual. Use CSS to draw a literal "T" shape with the labels "Part", "Total", and "Rate" in their correct quadrants.
+
+Section 2: Formula Table. Display the formulas array in a clean table.
+
+Section 3: Texas Math. List the texas_specific items in a highlighted box.
+
+Accessibility: Ensure this modal can be opened even while a user is in the middle of a "Full Rundown" or "Practice Exam" session without resetting their progress.
+
+Why this works:
+By keeping the data in its own JSON file, you prevent the code from getting cluttered. Replit can then just "read" that file and display it. Having it as a modal is perfect because when you're taking a practice test later and forget how to calculate a Cap Rate, you can just click the sidebar, check the T-Chart, and close it immediately.

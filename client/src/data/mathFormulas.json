@@ -1,0 +1,45 @@
+{
+  "universal_rule": {
+    "title": "The Universal T-Chart",
+    "instructions": "Top ÷ Bottom = Other Bottom; Bottom × Bottom = Top",
+    "variables": ["Part (Top)", "Total (Bottom Left)", "Rate (Bottom Right)"]
+  },
+  "formulas": [
+    {
+      "name": "Commissions",
+      "top": "Commission $",
+      "left": "Sales Price",
+      "right": "Commission %"
+    },
+    {
+      "name": "Interest",
+      "top": "Annual Interest $",
+      "left": "Loan Balance",
+      "right": "Interest Rate %"
+    },
+    {
+      "name": "Income Value (Cap Rate)",
+      "top": "Net Operating Income",
+      "left": "Market Value",
+      "right": "Cap Rate %"
+    },
+    {
+      "name": "Loan-to-Value (LTV)",
+      "top": "Loan Amount",
+      "left": "Property Value",
+      "right": "LTV %"
+    },
+    {
+      "name": "Gross Rent Multiplier",
+      "top": "Sales Price",
+      "left": "Monthly Rent",
+      "right": "GRM"
+    }
+  ],
+  "texas_specific": [
+    { "name": "Property Taxes", "formula": "(Assessed Value ÷ 100) × Tax Rate" },
+    { "name": "Prorations", "note": "Use 360-day statutory year (30 days/month)" },
+    { "name": "Seller's Net", "formula": "(Sales Price × (100% - Commission %)) - Costs - Payoff" },
+    { "name": "Points", "formula": "Loan Amount × Point % (1 point = 1%)" }
+  ]
+}
