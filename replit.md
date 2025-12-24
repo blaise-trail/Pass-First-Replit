@@ -7,6 +7,9 @@ PassFirst AI is a Harvard-style Socratic AI mentor platform designed to guide st
 The AI mentor should be direct, intellectually challenging, and never give generic encouragement. It should immediately address misconceptions when a student answers incorrectly, using relatable real-life analogies. The mentor must never give answers away directly. Responses should be written at a 6th grade reading level using everyday words and short sentences.
 
 ## Recent Changes (December 2024)
+- **Math Sprint Mode**: New 15-question math practice quiz accessible from sidebar. Features "Need Help?" button that opens Math Reference Handbook directly to the relevant page when students answer incorrectly.
+- **Math-Only Filter**: Added toggle button on Practice Exams page to filter exclusively for Section VIII (Real Estate Math Calculations) questions.
+- **Math Reference Handbook Enhancement**: Modal now supports `initialPage` prop and custom trigger components for programmatic control and contextual navigation.
 - **Socratic Mentor Response Structure**: Changed from 3-part to 2-part structure (fix confusion + analogy). Removed mandatory Socratic questions - now ends with reinforcing statements instead.
 - **No Follow-up Questions**: Follow-up responses no longer ask questions. Post-processing strips any questions from AI output. Students can use "Ask a General Question" if they need more help.
 - **Color Scheme Updates**: Student's wrong answer now highlighted in red (destructive color) instead of gold. Success states use Mastery Green (#22C55E).
