@@ -584,7 +584,7 @@ export default function Practice() {
                     variant={triggerHint ? "default" : "outline"}
                     className={`flex items-center gap-2 rounded-xl ${
                       triggerHint 
-                        ? "bg-[#DB8B0D] text-white animate-pulse shadow-lg shadow-[#DB8B0D]/30" 
+                        ? "bg-[#DB8B0D] text-white shimmer-hint shadow-md shadow-[#DB8B0D]/20" 
                         : "border-primary text-primary"
                     }`}
                     data-testid="button-request-help"
