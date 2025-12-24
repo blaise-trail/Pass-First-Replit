@@ -10,7 +10,7 @@ const ai = new GoogleGenAI({
 });
 
 // === SIGNAL TYPES ===
-export type SignalType = 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy';
+export type SignalType = 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'amortization';
 
 export interface AnalyzerResult {
   signal: SignalType;
@@ -115,6 +115,7 @@ const VISUAL_ANCHOR_MAP: Record<SignalType, string> = {
   'legal': '/assets/texas-shield.svg',
   'hierarchy': '/assets/trec-hierarchy.svg',
   'keyword': '/assets/t-chart.svg', // Default to T-Chart for definitions
+  'amortization': '/assets/amortization-snowball.svg',
 };
 
 // === ANALYZER AGENT ===
@@ -126,11 +127,18 @@ export function analyzeSignal(question: Question, userSelectedAnswer: string): A
   const options = question.options as Record<string, string>;
   const wrongAnswer = (options[userSelectedAnswer.toLowerCase()] || '').toLowerCase();
   
-  // Math Signal Detection
+  // Math Signal Detection (general finance/calculation keywords)
   const mathKeywords = [
-    'calculate', 'percent', '%', 'commission', 'interest', 'price', 'rate',
-    'appreciation', 'depreciation', 'prorate', 'loan', 'mortgage', 'payment',
-    'amortization', 'equity', 'ltv', 'dti', 'points', 'yield', 'cap rate'
+    'calculate', 'percent', '%', 'commission', 'price', 'rate',
+    'appreciation', 'depreciation', 'prorate', 'equity', 'ltv', 'dti', 'points', 'yield', 'cap rate',
+    'interest', 'loan', 'mortgage', 'payment' // Kept for general finance questions
+  ];
+  
+  // Amortization-specific Signal Detection (higher priority for amortization-specific questions)
+  const amortizationKeywords = [
+    'amortization', 'amortize', 'amortized', 'monthly payment breakdown',
+    'principal and interest', 'payment breakdown', 'early payments', 'late payments',
+    'balloon payment', 'fully amortizing', 'negative amortization'
   ];
   
   // Acreage/Measurement Signal Detection
@@ -162,6 +170,7 @@ export function analyzeSignal(question: Question, userSelectedAnswer: string): A
   const acreageScore = acreageKeywords.filter(k => fullText.includes(k)).length;
   const hierarchyScore = hierarchyKeywords.filter(k => fullText.includes(k)).length;
   const legalScore = legalKeywords.filter(k => fullText.includes(k)).length;
+  const amortizationScore = amortizationKeywords.filter(k => fullText.includes(k)).length;
   
   // Check section for math
   if (section.includes('viii') || section.includes('8') || topic.includes('math')) {
@@ -179,6 +188,7 @@ export function analyzeSignal(question: Question, userSelectedAnswer: string): A
     { signal: 'acreage' as SignalType, score: acreageScore },
     { signal: 'hierarchy' as SignalType, score: hierarchyScore },
     { signal: 'legal' as SignalType, score: legalScore },
+    { signal: 'amortization' as SignalType, score: amortizationScore * 2 }, // Boost amortization priority
   ];
   
   const topSignal = scores.sort((a, b) => b.score - a.score)[0];
@@ -193,14 +203,22 @@ export function analyzeSignal(question: Question, userSelectedAnswer: string): A
     };
   }
   
+  // Get keywords based on signal type
+  const getKeywordsForSignal = (signal: SignalType): string[] => {
+    switch (signal) {
+      case 'math': return mathKeywords;
+      case 'acreage': return acreageKeywords;
+      case 'hierarchy': return hierarchyKeywords;
+      case 'legal': return legalKeywords;
+      case 'amortization': return amortizationKeywords;
+      default: return [];
+    }
+  };
+
   return {
     signal: topSignal.signal,
     confidence: Math.min(topSignal.score / 3, 1),
-    keywords: scores.find(s => s.signal === topSignal.signal)?.score ? 
-      (topSignal.signal === 'math' ? mathKeywords : 
-       topSignal.signal === 'acreage' ? acreageKeywords :
-       topSignal.signal === 'hierarchy' ? hierarchyKeywords : legalKeywords
-      ).filter(k => fullText.includes(k)) : [],
+    keywords: getKeywordsForSignal(topSignal.signal).filter(k => fullText.includes(k)),
     visualAnchor: VISUAL_ANCHOR_MAP[topSignal.signal],
   };
 }
@@ -238,12 +256,24 @@ export async function generateDynamicResponse(
       : ` Use the "Personal Backpack vs. Shared Suitcase" story: Imagine you're packing for a trip WITH your spouse. Your personal backpack holds things you brought FROM HOME (before marriage) or special gifts just for YOU (inheritance, personal gifts). The shared suitcase holds everything you BOUGHT TOGETHER during the trip (marriage). When classifying property, ask: "Did this come from my backpack or our shared suitcase?"`
     : '';
   
-  const signalContext = {
+  // Special metaphor for amortization questions
+  const isAmortizationQuestion = questionText.includes('amortiz') || 
+    questionText.includes('monthly payment') || 
+    (questionText.includes('principal') && questionText.includes('interest'));
+  
+  const amortizationMetaphor = isAmortizationQuestion
+    ? learnerStyle === 'analytical'
+      ? ` Remember: Early Payments = High Interest, Low Principal. Late Payments = Low Interest, High Principal. As the loan balance shrinks, less interest accrues.`
+      : ` Use the "Snowball & Sun" story: Your loan is a snowball, and your monthly payment is the sun. At first, the sun's heat mostly keeps the ice (interest) from growing. As time passes and the snowball melts, more sunlight hits the core (principal) directly. Near the end, the sun destroys the core faster and faster until it's gone.`
+    : '';
+
+  const signalContext: Record<SignalType, string> = {
     'math': 'This is a MATH question. Focus on the calculation method, formula, or numerical relationship the student missed.',
     'acreage': 'This is an ACREAGE/MEASUREMENT question. Focus on land divisions, square footage conversions, or legal description logic.',
     'legal': `This is a TEXAS LAW question. Focus on the legal distinction, rule, or Texas-specific requirement the student confused.${propertyMetaphor}`,
     'hierarchy': 'This is a TREC/REGULATORY question. Focus on the organizational structure, licensing requirements, or enforcement chain.',
     'keyword': 'This is a TERMINOLOGY question. Focus on the precise definition or key distinction between similar terms.',
+    'amortization': `This is an AMORTIZATION question. Focus on how loan payments are divided between principal and interest over time.${amortizationMetaphor}`,
   };
 
   const systemPrompt = `You are a master Real Estate Mentor using the Socratic method. You guide students to understand WITHOUT giving away the answer.

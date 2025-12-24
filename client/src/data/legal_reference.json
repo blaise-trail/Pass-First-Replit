@@ -68,5 +68,18 @@
       { "entity": "Sales Agent", "role": "Works under broker supervision", "analogy": "Player" }
     ],
     "triggers": ["TREC", "broker", "hierarchy", "complaint", "license", "supervise", "legislature"]
+  },
+  "amortization": {
+    "title": "Amortization & Loan Payments",
+    "metaphor": {
+      "analytical": "Early payments = High Interest, Low Principal. Late payments = Low Interest, High Principal. Total Interest decreases as Principal Balance shrinks.",
+      "narrative": "Snowball & Sun: Imagine your loan is a snowball. Your monthly payment is the sun. At first, the sun's heat mostly keeps the ice (interest) from growing. As time passes, the snowball melts, and more sunlight hits the core (principal) directly. Near the end, the sun destroys the core faster and faster until it's gone."
+    },
+    "rules": [
+      { "timing": "Early Payments", "principal": "Low", "interest": "High", "description": "Most of payment goes to interest" },
+      { "timing": "Middle Payments", "principal": "Even", "interest": "Even", "description": "Payment splits more evenly" },
+      { "timing": "Late Payments", "principal": "High", "interest": "Low", "description": "Most of payment goes to principal" }
+    ],
+    "triggers": ["amortization", "amortize", "mortgage payment", "principal", "interest", "loan payment", "monthly payment", "payment breakdown"]
   }
 }

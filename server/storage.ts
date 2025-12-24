@@ -1,14 +1,14 @@
 import { db } from "./db";
 import {
   users, questions, mastery, chatHistory, questionAttempts, masteryChallenge,
-  spacedRepetition, topicPatterns, weeklyAccuracy,
+  spacedRepetition, topicPatterns, weeklyAccuracy, subtopicDifficulty,
   type User, type InsertUser, type Question, type InsertQuestion,
   type Mastery, type ChatMessage, type QuestionAttempt, type InsertQuestionAttempt,
   type MasteryChallenge, type InsertMasteryChallenge, type MasteryStatus,
-  type TopicPattern, type WeeklyAccuracy,
+  type TopicPattern, type WeeklyAccuracy, type SubtopicDifficulty,
   SPACED_REPETITION_INTERVALS
 } from "@shared/schema";
-import { eq, and, desc, sql, gte, lte } from "drizzle-orm";
+import { eq, and, desc, sql, gte, lte, isNull } from "drizzle-orm";
 
 export interface IStorage {
   // User
@@ -75,6 +75,11 @@ export interface IStorage {
   
   // Trophies
   unlockTrophy(userId: number, trophyId: string): Promise<User>;
+  
+  // Adaptive Difficulty (Invisible Hand)
+  getSubtopicDifficulty(userId: number, section: string, subsection?: string): Promise<SubtopicDifficulty | undefined>;
+  updateSubtopicDifficulty(userId: number, section: string, subsection: string | null, isCorrect: boolean): Promise<{ newLevel: number; triggerHint: boolean }>;
+  getQuestionsWithDifficulty(section: string, difficultyLevel: number, limit?: number): Promise<Question[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -816,6 +821,121 @@ export class DatabaseStorage implements IStorage {
     }
     
     return result;
+  }
+
+  // === ADAPTIVE DIFFICULTY (Invisible Hand) ===
+  
+  async getSubtopicDifficulty(userId: number, section: string, subsection?: string): Promise<SubtopicDifficulty | undefined> {
+    // Explicitly handle null vs non-null subsection to avoid matching wrong records
+    const conditions = subsection 
+      ? and(
+          eq(subtopicDifficulty.userId, userId),
+          eq(subtopicDifficulty.section, section),
+          eq(subtopicDifficulty.subsection, subsection)
+        )
+      : and(
+          eq(subtopicDifficulty.userId, userId),
+          eq(subtopicDifficulty.section, section),
+          isNull(subtopicDifficulty.subsection)
+        );
+    
+    const [result] = await db.select()
+      .from(subtopicDifficulty)
+      .where(conditions);
+    
+    return result;
+  }
+
+  async updateSubtopicDifficulty(
+    userId: number, 
+    section: string, 
+    subsection: string | null, 
+    isCorrect: boolean
+  ): Promise<{ newLevel: number; triggerHint: boolean }> {
+    // Get or create the difficulty record
+    let record = await this.getSubtopicDifficulty(userId, section, subsection || undefined);
+    
+    if (!record) {
+      // Create new record with default level 1
+      const [newRecord] = await db.insert(subtopicDifficulty).values({
+        userId,
+        section,
+        subsection,
+        difficultyLevel: 1,
+        consecutiveCorrect: 0,
+        consecutiveWrong: 0,
+      }).returning();
+      record = newRecord;
+    }
+    
+    let newLevel = record.difficultyLevel || 1;
+    let triggerHint = false;
+    let consecutiveCorrect = record.consecutiveCorrect || 0;
+    let consecutiveWrong = record.consecutiveWrong || 0;
+    
+    if (isCorrect) {
+      consecutiveCorrect++;
+      consecutiveWrong = 0;
+      
+      // Streak Up: 3 consecutive correct = level up (max 3)
+      if (consecutiveCorrect >= 3 && newLevel < 3) {
+        newLevel++;
+        consecutiveCorrect = 0; // Reset streak after level up
+      }
+    } else {
+      consecutiveWrong++;
+      consecutiveCorrect = 0;
+      
+      // Safety Net: 2 consecutive wrong = level down + trigger hint
+      if (consecutiveWrong >= 2 && newLevel > 1) {
+        newLevel--;
+        consecutiveWrong = 0; // Reset streak after level down
+        triggerHint = true;
+      } else if (consecutiveWrong >= 2) {
+        // Already at level 1, still trigger hint
+        triggerHint = true;
+        consecutiveWrong = 0;
+      }
+    }
+    
+    // Update the record
+    await db.update(subtopicDifficulty)
+      .set({
+        difficultyLevel: newLevel,
+        consecutiveCorrect,
+        consecutiveWrong,
+        lastUpdated: new Date(),
+      })
+      .where(eq(subtopicDifficulty.id, record.id));
+    
+    return { newLevel, triggerHint };
+  }
+
+  async getQuestionsWithDifficulty(section: string, difficultyLevel: number, limit: number = 10): Promise<Question[]> {
+    // Map difficulty level to cognitive levels
+    // Level 1 = knowledge, Level 2 = application, Level 3 = analysis
+    const cognitiveMap: Record<number, string[]> = {
+      1: ['knowledge'],
+      2: ['knowledge', 'application'],
+      3: ['application', 'analysis'],
+    };
+    
+    const targetCognitive = cognitiveMap[difficultyLevel] || ['knowledge', 'application'];
+    
+    // Get questions from the section, prioritizing by cognitive level
+    const allQuestions = await db.select()
+      .from(questions)
+      .where(eq(questions.section, section));
+    
+    // Sort by cognitive level match and shuffle within groups
+    const sorted = allQuestions.sort((a, b) => {
+      const aMatch = targetCognitive.includes(a.cognitiveLevel || 'knowledge') ? 1 : 0;
+      const bMatch = targetCognitive.includes(b.cognitiveLevel || 'knowledge') ? 1 : 0;
+      if (aMatch !== bMatch) return bMatch - aMatch; // Prioritize matching cognitive level
+      return Math.random() - 0.5; // Random within group
+    });
+    
+    return sorted.slice(0, limit);
   }
 }
 

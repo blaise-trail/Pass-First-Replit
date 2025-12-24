@@ -1,0 +1,41 @@
+This is the final "KISS" intelligence layer for the Replit Agent. By including the SVG code and the "Snowball & Sun" metaphor, we are turning a complex financial concept into a simple, memorable visual.
+
+Master Directive: Adaptive Intelligence, Section VII Drill-Down & Amortization SVG
+1. The "Invisible Hand" (Adaptive Difficulty Logic)
+
+Difficulty Scaling: Implement a hidden difficulty_level (Levels 1–3) for every sub-topic.
+
+Logic:
+
+Streak Up: After 3 consecutive correct answers in a specific sub-topic (e.g., "Points"), increment the level for more complex questions.
+
+Safety Net: If a user misses 2 consecutive questions in a sub-topic, decrement the level and trigger a Socratic Mentor hint.
+
+Filtering: Update the question fetching logic to prioritize questions where difficulty == user.subtopic_level.
+
+2. Progress Snapshot (Section VII Transparency)
+
+UI Update: Make the "National Exam Section" cards on the Dashboard expandable.
+
+Drill Down: When a section (like Section VII: Financing) is expanded, show a clean list of its sub-topics (e.g., Amortization, LTV, Closing Statements) with individual progress bars.
+
+Visual Style: Keep this consistent with the current dashboard—rounded corners and simple semantic colors.
+
+3. Amortization Metaphor & SVG Asset
+
+New Asset (amortization_snowball.svg): Create a simple SVG showing a Snowball (Principal) and a Sun (Monthly Payment).
+
+Visual: Use arrows to show the Sun's heat mostly hitting the "Ice" (Interest) at the start, and the "Core" (Principal) at the end.
+
+Metaphor Integration: Add the "Snowball & Sun" narrative to legal_reference.json.
+
+The Narrative: "At first, most of your payment (the Sun) just keeps the snowball from growing (Interest). As the snowball melts, the Sun hits the core (Principal) harder, melting it faster until it’s gone."
+
+4. Socratic Integration & Persistence
+
+Trigger: If a user opens the SM Chat while on an Amortization question with 0% progress, lead with the Snowball metaphor and display the amortization_snowball.svg.
+
+Dashboard Sync: Ensure that "Leveling Up" in a sub-topic immediately reflects in the "Exam Readiness" percentage.
+
+KISS Strategy Reminder
+We are avoiding new menus or "settings" pages. The student simply clicks Section VII, sees what’s missing, and the app's "Invisible Hand" does the rest.

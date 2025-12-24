@@ -105,6 +105,19 @@ export const weeklyAccuracy = pgTable("weekly_accuracy", {
   accuracyPercent: integer("accuracy_percent").default(0),
 });
 
+// Adaptive difficulty tracking per subtopic (Levels 1-3)
+export const subtopicDifficulty = pgTable("subtopic_difficulty", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  section: text("section").notNull(),
+  subsection: text("subsection"),
+  subtopic: text("subtopic"),
+  difficultyLevel: integer("difficulty_level").default(1), // 1-3
+  consecutiveCorrect: integer("consecutive_correct").default(0),
+  consecutiveWrong: integer("consecutive_wrong").default(0),
+  lastUpdated: timestamp("last_updated").defaultNow(),
+});
+
 // Track mastery challenges and badges
 export const masteryChallenge = pgTable("mastery_challenge", {
   id: serial("id").primaryKey(),
@@ -173,6 +186,7 @@ export const insertMasteryChallengeSchema = createInsertSchema(masteryChallenge)
 export const insertSpacedRepetitionSchema = createInsertSchema(spacedRepetition).omit({ id: true });
 export const insertTopicPatternSchema = createInsertSchema(topicPatterns).omit({ id: true });
 export const insertWeeklyAccuracySchema = createInsertSchema(weeklyAccuracy).omit({ id: true });
+export const insertSubtopicDifficultySchema = createInsertSchema(subtopicDifficulty).omit({ id: true, lastUpdated: true });
 
 // === EXPLICIT API CONTRACT TYPES ===
 export type User = typeof users.$inferSelect;
@@ -192,6 +206,8 @@ export type InsertSpacedRepetition = z.infer<typeof insertSpacedRepetitionSchema
 export type TopicPattern = typeof topicPatterns.$inferSelect;
 export type InsertTopicPattern = z.infer<typeof insertTopicPatternSchema>;
 export type WeeklyAccuracy = typeof weeklyAccuracy.$inferSelect;
+export type SubtopicDifficulty = typeof subtopicDifficulty.$inferSelect;
+export type InsertSubtopicDifficulty = z.infer<typeof insertSubtopicDifficultySchema>;
 
 // Mastery status types with new thresholds
 export type MasteryStatus = 'mastered' | 'proficient' | 'developing' | 'needs_attention';

@@ -16,8 +16,9 @@ import tChartSvg from "@/assets/t-chart.svg";
 import acreageLogicSvg from "@/assets/acreage-logic.svg";
 import texasShieldSvg from "@/assets/texas-shield.svg";
 import trecHierarchySvg from "@/assets/trec-hierarchy.svg";
+import amortizationSnowballSvg from "@/assets/amortization-snowball.svg";
 
-type SignalType = 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'none';
+type SignalType = 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'amortization' | 'none';
 
 const SIGNAL_CONFIG: Record<SignalType, { 
   label: string; 
@@ -56,6 +57,13 @@ const SIGNAL_CONFIG: Record<SignalType, {
     icon: BookOpen,
     color: 'bg-gray-500/10 text-gray-600 border-gray-200 dark:text-gray-400',
     svg: null,
+  },
+  amortization: {
+    label: 'Amortization Signal',
+    icon: Calculator,
+    color: 'bg-cyan-500/10 text-cyan-600 border-cyan-200 dark:text-cyan-400',
+    svg: amortizationSnowballSvg,
+    handbookPage: 2, // Mortgage Payment Calculations page
   },
   none: {
     label: '',
@@ -386,7 +394,7 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
                     {msg.role === 'ai' ? renderMessageWithFormatting(msg.text) : msg.text}
                   </div>
                   
-                  {msg.role === 'ai' && (msg.signal === 'math' || msg.signal === 'acreage') && (
+                  {msg.role === 'ai' && (msg.signal === 'math' || msg.signal === 'acreage' || msg.signal === 'amortization') && (
                     <div className="mt-3">
                       <MathReferenceModal
                         initialPage={msg.handbookPage || 0}

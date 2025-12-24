@@ -717,11 +717,21 @@ Example format: "Correct. Remember, in Texas, [relevant fact]. Ready for the nex
       
       // Update spaced repetition and check if question just became mastered (consecutive_correct went 1->2)
       const becameMastered = await storage.updateSpacedRepetitionAndCheckMastery(userId, questionId, isCorrect);
+      
+      // Adaptive Difficulty (Invisible Hand): Update difficulty level based on streak
+      const difficultyUpdate = await storage.updateSubtopicDifficulty(
+        userId, 
+        section, 
+        subsection || null, 
+        isCorrect
+      );
 
       res.json({ 
         attempt, 
         sectionMastery: masteryStats,
         becameMastered, // True if this question just hit 2 consecutive correct answers
+        difficultyLevel: difficultyUpdate.newLevel,
+        triggerHint: difficultyUpdate.triggerHint, // True if 2 consecutive wrong - show SM hint
       });
     } catch (err) {
       console.error("Error recording attempt:", err);

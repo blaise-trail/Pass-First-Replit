@@ -1,0 +1,41 @@
+Here is the updated Master Directive for the Replit Agent. This includes the "Invisible Hand" (Adaptive Difficulty) logic, the Progress Snapshot for deeper transparency, and the Socratic integration for those newly identified weak spots.
+
+Master Directive: Adaptive Intelligence & Progress Snapshot (KISS Protocol)
+1. The "Invisible Hand" (Adaptive Difficulty Logic)
+
+Difficulty Scaling: Implement a hidden difficulty_level (Levels 1–3) for every sub-topic in the user's profile.
+
+Logic: * Streak Up: After 3 consecutive correct answers in a specific sub-topic (e.g., "Points"), increment the level to provide more complex, multi-step questions.
+
+Safety Net: If a user misses 2 consecutive questions in a sub-topic, decrement the level and trigger a Socratic Mentor hint with a foundational "Visual Anchor."
+
+Filtering: Modify the question fetching logic to prioritize questions where difficulty == user.subtopic_level.
+
+2. Progress Snapshot (Section VII Transparency)
+
+UI Update: Make the "National Exam Section" cards on the Dashboard expandable.
+
+Drill Down: When a section (like Section VII: Financing) is expanded, show a clean list of its sub-topics (e.g., Amortization, LTV, Closing Statements) with individual progress bars.
+
+Visual Style: Keep this consistent with the current dashboard—rounded corners and simple semantic colors. No new complex charts.
+
+3. Socratic Mentor "Drill Down" Integration
+
+Initial Primer: If a user opens the SM Chat while looking at a section with 0% progress, the Mentor should offer a "60-second metaphor" for the highest-weighted sub-topic in that category.
+
+Legal/Hierarchy Sync: Ensure the Mentor continues to use the "Referee/Coach/Owner" and "Backpack/Suitcase" metaphors from legal_reference.json when those signals are detected during adaptive scaling.
+
+4. Performance & Persistence
+
+Dashboard Sync: Ensure that "Leveling Up" in a sub-topic immediately reflects in the "Exam Readiness" percentage.
+
+Confetti: Maintain the confetti trigger for "Leveling Up" a sub-topic to provide a sense of achievement.
+
+What to look for after Replit finishes:
+Dashboard Test: Click on Section VII. It should now expand to show you exactly which sub-topics are at 0%.
+
+Adaptive Test: Go to Math Sprint. If you get three "Loan" questions right in a row, the fourth one should be a multi-step problem (e.g., finding the loan amount then the points).
+
+The "Safety Net": If you get those harder ones wrong, the "Need Help?" button should bring the Socratic Mentor in with a T-Chart to reset your foundation.
+
+Would you like me to generate a specific "Amortization" metaphor for the Mentor to use when a student first tackles that 0% Section VII?

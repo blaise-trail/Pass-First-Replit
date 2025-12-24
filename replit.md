@@ -8,16 +8,24 @@ The AI mentor should be direct, intellectually challenging, and never give gener
 
 ## Recent Changes (December 2024)
 
+### Adaptive Intelligence & Amortization (Dec 24)
+- **Invisible Hand (Adaptive Difficulty)**: Hidden difficulty levels (1-3) per subtopic. 3 correct in a row = level up. 2 wrong in a row = level down + SM hint trigger.
+- **subtopicDifficulty Table**: New database table tracking user progress per section/subsection with streak counters.
+- **Amortization Snowball SVG**: New visual aid showing "Snowball & Sun" metaphor for loan amortization (early payments = mostly interest, late payments = mostly principal).
+- **Amortization Signal**: New signal type in orchestrator detects amortization-specific questions and shows snowball SVG.
+- **legal_reference.json Update**: Added "amortization" entry with analytical (payment breakdown formula) and narrative (Snowball & Sun story) metaphors.
+- **Dashboard Section Expansion**: Section cards are expandable to show individual subsection progress bars (already implemented via Collapsible).
+
 ### Logic & Intelligence Sync (Dec 24)
 - **Daily Challenge Integration**: Added "Need Help?" button that appears after wrong answers only, triggering unified SM Chat via openOrchestrated().
 - **Mastery Challenge Conversion**: Changed from bulk submission to immediate feedback per question. User now sees correct/wrong after each answer with confetti on correct.
 - **Confetti Protocol**: Correct answers trigger confetti celebration in Daily Challenge and Mastery Challenge (matching Practice and Math Sprint modes).
 - **Unified SM Chat**: All help interactions now flow through a single SocraticDrawer component. Removed redundant MathSocraticDrawer to eliminate UI clutter.
 - **openOrchestrated() Method**: New entry point for AI-orchestrated responses with signal metadata, visual anchors, and context-aware links.
-- **Inline SVG Rendering**: Visual anchors (T-Chart, Texas Shield, TREC Hierarchy, Acreage Logic) now display inline within chat bubbles based on signal type.
-- **Context-Aware Action Buttons**: Math signals show "Open Math Handbook" button; Legal/Hierarchy signals show "View Legal Cheat Sheet" button.
+- **Inline SVG Rendering**: Visual anchors (T-Chart, Texas Shield, TREC Hierarchy, Acreage Logic, Amortization Snowball) display inline within chat bubbles based on signal type.
+- **Context-Aware Action Buttons**: Math/Amortization signals show "Open Math Handbook" button; Legal/Hierarchy signals show "View Legal Cheat Sheet" button.
 - **Property Metaphors**: Orchestrator uses Two-Container Rule (analytical) or Personal Backpack vs Shared Suitcase story (narrative) for property ownership questions.
-- **legal_reference.json**: Knowledge base with Texas-specific facts (Property Ownership, Homestead, Agency, Timelines, TREC Hierarchy) with analytical and narrative metaphors.
+- **legal_reference.json**: Knowledge base with Texas-specific facts (Property Ownership, Homestead, Agency, Timelines, TREC Hierarchy, Amortization) with analytical and narrative metaphors.
 
 ### Socratic Mentor Orchestrator (Dec 23)
 - **Three-Agent Architecture**: Analyzer (signal classification), Responder (dynamic Socratic hints), Validator (integrity checks)
@@ -53,6 +61,7 @@ The platform is built with a React + Vite frontend and an Express + Node.ts back
 - `chatHistory`: Socratic mentor conversation logs.
 - `spacedRepetition`: Tracks review intervals and consecutive correct answers per question.
 - `topicPatterns`: Stores hit/miss counts and common mistakes.
+- `subtopicDifficulty`: Adaptive difficulty tracking per user/section/subsection with streak counters.
 - `weeklyAccuracy`: Weekly accuracy snapshots for trend detection.
 
 ## External Dependencies
