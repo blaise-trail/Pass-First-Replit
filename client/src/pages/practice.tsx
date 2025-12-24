@@ -193,12 +193,13 @@ export default function Practice() {
 
   // Filter questions based on study track and license type
   const questions = allQuestions.filter(q => {
-    // Filter by license type: Salesperson can't see Section VII (Case Studies)
-    if (user?.track === 'salesperson' && q.section === 'VII') {
+    // Salesperson track: exclude State Section VII (Broker Responsibilities)
+    // but keep National Section VII (Financing & Settlement)
+    if (user?.track === 'salesperson' && q.section === 'VII' && q.courseType === 'state') {
       return false;
     }
     
-    // Filter by study track
+    // Filter by study track - this handles national vs state questions
     if (user?.studyTrack === 'national_only') {
       return q.courseType === 'national';
     }
@@ -477,7 +478,11 @@ export default function Practice() {
                 data-testid={`button-option-${label}`}
               >
                 <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-white border-2 border-inherit flex items-center justify-center font-bold">
+                  <div className={`flex-shrink-0 w-8 h-8 rounded-lg border-2 border-inherit flex items-center justify-center font-bold transition-colors ${
+                    selectedAnswer === key && !answered
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-white dark:bg-background'
+                  }`}>
                     {label}
                   </div>
                   <span className="flex-1 text-base">{text}</span>
