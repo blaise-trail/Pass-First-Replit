@@ -8,12 +8,16 @@ The AI mentor should be direct, intellectually challenging, and never give gener
 
 ## Recent Changes (December 2024)
 
-### KISS Consolidation (Dec 24)
+### Logic & Intelligence Sync (Dec 24)
+- **Daily Challenge Integration**: Added "Need Help?" button that appears after wrong answers only, triggering unified SM Chat via openOrchestrated().
+- **Mastery Challenge Conversion**: Changed from bulk submission to immediate feedback per question. User now sees correct/wrong after each answer with confetti on correct.
+- **Confetti Protocol**: Correct answers trigger confetti celebration in Daily Challenge and Mastery Challenge (matching Practice and Math Sprint modes).
 - **Unified SM Chat**: All help interactions now flow through a single SocraticDrawer component. Removed redundant MathSocraticDrawer to eliminate UI clutter.
 - **openOrchestrated() Method**: New entry point for AI-orchestrated responses with signal metadata, visual anchors, and context-aware links.
 - **Inline SVG Rendering**: Visual anchors (T-Chart, Texas Shield, TREC Hierarchy, Acreage Logic) now display inline within chat bubbles based on signal type.
 - **Context-Aware Action Buttons**: Math signals show "Open Math Handbook" button; Legal/Hierarchy signals show "View Legal Cheat Sheet" button.
-- **legal_reference.json**: New knowledge base with Texas-specific facts (Property Ownership, Homestead, Agency, Timelines, TREC Hierarchy) with analytical and narrative metaphors.
+- **Property Metaphors**: Orchestrator uses Two-Container Rule (analytical) or Personal Backpack vs Shared Suitcase story (narrative) for property ownership questions.
+- **legal_reference.json**: Knowledge base with Texas-specific facts (Property Ownership, Homestead, Agency, Timelines, TREC Hierarchy) with analytical and narrative metaphors.
 
 ### Socratic Mentor Orchestrator (Dec 23)
 - **Three-Agent Architecture**: Analyzer (signal classification), Responder (dynamic Socratic hints), Validator (integrity checks)
