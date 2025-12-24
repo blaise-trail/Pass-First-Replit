@@ -24,6 +24,7 @@ interface NeedHelpDrawerProps {
   displayedLabel?: string;
   learnerStyle?: 'analytical' | 'narrative';
   trigger?: React.ReactNode;
+  recentMathAnswers?: string[]; // For anchoring bias detection
 }
 
 const SIGNAL_CONFIG: Record<SignalType, { 
@@ -70,12 +71,14 @@ export function NeedHelpDrawer({
   displayedLabel,
   learnerStyle = 'narrative',
   trigger,
+  recentMathAnswers = [],
 }: NeedHelpDrawerProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [response, setResponse] = useState<string | null>(null);
   const [signal, setSignal] = useState<SignalType>('keyword');
   const [showVisualAnchor, setShowVisualAnchor] = useState(false);
+  const [anchoringBiasNudge, setAnchoringBiasNudge] = useState<string | null>(null);
 
   const handleOpen = async (open: boolean) => {
     setIsOpen(open);
@@ -91,6 +94,7 @@ export function NeedHelpDrawer({
             userSelectedAnswer,
             displayedLabel,
             learnerStyle,
+            recentMathAnswers,
           }),
         });
         
@@ -103,10 +107,12 @@ export function NeedHelpDrawer({
           signal: SignalType;
           visualAnchor: string | null;
           metaphorStyle: string;
+          anchoringBiasNudge?: string | null;
         };
         
         setResponse(result.response);
         setSignal(result.signal);
+        setAnchoringBiasNudge(result.anchoringBiasNudge || null);
       } catch (error) {
         console.error('Error getting help:', error);
         setResponse("Let's think about this step by step. What principle were you applying when you chose that answer?");
@@ -173,6 +179,24 @@ export function NeedHelpDrawer({
                       className="w-full max-w-md mx-auto"
                       data-testid="img-visual-anchor"
                     />
+                  </Card>
+                )}
+
+                {anchoringBiasNudge && (
+                  <Card className="p-4 bg-amber-500/10 border-amber-300 dark:border-amber-600">
+                    <div className="flex items-start gap-3">
+                      <div className="p-2 bg-amber-500/20 rounded-lg flex-shrink-0">
+                        <Calculator className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium text-amber-700 dark:text-amber-300 mb-1">
+                          Pattern Detected
+                        </p>
+                        <p className="text-sm text-amber-600 dark:text-amber-400" data-testid="text-anchoring-nudge">
+                          {anchoringBiasNudge}
+                        </p>
+                      </div>
+                    </div>
                   </Card>
                 )}
 

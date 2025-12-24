@@ -7,6 +7,14 @@ PassFirst AI is a Harvard-style Socratic AI mentor platform designed to guide st
 The AI mentor should be direct, intellectually challenging, and never give generic encouragement. It should immediately address misconceptions when a student answers incorrectly, using relatable real-life analogies. The mentor must never give answers away directly. Responses should be written at a 6th grade reading level using everyday words and short sentences.
 
 ## Recent Changes (December 2024)
+- **Socratic Mentor Orchestrator**: Three-agent system for "Need Help" cascade flow:
+  - **Analyzer Agent**: Classifies errors into signal types (math, legal, keyword, acreage, hierarchy)
+  - **Responder Agent**: Generates dynamic Socratic responses based on learner style (analytical vs narrative)
+  - **Validator Agent**: Ensures Socratic integrity - blocks answer reveals, enforces question endings
+  - **Anchoring Bias Detection**: Identifies when students repeatedly focus on the same distractor numbers in math questions
+  - **Visual Anchor System**: Maps signals to educational SVGs (t-chart.svg, acreage-logic.svg, texas-shield.svg, trec-hierarchy.svg)
+- **Human Calculator Trophy**: Integrated into dashboard milestone system. Earned by scoring 90%+ on 50-question Math Sprint. Persisted via localStorage.
+- **NeedHelpDrawer Component**: Displays contextual Socratic guidance with signal badges, visual anchors, and anchoring bias nudges.
 - **Math Sprint Mode**: New 15-question math practice quiz accessible from sidebar. Features "Need Help?" button that opens Math Reference Handbook directly to the relevant page when students answer incorrectly.
 - **Math-Only Filter**: Added toggle button on Practice Exams page to filter exclusively for Section VIII (Real Estate Math Calculations) questions.
 - **Math Reference Handbook Enhancement**: Modal now supports `initialPage` prop and custom trigger components for programmatic control and contextual navigation.

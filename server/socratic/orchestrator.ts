@@ -36,6 +36,7 @@ export interface OrchestratorRequest {
   userSelectedAnswer: string;
   learnerStyle?: 'analytical' | 'narrative';
   displayedLabel?: string;
+  recentMathAnswers?: string[]; // For anchoring bias detection
 }
 
 export interface OrchestratorResponse {
@@ -43,6 +44,68 @@ export interface OrchestratorResponse {
   signal: SignalType;
   visualAnchor: string | null;
   metaphorStyle: 'analytical' | 'narrative';
+  anchoringBiasNudge?: string | null; // Cognitive bias detection
+}
+
+// === ANCHORING BIAS DETECTION ===
+// Detects when students repeatedly focus on the same distractor number in math questions
+export interface AnchoringBiasResult {
+  detected: boolean;
+  repeatedValue: string | null;
+  nudgeMessage: string | null;
+}
+
+export function detectAnchoringBias(
+  recentMathAnswers: string[],
+  currentAnswer: string,
+  question: Question
+): AnchoringBiasResult {
+  if (!recentMathAnswers || recentMathAnswers.length < 2) {
+    return { detected: false, repeatedValue: null, nudgeMessage: null };
+  }
+  
+  // Extract numbers from recent answers
+  const extractNumbers = (text: string): string[] => {
+    const matches = text.match(/\$?[\d,]+(?:\.\d+)?%?/g) || [];
+    return matches.map(m => m.replace(/[$,%]/g, '').replace(/,/g, ''));
+  };
+  
+  const options = question.options as Record<string, string>;
+  const currentAnswerText = options[currentAnswer.toLowerCase()] || currentAnswer;
+  const currentNumbers = extractNumbers(currentAnswerText);
+  
+  // Count number occurrences across recent answers
+  const allRecentNumbers: string[] = [];
+  for (const answer of recentMathAnswers.slice(-3)) { // Look at last 3 answers
+    const nums = extractNumbers(answer);
+    allRecentNumbers.push(...nums);
+  }
+  
+  // Check if current answer contains a number that appears frequently
+  const numberCounts: Record<string, number> = {};
+  for (const num of allRecentNumbers) {
+    numberCounts[num] = (numberCounts[num] || 0) + 1;
+  }
+  
+  // Find repeated number in current answer
+  for (const num of currentNumbers) {
+    if (numberCounts[num] && numberCounts[num] >= 2) {
+      // This number has appeared multiple times - anchoring bias detected
+      const context = question.questionText?.toLowerCase().includes('commission') ? 'Commission' :
+                      question.questionText?.toLowerCase().includes('price') ? 'Sales Price' :
+                      question.questionText?.toLowerCase().includes('interest') ? 'Interest' :
+                      question.questionText?.toLowerCase().includes('loan') ? 'Loan Amount' :
+                      'the key value';
+      
+      return {
+        detected: true,
+        repeatedValue: num,
+        nudgeMessage: `I notice you're focusing on ${num}. How does that number relate to ${context}? Sometimes the first number we see isn't the one we need.`,
+      };
+    }
+  }
+  
+  return { detected: false, repeatedValue: null, nudgeMessage: null };
 }
 
 // === VISUAL ANCHOR MAPPING ===
@@ -300,11 +363,21 @@ export async function validateResponse(
 export async function orchestrateSocraticHelp(
   request: OrchestratorRequest
 ): Promise<OrchestratorResponse> {
-  const { question, userSelectedAnswer, learnerStyle = 'narrative', displayedLabel } = request;
+  const { question, userSelectedAnswer, learnerStyle = 'narrative', displayedLabel, recentMathAnswers } = request;
   
   // Step 1: Analyzer Agent
   const analyzerResult = analyzeSignal(question, userSelectedAnswer);
   console.log(`[ORCHESTRATOR] Analyzer: signal=${analyzerResult.signal}, confidence=${analyzerResult.confidence}`);
+  
+  // Step 1.5: Anchoring Bias Detection (for math questions)
+  let anchoringBiasNudge: string | null = null;
+  if (analyzerResult.signal === 'math' || analyzerResult.signal === 'acreage') {
+    const biasResult = detectAnchoringBias(recentMathAnswers || [], userSelectedAnswer, question);
+    if (biasResult.detected) {
+      anchoringBiasNudge = biasResult.nudgeMessage;
+      console.log(`[ORCHESTRATOR] Anchoring bias detected: ${biasResult.repeatedValue}`);
+    }
+  }
   
   // Step 2: Responder Agent
   const responderResult = await generateDynamicResponse(
@@ -325,6 +398,7 @@ export async function orchestrateSocraticHelp(
       signal: analyzerResult.signal,
       visualAnchor: analyzerResult.visualAnchor,
       metaphorStyle: responderResult.metaphorStyle,
+      anchoringBiasNudge,
     };
   }
   
@@ -333,6 +407,7 @@ export async function orchestrateSocraticHelp(
     signal: analyzerResult.signal,
     visualAnchor: analyzerResult.visualAnchor,
     metaphorStyle: responderResult.metaphorStyle,
+    anchoringBiasNudge,
   };
 }
 

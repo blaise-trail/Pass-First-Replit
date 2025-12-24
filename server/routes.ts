@@ -9,7 +9,7 @@ import { SocraticEngineOrchestrator, type UserBehaviorProfile, type QuestionCont
 import { validateQuestionBatch, detectMathInvolved } from "./utils/admin-utils";
 import { normalizeSectionData } from "./utils/pearson-vue-mapping";
 import { generateSocraticResponse, generateInitialReasoningPrompt } from "./socratic/gemini-mentor";
-import { orchestrateSocraticHelp, analyzeSignal, inferLearnerStyle } from "./socratic/orchestrator";
+import { orchestrateSocraticHelp } from "./socratic/orchestrator";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -538,7 +538,7 @@ export async function registerRoutes(
   // This endpoint powers the "Need Help" button with signal classification and visual anchors
   app.post("/api/socratic/orchestrate", async (req, res) => {
     try {
-      const { questionId, userSelectedAnswer, displayedLabel, learnerStyle } = req.body;
+      const { questionId, userSelectedAnswer, displayedLabel, learnerStyle, recentMathAnswers } = req.body;
       
       if (!questionId || !userSelectedAnswer) {
         return res.status(400).json({ message: "questionId and userSelectedAnswer are required" });
@@ -549,15 +549,13 @@ export async function registerRoutes(
         return res.status(404).json({ message: "Question not found" });
       }
 
-      // Analyze the signal type
-      const analyzerResult = analyzeSignal(question, userSelectedAnswer);
-      
-      // Orchestrate the full response
+      // Orchestrate the full response with anchoring bias detection
       const result = await orchestrateSocraticHelp({
         question,
         userSelectedAnswer,
         learnerStyle: learnerStyle || 'narrative',
         displayedLabel,
+        recentMathAnswers: recentMathAnswers || [],
       });
       
       res.json({
@@ -565,6 +563,7 @@ export async function registerRoutes(
         signal: result.signal,
         visualAnchor: result.visualAnchor,
         metaphorStyle: result.metaphorStyle,
+        anchoringBiasNudge: result.anchoringBiasNudge,
       });
     } catch (err) {
       console.error("Error in orchestrator:", err);
