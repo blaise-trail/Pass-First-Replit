@@ -339,44 +339,40 @@ export default function DailyChallenge() {
           </h2>
 
           <div className="space-y-3">
-            {answerOptions.map((option) => {
-              let optionClass = "border-2 p-4 rounded-xl cursor-pointer transition-all ";
-              
-              if (showFeedback) {
-                if (option.key === selectedAnswer) {
-                  optionClass += isCorrect 
-                    ? "border-[#22C55E] bg-[#22C55E]/10" 
-                    : "border-[#1E3A5F] bg-slate-100 dark:bg-slate-800";
-                } else {
-                  optionClass += "border-gray-200 opacity-50";
-                }
-              } else {
-                optionClass += selectedAnswer === option.key 
-                  ? "border-[#1E3A5F] bg-[#1E3A5F]/5" 
-                  : "border-gray-200 hover:border-[#1E3A5F]/50";
-              }
-
-              return (
-                <div
-                  key={option.key}
-                  className={optionClass}
-                  onClick={() => handleSelectAnswer(option.key)}
-                  data-testid={`option-${option.key}`}
-                >
-                  <div className="flex items-start gap-3">
-                    <span className="font-bold text-[#1E3A5F] dark:text-slate-100">{option.label}.</span>
-                    <span className="text-foreground">{option.text}</span>
-                    {showFeedback && option.key === selectedAnswer && (
-                      isCorrect ? (
-                        <CheckCircle className="w-5 h-5 text-[#22C55E] ml-auto" />
-                      ) : (
-                        <XCircle className="w-5 h-5 text-[#1E3A5F] dark:text-slate-300 ml-auto" />
-                      )
-                    )}
+            {answerOptions.map((option) => (
+              <div
+                key={option.key}
+                className={`w-full p-4 rounded-xl border-2 cursor-pointer text-left transition-all ${
+                  selectedAnswer === option.key
+                    ? showFeedback
+                      ? isCorrect
+                        ? 'border-[#22C55E] bg-[#22C55E]/10'
+                        : 'border-destructive bg-destructive/10'
+                      : 'border-primary bg-primary/5'
+                    : 'border-border hover:border-muted-foreground/50'
+                }`}
+                onClick={() => handleSelectAnswer(option.key)}
+                data-testid={`option-${option.key}`}
+              >
+                <div className="flex items-start gap-4">
+                  <div className={`flex-shrink-0 w-8 h-8 rounded-lg border-2 border-inherit flex items-center justify-center font-bold transition-colors ${
+                    selectedAnswer === option.key && !showFeedback
+                      ? 'bg-primary text-primary-foreground'
+                      : 'bg-white dark:bg-background'
+                  }`}>
+                    {option.label}
                   </div>
+                  <span className="flex-1 text-base">{option.text}</span>
+                  {showFeedback && option.key === selectedAnswer && (
+                    isCorrect ? (
+                      <CheckCircle className="w-5 h-5 text-[#22C55E] flex-shrink-0" />
+                    ) : (
+                      <XCircle className="w-5 h-5 text-destructive flex-shrink-0" />
+                    )
+                  )}
                 </div>
-              );
-            })}
+              </div>
+            ))}
           </div>
 
           {/* Success State Celebration: Reinforcement Fact (20% of correct answers) */}

@@ -551,21 +551,25 @@ export default function MathSprint() {
                       key={idx}
                       onClick={() => !answered && setSelectedAnswer(idx)}
                       disabled={answered}
-                      className={`w-full p-4 rounded-md text-left transition-all border ${
+                      className={`w-full p-4 rounded-xl border-2 text-left transition-all ${
                         showCorrect
-                          ? "bg-[#22C55E]/10 border-[#22C55E] text-foreground"
+                          ? "border-[#22C55E] bg-[#22C55E]/10"
                           : showWrong
-                          ? "bg-destructive/10 border-destructive text-foreground"
+                          ? "border-destructive bg-destructive/10"
                           : isSelected
-                          ? "bg-[#1E3A5F]/10 border-[#1E3A5F] dark:bg-[#4A90D9]/10 dark:border-[#4A90D9]"
-                          : "bg-muted/30 border-transparent hover:bg-muted/50"
+                          ? "border-primary bg-primary/5"
+                          : "border-border hover:border-muted-foreground/50"
                       }`}
                       data-testid={`button-option-${idx}`}
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-sm font-semibold">
+                      <div className="flex items-center gap-4">
+                        <div className={`flex-shrink-0 w-8 h-8 rounded-lg border-2 border-inherit flex items-center justify-center font-bold transition-colors ${
+                          isSelected && !answered
+                            ? 'bg-primary text-primary-foreground'
+                            : 'bg-white dark:bg-background'
+                        }`}>
                           {opt.label}
-                        </span>
+                        </div>
                         <span className="flex-1">{opt.text}</span>
                         {showCorrect && <CheckCircle className="w-5 h-5 text-[#22C55E]" />}
                         {showWrong && <XCircle className="w-5 h-5 text-destructive" />}
