@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+  <defs>
+    <style>
+      .navy { fill: #1E3A5F; }
+      .gold { fill: #DB8B0D; }
+      .white { fill: #FFFFFF; }
+      .text-label { font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 600; }
+      .text-symbol { font-family: 'Inter', Arial, sans-serif; font-size: 24px; font-weight: 700; }
+      .text-small { font-family: 'Inter', Arial, sans-serif; font-size: 11px; font-weight: 400; }
+    </style>
+  </defs>
+  
+  <!-- T-Chart Frame -->
+  <!-- Horizontal bar -->
+  <rect x="40" y="100" width="320" height="8" rx="2" class="navy"/>
+  
+  <!-- Vertical bar -->
+  <rect x="196" y="100" width="8" height="160" rx="2" class="navy"/>
+  
+  <!-- Top Box - PART -->
+  <rect x="120" y="20" width="160" height="60" rx="8" class="gold"/>
+  <text x="200" y="45" text-anchor="middle" class="text-label white">PART</text>
+  <text x="200" y="62" text-anchor="middle" class="text-small white">(Sales Price, Commission $)</text>
+  
+  <!-- Bottom Left Box - TOTAL -->
+  <rect x="50" y="130" width="130" height="60" rx="8" class="gold"/>
+  <text x="115" y="155" text-anchor="middle" class="text-label white">TOTAL</text>
+  <text x="115" y="172" text-anchor="middle" class="text-small white">(Whole $)</text>
+  
+  <!-- Bottom Right Box - RATE -->
+  <rect x="220" y="130" width="130" height="60" rx="8" class="gold"/>
+  <text x="285" y="155" text-anchor="middle" class="text-label white">RATE</text>
+  <text x="285" y="172" text-anchor="middle" class="text-small white">(%)</text>
+  
+  <!-- Division symbol on horizontal bar -->
+  <circle cx="90" cy="104" r="12" class="white"/>
+  <text x="90" y="110" text-anchor="middle" class="text-symbol navy">÷</text>
+  
+  <!-- Multiplication symbol on vertical bar -->
+  <circle cx="200" cy="220" r="12" class="white"/>
+  <text x="200" y="226" text-anchor="middle" class="text-symbol navy">×</text>
+  
+  <!-- Formula hint at bottom -->
+  <text x="200" y="280" text-anchor="middle" class="text-small navy">PART = TOTAL × RATE | TOTAL = PART ÷ RATE | RATE = PART ÷ TOTAL</text>
+</svg>

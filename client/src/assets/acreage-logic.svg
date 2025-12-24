@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340" width="400" height="340">
+  <defs>
+    <style>
+      .navy { fill: #1E3A5F; }
+      .navy-stroke { stroke: #1E3A5F; fill: none; }
+      .gold { fill: #DB8B0D; }
+      .gold-stroke { stroke: #DB8B0D; }
+      .white { fill: #FFFFFF; }
+      .text-title { font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 700; }
+      .text-label { font-family: 'Inter', Arial, sans-serif; font-size: 12px; font-weight: 600; }
+      .text-acres { font-family: 'Inter', Arial, sans-serif; font-size: 11px; font-weight: 500; }
+      .text-callout { font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 700; }
+    </style>
+  </defs>
+  
+  <!-- Main Section Square -->
+  <rect x="60" y="40" width="280" height="220" rx="4" class="navy-stroke" stroke-width="4"/>
+  
+  <!-- Quadrant dividers (Gold lines) -->
+  <line x1="200" y1="40" x2="200" y2="260" class="gold-stroke" stroke-width="2"/>
+  <line x1="60" y1="150" x2="340" y2="150" class="gold-stroke" stroke-width="2"/>
+  
+  <!-- Section Title -->
+  <text x="200" y="25" text-anchor="middle" class="text-title navy">1 SECTION (640 ACRES)</text>
+  
+  <!-- Quadrant labels -->
+  <!-- NW -->
+  <text x="130" y="100" text-anchor="middle" class="text-acres navy">NW 1/4</text>
+  <text x="130" y="115" text-anchor="middle" class="text-label gold">160 ACRES</text>
+  
+  <!-- NE -->
+  <text x="270" y="100" text-anchor="middle" class="text-acres navy">NE 1/4</text>
+  <text x="270" y="115" text-anchor="middle" class="text-acres navy">160 Acres</text>
+  
+  <!-- SW -->
+  <text x="130" y="200" text-anchor="middle" class="text-acres navy">SW 1/4</text>
+  <text x="130" y="215" text-anchor="middle" class="text-acres navy">160 Acres</text>
+  
+  <!-- SE -->
+  <text x="270" y="200" text-anchor="middle" class="text-acres navy">SE 1/4</text>
+  <text x="270" y="215" text-anchor="middle" class="text-acres navy">160 Acres</text>
+  
+  <!-- Callout Box -->
+  <rect x="100" y="280" width="200" height="40" rx="8" class="gold"/>
+  <text x="200" y="305" text-anchor="middle" class="text-callout white">1 ACRE = 43,560 SQ FT</text>
+  
+  <!-- Conversion hints -->
+  <text x="200" y="335" text-anchor="middle" class="text-acres navy">Mile = 5,280 ft | Section = 1 sq mile | Township = 36 Sections</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <style>
+      .navy { fill: #1E3A5F; }
+      .gold { fill: #DB8B0D; }
+      .white { fill: #FFFFFF; }
+      .navy-stroke { stroke: #1E3A5F; fill: none; }
+      .gold-stroke { stroke: #DB8B0D; fill: none; }
+      .text-title { font-family: 'Inter', Arial, sans-serif; font-size: 14px; font-weight: 700; }
+      .text-label { font-family: 'Inter', Arial, sans-serif; font-size: 12px; font-weight: 600; }
+      .text-small { font-family: 'Inter', Arial, sans-serif; font-size: 10px; font-weight: 500; }
+      .text-action { font-family: 'Inter', Arial, sans-serif; font-size: 9px; font-weight: 400; font-style: italic; }
+    </style>
+  </defs>
+  
+  <!-- Title -->
+  <text x="200" y="25" text-anchor="middle" class="text-title navy">TREC HIERARCHY</text>
+  
+  <!-- Tier 1: Governor -->
+  <rect x="140" y="45" width="120" height="45" rx="8" class="gold"/>
+  <text x="200" y="70" text-anchor="middle" class="text-title white">GOVERNOR</text>
+  <text x="200" y="83" text-anchor="middle" class="text-small white">of Texas</text>
+  
+  <!-- Arrow 1 -->
+  <line x1="200" y1="90" x2="200" y2="115" class="navy-stroke" stroke-width="2"/>
+  <polygon points="200,125 195,115 205,115" class="navy"/>
+  <text x="230" y="110" class="text-action navy">Appoints</text>
+  
+  <!-- Tier 2: Commissioners -->
+  <rect x="100" y="130" width="200" height="55" rx="8" class="navy"/>
+  <text x="200" y="152" text-anchor="middle" class="text-title white">9 COMMISSIONERS</text>
+  <text x="200" y="170" text-anchor="middle" class="text-small gold">6 Brokers + 3 Public Members</text>
+  
+  <!-- Arrow 2 -->
+  <line x1="200" y1="185" x2="200" y2="210" class="navy-stroke" stroke-width="2"/>
+  <polygon points="200,220 195,210 205,210" class="navy"/>
+  <text x="230" y="205" class="text-action navy">Oversee</text>
+  
+  <!-- Tier 3: TREC -->
+  <rect x="80" y="225" width="240" height="55" rx="8" class="gold"/>
+  <text x="200" y="250" text-anchor="middle" class="text-title white">TREC</text>
+  <text x="200" y="268" text-anchor="middle" class="text-small white">Texas Real Estate Commission</text>
+  
+  <!-- Bottom info boxes -->
+  <rect x="40" y="290" width="100" height="25" rx="4" class="navy"/>
+  <text x="90" y="307" text-anchor="middle" class="text-small white">Licensing</text>
+  
+  <rect x="150" y="290" width="100" height="25" rx="4" class="navy"/>
+  <text x="200" y="307" text-anchor="middle" class="text-small white">Education</text>
+  
+  <rect x="260" y="290" width="100" height="25" rx="4" class="navy"/>
+  <text x="310" y="307" text-anchor="middle" class="text-small white">Enforcement</text>
+</svg>

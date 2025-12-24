@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <defs>
+    <style>
+      .navy { fill: #1E3A5F; }
+      .gold { fill: #DB8B0D; }
+      .white { fill: #FFFFFF; }
+      .text-title { font-family: 'Inter', Arial, sans-serif; font-size: 13px; font-weight: 700; }
+      .text-label { font-family: 'Inter', Arial, sans-serif; font-size: 11px; font-weight: 600; }
+      .text-small { font-family: 'Inter', Arial, sans-serif; font-size: 10px; font-weight: 400; }
+    </style>
+  </defs>
+  
+  <!-- Outer label - SEPARATE PROPERTY -->
+  <text x="200" y="25" text-anchor="middle" class="text-title navy">SEPARATE PROPERTY</text>
+  <text x="200" y="42" text-anchor="middle" class="text-small navy">(Owned Before Marriage, Gifts, Inheritance)</text>
+  
+  <!-- Shield shape -->
+  <path d="M200 60 
+           L320 80 
+           L320 160 
+           Q320 220 200 280 
+           Q80 220 80 160 
+           L80 80 
+           Z" 
+        class="navy"/>
+  
+  <!-- Inner shield highlight -->
+  <path d="M200 75 
+           L300 92 
+           L300 158 
+           Q300 208 200 260 
+           Q100 208 100 158 
+           L100 92 
+           Z" 
+        fill="#2A4A6F"/>
+  
+  <!-- Shield content -->
+  <text x="200" y="140" text-anchor="middle" class="text-title gold">COMMUNITY</text>
+  <text x="200" y="160" text-anchor="middle" class="text-title gold">PROPERTY</text>
+  <text x="200" y="185" text-anchor="middle" class="text-small white">(Acquired During Marriage)</text>
+  
+  <!-- Texas star -->
+  <polygon points="200,200 203,210 214,210 205,217 208,228 200,222 192,228 195,217 186,210 197,210" class="gold"/>
+  
+  <!-- Bottom labels -->
+  <rect x="50" y="290" width="140" height="25" rx="4" class="gold"/>
+  <text x="120" y="307" text-anchor="middle" class="text-label white">50/50 Split</text>
+  
+  <rect x="210" y="290" width="140" height="25" rx="4" class="navy"/>
+  <text x="280" y="307" text-anchor="middle" class="text-label white">Stays Separate</text>
+</svg>
