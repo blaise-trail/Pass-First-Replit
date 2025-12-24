@@ -6,7 +6,7 @@
     "options": ["$280,000", "$70,000", "$437,500", "$300,000"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: Total ($350,000) × Rate (0.80) = Part ($280,000)."
+    "explanation": "Total ($350,000) × Rate (0.80) = Part ($280,000)."
   },
   {
     "id": "math_002",
@@ -15,7 +15,7 @@
     "options": ["600 sq. ft.", "80,000 sq. ft.", "1,200 sq. ft.", "40,000 sq. ft."],
     "correctIndex": 1,
     "handbookPage": 2,
-    "explanation": "Page 2: 'AND' in dimensions implies multiplication for area (200 × 400)."
+    "explanation": "'AND' in dimensions implies multiplication for area (200 × 400)."
   },
   {
     "id": "math_003",
@@ -24,7 +24,7 @@
     "options": ["$11.83", "$12.00", "$144.00", "$360.00"],
     "correctIndex": 1,
     "handbookPage": 3,
-    "explanation": "Page 3: Step 1 (Divide) -> $4,320 / 360 = $12.00 per day."
+    "explanation": "Step 1 (Divide) -> $4,320 / 360 = $12.00 per day."
   },
   {
     "id": "math_004",
@@ -33,7 +33,7 @@
     "options": ["130,680 sq. ft.", "15,840 sq. ft.", "43,560 sq. ft.", "120,000 sq. ft."],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: 3 Acres × 43,560 (the '7-Eleven' number) = 130,680."
+    "explanation": "3 Acres × 43,560 (the '7-Eleven' number) = 130,680."
   },
   {
     "id": "math_005",
@@ -42,7 +42,7 @@
     "options": ["$198,000", "$200,000", "$162,000", "$210,000"],
     "correctIndex": 1,
     "handbookPage": 2,
-    "explanation": "Page 2: Original = Current / (100% - Loss%). $180,000 / 0.90 = $200,000."
+    "explanation": "Original = Current / (100% - Loss%). $180,000 / 0.90 = $200,000."
   },
   {
     "id": "math_006",
@@ -51,7 +51,7 @@
     "options": ["8%", "12.5%", "5%", "20%"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: Rate = Part / Total. $40,000 / $500,000 = 0.08."
+    "explanation": "Rate = Part / Total. $40,000 / $500,000 = 0.08."
   },
   {
     "id": "math_007",
@@ -60,7 +60,7 @@
     "options": ["$38,000", "$50,000", "$44,000", "$188,000"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: $200k - $12k (comm) - $150k (loan) = $38,000."
+    "explanation": "$200k - $12k (comm) - $150k (loan) = $38,000."
   },
   {
     "id": "math_008",
@@ -69,7 +69,7 @@
     "options": ["$1,050", "$1,000", "$500", "$450"],
     "correctIndex": 0,
     "handbookPage": 3,
-    "explanation": "Page 3: ($1,500 / 30) × 21 days = $1,050."
+    "explanation": "($1,500 / 30) × 21 days = $1,050."
   },
   {
     "id": "math_009",
@@ -78,7 +78,7 @@
     "options": ["40%", "30%", "36%", "10%"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: ($1,800 + $600) / $6,000 = 0.40."
+    "explanation": "($1,800 + $600) / $6,000 = 0.40."
   },
   {
     "id": "math_010",
@@ -87,7 +87,7 @@
     "options": ["40", "640", "160", "43,560"],
     "correctIndex": 1,
     "handbookPage": 2,
-    "explanation": "Page 2: 1 Section = 1 Square Mile = 640 Acres."
+    "explanation": "1 Section = 1 Square Mile = 640 Acres."
   },
   {
     "id": "math_011",
@@ -96,7 +96,7 @@
     "options": ["$15,050", "$14,000", "$15,500", "$13,950"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: $215,000 × 0.07 = $15,050."
+    "explanation": "$215,000 × 0.07 = $15,050."
   },
   {
     "id": "math_012",
@@ -105,7 +105,7 @@
     "options": ["$6,000", "$5,000", "$600", "$12,000"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: $120,000 × 0.05 = $6,000."
+    "explanation": "$120,000 × 0.05 = $6,000."
   },
   {
     "id": "math_013",
@@ -114,7 +114,7 @@
     "options": ["3,333 sq yds", "30,000 sq yds", "10,000 sq yds", "2,500 sq yds"],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: (150 × 200) / 9 = 3,333.33."
+    "explanation": "(150 × 200) / 9 = 3,333.33."
   },
   {
     "id": "math_014",
@@ -123,7 +123,7 @@
     "options": ["$180,000", "$120,000", "$240,000", "$150,000"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: $300,000 × 0.60 = $180,000."
+    "explanation": "$300,000 × 0.60 = $180,000."
   },
   {
     "id": "math_015",
@@ -132,7 +132,7 @@
     "options": ["$2,500", "$250", "$25,000", "$2,050"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: ($100,000 / 100) × 2.50 = $2,500."
+    "explanation": "($100,000 / 100) × 2.50 = $2,500."
   },
   {
     "id": "math_016",
@@ -141,7 +141,7 @@
     "options": ["$2,800", "$800", "$3,600", "$1,000"],
     "correctIndex": 0,
     "handbookPage": 3,
-    "explanation": "Page 3: ($3,600 / 360) × 280 days = $2,800."
+    "explanation": "($3,600 / 360) × 280 days = $2,800."
   },
   {
     "id": "math_017",
@@ -150,7 +150,7 @@
     "options": ["$11,000", "$1,100", "$110,000", "$1,000"],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: 'PER' implies multiplication: 110 × 100 = $11,000."
+    "explanation": "'PER' implies multiplication: 110 × 100 = $11,000."
   },
   {
     "id": "math_018",
@@ -159,7 +159,7 @@
     "options": ["160", "320", "640", "40"],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: 640 Acres / 4 = 160 Acres."
+    "explanation": "640 Acres / 4 = 160 Acres."
   },
   {
     "id": "math_019",
@@ -168,7 +168,7 @@
     "options": ["$250,000", "$240,000", "$360,000", "$280,000"],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: $300,000 / 1.20 = $250,000."
+    "explanation": "$300,000 / 1.20 = $250,000."
   },
   {
     "id": "math_020",
@@ -177,7 +177,7 @@
     "options": ["$3,000", "$300", "$1,500", "$2,000"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: $150,000 × 0.02 = $3,000."
+    "explanation": "$150,000 × 0.02 = $3,000."
   },
   {
     "id": "math_021",
@@ -186,7 +186,7 @@
     "options": ["1,000", "70", "100", "500"],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: 20 × 50 = 1,000."
+    "explanation": "20 × 50 = 1,000."
   },
   {
     "id": "math_022",
@@ -195,7 +195,7 @@
     "options": ["$900", "$300", "$1,200", "$600"],
     "correctIndex": 0,
     "handbookPage": 3,
-    "explanation": "Page 3: ($1,200 / 360) × (360 - 90) = $900."
+    "explanation": "($1,200 / 360) × (360 - 90) = $900."
   },
   {
     "id": "math_023",
@@ -204,7 +204,7 @@
     "options": ["$100,000", "$83,333", "$10,000", "$60,000"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: ($500 × 12) / 0.06 = $100,000."
+    "explanation": "($500 × 12) / 0.06 = $100,000."
   },
   {
     "id": "math_024",
@@ -213,7 +213,7 @@
     "options": ["$2,400", "$6,000", "$3,600", "$4,000"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: $6,000 × 0.40 = $2,400."
+    "explanation": "$6,000 × 0.40 = $2,400."
   },
   {
     "id": "math_025",
@@ -222,7 +222,7 @@
     "options": ["10,890", "43,560", "21,780", "5,445"],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: 43,560 / 4 = 10,890."
+    "explanation": "43,560 / 4 = 10,890."
   },
   {
     "id": "math_026",
@@ -231,7 +231,7 @@
     "options": ["$2,500", "$30,000", "$15,000", "$2,000"],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: ($15 × 2,000) / 12 = $2,500."
+    "explanation": "($15 × 2,000) / 12 = $2,500."
   },
   {
     "id": "math_027",
@@ -240,7 +240,7 @@
     "options": ["$666.67", "$8,000", "$955", "$288.33"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: ($200,000 × 0.04) / 12 = $666.67."
+    "explanation": "($200,000 × 0.04) / 12 = $666.67."
   },
   {
     "id": "math_028",
@@ -249,7 +249,7 @@
     "options": ["$106,383", "$106,000", "$94,000", "$110,000"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: $100,000 / 0.94 = $106,383."
+    "explanation": "$100,000 / 0.94 = $106,383."
   },
   {
     "id": "math_029",
@@ -258,7 +258,7 @@
     "options": ["1", "4", "640", "5,280"],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: 5,280ft = 1 Mile. 1 Sq Mile = 1 Section."
+    "explanation": "5,280ft = 1 Mile. 1 Sq Mile = 1 Section."
   },
   {
     "id": "math_030",
@@ -267,7 +267,7 @@
     "options": ["$200,000", "$112,500", "$187,500", "$150,000"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: $150,000 / 0.75 = $200,000."
+    "explanation": "$150,000 / 0.75 = $200,000."
   },
   {
     "id": "math_031",
@@ -276,7 +276,7 @@
     "options": ["$80,000", "$20,000", "$50,000", "$1.5B"],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: 'AND' = Addition."
+    "explanation": "'AND' = Addition."
   },
   {
     "id": "math_032",
@@ -285,7 +285,7 @@
     "options": ["$300", "$600", "$900", "$0"],
     "correctIndex": 0,
     "handbookPage": 3,
-    "explanation": "Page 3: ($900 / 30) × 10 days = $300."
+    "explanation": "($900 / 30) × 10 days = $300."
   },
   {
     "id": "math_033",
@@ -294,7 +294,7 @@
     "options": ["$240,000", "$2.4M", "$24,000", "$216,000"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: $24,000 / 0.10 = $240,000."
+    "explanation": "$24,000 / 0.10 = $240,000."
   },
   {
     "id": "math_034",
@@ -303,7 +303,7 @@
     "options": ["87,120", "43,560", "21,780", "100,000"],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: 43,560 × 2 = 87,120."
+    "explanation": "43,560 × 2 = 87,120."
   },
   {
     "id": "math_035",
@@ -312,7 +312,7 @@
     "options": ["6%", "5%", "7%", "4%"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: $9,000 / $150,000 = 0.06."
+    "explanation": "$9,000 / $150,000 = 0.06."
   },
   {
     "id": "math_036",
@@ -321,7 +321,7 @@
     "options": ["$6,000", "$600", "$60,000", "$2,000"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: ($200,000 / 100) × 3 = $6,000."
+    "explanation": "($200,000 / 100) × 3 = $6,000."
   },
   {
     "id": "math_037",
@@ -330,7 +330,7 @@
     "options": ["$200,000", "$192,000", "$128,000", "$180,000"],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: $160,000 / 0.80 = $200,000."
+    "explanation": "$160,000 / 0.80 = $200,000."
   },
   {
     "id": "math_038",
@@ -339,7 +339,7 @@
     "options": ["$120,000", "$12,000", "$1.2M", "$100,000"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: 120 × $1,000 = $120,000."
+    "explanation": "120 × $1,000 = $120,000."
   },
   {
     "id": "math_039",
@@ -348,7 +348,7 @@
     "options": ["$2,500", "$250", "$25,000", "$1,000"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: $250,000 × 0.01 = $2,500."
+    "explanation": "$250,000 × 0.01 = $2,500."
   },
   {
     "id": "math_040",
@@ -357,7 +357,7 @@
     "options": ["7,500 sq ft", "200 sq ft", "400 sq ft", "10,000 sq ft"],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: 50 × 150 = 7,500."
+    "explanation": "50 × 150 = 7,500."
   },
   {
     "id": "math_041",
@@ -366,7 +366,7 @@
     "options": ["$0", "$2,000", "$1,000", "$500"],
     "correctIndex": 0,
     "handbookPage": 3,
-    "explanation": "Page 3: Seller lived there all 360 days. Buyer owes nothing."
+    "explanation": "Seller lived there all 360 days. Buyer owes nothing."
   },
   {
     "id": "math_042",
@@ -375,7 +375,7 @@
     "options": ["80%", "20%", "75%", "90%"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: ($400,000 - $80,000) / $400,000 = 0.80."
+    "explanation": "($400,000 - $80,000) / $400,000 = 0.80."
   },
   {
     "id": "math_043",
@@ -384,7 +384,7 @@
     "options": ["6%", "5%", "7%", "4%"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: $9,000 / $150,000 = 0.06."
+    "explanation": "$9,000 / $150,000 = 0.06."
   },
   {
     "id": "math_044",
@@ -393,7 +393,7 @@
     "options": ["$50,000", "$5,000", "$2,000", "$500,000"],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: 5 × 10,000 = $50,000."
+    "explanation": "5 × 10,000 = $50,000."
   },
   {
     "id": "math_045",
@@ -402,7 +402,7 @@
     "options": ["$3,000", "$300", "$30,000", "$1,000"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: $100,000 × 0.03 = $3,000."
+    "explanation": "$100,000 × 0.03 = $3,000."
   },
   {
     "id": "math_046",
@@ -411,7 +411,7 @@
     "options": ["$9,000", "$18,000", "$6,000", "$3,000"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: ($300,000 × 0.06) × 0.50 = $9,000."
+    "explanation": "($300,000 × 0.06) × 0.50 = $9,000."
   },
   {
     "id": "math_047",
@@ -420,7 +420,7 @@
     "options": ["5,280", "1,760", "43,560", "1,000"],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: 1 Mile = 5,280 Feet."
+    "explanation": "1 Mile = 5,280 Feet."
   },
   {
     "id": "math_048",
@@ -429,7 +429,7 @@
     "options": ["$1,400", "$1,000", "$1,500", "$1,200"],
     "correctIndex": 0,
     "handbookPage": 1,
-    "explanation": "Page 1: $5,000 × 0.28 = $1,400."
+    "explanation": "$5,000 × 0.28 = $1,400."
   },
   {
     "id": "math_049",
@@ -438,7 +438,7 @@
     "options": ["$900", "$1,800", "$0", "$450"],
     "correctIndex": 0,
     "handbookPage": 3,
-    "explanation": "Page 3: ($1,800 / 360) × 180 = $900."
+    "explanation": "($1,800 / 360) × 180 = $900."
   },
   {
     "id": "math_050",
@@ -447,6 +447,6 @@
     "options": ["$250,000", "$225,000", "$150,000", "$300,000"],
     "correctIndex": 0,
     "handbookPage": 2,
-    "explanation": "Page 2: $200,000 × 1.25 = $250,000."
+    "explanation": "$200,000 × 1.25 = $250,000."
   }
 ]

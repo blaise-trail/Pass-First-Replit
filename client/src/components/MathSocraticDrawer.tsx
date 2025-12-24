@@ -171,14 +171,19 @@ export function MathSocraticDrawer({
       </DrawerTrigger>
       <DrawerContent className="max-h-[85vh]">
         <div className="mx-auto w-full max-w-2xl px-4 pb-8">
-          <DrawerHeader className="text-center">
-            <DrawerTitle className="flex items-center justify-center gap-2 text-[#1E3A5F] dark:text-[#4A90D9]">
-              <Calculator className="w-5 h-5" />
-              Math Mentor
-            </DrawerTitle>
-            <DrawerDescription>
-              Let me guide you to the answer
-            </DrawerDescription>
+          <DrawerHeader className="pb-2">
+            <div className="flex items-center justify-between gap-2">
+              <DrawerTitle className="flex items-center gap-2 text-[#1E3A5F] dark:text-[#4A90D9]">
+                <Calculator className="w-5 h-5" />
+                Math Mentor
+              </DrawerTitle>
+              {response && (
+                <Badge variant="outline" className={`gap-1 ${config.color}`}>
+                  <IconComponent className="w-3 h-3" />
+                  {config.label}
+                </Badge>
+              )}
+            </div>
           </DrawerHeader>
 
           <div className="space-y-4">
@@ -189,12 +194,6 @@ export function MathSocraticDrawer({
               </div>
             ) : response ? (
               <>
-                <div className="flex items-center justify-center">
-                  <Badge variant="outline" className={`gap-1 ${config.color}`}>
-                    <IconComponent className="w-3 h-3" />
-                    {config.label}
-                  </Badge>
-                </div>
 
                 <Card className="p-4 bg-muted/30">
                   <img 

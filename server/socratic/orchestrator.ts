@@ -276,7 +276,7 @@ Generate a Socratic response that guides the student to discover their error. En
       config: {
         systemInstruction: systemPrompt,
         temperature: 0.7,
-        maxOutputTokens: 1024,
+        maxOutputTokens: 2048,
       },
     });
     
