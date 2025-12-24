@@ -1,15 +1,17 @@
 import { useState, useEffect, useRef, useImperativeHandle, forwardRef } from "react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetClose } from "@/components/ui/sheet";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { Send, Sparkles, X, MessageCircleQuestion, BookOpen, Calculator, Scale, Building2, AlertTriangle } from "lucide-react";
+import { Send, Sparkles, X, MessageCircleQuestion, BookOpen, Calculator, Scale, Building2, AlertTriangle, ZoomIn } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { motion } from "framer-motion";
 import { MathReferenceModal } from "@/components/MathReferenceModal";
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import tChartSvg from "@/assets/t-chart.svg";
 import acreageLogicSvg from "@/assets/acreage-logic.svg";
 import texasShieldSvg from "@/assets/texas-shield.svg";
@@ -154,6 +156,7 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
   const [isNewSessionFlag, setIsNewSessionFlag] = useState(false);
   const [hasCognitiveAlert, setHasCognitiveAlert] = useState(false);
   const [isGlobalMode, setIsGlobalMode] = useState(false);
+  const [expandedImage, setExpandedImage] = useState<{ src: string; alt: string } | null>(null);
   
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -334,13 +337,24 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
                   )}
                   
                   {msg.role === 'ai' && signalConfig?.svg && (
-                    <Card className="mb-3 p-3 bg-muted/30 w-full max-w-[88%]">
+                    <Card 
+                      className="mb-3 p-3 bg-muted/30 w-full max-w-[88%] cursor-pointer group relative"
+                      onClick={() => setExpandedImage({ 
+                        src: signalConfig.svg!, 
+                        alt: `${signalConfig.label} Visual Aid` 
+                      })}
+                      data-testid="card-visual-anchor"
+                    >
                       <img 
                         src={signalConfig.svg} 
                         alt={`${signalConfig.label} Visual Aid`}
                         className="w-full max-w-xs mx-auto"
                         data-testid="img-visual-anchor"
                       />
+                      <div className="absolute bottom-2 right-2 bg-background/80 rounded-full p-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <ZoomIn className="w-4 h-4 text-muted-foreground" />
+                      </div>
+                      <p className="text-xs text-center text-muted-foreground mt-2">Click to enlarge</p>
                     </Card>
                   )}
                   
@@ -372,7 +386,7 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
                     {msg.role === 'ai' ? renderMessageWithFormatting(msg.text) : msg.text}
                   </div>
                   
-                  {msg.role === 'ai' && msg.signal === 'math' && (
+                  {msg.role === 'ai' && (msg.signal === 'math' || msg.signal === 'acreage') && (
                     <div className="mt-3">
                       <MathReferenceModal
                         initialPage={msg.handbookPage || 0}
@@ -473,6 +487,23 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
           </Button>
         </div>
       </SheetContent>
+      
+      {/* Image Expand Modal */}
+      <Dialog open={!!expandedImage} onOpenChange={(open) => !open && setExpandedImage(null)}>
+        <DialogContent className="max-w-3xl p-2 bg-background">
+          <VisuallyHidden>
+            <DialogTitle>{expandedImage?.alt || 'Visual Aid'}</DialogTitle>
+          </VisuallyHidden>
+          {expandedImage && (
+            <img 
+              src={expandedImage.src} 
+              alt={expandedImage.alt}
+              className="w-full h-auto max-h-[80vh] object-contain"
+              data-testid="img-expanded-visual"
+            />
+          )}
+        </DialogContent>
+      </Dialog>
     </Sheet>
   );
 });
