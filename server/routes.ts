@@ -1025,8 +1025,9 @@ Example format: "Correct. Remember, in Texas, [relevant fact]. Ready for the nex
           subsectionCode = parts.slice(1).join('.') || 'General'; // e.g., "A"
         }
         
-        // Filter Section VII for salesperson track
-        if (user?.track === 'salesperson' && sectionCode === 'VII') return;
+        // Filter State Section VII (Broker Case Studies) for salesperson track
+        // National Section VII (Financing) is available to everyone
+        if (user?.track === 'salesperson' && sectionCode === 'VII' && isTexas) return;
         
         // Create unique key combining type + section
         const mapKey = isTexas ? `texas:${sectionCode}` : `national:${sectionCode}`;
