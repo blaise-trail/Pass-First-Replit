@@ -19,6 +19,7 @@ export const users = pgTable("users", {
   onboardingComplete: boolean("onboarding_complete").default(false),
   examDate: timestamp("exam_date"),
   baselineConfidence: jsonb("baseline_confidence"), // { law: 5, ethics: 8, ... }
+  trophies: jsonb("trophies").default('{}'), // { "human-calculator": "2024-12-24T00:00:00Z", ... }
   createdAt: timestamp("created_at").defaultNow(),
 });
 

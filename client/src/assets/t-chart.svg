@@ -34,16 +34,16 @@
   
   <!-- Division symbol on left side of horizontal bar -->
   <circle cx="115" cy="104" r="12" class="white"/>
-  <text x="115" y="110" text-anchor="middle" class="text-symbol navy">÷</text>
+  <text x="115" y="110" text-anchor="middle" class="text-symbol navy">&#247;</text>
   
   <!-- Division symbol on right side of horizontal bar -->
   <circle cx="285" cy="104" r="12" class="white"/>
-  <text x="285" y="110" text-anchor="middle" class="text-symbol navy">÷</text>
+  <text x="285" y="110" text-anchor="middle" class="text-symbol navy">&#247;</text>
   
   <!-- Multiplication symbol on vertical bar -->
   <circle cx="200" cy="220" r="12" class="white"/>
-  <text x="200" y="226" text-anchor="middle" class="text-symbol navy">×</text>
+  <text x="200" y="226" text-anchor="middle" class="text-symbol navy">&#215;</text>
   
   <!-- Formula hint at bottom -->
-  <text x="200" y="280" text-anchor="middle" class="text-small navy">PART = TOTAL × RATE | TOTAL = PART ÷ RATE | RATE = PART ÷ TOTAL</text>
+  <text x="200" y="280" text-anchor="middle" class="text-small navy">PART = TOTAL &#215; RATE  |  TOTAL = PART &#247; RATE  |  RATE = PART &#247; TOTAL</text>
 </svg>

@@ -171,7 +171,7 @@ export function MathSocraticDrawer({
           </Button>
         )}
       </DrawerTrigger>
-      <DrawerContent className="max-h-[85vh] flex flex-col">
+      <DrawerContent className="max-h-[85vh] min-h-[50vh] flex flex-col">
         <div className="mx-auto w-full max-w-2xl px-4 flex-shrink-0">
           <DrawerHeader className="pb-2">
             <div className="flex items-center justify-between gap-2">
@@ -192,8 +192,8 @@ export function MathSocraticDrawer({
         <div className="flex-1 overflow-y-auto px-4">
           <div className="mx-auto w-full max-w-2xl space-y-4">
             {isLoading ? (
-              <div className="flex flex-col items-center justify-center py-12 gap-4">
-                <Loader2 className="w-8 h-8 animate-spin text-[#DB8B0D]" />
+              <div className="flex flex-col items-center justify-center py-16 gap-4">
+                <Loader2 className="w-10 h-10 animate-spin text-[#DB8B0D]" />
                 <p className="text-sm text-muted-foreground">Analyzing your approach...</p>
               </div>
             ) : response ? (
@@ -258,17 +258,15 @@ export function MathSocraticDrawer({
           </div>
         </div>
 
-        {response && (
-          <div className="flex-shrink-0 px-4 py-4 border-t bg-background">
-            <div className="mx-auto w-full max-w-2xl flex justify-center">
-              <DrawerClose asChild>
-                <Button variant="default" data-testid="button-close-help">
-                  Got It
-                </Button>
-              </DrawerClose>
-            </div>
+        <div className="flex-shrink-0 px-4 py-4 border-t bg-background">
+          <div className="mx-auto w-full max-w-2xl flex justify-center">
+            <DrawerClose asChild>
+              <Button variant="default" data-testid="button-close-help">
+                {isLoading ? "Cancel" : "Got It"}
+              </Button>
+            </DrawerClose>
           </div>
-        )}
+        </div>
       </DrawerContent>
     </Drawer>
   );

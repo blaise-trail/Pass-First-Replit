@@ -1,0 +1,43 @@
+That is a smart move. Batching these updates keeps the code clean and prevents the Replit Agent from having to rewrite the same files multiple times.
+
+By adding the Texas Shield logic now, you're extending the "Sundar Architecture" from just Math into the Legal/Contracts portion of the exam. This is where students often struggle with the difference between community and separate property.
+
+Copy/Paste this "Mega-Update" into the Replit Agent:
+Task: Implement Trophy Celebration and Texas Shield Legal Logic
+
+1. Human Calculator Celebration:
+
+In the Math Sprint logic: If score >= 90% for 50 questions, trigger unlockTrophy('human-calculator').
+
+Fire a Gold (#DB8B0D) and Navy (#1E3A5F) burst using canvas-confetti.
+
+Show a modal: "New Trophy: Human Calculator! Master of the T-Chart."
+
+2. Texas Shield (Legal Signal) Logic:
+
+Update the Analyzer Agent to detect keywords like "Inheritance," "Gift," "Marriage," or "Community Property."
+
+Signal: Tag these as Legal Signal.
+
+Visual Anchor: When this signal is triggered, display /assets/texas-shield.svg.
+
+3. Responder Agent (Legal Socratic Hint):
+
+If a student misses a property ownership question:
+
+Persona: Socratic Mentor.
+
+Metaphor (Narrative): Use the "Personal Backpack vs. Shared Suitcase" analogy.
+
+Hint: "Think of the Shield. Items you brought into the marriage or received as a gift go inside your personal 'Separate' backpack. Everything earned during the marriage goes into the 'Community' suitcase. If the property was a gift to just the husband, which container does it land in?"
+
+4. Persistence:
+
+Save the human-calculator trophy status to the user's profile database.
+
+What this achieves:
+Legal Clarity: The "Backpack vs. Suitcase" metaphor is a classic real estate exam trick to help students remember that even during a marriage, gifts and inheritances stay separate.
+
+Visual Association: Every time they see that Texas Shield, their brain will start categorizing property types automatically.
+
+Efficiency: You now have a "Dual-Signal" system. The app knows when to show the T-Chart (Math) and when to show the Shield (Law).

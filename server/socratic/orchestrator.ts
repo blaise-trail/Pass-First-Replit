@@ -149,6 +149,7 @@ export function analyzeSignal(question: Question, userSelectedAnswer: string): A
   // Legal/Texas Rules Signal Detection  
   const legalKeywords = [
     'community property', 'separate property', 'homestead', 'spouse', 'marriage',
+    'inheritance', 'gift', 'inherited', 'gifted', 'before marriage', 'during marriage',
     'deed', 'title', 'lien', 'encumbrance', 'easement', 'covenant', 'restriction',
     'texas', 'statute', 'trec rule', 'disclosure', 'fiduciary'
   ];
@@ -218,14 +219,27 @@ export async function generateDynamicResponse(
   const correctLetter = question.correctAnswer.toLowerCase();
   const displayLabel = displayedLabel?.toUpperCase() || userLetter.toUpperCase();
   
+  const questionText = (question.questionText || '').toLowerCase();
+  
   const styleInstruction = learnerStyle === 'analytical'
     ? `Use ANALYTICAL analogies: Step-by-step logic, formulas explained like recipes, cause-and-effect chains. Think spreadsheet logic.`
     : `Use NARRATIVE analogies: Real-life stories, everyday scenarios, relatable characters. Think "imagine you're at a restaurant" style.`;
   
+  // Special metaphor for property ownership questions
+  const isPropertyOwnershipQuestion = questionText.includes('community') || 
+    questionText.includes('separate property') || 
+    questionText.includes('inheritance') || 
+    questionText.includes('gift') ||
+    questionText.includes('marriage');
+  
+  const propertyMetaphor = isPropertyOwnershipQuestion
+    ? ` Use the "Personal Backpack vs. Shared Suitcase" analogy: Items brought into marriage OR received as personal gifts/inheritance go in the "Separate" backpack. Everything earned DURING marriage goes in the "Community" suitcase.`
+    : '';
+  
   const signalContext = {
     'math': 'This is a MATH question. Focus on the calculation method, formula, or numerical relationship the student missed.',
     'acreage': 'This is an ACREAGE/MEASUREMENT question. Focus on land divisions, square footage conversions, or legal description logic.',
-    'legal': 'This is a TEXAS LAW question. Focus on the legal distinction, rule, or Texas-specific requirement the student confused.',
+    'legal': `This is a TEXAS LAW question. Focus on the legal distinction, rule, or Texas-specific requirement the student confused.${propertyMetaphor}`,
     'hierarchy': 'This is a TREC/REGULATORY question. Focus on the organizational structure, licensing requirements, or enforcement chain.',
     'keyword': 'This is a TERMINOLOGY question. Focus on the precise definition or key distinction between similar terms.',
   };
