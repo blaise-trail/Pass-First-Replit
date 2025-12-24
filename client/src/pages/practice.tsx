@@ -253,6 +253,11 @@ export default function Practice() {
     }));
   }, [options, question?.id, sessionSeed]);
 
+  // Reset per-question state when question changes (handles edge cases like remounts)
+  useEffect(() => {
+    setTriggerHint(false);
+  }, [question?.id]);
+
   const handleNext = () => {
     if (currentIndex < questions.length - 1) {
       setCurrentIndex(currentIndex + 1);
