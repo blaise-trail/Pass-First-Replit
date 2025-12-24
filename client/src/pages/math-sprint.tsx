@@ -93,9 +93,7 @@ export default function MathSprint() {
   
   const shuffledQuestions = useMemo(() => {
     const shuffled = shuffleArray(allQuestions);
-    // TESTING MODE: Temporarily set full sprint to 3 questions
-    // TODO: Remove this after testing - restore to: mode === "quick" ? shuffled.slice(0, 15) : shuffled
-    return mode === "quick" ? shuffled.slice(0, 15) : shuffled.slice(0, 3);
+    return mode === "quick" ? shuffled.slice(0, 15) : shuffled;
   }, [mode]);
   
   const currentQuestion = shuffledQuestions[currentIndex];
