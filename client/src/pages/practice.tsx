@@ -17,6 +17,10 @@ interface GroupedMasteryData {
   sections: Array<{
     code: string;
     score: number;
+    subsections: Array<{
+      code: string;
+      score: number;
+    }>;
   }>;
 }
 
@@ -257,6 +261,43 @@ export default function Practice() {
   useEffect(() => {
     setTriggerHint(false);
   }, [question?.id]);
+
+  // Section VIII "Warm Welcome" - auto-trigger Socratic mentor for 0% subsections
+  // Uses sessionStorage per-subsection so each new 0% subsection gets its own warm welcome once
+  useEffect(() => {
+    if (!question || !groupedData?.sections) return;
+    
+    // Only trigger for Section VIII (Real Estate Math)
+    if (question.section !== 'VIII') return;
+    
+    // Find Section VIII in mastery data
+    const sectionVIII = groupedData.sections.find(s => s.code === 'VIII');
+    if (!sectionVIII?.subsections) return;
+    
+    // Check if this question's subsection has 0% mastery
+    const currentSubsection = sectionVIII.subsections.find(
+      sub => sub.code === question.subsection
+    );
+    
+    if (currentSubsection && currentSubsection.score === 0) {
+      // Check sessionStorage to see if we've already shown warm welcome for this subsection
+      const storageKey = `warmWelcome_VIII_${question.subsection}`;
+      const alreadyShown = sessionStorage.getItem(storageKey);
+      
+      if (!alreadyShown) {
+        // Get subsection title for the welcome message
+        const subsectionTitle = SUBSECTION_TITLES['VIII']?.[question.subsection || ''] || 'Real Estate Math';
+        
+        // Mark as shown in sessionStorage only (not state, so other subsections can trigger)
+        sessionStorage.setItem(storageKey, 'true');
+        
+        // Trigger the warm welcome with a small delay to allow UI to settle
+        setTimeout(() => {
+          socraticDrawerRef.current?.openWarmWelcome(subsectionTitle);
+        }, 500);
+      }
+    }
+  }, [question?.id, question?.section, question?.subsection, groupedData?.sections]);
 
   const handleNext = () => {
     if (currentIndex < questions.length - 1) {

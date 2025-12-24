@@ -133,6 +133,7 @@ interface OrchestratedData {
 export interface SocraticDrawerHandle {
   open: (initialPrompt?: string, isNewSession?: boolean, cognitiveAlert?: CognitiveDetection) => void;
   openOrchestrated: (data: OrchestratedData) => void;
+  openWarmWelcome: (subsectionName: string) => void; // Section VIII "Warm Welcome" for 0% topics
   close: () => void;
   resetSession: () => void; // Clears conversation history for new challenge sessions
 }
@@ -219,6 +220,25 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
       }]);
       setConversationHistory([{ role: 'model', text: data.response }]);
       setIsGlobalMode(false); // Ensure we're in question mode
+      setIsOpen(true);
+    },
+    openWarmWelcome: (subsectionName: string) => {
+      // Section VIII "Warm Welcome" for 0% topics - shows Snowball metaphor before first question
+      setMessages([]);
+      setConversationHistory([]);
+      setIsNewSessionFlag(true);
+      setHasCognitiveAlert(false);
+      setIsGlobalMode(false);
+      
+      const welcomeMessage = `Welcome to ${subsectionName}! Before you calculate anything, let me share a simple picture that makes loan math click.\n\nThink of a loan like a snowball rolling uphill toward the sun. Early on, the snowball is huge — most of your payment melts into interest (the sun's heat). But as months pass, the snowball shrinks and more of your payment chips away at the actual principal.\n\n**The Sun always gets paid first.** That's the golden rule of amortization.`;
+      
+      setMessages([{ 
+        role: 'ai', 
+        text: welcomeMessage,
+        signal: 'amortization', // Show the Snowball SVG inline
+        handbookPage: 2, // Mortgage Payment Calculations
+      }]);
+      setConversationHistory([{ role: 'model', text: welcomeMessage }]);
       setIsOpen(true);
     },
     close: () => {
