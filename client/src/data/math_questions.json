@@ -1,0 +1,137 @@
+[
+  {
+    "id": "math_001",
+    "category": "T-Chart Foundations",
+    "question": "A buyer is purchasing a home for $350,000 with an 80% LTV mortgage. What is the loan amount?",
+    "options": ["$280,000", "$70,000", "$437,500", "$300,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Use the T-Chart: Total ($350,000) × Rate (0.80) = Part ($280,000)."
+  },
+  {
+    "id": "math_002",
+    "category": "T-Chart Foundations",
+    "question": "A property sold for $425,000 and the agent earned a 6% commission. What was the commission amount?",
+    "options": ["$25,500", "$21,250", "$42,500", "$6,375"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Use the T-Chart: Total ($425,000) × Rate (0.06) = Part ($25,500)."
+  },
+  {
+    "id": "math_003",
+    "category": "T-Chart Foundations",
+    "question": "An investor received $18,000 in annual income from a property valued at $200,000. What is the cap rate?",
+    "options": ["9%", "11%", "8%", "10%"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Use the T-Chart: Part ($18,000) ÷ Total ($200,000) = Rate (0.09 = 9%)."
+  },
+  {
+    "id": "math_004",
+    "category": "T-Chart Foundations",
+    "question": "A buyer paid $12,000 in annual interest at 4% rate. What was the loan balance?",
+    "options": ["$300,000", "$48,000", "$480,000", "$120,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Use the T-Chart: Part ($12,000) ÷ Rate (0.04) = Total ($300,000)."
+  },
+  {
+    "id": "math_005",
+    "category": "T-Chart Foundations",
+    "question": "A property has a GRM of 120 and monthly rent of $2,500. What is the estimated sales price?",
+    "options": ["$300,000", "$250,000", "$30,000", "$360,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Use the T-Chart: Monthly Rent ($2,500) × GRM (120) = Sales Price ($300,000)."
+  },
+  {
+    "id": "math_006",
+    "category": "Keywords & Measures",
+    "question": "A lot measures 200 feet by 300 feet. How many acres is this property?",
+    "options": ["1.38 acres", "0.69 acres", "2.07 acres", "6.0 acres"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "200 × 300 = 60,000 sq ft. Then 60,000 ÷ 43,560 = 1.38 acres."
+  },
+  {
+    "id": "math_007",
+    "category": "Keywords & Measures",
+    "question": "A farmer bought 2 sections of land at $1,500 per acre. What was the total purchase price?",
+    "options": ["$1,920,000", "$3,000", "$960,000", "$480,000"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "2 sections = 2 × 640 = 1,280 acres. Then 1,280 × $1,500 = $1,920,000."
+  },
+  {
+    "id": "math_008",
+    "category": "Keywords & Measures",
+    "question": "A carpet installer needs to cover 1,800 square feet. How many square yards of carpet are needed?",
+    "options": ["200 sq yards", "16,200 sq yards", "600 sq yards", "5,400 sq yards"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "R U Squared? For sq ft to sq yards, divide by 9: 1,800 ÷ 9 = 200 sq yards."
+  },
+  {
+    "id": "math_009",
+    "category": "Keywords & Measures",
+    "question": "A property sold for $270,000 after a 10% profit. What was the original purchase price?",
+    "options": ["$245,455", "$243,000", "$297,000", "$300,000"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Working backward: $270,000 ÷ 1.10 = $245,455 (rounded)."
+  },
+  {
+    "id": "math_010",
+    "category": "Keywords & Measures",
+    "question": "20% OF $85,000 equals what amount?",
+    "options": ["$17,000", "$68,000", "$102,000", "$4,250"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "OF means multiply: 0.20 × $85,000 = $17,000."
+  },
+  {
+    "id": "math_011",
+    "category": "Prorations (DAM)",
+    "question": "Annual property taxes are $4,320. The sale closes on March 15. Using a 360-day year, how much does the seller owe the buyer?",
+    "options": ["$900", "$3,420", "$4,320", "$1,080"],
+    "correctIndex": 0,
+    "handbookPage": 3,
+    "explanation": "DAM Method: D = $4,320 ÷ 360 = $12/day. A = Jan(30) + Feb(30) + Mar(15) = 75 days. M = $12 × 75 = $900."
+  },
+  {
+    "id": "math_012",
+    "category": "Prorations (DAM)",
+    "question": "Monthly rent of $1,800 was paid on April 1. The sale closes on April 10. How much does the seller owe the buyer?",
+    "options": ["$1,200", "$600", "$1,800", "$540"],
+    "correctIndex": 0,
+    "handbookPage": 3,
+    "explanation": "DAM Method: D = $1,800 ÷ 30 = $60/day. A = 30 - 10 = 20 days remaining. M = $60 × 20 = $1,200 credit to buyer."
+  },
+  {
+    "id": "math_013",
+    "category": "Prorations (DAM)",
+    "question": "Annual taxes of $7,200 are unpaid. Closing is July 15. How much does the seller credit the buyer?",
+    "options": ["$3,900", "$3,300", "$7,200", "$600"],
+    "correctIndex": 0,
+    "handbookPage": 3,
+    "explanation": "DAM Method: D = $7,200 ÷ 360 = $20/day. A = 6 months (180) + 15 days = 195 days. M = $20 × 195 = $3,900."
+  },
+  {
+    "id": "math_014",
+    "category": "Prorations (DAM)",
+    "question": "A tenant paid $2,100 monthly rent in advance. The property closes on the 21st. What does the seller owe the buyer?",
+    "options": ["$630", "$1,470", "$2,100", "$700"],
+    "correctIndex": 0,
+    "handbookPage": 3,
+    "explanation": "DAM Method: D = $2,100 ÷ 30 = $70/day. A = 30 - 21 = 9 unused days. M = $70 × 9 = $630 to buyer."
+  },
+  {
+    "id": "math_015",
+    "category": "Prorations (DAM)",
+    "question": "Property taxes of $5,400 per year are paid in arrears. Closing is September 30. What does the seller owe?",
+    "options": ["$4,050", "$1,350", "$5,400", "$3,600"],
+    "correctIndex": 0,
+    "handbookPage": 3,
+    "explanation": "DAM Method: D = $5,400 ÷ 360 = $15/day. A = 9 months × 30 = 270 days. M = $15 × 270 = $4,050."
+  }
+]

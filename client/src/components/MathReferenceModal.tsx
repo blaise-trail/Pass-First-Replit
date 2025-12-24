@@ -290,9 +290,14 @@ function Page3ContentComponent() {
   );
 }
 
-export function MathReferenceModal() {
+interface MathReferenceModalProps {
+  initialPage?: number;
+  trigger?: React.ReactNode;
+}
+
+export function MathReferenceModal({ initialPage = 0, trigger }: MathReferenceModalProps) {
   const [open, setOpen] = useState(false);
-  const [currentPage, setCurrentPage] = useState(0);
+  const [currentPage, setCurrentPage] = useState(initialPage);
   const containerRef = useRef<HTMLDivElement>(null);
   const touchStartX = useRef<number | null>(null);
 
@@ -324,24 +329,28 @@ export function MathReferenceModal() {
   };
 
   useEffect(() => {
-    if (!open) {
-      setCurrentPage(0);
+    if (open) {
+      setCurrentPage(initialPage);
     }
-  }, [open]);
+  }, [open, initialPage]);
 
   const currentPageData = mathFormulas.pages[currentPage];
+
+  const defaultTrigger = (
+    <Button
+      variant="ghost"
+      className="w-full justify-start gap-2 px-2"
+      data-testid="button-math-reference"
+    >
+      <Calculator className="w-4 h-4" />
+      <span>Math Handbook</span>
+    </Button>
+  );
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button
-          variant="ghost"
-          className="w-full justify-start gap-2 px-2"
-          data-testid="button-math-reference"
-        >
-          <Calculator className="w-4 h-4" />
-          <span>Math Handbook</span>
-        </Button>
+        {trigger || defaultTrigger}
       </DialogTrigger>
       <DialogContent className="max-w-2xl max-h-[85vh] overflow-hidden flex flex-col">
         <DialogHeader className="flex-shrink-0">
