@@ -1,14 +1,15 @@
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { useLocation, useParams } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useUser } from "@/hooks/use-users";
-import { ArrowLeft, CheckCircle, XCircle, Trophy, Award, Target, Dumbbell, Zap } from "lucide-react";
+import { ArrowLeft, CheckCircle, XCircle, Trophy, Award, Target, Dumbbell, Zap, HelpCircle, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import confetti from "canvas-confetti";
+import { SocraticDrawer, type SocraticDrawerHandle } from "@/components/SocraticDrawer";
 
 // Fisher-Yates shuffle for randomizing answer positions
 function shuffleArray<T>(array: T[], seed: number): T[] {
@@ -70,6 +71,14 @@ export default function Challenge() {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [showResults, setShowResults] = useState(false);
+  const [showFeedback, setShowFeedback] = useState(false);
+  const [isCorrect, setIsCorrect] = useState(false);
+  const [correctAnswer, setCorrectAnswer] = useState<string | null>(null);
+  const [isLoadingHelp, setIsLoadingHelp] = useState(false);
+  const [learnerStyle, setLearnerStyle] = useState<'analytical' | 'narrative'>('narrative');
+  const [correctAnswersCount, setCorrectAnswersCount] = useState(0);
+  
+  const socraticDrawerRef = useRef<SocraticDrawerHandle>(null);
   
   // Session seed for true randomization - generated once per session
   const [sessionSeed] = useState(() => generateSessionSeed());
@@ -92,6 +101,12 @@ export default function Challenge() {
       try {
         const userData = JSON.parse(stored);
         setUsername(userData.username || stored);
+        // Load learner style preference
+        if (userData.learnerMethod === 'logic') {
+          setLearnerStyle('analytical');
+        } else {
+          setLearnerStyle('narrative');
+        }
       } catch {
         setUsername(stored);
       }
@@ -236,14 +251,44 @@ export default function Challenge() {
   }
 
   const handleSelectAnswer = (key: string) => {
+    if (showFeedback) return; // Block selection after feedback is shown
     setSelectedAnswer(key);
     setAnswers({ ...answers, [question.id]: key });
+  };
+
+  const handleCheckAnswer = async () => {
+    if (!selectedAnswer || !question) return;
+    
+    // Fetch the correct answer from the API
+    const response = await fetch(`/api/questions/${question.id}`);
+    const fullQuestion = await response.json();
+    const correct = selectedAnswer.toLowerCase() === fullQuestion.correctAnswer.toLowerCase();
+    
+    setCorrectAnswer(fullQuestion.correctAnswer.toLowerCase());
+    setIsCorrect(correct);
+    setShowFeedback(true);
+    
+    if (correct) {
+      setCorrectAnswersCount(prev => prev + 1);
+      // Trigger confetti celebration
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    }
   };
 
   const handleNext = () => {
     if (currentIndex < totalQuestions - 1) {
       setCurrentIndex(currentIndex + 1);
       setSelectedAnswer(answers[questions[currentIndex + 1]?.id] || null);
+      setShowFeedback(false);
+      setIsCorrect(false);
+      setCorrectAnswer(null);
+    } else {
+      // Last question - submit challenge
+      handleSubmitChallenge();
     }
   };
 
@@ -251,6 +296,9 @@ export default function Challenge() {
     if (currentIndex > 0) {
       setCurrentIndex(currentIndex - 1);
       setSelectedAnswer(answers[questions[currentIndex - 1]?.id] || null);
+      setShowFeedback(false);
+      setIsCorrect(false);
+      setCorrectAnswer(null);
     }
   };
 
@@ -264,6 +312,58 @@ export default function Challenge() {
       questionIds,
       answers,
     });
+  };
+  
+  // KISS: Unified "Need Help?" handler - calls orchestration API then opens SM Chat
+  const handleNeedHelp = async () => {
+    if (!question || !selectedAnswer) return;
+    
+    setIsLoadingHelp(true);
+    
+    try {
+      const res = await fetch('/api/socratic/orchestrate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          questionData: {
+            question: question.questionText,
+            options: question.options,
+            correctIndex: correctAnswer ? ['a', 'b', 'c', 'd'].indexOf(correctAnswer) : 0,
+            explanation: '',
+            category: section,
+          },
+          userSelectedAnswer: selectedAnswer,
+          displayedLabel: selectedAnswer.toUpperCase(),
+          learnerStyle: learnerStyle,
+        }),
+      });
+      
+      if (!res.ok) {
+        throw new Error('Failed to fetch help');
+      }
+      
+      const result = await res.json() as {
+        response: string;
+        signal: 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'none';
+        anchoringBiasNudge?: string | null;
+      };
+      
+      // Open unified SM Chat with orchestrated data
+      socraticDrawerRef.current?.openOrchestrated({
+        response: result.response,
+        signal: result.signal,
+        anchoringBiasNudge: result.anchoringBiasNudge,
+      });
+    } catch (error) {
+      console.error('Error getting help:', error);
+      // Fallback: open with generic message
+      socraticDrawerRef.current?.open(
+        "Let's think about this step by step. What principle were you applying when you chose that answer?",
+        true
+      );
+    } finally {
+      setIsLoadingHelp(false);
+    }
   };
 
   if (showResults && challengeResult) {
@@ -487,70 +587,106 @@ export default function Challenge() {
           </h2>
 
           <div className="space-y-3 mb-8">
-            {answerOptions.map(({ key, label, text }) => (
-              <motion.button
-                key={key}
-                onClick={() => handleSelectAnswer(key)}
-                whileHover={{ scale: 1.01 }}
-                className={`
-                  w-full p-4 rounded-xl border-2 text-left transition-all
-                  ${selectedAnswer === key
-                    ? 'border-primary bg-primary/5'
-                    : 'border-border hover:border-muted-foreground/50'
-                  }
-                `}
-                data-testid={`button-option-${label}`}
-              >
-                <div className="flex items-start gap-4">
-                  <div className={`
-                    flex-shrink-0 w-8 h-8 rounded-lg border-2 flex items-center justify-center font-bold
-                    ${selectedAnswer === key ? 'bg-primary text-primary-foreground border-primary' : 'bg-card border-border'}
-                  `}>
-                    {label}
+            {answerOptions.map(({ key, label, text }) => {
+              const isSelected = selectedAnswer === key;
+              const showCorrect = showFeedback && key === correctAnswer;
+              const showWrong = showFeedback && isSelected && !isCorrect;
+              
+              return (
+                <motion.button
+                  key={key}
+                  onClick={() => handleSelectAnswer(key)}
+                  whileHover={!showFeedback ? { scale: 1.01 } : {}}
+                  disabled={showFeedback}
+                  className={`
+                    w-full p-4 rounded-xl border-2 text-left transition-all
+                    ${showCorrect
+                      ? 'border-[#22C55E] bg-[#22C55E]/10'
+                      : showWrong
+                      ? 'border-destructive bg-destructive/10'
+                      : isSelected
+                      ? showFeedback 
+                        ? 'border-border'
+                        : 'border-primary bg-primary/5'
+                      : 'border-border hover:border-muted-foreground/50'
+                    }
+                  `}
+                  data-testid={`button-option-${label}`}
+                >
+                  <div className="flex items-start gap-4">
+                    <div className={`
+                      flex-shrink-0 w-8 h-8 rounded-lg border-2 border-inherit flex items-center justify-center font-bold transition-colors
+                      ${isSelected && !showFeedback 
+                        ? 'bg-primary text-primary-foreground' 
+                        : 'bg-white dark:bg-background'}
+                    `}>
+                      {label}
+                    </div>
+                    <span className="flex-1 text-base">{text}</span>
+                    {showCorrect && <CheckCircle className="w-5 h-5 text-[#22C55E] flex-shrink-0" />}
+                    {showWrong && <XCircle className="w-5 h-5 text-destructive flex-shrink-0" />}
                   </div>
-                  <span className="flex-1 text-base">{text}</span>
-                </div>
-              </motion.button>
-            ))}
+                </motion.button>
+              );
+            })}
           </div>
 
+          {/* Need Help? button - appears after wrong answer */}
+          {showFeedback && !isCorrect && (
+            <div className="mb-6 flex justify-center">
+              <Button 
+                variant="outline" 
+                className="gap-2" 
+                onClick={handleNeedHelp}
+                disabled={isLoadingHelp}
+                data-testid="button-need-help"
+              >
+                {isLoadingHelp ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Analyzing...
+                  </>
+                ) : (
+                  <>
+                    <HelpCircle className="w-4 h-4" />
+                    Need Help?
+                  </>
+                )}
+              </Button>
+            </div>
+          )}
+
           <div className="flex gap-4">
-            <Button
-              variant="outline"
-              onClick={handlePrevious}
-              disabled={currentIndex === 0}
-              className="flex-1 rounded-xl"
-            >
-              Previous
-            </Button>
-            {isLastQuestion ? (
+            {!showFeedback ? (
               <Button
                 variant="default"
-                onClick={handleSubmitChallenge}
-                disabled={Object.keys(answers).length < totalQuestions || submitChallenge.isPending}
-                className="flex-1 rounded-xl bg-accent hover:bg-accent/90"
-                data-testid="button-submit-challenge"
+                onClick={handleCheckAnswer}
+                disabled={!selectedAnswer}
+                className="flex-1 rounded-xl"
+                data-testid="button-check-answer"
               >
-                {submitChallenge.isPending ? "Submitting..." : "Submit Challenge"}
+                Check Answer
               </Button>
             ) : (
               <Button
                 variant="default"
                 onClick={handleNext}
-                disabled={!selectedAnswer}
                 className="flex-1 rounded-xl"
                 data-testid="button-next-question"
               >
-                Next
+                {isLastQuestion ? "See Results" : "Next Question"}
               </Button>
             )}
           </div>
         </motion.div>
 
         <div className="text-center text-sm text-gray-500">
-          Answer all {totalQuestions} questions to submit. You need 80% to earn the badge.
+          Score {correctAnswersCount} of {totalQuestions} to see your results. You need 80% to earn the badge.
         </div>
       </div>
+      
+      {/* Unified Socratic Mentor Chat */}
+      <SocraticDrawer ref={socraticDrawerRef} />
     </div>
   );
 }

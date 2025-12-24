@@ -1,13 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useUser } from "@/hooks/use-users";
-import { ArrowLeft, CheckCircle, XCircle, Target, Zap, Sparkles } from "lucide-react";
+import { ArrowLeft, CheckCircle, XCircle, Target, Zap, Sparkles, HelpCircle, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { SocraticDrawer, type SocraticDrawerHandle } from "@/components/SocraticDrawer";
+import confetti from "canvas-confetti";
 
 type DailyChallengeQuestion = {
   id: number;
@@ -39,6 +41,11 @@ export default function DailyChallenge() {
   const [showResults, setShowResults] = useState(false);
   const [newlyMasteredCount, setNewlyMasteredCount] = useState(0);
   const [reinforcementMessage, setReinforcementMessage] = useState<string | null>(null);
+  const [isLoadingHelp, setIsLoadingHelp] = useState(false);
+  const [correctAnswer, setCorrectAnswer] = useState<string | null>(null);
+  const [learnerStyle, setLearnerStyle] = useState<'analytical' | 'narrative'>('narrative');
+  
+  const socraticDrawerRef = useRef<SocraticDrawerHandle>(null);
 
   useEffect(() => {
     const stored = localStorage.getItem("passfirst_user");
@@ -48,6 +55,12 @@ export default function DailyChallenge() {
       try {
         const userData = JSON.parse(stored);
         setUsername(userData.username || stored);
+        // Load learner style preference
+        if (userData.learnerMethod === 'logic') {
+          setLearnerStyle('analytical');
+        } else {
+          setLearnerStyle('narrative');
+        }
       } catch {
         setUsername(stored);
       }
@@ -145,11 +158,19 @@ export default function DailyChallenge() {
     const fullQuestion = await response.json();
     const correct = selectedAnswer.toLowerCase() === fullQuestion.correctAnswer.toLowerCase();
     
+    // Store correct answer for "Need Help?" functionality
+    setCorrectAnswer(fullQuestion.correctAnswer.toLowerCase());
     setIsCorrect(correct);
     setShowFeedback(true);
     
     if (correct) {
       setCorrectAnswersCount(prev => prev + 1);
+      // Trigger confetti celebration
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
       // Success State: 20% chance of reinforcement fact
       try {
         const reinforceResponse = await apiRequest("POST", "/api/socratic/reinforcement", { questionId: question.id });
@@ -172,6 +193,58 @@ export default function DailyChallenge() {
       selectedAnswer,
       isCorrect: correct,
     });
+  };
+  
+  // KISS: Unified "Need Help?" handler - calls orchestration API then opens SM Chat
+  const handleNeedHelp = async () => {
+    if (!question || !selectedAnswer) return;
+    
+    setIsLoadingHelp(true);
+    
+    try {
+      const res = await fetch('/api/socratic/orchestrate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          questionData: {
+            question: question.questionText,
+            options: question.options,
+            correctIndex: correctAnswer ? ['a', 'b', 'c', 'd'].indexOf(correctAnswer) : 0,
+            explanation: '',
+            category: question.section || 'general',
+          },
+          userSelectedAnswer: selectedAnswer,
+          displayedLabel: selectedAnswer.toUpperCase(),
+          learnerStyle: learnerStyle,
+        }),
+      });
+      
+      if (!res.ok) {
+        throw new Error('Failed to fetch help');
+      }
+      
+      const result = await res.json() as {
+        response: string;
+        signal: 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'none';
+        anchoringBiasNudge?: string | null;
+      };
+      
+      // Open unified SM Chat with orchestrated data
+      socraticDrawerRef.current?.openOrchestrated({
+        response: result.response,
+        signal: result.signal,
+        anchoringBiasNudge: result.anchoringBiasNudge,
+      });
+    } catch (error) {
+      console.error('Error getting help:', error);
+      // Fallback: open with generic message
+      socraticDrawerRef.current?.open(
+        "Let's think about this step by step. What principle were you applying when you chose that answer?",
+        true
+      );
+    } finally {
+      setIsLoadingHelp(false);
+    }
   };
 
   const handleNext = () => {
@@ -213,6 +286,7 @@ export default function DailyChallenge() {
       setShowFeedback(false);
       setIsCorrect(false);
       setReinforcementMessage(null);
+      setCorrectAnswer(null);
     }
   };
 
@@ -393,6 +467,31 @@ export default function DailyChallenge() {
             )}
           </AnimatePresence>
 
+          {/* Need Help? button - appears after wrong answer */}
+          {showFeedback && !isCorrect && (
+            <div className="mt-4 flex justify-center">
+              <Button 
+                variant="outline" 
+                className="gap-2" 
+                onClick={handleNeedHelp}
+                disabled={isLoadingHelp}
+                data-testid="button-need-help"
+              >
+                {isLoadingHelp ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    Analyzing...
+                  </>
+                ) : (
+                  <>
+                    <HelpCircle className="w-4 h-4" />
+                    Need Help?
+                  </>
+                )}
+              </Button>
+            </div>
+          )}
+
           <div className="mt-6 flex justify-end gap-3">
             {!showFeedback ? (
               <Button
@@ -415,6 +514,9 @@ export default function DailyChallenge() {
           </div>
         </Card>
       </div>
+      
+      {/* Unified Socratic Mentor Chat */}
+      <SocraticDrawer ref={socraticDrawerRef} />
     </div>
   );
 }
