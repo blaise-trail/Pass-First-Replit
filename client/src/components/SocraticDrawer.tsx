@@ -391,7 +391,12 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
                       <MathReferenceModal
                         initialPage={msg.handbookPage || 0}
                         trigger={
-                          <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground" data-testid="button-open-math-handbook">
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            className="gap-2 bg-blue-50 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300" 
+                            data-testid="button-open-math-handbook"
+                          >
                             <BookOpen className="w-4 h-4" />
                             Open Math Handbook
                           </Button>
@@ -402,7 +407,12 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
                   
                   {msg.role === 'ai' && (msg.signal === 'legal' || msg.signal === 'hierarchy') && (
                     <div className="mt-3">
-                      <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground" data-testid="button-view-legal-cheat">
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="gap-2 bg-purple-50 dark:bg-purple-950/30 border-purple-200 dark:border-purple-800 text-purple-700 dark:text-purple-300" 
+                        data-testid="button-view-legal-cheat"
+                      >
                         <Scale className="w-4 h-4" />
                         View Legal Cheat Sheet
                       </Button>
