@@ -17,8 +17,9 @@ import acreageLogicSvg from "@/assets/acreage-logic.svg";
 import texasShieldSvg from "@/assets/texas-shield.svg";
 import trecHierarchySvg from "@/assets/trec-hierarchy.svg";
 import amortizationSnowballSvg from "@/assets/amortization-snowball.svg";
+import bundleOfSticksSvg from "@/assets/bundle-of-sticks.svg";
 
-type SignalType = 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'amortization' | 'none';
+type SignalType = 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'amortization' | 'rights' | 'fiduciary' | 'none';
 
 const SIGNAL_CONFIG: Record<SignalType, { 
   label: string; 
@@ -64,6 +65,18 @@ const SIGNAL_CONFIG: Record<SignalType, {
     color: 'bg-cyan-500/10 text-cyan-600 border-cyan-200 dark:text-cyan-400',
     svg: amortizationSnowballSvg,
     handbookPage: 2, // Mortgage Payment Calculations page
+  },
+  rights: {
+    label: 'Property Rights',
+    icon: Building2,
+    color: 'bg-emerald-500/10 text-emerald-600 border-emerald-200 dark:text-emerald-400',
+    svg: bundleOfSticksSvg,
+  },
+  fiduciary: {
+    label: 'Agency Signal',
+    icon: Scale,
+    color: 'bg-indigo-500/10 text-indigo-600 border-indigo-200 dark:text-indigo-400',
+    svg: texasShieldSvg, // Reuse Texas Shield for agency/fiduciary
   },
   none: {
     label: '',
@@ -130,10 +143,19 @@ interface OrchestratedData {
   handbookPage?: number;
 }
 
+// Warm welcome data for section-specific introductions
+export interface WarmWelcomeData {
+  section: string;
+  subsection?: string;
+  title: string;
+  metaphor: string;
+  signal: SignalType;
+}
+
 export interface SocraticDrawerHandle {
   open: (initialPrompt?: string, isNewSession?: boolean, cognitiveAlert?: CognitiveDetection) => void;
   openOrchestrated: (data: OrchestratedData) => void;
-  openWarmWelcome: (subsectionName: string) => void; // Section VIII "Warm Welcome" for 0% topics
+  openWarmWelcome: (data: WarmWelcomeData) => void; // Universal "Warm Welcome" for 0% topics
   close: () => void;
   resetSession: () => void; // Clears conversation history for new challenge sessions
 }
@@ -222,21 +244,26 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
       setIsGlobalMode(false); // Ensure we're in question mode
       setIsOpen(true);
     },
-    openWarmWelcome: (subsectionName: string) => {
-      // Section VIII "Warm Welcome" for 0% topics - shows Snowball metaphor before first question
+    openWarmWelcome: (data: WarmWelcomeData) => {
+      // Universal "Warm Welcome" for 0% topics - shows section-appropriate metaphor & visual
       setMessages([]);
       setConversationHistory([]);
       setIsNewSessionFlag(true);
       setHasCognitiveAlert(false);
       setIsGlobalMode(false);
       
-      const welcomeMessage = `Welcome to ${subsectionName}! Before you calculate anything, let me share a simple picture that makes loan math click.\n\nThink of a loan like a snowball rolling uphill toward the sun. Early on, the snowball is huge — most of your payment melts into interest (the sun's heat). But as months pass, the snowball shrinks and more of your payment chips away at the actual principal.\n\n**The Sun always gets paid first.** That's the golden rule of amortization.`;
+      const displayName = data.subsection ? `${data.title}: ${data.subsection}` : data.title;
+      const welcomeMessage = `Welcome to ${displayName}!\n\n${data.metaphor}`;
+      
+      // Determine handbook page based on signal (only math-related signals have handbook pages)
+      const handbookPage = data.signal === 'amortization' ? 2 : 
+                           data.signal === 'math' ? 0 : undefined;
       
       setMessages([{ 
         role: 'ai', 
         text: welcomeMessage,
-        signal: 'amortization', // Show the Snowball SVG inline
-        handbookPage: 2, // Mortgage Payment Calculations
+        signal: data.signal, // Show the appropriate SVG inline based on section
+        handbookPage,
       }]);
       setConversationHistory([{ role: 'model', text: welcomeMessage }]);
       setIsOpen(true);

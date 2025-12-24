@@ -10,7 +10,7 @@ const ai = new GoogleGenAI({
 });
 
 // === SIGNAL TYPES ===
-export type SignalType = 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'amortization';
+export type SignalType = 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'amortization' | 'rights' | 'fiduciary';
 
 export interface AnalyzerResult {
   signal: SignalType;
@@ -116,6 +116,59 @@ const VISUAL_ANCHOR_MAP: Record<SignalType, string> = {
   'hierarchy': '/assets/trec-hierarchy.svg',
   'keyword': '/assets/t-chart.svg', // Default to T-Chart for definitions
   'amortization': '/assets/amortization-snowball.svg',
+  'rights': '/assets/bundle-of-sticks.svg', // Bundle of Sticks for property rights
+  'fiduciary': '/assets/texas-shield.svg', // Reuse Texas Shield for fiduciary duties
+};
+
+// === WARM WELCOME CONFIGURATION ===
+// Maps sections to their introductory metaphors for 0% mastery warm welcomes
+export interface WarmWelcomeConfig {
+  title: string;
+  metaphor: string;
+  signal: SignalType;
+}
+
+export const SECTION_WARM_WELCOMES: Record<string, WarmWelcomeConfig> = {
+  'I': {
+    title: 'Real Property Rights',
+    metaphor: `Before we dive in, here's a simple picture that makes property law click.\n\nImagine owning land is like holding a bundle of sticks. Each stick is a different right—the 'Possession Stick,' the 'Mineral Stick,' the 'Air Rights Stick.' You can sell one stick (like mineral rights) but keep the rest.\n\n**You own the bundle. You choose which sticks to share.**`,
+    signal: 'rights',
+  },
+  'II': {
+    title: 'Land Use Controls',
+    metaphor: `Before we explore restrictions, think of land like a shared neighborhood.\n\nZoning is the city's rulebook—what you CAN'T do. Deed restrictions are the HOA's rulebook—extra limits the original developer added. Both limit your 'Control Stick' from the bundle.\n\n**City rules trump HOA rules. Always check both.**`,
+    signal: 'legal',
+  },
+  'III': {
+    title: 'Property Valuation',
+    metaphor: `Before we calculate value, here's the key insight.\n\nValue isn't what you paid or what you want—it's what a willing buyer would pay today. Appraisers use three approaches: what similar homes sold for (Sales Comparison), what it costs to rebuild (Cost), and what income it generates (Income).\n\n**The market decides value, not the seller.**`,
+    signal: 'legal',
+  },
+  'IV': {
+    title: 'Contracts & Closing',
+    metaphor: `Before we review contracts, think of a real estate deal like building a bridge.\n\nThe contract is your blueprint—every detail matters. The earnest money shows you're serious. Option money buys you time to inspect. Missing a deadline can collapse the whole structure.\n\n**Deadlines are walls. Miss one, and the deal crumbles.**`,
+    signal: 'legal',
+  },
+  'V': {
+    title: 'Agency Relationships',
+    metaphor: `Before we explore agency, picture a sports team.\n\nThe Legislature is the League Owner who writes the rulebook. TREC is the Referee who enforces rules. The Broker is your Coach who trains you. You're the Player.\n\nAs an agent, you owe OLDCAR duties to your client: Obedience, Loyalty, Disclosure, Confidentiality, Accounting, Reasonable Care.\n\n**Your client is the boss. Protect their interests above all.**`,
+    signal: 'fiduciary',
+  },
+  'VI': {
+    title: 'Financing',
+    metaphor: `Before we talk loans, here's the big picture.\n\nA mortgage is a promise secured by the house. If you don't pay, the lender takes the house. The note is your IOU. The deed of trust gives the lender power to foreclose.\n\n**The house is collateral. No payments = no house.**`,
+    signal: 'math',
+  },
+  'VII': {
+    title: 'Real Estate Math Foundations',
+    metaphor: `Before we calculate, let me share the core formula that powers most real estate math.\n\nPart ÷ Whole = Rate. Or rearranged: Part = Whole × Rate.\n\nCommission? Sales Price × Rate. Interest? Loan × Rate. Taxes? Value × Rate. It's the same formula wearing different hats.\n\n**Master Part ÷ Whole = Rate, and you've mastered 80% of real estate math.**`,
+    signal: 'math',
+  },
+  'VIII': {
+    title: 'Real Estate Calculations',
+    metaphor: `Before you calculate anything, let me share a simple picture that makes loan math click.\n\nThink of a loan like a snowball rolling uphill toward the sun. Early on, the snowball is huge — most of your payment melts into interest (the sun's heat). But as months pass, the snowball shrinks and more of your payment chips away at the actual principal.\n\n**The Sun always gets paid first.** That's the golden rule of amortization.`,
+    signal: 'amortization',
+  },
 };
 
 // === ANALYZER AGENT ===
@@ -298,6 +351,8 @@ export async function generateDynamicResponse(
     'hierarchy': 'This is a TREC/REGULATORY question. Focus on the organizational structure, licensing requirements, or enforcement chain.',
     'keyword': 'This is a TERMINOLOGY question. Focus on the precise definition or key distinction between similar terms.',
     'amortization': `This is an AMORTIZATION question. Focus on how loan payments are divided between principal and interest over time.${amortizationMetaphor}`,
+    'rights': `This is a PROPERTY RIGHTS question. Focus on the "Bundle of Sticks" concept - which rights (possession, control, enjoyment, exclusion, disposition) are being transferred, retained, or limited.`,
+    'fiduciary': `This is an AGENCY/FIDUCIARY question. Focus on OLDCAR duties (Obedience, Loyalty, Disclosure, Confidentiality, Accounting, Reasonable Care) and who owes what to whom.`,
   };
 
   const systemPrompt = `You are a master Real Estate Mentor using the Socratic method. You guide students to understand WITHOUT giving away the answer.

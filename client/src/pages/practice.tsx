@@ -3,7 +3,7 @@ import { useLocation, useSearch } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { SocraticDrawer, type SocraticDrawerHandle } from "@/components/SocraticDrawer";
+import { SocraticDrawer, type SocraticDrawerHandle, type WarmWelcomeData } from "@/components/SocraticDrawer";
 import { useUser } from "@/hooks/use-users";
 import { ArrowLeft, CheckCircle, XCircle, HelpCircle, Sparkles, Calculator, Zap, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -80,6 +80,51 @@ function getSectionTitle(section: string | null, isTexas: boolean): string {
 function generateSessionSeed(): number {
   return Date.now() + Math.floor(Math.random() * 10000);
 }
+
+// Warm welcome configurations for each section (mirrors server-side SECTION_WARM_WELCOMES)
+type SignalType = 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'amortization' | 'rights' | 'fiduciary';
+const SECTION_WARM_WELCOMES: Record<string, { title: string; metaphor: string; signal: SignalType }> = {
+  'I': {
+    title: 'Real Property Rights',
+    metaphor: `Before we dive in, here's a simple picture that makes property law click.\n\nImagine owning land is like holding a bundle of sticks. Each stick is a different right—the 'Possession Stick,' the 'Mineral Stick,' the 'Air Rights Stick.' You can sell one stick (like mineral rights) but keep the rest.\n\n**You own the bundle. You choose which sticks to share.**`,
+    signal: 'rights',
+  },
+  'II': {
+    title: 'Land Use Controls',
+    metaphor: `Before we explore restrictions, think of land like a shared neighborhood.\n\nZoning is the city's rulebook—what you CAN'T do. Deed restrictions are the HOA's rulebook—extra limits the original developer added. Both limit your 'Control Stick' from the bundle.\n\n**City rules trump HOA rules. Always check both.**`,
+    signal: 'legal',
+  },
+  'III': {
+    title: 'Property Valuation',
+    metaphor: `Before we calculate value, here's the key insight.\n\nValue isn't what you paid or what you want—it's what a willing buyer would pay today. Appraisers use three approaches: what similar homes sold for (Sales Comparison), what it costs to rebuild (Cost), and what income it generates (Income).\n\n**The market decides value, not the seller.**`,
+    signal: 'legal',
+  },
+  'IV': {
+    title: 'Contracts & Closing',
+    metaphor: `Before we review contracts, think of a real estate deal like building a bridge.\n\nThe contract is your blueprint—every detail matters. The earnest money shows you're serious. Option money buys you time to inspect. Missing a deadline can collapse the whole structure.\n\n**Deadlines are walls. Miss one, and the deal crumbles.**`,
+    signal: 'legal',
+  },
+  'V': {
+    title: 'Agency Relationships',
+    metaphor: `Before we explore agency, picture a sports team.\n\nThe Legislature is the League Owner who writes the rulebook. TREC is the Referee who enforces rules. The Broker is your Coach who trains you. You're the Player.\n\nAs an agent, you owe OLDCAR duties to your client: Obedience, Loyalty, Disclosure, Confidentiality, Accounting, Reasonable Care.\n\n**Your client is the boss. Protect their interests above all.**`,
+    signal: 'fiduciary',
+  },
+  'VI': {
+    title: 'Financing',
+    metaphor: `Before we talk loans, here's the big picture.\n\nA mortgage is a promise secured by the house. If you don't pay, the lender takes the house. The note is your IOU. The deed of trust gives the lender power to foreclose.\n\n**The house is collateral. No payments = no house.**`,
+    signal: 'math',
+  },
+  'VII': {
+    title: 'Real Estate Math Foundations',
+    metaphor: `Before we calculate, let me share the core formula that powers most real estate math.\n\nPart ÷ Whole = Rate. Or rearranged: Part = Whole × Rate.\n\nCommission? Sales Price × Rate. Interest? Loan × Rate. Taxes? Value × Rate. It's the same formula wearing different hats.\n\n**Master Part ÷ Whole = Rate, and you've mastered 80% of real estate math.**`,
+    signal: 'math',
+  },
+  'VIII': {
+    title: 'Real Estate Calculations',
+    metaphor: `Before you calculate anything, let me share a simple picture that makes loan math click.\n\nThink of a loan like a snowball rolling uphill toward the sun. Early on, the snowball is huge — most of your payment melts into interest (the sun's heat). But as months pass, the snowball shrinks and more of your payment chips away at the actual principal.\n\n**The Sun always gets paid first.** That's the golden rule of amortization.`,
+    signal: 'amortization',
+  },
+};
 
 function getSubsectionTitle(section: string | null, subsection: string | null): string {
   if (!section || !subsection) return subsection || "";
@@ -262,38 +307,60 @@ export default function Practice() {
     setTriggerHint(false);
   }, [question?.id]);
 
-  // Section VIII "Warm Welcome" - auto-trigger Socratic mentor for 0% subsections
-  // Uses sessionStorage per-subsection so each new 0% subsection gets its own warm welcome once
+  // Universal "Warm Welcome" - auto-trigger Socratic mentor for 0% subsections in ANY section
+  // Uses sessionStorage per-section+subsection so each new 0% area gets its own warm welcome once
   useEffect(() => {
     if (!question || !groupedData?.sections) return;
     
-    // Only trigger for Section VIII (Real Estate Math)
-    if (question.section !== 'VIII') return;
+    const sectionCode = question.section;
+    if (!sectionCode) return;
     
-    // Find Section VIII in mastery data
-    const sectionVIII = groupedData.sections.find(s => s.code === 'VIII');
-    if (!sectionVIII?.subsections) return;
+    // Check if we have a warm welcome config for this section
+    const welcomeConfig = SECTION_WARM_WELCOMES[sectionCode];
+    if (!welcomeConfig) return;
     
-    // Check if this question's subsection has 0% mastery
-    const currentSubsection = sectionVIII.subsections.find(
-      sub => sub.code === question.subsection
-    );
+    // Find this section in mastery data
+    const sectionData = groupedData.sections.find(s => s.code === sectionCode);
+    if (!sectionData) return;
     
-    if (currentSubsection && currentSubsection.score === 0) {
-      // Check sessionStorage to see if we've already shown warm welcome for this subsection
-      const storageKey = `warmWelcome_VIII_${question.subsection}`;
+    // Check if this question's subsection has 0% mastery, or if no subsections exist, check section score
+    let hasZeroMastery = false;
+    let subsectionTitle: string | undefined;
+    
+    if (question.subsection && sectionData.subsections?.length) {
+      const currentSubsection = sectionData.subsections.find(
+        sub => sub.code === question.subsection
+      );
+      hasZeroMastery = currentSubsection?.score === 0;
+      subsectionTitle = SUBSECTION_TITLES[sectionCode]?.[question.subsection];
+    } else {
+      // No subsection - check overall section score
+      hasZeroMastery = sectionData.score === 0;
+    }
+    
+    if (hasZeroMastery) {
+      // Build storage key based on section + subsection
+      const storageKey = question.subsection 
+        ? `warmWelcome_${sectionCode}_${question.subsection}` 
+        : `warmWelcome_${sectionCode}`;
       const alreadyShown = sessionStorage.getItem(storageKey);
       
       if (!alreadyShown) {
-        // Get subsection title for the welcome message
-        const subsectionTitle = SUBSECTION_TITLES['VIII']?.[question.subsection || ''] || 'Real Estate Math';
-        
-        // Mark as shown in sessionStorage only (not state, so other subsections can trigger)
+        // Mark as shown in sessionStorage
         sessionStorage.setItem(storageKey, 'true');
+        
+        // Build the warm welcome data
+        const warmWelcomeData: WarmWelcomeData = {
+          section: sectionCode,
+          subsection: subsectionTitle,
+          title: welcomeConfig.title,
+          metaphor: welcomeConfig.metaphor,
+          signal: welcomeConfig.signal as WarmWelcomeData['signal'],
+        };
         
         // Trigger the warm welcome with a small delay to allow UI to settle
         setTimeout(() => {
-          socraticDrawerRef.current?.openWarmWelcome(subsectionTitle);
+          socraticDrawerRef.current?.openWarmWelcome(warmWelcomeData);
         }, 500);
       }
     }
