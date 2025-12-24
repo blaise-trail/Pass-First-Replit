@@ -1,6 +1,40 @@
 {
+  "bundleOfSticks": {
+    "title": "Bundle of Sticks (Property Rights)",
+    "section": "I",
+    "metaphor": {
+      "analytical": "Property ownership = Bundle of rights. Each right (possession, use, transfer, exclusion, encumbrance) can be sold, leased, or retained separately.",
+      "narrative": "Imagine owning land is like holding a bundle of sticks. Each stick is a different right—the 'Possession Stick,' the 'Mineral Stick,' the 'Air Rights Stick.' You can sell one stick (like mineral rights) but keep the rest. A tenant gets the 'Possession Stick' temporarily while you keep the 'Ownership Stick.'"
+    },
+    "rules": [
+      { "right": "Possession", "description": "The right to occupy and use the property" },
+      { "right": "Control", "description": "The right to determine how the property is used" },
+      { "right": "Enjoyment", "description": "The right to use the property without interference" },
+      { "right": "Exclusion", "description": "The right to keep others off the property" },
+      { "right": "Disposition", "description": "The right to sell, lease, or transfer ownership" }
+    ],
+    "triggers": ["bundle of rights", "property rights", "mineral rights", "air rights", "fee simple", "ownership", "encumbrance", "lease", "easement"]
+  },
+  "fiduciaryDuty": {
+    "title": "Fiduciary Duties (Agency)",
+    "section": "V",
+    "metaphor": {
+      "analytical": "OLDCAR = Obedience, Loyalty, Disclosure, Confidentiality, Accounting, Reasonable Care. These are owed to the client (principal), not customers.",
+      "narrative": "Think of it like being a Coach for a sports team: You follow the Owner's game plan (Obedience), you don't secretly help the other team (Loyalty), you report everything important (Disclosure), you don't share playbook secrets (Confidentiality), you track all the team's money (Accounting), and you make smart decisions (Reasonable Care)."
+    },
+    "rules": [
+      { "duty": "Obedience", "description": "Follow lawful client instructions" },
+      { "duty": "Loyalty", "description": "Put client's interests first, avoid conflicts" },
+      { "duty": "Disclosure", "description": "Reveal all material facts affecting client" },
+      { "duty": "Confidentiality", "description": "Protect client's private information" },
+      { "duty": "Accounting", "description": "Track all funds and documents" },
+      { "duty": "Reasonable Care", "description": "Act with skill and diligence" }
+    ],
+    "triggers": ["fiduciary", "OLDCAR", "obedience", "loyalty", "disclosure", "confidentiality", "accounting", "reasonable care", "agent duty", "duties owed"]
+  },
   "propertyOwnership": {
     "title": "Property Ownership Rules",
+    "section": "I",
     "metaphor": {
       "analytical": "Two-Container Rule: Classify by source (gift/inheritance = separate container) and timing (before marriage = separate, during marriage = community)",
       "narrative": "Personal Backpack vs. Shared Suitcase: Your backpack holds gifts, inheritance, and personal injury awards. The shared suitcase holds everything earned during the marriage."

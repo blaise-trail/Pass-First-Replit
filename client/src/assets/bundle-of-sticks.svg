@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+  <!-- Background -->
+  <rect width="400" height="300" fill="#F8F9FA"/>
+  
+  <!-- Title -->
+  <text x="200" y="30" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#1E3A5F">Bundle of Sticks</text>
+  <text x="200" y="48" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#6B7280">Each stick = one property right you can sell or keep</text>
+  
+  <!-- Hand holding bundle -->
+  <ellipse cx="200" cy="260" rx="60" ry="20" fill="#D4A574" opacity="0.6"/>
+  <path d="M160 250 Q200 240 240 250" stroke="#8B7355" stroke-width="3" fill="none"/>
+  
+  <!-- Stick 1: Possession (leftmost) -->
+  <rect x="120" y="80" width="16" height="170" rx="3" fill="#8B4513"/>
+  <rect x="122" y="82" width="4" height="166" rx="1" fill="#A0522D"/>
+  <text x="128" y="70" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#1E3A5F">Possession</text>
+  
+  <!-- Stick 2: Control -->
+  <rect x="150" y="75" width="16" height="175" rx="3" fill="#8B4513"/>
+  <rect x="152" y="77" width="4" height="171" rx="1" fill="#A0522D"/>
+  <text x="158" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#1E3A5F">Control</text>
+  
+  <!-- Stick 3: Enjoyment (center) -->
+  <rect x="180" y="70" width="16" height="180" rx="3" fill="#8B4513"/>
+  <rect x="182" y="72" width="4" height="176" rx="1" fill="#A0522D"/>
+  <text x="188" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#1E3A5F">Enjoyment</text>
+  
+  <!-- Stick 4: Exclusion -->
+  <rect x="210" y="75" width="16" height="175" rx="3" fill="#8B4513"/>
+  <rect x="212" y="77" width="4" height="171" rx="1" fill="#A0522D"/>
+  <text x="218" y="65" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#1E3A5F">Exclusion</text>
+  
+  <!-- Stick 5: Disposition (rightmost) - shown slightly separated to indicate "sold" -->
+  <rect x="260" y="85" width="16" height="165" rx="3" fill="#DB8B0D" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="3,2"/>
+  <rect x="262" y="87" width="4" height="161" rx="1" fill="#E5A832"/>
+  <text x="268" y="75" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="500" fill="#DB8B0D">Disposition</text>
+  
+  <!-- Arrow showing sold stick -->
+  <path d="M268 100 L290 85" stroke="#DB8B0D" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+  <text x="305" y="85" font-family="system-ui, sans-serif" font-size="9" fill="#DB8B0D">"Sold!"</text>
+  
+  <!-- Twine/ribbon tying bundle -->
+  <path d="M115 200 Q200 190 245 200" stroke="#C4A484" stroke-width="8" fill="none"/>
+  <path d="M115 200 Q200 210 245 200" stroke="#C4A484" stroke-width="8" fill="none"/>
+  
+  <!-- Arrow marker definition -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#DB8B0D"/>
+    </marker>
+  </defs>
+</svg>
