@@ -1,0 +1,452 @@
+[
+  {
+    "id": "math_001",
+    "category": "Foundations",
+    "question": "A buyer is purchasing a home for $350,000 and obtaining an 80% LTV mortgage. What is the total loan amount?",
+    "options": ["$280,000", "$70,000", "$437,500", "$300,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: Total ($350,000) × Rate (0.80) = Part ($280,000)."
+  },
+  {
+    "id": "math_002",
+    "category": "Keywords",
+    "question": "A rectangular lot measures 200 feet 'AND' 400 feet. What is the total square footage?",
+    "options": ["600 sq. ft.", "80,000 sq. ft.", "1,200 sq. ft.", "40,000 sq. ft."],
+    "correctIndex": 1,
+    "handbookPage": 2,
+    "explanation": "Page 2: 'AND' in dimensions implies multiplication for area (200 × 400)."
+  },
+  {
+    "id": "math_003",
+    "category": "Maggie Method",
+    "question": "An annual tax bill is $4,320. For a June 15th closing (day 165 of 360), what is the daily tax rate?",
+    "options": ["$11.83", "$12.00", "$144.00", "$360.00"],
+    "correctIndex": 1,
+    "handbookPage": 3,
+    "explanation": "Page 3: Step 1 (Divide) -> $4,320 / 360 = $12.00 per day."
+  },
+  {
+    "id": "math_004",
+    "category": "Measures",
+    "question": "A parcel is 3 acres. How many square feet does the owner have?",
+    "options": ["130,680 sq. ft.", "15,840 sq. ft.", "43,560 sq. ft.", "120,000 sq. ft."],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: 3 Acres × 43,560 (the '7-Eleven' number) = 130,680."
+  },
+  {
+    "id": "math_005",
+    "category": "Keywords",
+    "question": "A house sold for $180,000, representing a 10% loss. What was the original price?",
+    "options": ["$198,000", "$200,000", "$162,000", "$210,000"],
+    "correctIndex": 1,
+    "handbookPage": 2,
+    "explanation": "Page 2: Original = Current / (100% - Loss%). $180,000 / 0.90 = $200,000."
+  },
+  {
+    "id": "math_006",
+    "category": "Foundations",
+    "question": "What is the Cap Rate for a property with an NOI of $40,000 and a value of $500,000?",
+    "options": ["8%", "12.5%", "5%", "20%"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: Rate = Part / Total. $40,000 / $500,000 = 0.08."
+  },
+  {
+    "id": "math_007",
+    "category": "Texas Math",
+    "question": "A seller pays off a $150,000 loan and a 6% commission on a $200,000 sale. What is the Seller's Net?",
+    "options": ["$38,000", "$50,000", "$44,000", "$188,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: $200k - $12k (comm) - $150k (loan) = $38,000."
+  },
+  {
+    "id": "math_008",
+    "category": "Maggie Method",
+    "question": "Rent is $1,500/month. Tenant moves in on the 10th (30-day month). What is the prorated rent for the remaining 21 days?",
+    "options": ["$1,050", "$1,000", "$500", "$450"],
+    "correctIndex": 0,
+    "handbookPage": 3,
+    "explanation": "Page 3: ($1,500 / 30) × 21 days = $1,050."
+  },
+  {
+    "id": "math_009",
+    "category": "Foundations",
+    "question": "A borrower has $6,000 monthly income, $1,800 PITI, and $600 other debt. What is the 'Back-End' ratio?",
+    "options": ["40%", "30%", "36%", "10%"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: ($1,800 + $600) / $6,000 = 0.40."
+  },
+  {
+    "id": "math_010",
+    "category": "Measures",
+    "question": "How many acres are in a 'Section' of land?",
+    "options": ["40", "640", "160", "43,560"],
+    "correctIndex": 1,
+    "handbookPage": 2,
+    "explanation": "Page 2: 1 Section = 1 Square Mile = 640 Acres."
+  },
+  {
+    "id": "math_011",
+    "category": "Foundations",
+    "question": "Commission is 7%. Sale price is $215,000. How much is the commission?",
+    "options": ["$15,050", "$14,000", "$15,500", "$13,950"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: $215,000 × 0.07 = $15,050."
+  },
+  {
+    "id": "math_012",
+    "category": "Foundations",
+    "question": "A $120,000 loan has a 5% interest rate. What is the annual interest payment?",
+    "options": ["$6,000", "$5,000", "$600", "$12,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: $120,000 × 0.05 = $6,000."
+  },
+  {
+    "id": "math_013",
+    "category": "Measures",
+    "question": "A lot is 150ft by 200ft. How many square yards is this?",
+    "options": ["3,333 sq yds", "30,000 sq yds", "10,000 sq yds", "2,500 sq yds"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: (150 × 200) / 9 = 3,333.33."
+  },
+  {
+    "id": "math_014",
+    "category": "Foundations",
+    "question": "A property valued at $300,000 is assessed at 60%. What is the assessed value?",
+    "options": ["$180,000", "$120,000", "$240,000", "$150,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: $300,000 × 0.60 = $180,000."
+  },
+  {
+    "id": "math_015",
+    "category": "Texas Math",
+    "question": "If the tax rate is $2.50 per $100, and assessed value is $100,000, what are the annual taxes?",
+    "options": ["$2,500", "$250", "$25,000", "$2,050"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: ($100,000 / 100) × 2.50 = $2,500."
+  },
+  {
+    "id": "math_016",
+    "category": "Maggie Method",
+    "question": "Closing is Oct 10th (day 280 of 360). Annual taxes of $3,600 are unpaid. What is the seller's debit?",
+    "options": ["$2,800", "$800", "$3,600", "$1,000"],
+    "correctIndex": 0,
+    "handbookPage": 3,
+    "explanation": "Page 3: ($3,600 / 360) × 280 days = $2,800."
+  },
+  {
+    "id": "math_017",
+    "category": "Keywords",
+    "question": "A buyer is told the price is $110 'PER' front foot for a 100ft wide lot. What is the price?",
+    "options": ["$11,000", "$1,100", "$110,000", "$1,000"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: 'PER' implies multiplication: 110 × 100 = $11,000."
+  },
+  {
+    "id": "math_018",
+    "category": "Measures",
+    "question": "A section of land is divided into quarters. How many acres is a quarter-section?",
+    "options": ["160", "320", "640", "40"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: 640 Acres / 4 = 160 Acres."
+  },
+  {
+    "id": "math_019",
+    "category": "Keywords",
+    "question": "A house sells for $300,000 with a 20% profit. What was the original cost?",
+    "options": ["$250,000", "$240,000", "$360,000", "$280,000"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: $300,000 / 1.20 = $250,000."
+  },
+  {
+    "id": "math_020",
+    "category": "Foundations",
+    "question": "If a lender charges 2 points on a $150,000 loan, what is the cost of the points?",
+    "options": ["$3,000", "$300", "$1,500", "$2,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: $150,000 × 0.02 = $3,000."
+  },
+  {
+    "id": "math_021",
+    "category": "Measures",
+    "question": "A driveway is 20ft wide 'AND' 50ft long. How many square feet?",
+    "options": ["1,000", "70", "100", "500"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: 20 × 50 = 1,000."
+  },
+  {
+    "id": "math_022",
+    "category": "Maggie Method",
+    "question": "Seller prepaid insurance of $1,200 for the year. Closing is day 90 of 360. What is the buyer's debit?",
+    "options": ["$900", "$300", "$1,200", "$600"],
+    "correctIndex": 0,
+    "handbookPage": 3,
+    "explanation": "Page 3: ($1,200 / 360) × (360 - 90) = $900."
+  },
+  {
+    "id": "math_023",
+    "category": "Foundations",
+    "question": "Monthly interest is $500. Annual interest rate is 6%. What is the loan balance?",
+    "options": ["$100,000", "$83,333", "$10,000", "$60,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: ($500 × 12) / 0.06 = $100,000."
+  },
+  {
+    "id": "math_024",
+    "category": "Foundations",
+    "question": "A broker takes 40% of a 6% commission on a $100k sale. What does the broker get?",
+    "options": ["$2,400", "$6,000", "$3,600", "$4,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: $6,000 × 0.40 = $2,400."
+  },
+  {
+    "id": "math_025",
+    "category": "Measures",
+    "question": "1/4 of an acre is how many square feet?",
+    "options": ["10,890", "43,560", "21,780", "5,445"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: 43,560 / 4 = 10,890."
+  },
+  {
+    "id": "math_026",
+    "category": "Keywords",
+    "question": "Rent is $15 'PER' square foot. Space is 2,000 sq ft. Monthly rent is?",
+    "options": ["$2,500", "$30,000", "$15,000", "$2,000"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: ($15 × 2,000) / 12 = $2,500."
+  },
+  {
+    "id": "math_027",
+    "category": "Foundations",
+    "question": "Loan is $200,000. Interest is 4%. Monthly P&I is $955. Interest for month 1 is?",
+    "options": ["$666.67", "$8,000", "$955", "$288.33"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: ($200,000 × 0.04) / 12 = $666.67."
+  },
+  {
+    "id": "math_028",
+    "category": "Foundations",
+    "question": "Seller wants to net $100,000 after 6% commission. Minimum sale price?",
+    "options": ["$106,383", "$106,000", "$94,000", "$110,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: $100,000 / 0.94 = $106,383."
+  },
+  {
+    "id": "math_029",
+    "category": "Measures",
+    "question": "A parcel is 5,280ft by 5,280ft. How many sections is this?",
+    "options": ["1", "4", "640", "5,280"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: 5,280ft = 1 Mile. 1 Sq Mile = 1 Section."
+  },
+  {
+    "id": "math_030",
+    "category": "Foundations",
+    "question": "If LTV is 75% and loan is $150,000, what is the value?",
+    "options": ["$200,000", "$112,500", "$187,500", "$150,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: $150,000 / 0.75 = $200,000."
+  },
+  {
+    "id": "math_031",
+    "category": "Keywords",
+    "question": "Commercial profit of $50,000 'AND' $30,000. Total?",
+    "options": ["$80,000", "$20,000", "$50,000", "$1.5B"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: 'AND' = Addition."
+  },
+  {
+    "id": "math_032",
+    "category": "Maggie Method",
+    "question": "Tenant pays $900 rent on the 1st. Closing on 20th. Seller credits buyer?",
+    "options": ["$300", "$600", "$900", "$0"],
+    "correctIndex": 0,
+    "handbookPage": 3,
+    "explanation": "Page 3: ($900 / 30) × 10 days = $300."
+  },
+  {
+    "id": "math_033",
+    "category": "Foundations",
+    "question": "Annual NOI is $24,000. Cap rate is 10%. Value?",
+    "options": ["$240,000", "$2.4M", "$24,000", "$216,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: $24,000 / 0.10 = $240,000."
+  },
+  {
+    "id": "math_034",
+    "category": "Measures",
+    "question": "How many square feet in 2 acres?",
+    "options": ["87,120", "43,560", "21,780", "100,000"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: 43,560 × 2 = 87,120."
+  },
+  {
+    "id": "math_035",
+    "category": "Foundations",
+    "question": "Commission is $9,000 on a $150,000 sale. Rate?",
+    "options": ["6%", "5%", "7%", "4%"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: $9,000 / $150,000 = 0.06."
+  },
+  {
+    "id": "math_036",
+    "category": "Texas Math",
+    "question": "Assessed at $200,000. Rate is $3.00/$100. Taxes?",
+    "options": ["$6,000", "$600", "$60,000", "$2,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: ($200,000 / 100) × 3 = $6,000."
+  },
+  {
+    "id": "math_037",
+    "category": "Keywords",
+    "question": "Loss of 20% on a $160,000 sale. Original price?",
+    "options": ["$200,000", "$192,000", "$128,000", "$180,000"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: $160,000 / 0.80 = $200,000."
+  },
+  {
+    "id": "math_038",
+    "category": "Foundations",
+    "question": "GRM is 120. Monthly rent is $1,000. Value?",
+    "options": ["$120,000", "$12,000", "$1.2M", "$100,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: 120 × $1,000 = $120,000."
+  },
+  {
+    "id": "math_039",
+    "category": "Foundations",
+    "question": "Origination fee of 1% on a $250k loan. Cost?",
+    "options": ["$2,500", "$250", "$25,000", "$1,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: $250,000 × 0.01 = $2,500."
+  },
+  {
+    "id": "math_040",
+    "category": "Measures",
+    "question": "Width 50ft, Depth 150ft. Total area?",
+    "options": ["7,500 sq ft", "200 sq ft", "400 sq ft", "10,000 sq ft"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: 50 × 150 = 7,500."
+  },
+  {
+    "id": "math_041",
+    "category": "Maggie Method",
+    "question": "Closing Dec 31 (day 360). Taxes of $2,000 paid by seller. Buyer owes?",
+    "options": ["$0", "$2,000", "$1,000", "$500"],
+    "correctIndex": 0,
+    "handbookPage": 3,
+    "explanation": "Page 3: Seller lived there all 360 days. Buyer owes nothing."
+  },
+  {
+    "id": "math_042",
+    "category": "Foundations",
+    "question": "House price $400,000. Down payment $80,000. LTV?",
+    "options": ["80%", "20%", "75%", "90%"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: ($400,000 - $80,000) / $400,000 = 0.80."
+  },
+  {
+    "id": "math_043",
+    "category": "Foundations",
+    "question": "Annual interest is $9,000. Loan is $150,000. Rate?",
+    "options": ["6%", "5%", "7%", "4%"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: $9,000 / $150,000 = 0.06."
+  },
+  {
+    "id": "math_044",
+    "category": "Keywords",
+    "question": "Price is $5 'PER' square foot. Lot is 10k sq ft. Price?",
+    "options": ["$50,000", "$5,000", "$2,000", "$500,000"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: 5 × 10,000 = $50,000."
+  },
+  {
+    "id": "math_045",
+    "category": "Foundations",
+    "question": "Points: 3. Loan: $100,000. Cost?",
+    "options": ["$3,000", "$300", "$30,000", "$1,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: $100,000 × 0.03 = $3,000."
+  },
+  {
+    "id": "math_046",
+    "category": "Foundations",
+    "question": "Commission: 6%. Sale: $300k. Agent gets 50% split. Agent total?",
+    "options": ["$9,000", "$18,000", "$6,000", "$3,000"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: ($300,000 × 0.06) × 0.50 = $9,000."
+  },
+  {
+    "id": "math_047",
+    "category": "Measures",
+    "question": "How many feet in a mile?",
+    "options": ["5,280", "1,760", "43,560", "1,000"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: 1 Mile = 5,280 Feet."
+  },
+  {
+    "id": "math_048",
+    "category": "Foundations",
+    "question": "Front-end ratio limit 28%. Income $5,000. Max PITI?",
+    "options": ["$1,400", "$1,000", "$1,500", "$1,200"],
+    "correctIndex": 0,
+    "handbookPage": 1,
+    "explanation": "Page 1: $5,000 × 0.28 = $1,400."
+  },
+  {
+    "id": "math_049",
+    "category": "Maggie Method",
+    "question": "Yearly tax $1,800. Closing day 180 of 360. Seller's portion?",
+    "options": ["$900", "$1,800", "$0", "$450"],
+    "correctIndex": 0,
+    "handbookPage": 3,
+    "explanation": "Page 3: ($1,800 / 360) × 180 = $900."
+  },
+  {
+    "id": "math_050",
+    "category": "Keywords",
+    "question": "Profit of 25% on $200k original cost. Sale price?",
+    "options": ["$250,000", "$225,000", "$150,000", "$300,000"],
+    "correctIndex": 0,
+    "handbookPage": 2,
+    "explanation": "Page 2: $200,000 × 1.25 = $250,000."
+  }
+]
