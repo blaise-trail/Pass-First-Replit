@@ -8,6 +8,12 @@ The AI mentor should be direct, intellectually challenging, and never give gener
 
 ## Recent Changes (December 2024)
 
+### Section VIII Warm Welcome & UI Polish (Dec 24)
+- **Warm Welcome Flow**: When entering a Section VIII (Math) subsection with 0% mastery, the Socratic Mentor auto-opens with the Snowball SVG and an introductory message explaining the amortization metaphor BEFORE the user answers. Triggered once per subsection per session via sessionStorage.
+- **openWarmWelcome Method**: New SocraticDrawer method specifically for the "first touch" experience on hard topics.
+- **Shimmer Hint Effect**: Replaced aggressive pulse animation with subtle shimmer sweep when hint is triggered (2 consecutive wrong answers).
+- **Trigger Hint Reset**: Fixed edge case where triggerHint state persisted across question changes.
+
 ### Adaptive Intelligence & Amortization (Dec 24)
 - **Invisible Hand (Adaptive Difficulty)**: Hidden difficulty levels (1-3) per subtopic. 3 correct in a row = level up. 2 wrong in a row = level down + SM hint trigger.
 - **subtopicDifficulty Table**: New database table tracking user progress per section/subsection with streak counters.
