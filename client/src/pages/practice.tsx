@@ -150,10 +150,15 @@ export default function Practice() {
   // Session seed for true randomization - generated once per session
   const [sessionSeed] = useState(() => generateSessionSeed());
 
-  // Parse section from URL query params (e.g., /practice?section=I)
+  // Parse section and isTexas from URL query params (e.g., /practice?section=I&isTexas=true)
   const urlSection = useMemo(() => {
     const params = new URLSearchParams(searchString);
     return params.get('section');
+  }, [searchString]);
+  
+  const urlIsTexas = useMemo(() => {
+    const params = new URLSearchParams(searchString);
+    return params.get('isTexas') === 'true';
   }, [searchString]);
 
   useEffect(() => {
@@ -254,9 +259,20 @@ export default function Practice() {
     },
   });
 
-  // Filter questions based on study track and license type
+  // Filter questions based on study track, license type, and URL isTexas parameter
   const filteredQuestions = useMemo(() => {
     return allQuestions.filter(q => {
+      // If URL specifies a section AND isTexas is explicitly set, filter by course type
+      // This ensures "Fix Now" on National Section I only shows National questions
+      // and "Fix Now" on Texas Section I only shows Texas questions
+      if (urlSection) {
+        const questionIsTexas = q.courseType === 'state';
+        // If isTexas=true in URL, only show Texas questions
+        if (urlIsTexas && !questionIsTexas) return false;
+        // If section is specified but isTexas is not true, only show National questions
+        if (!urlIsTexas && questionIsTexas) return false;
+      }
+      
       // Salesperson track: exclude State Section VII (Broker Responsibilities)
       // but keep National Section VII (Financing & Settlement)
       if (user?.track === 'salesperson' && q.section === 'VII' && q.courseType === 'state') {
@@ -272,7 +288,7 @@ export default function Practice() {
       }
       return true;
     });
-  }, [allQuestions, user?.track, user?.studyTrack]);
+  }, [allQuestions, user?.track, user?.studyTrack, urlSection, urlIsTexas]);
   
   // Shuffle questions using session seed for true randomization each session
   const questions = useMemo(() => {

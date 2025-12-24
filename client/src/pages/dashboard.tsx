@@ -1059,7 +1059,7 @@ function SectionCard({
                     <div className="mt-4 pt-4 border-t border-border/50 flex justify-between items-center gap-3 flex-wrap">
                       {/* Feature 2: At Risk Quick-Fix Button - outside trigger to avoid nesting */}
                       {section.isAtRisk && (
-                        <Link href={`/practice?section=${section.code}`}>
+                        <Link href={`/practice?section=${section.code}${section.isTexas ? '&isTexas=true' : ''}`}>
                           <Button 
                             className="rounded-xl bg-[#DB8B0D] hover:bg-[#DB8B0D]/90 text-white"
                             data-testid={`button-fix-now-${section.code}`}
