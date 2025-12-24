@@ -33,6 +33,7 @@ import {
   GrandTrophy, 
   Shield, 
   Ribbon,
+  Calculator,
 } from "@/components/trophies/TrophyIcons";
 import { MasteryModal, type MilestoneData } from "@/components/trophies/MasteryModal";
 
@@ -42,6 +43,7 @@ const MILESTONE_KEYS = {
   SHIELD: "passfirst_milestone_shield",
   RIBBON: "passfirst_milestone_ribbon",
   GRAND_TROPHY: "passfirst_milestone_grand_trophy",
+  HUMAN_CALCULATOR: "passfirst_human_calculator", // Earned via Math Sprint
 };
 
 // Section display names
@@ -324,12 +326,14 @@ export default function Dashboard() {
   const trophyUnlocks = useMemo(() => {
     const masteredCount = groupedData?.trueMasteredQuestionCount || 0;
     const hasStableSections = groupedData?.sections?.some(s => !s.isAtRisk && s.score > 0) || false;
+    const humanCalculatorEarned = localStorage.getItem("passfirst_human_calculator") === "true";
     
     return {
       starMedal: masteredCount >= 10,
       shield: hasStableSections, // At least one section is not At Risk with progress
       ribbon: currentStreak >= 3, // Ribbon unlocks at 3-day streak
       grandTrophy: overallReadiness >= 100,
+      humanCalculator: humanCalculatorEarned, // Earned via 90%+ on 50-question Math Sprint
     };
   }, [groupedData, currentStreak, overallReadiness]);
   
@@ -379,6 +383,17 @@ export default function Dashboard() {
           message: "You've reached peak readiness. The exam doesn't stand a chance.",
           icon: <GrandTrophy isLocked={false} size="w-40 h-40" />,
           buttonText: "GO PASS THAT EXAM!",
+        },
+      },
+      {
+        key: MILESTONE_KEYS.HUMAN_CALCULATOR,
+        unlocked: trophyUnlocks.humanCalculator,
+        data: {
+          id: MILESTONE_KEYS.HUMAN_CALCULATOR,
+          title: "Human Calculator!",
+          message: "You scored 90%+ on the 50-question Math Sprint. Real estate math is no longer a mystery.",
+          icon: <Calculator isLocked={false} size="w-40 h-40" />,
+          buttonText: "NUMBERS ARE MY FRIEND!",
         },
       },
     ];

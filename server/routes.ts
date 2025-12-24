@@ -9,6 +9,7 @@ import { SocraticEngineOrchestrator, type UserBehaviorProfile, type QuestionCont
 import { validateQuestionBatch, detectMathInvolved } from "./utils/admin-utils";
 import { normalizeSectionData } from "./utils/pearson-vue-mapping";
 import { generateSocraticResponse, generateInitialReasoningPrompt } from "./socratic/gemini-mentor";
+import { orchestrateSocraticHelp, analyzeSignal, inferLearnerStyle } from "./socratic/orchestrator";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -529,6 +530,49 @@ export async function registerRoutes(
       console.error("Error generating graduation praise:", err);
       res.json({ 
         praise: `Excellent reasoning. You've mastered the core logic of ${req.body.topicName}. You're ready for the next level.` 
+      });
+    }
+  });
+
+  // === SOCRATIC ORCHESTRATOR: Need Help Cascade Flow ===
+  // This endpoint powers the "Need Help" button with signal classification and visual anchors
+  app.post("/api/socratic/orchestrate", async (req, res) => {
+    try {
+      const { questionId, userSelectedAnswer, displayedLabel, learnerStyle } = req.body;
+      
+      if (!questionId || !userSelectedAnswer) {
+        return res.status(400).json({ message: "questionId and userSelectedAnswer are required" });
+      }
+
+      const question = await storage.getQuestion(questionId);
+      if (!question) {
+        return res.status(404).json({ message: "Question not found" });
+      }
+
+      // Analyze the signal type
+      const analyzerResult = analyzeSignal(question, userSelectedAnswer);
+      
+      // Orchestrate the full response
+      const result = await orchestrateSocraticHelp({
+        question,
+        userSelectedAnswer,
+        learnerStyle: learnerStyle || 'narrative',
+        displayedLabel,
+      });
+      
+      res.json({
+        response: result.response,
+        signal: result.signal,
+        visualAnchor: result.visualAnchor,
+        metaphorStyle: result.metaphorStyle,
+      });
+    } catch (err) {
+      console.error("Error in orchestrator:", err);
+      res.status(500).json({ 
+        response: "Let's think about this differently. What principle were you applying?",
+        signal: 'keyword',
+        visualAnchor: null,
+        metaphorStyle: 'narrative',
       });
     }
   });
