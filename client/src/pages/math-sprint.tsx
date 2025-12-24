@@ -11,8 +11,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { MathReferenceModal } from "@/components/MathReferenceModal";
-import { ArrowLeft, CheckCircle, XCircle, BookOpen, Zap, Trophy, RotateCcw, Dumbbell, Target, Award, Star } from "lucide-react";
+import { MathSocraticDrawer } from "@/components/MathSocraticDrawer";
+import { ArrowLeft, CheckCircle, XCircle, HelpCircle, BookOpen, Zap, Trophy, RotateCcw, Dumbbell, Target, Award, Star } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import mathSprintQuestions from "@/data/math_sprint.json";
@@ -40,12 +40,6 @@ function shuffleArray<T>(array: T[]): T[] {
 
 const allQuestions = mathSprintQuestions as MathQuestion[];
 
-const PAGE_TITLES: Record<number, string> = {
-  1: "The Foundations",
-  2: "Keywords & Measures",
-  3: "The Maggie Method",
-};
-
 export default function MathSprint() {
   const [, setLocation] = useLocation();
   const searchString = useSearch();
@@ -68,6 +62,7 @@ export default function MathSprint() {
   const [wrongCount, setWrongCount] = useState(0);
   const [showResults, setShowResults] = useState(false);
   const [showAchievementPopup, setShowAchievementPopup] = useState(false);
+  const [recentWrongAnswers, setRecentWrongAnswers] = useState<string[]>([]);
   
   // Update mode if URL param changes (e.g., navigating from Section VIII results)
   useEffect(() => {
@@ -107,6 +102,8 @@ export default function MathSprint() {
       });
     } else {
       setWrongCount(w => w + 1);
+      const wrongAnswerText = currentQuestion.options[selectedAnswer];
+      setRecentWrongAnswers(prev => [...prev.slice(-4), wrongAnswerText]);
     }
   };
 
@@ -438,14 +435,16 @@ export default function MathSprint() {
               </div>
             </Card>
 
-            {!isCorrect && (
+            {!isCorrect && selectedAnswer !== null && (
               <div className="mt-4 flex justify-center">
-                <MathReferenceModal
-                  initialPage={currentQuestion.handbookPage - 1}
+                <MathSocraticDrawer
+                  question={currentQuestion}
+                  selectedAnswer={selectedAnswer}
+                  recentWrongAnswers={recentWrongAnswers}
                   trigger={
                     <Button variant="outline" className="gap-2" data-testid="button-need-help">
-                      <BookOpen className="w-4 h-4" />
-                      Need Help? Check {PAGE_TITLES[currentQuestion.handbookPage]}
+                      <HelpCircle className="w-4 h-4" />
+                      Need Help?
                     </Button>
                   }
                 />

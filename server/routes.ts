@@ -538,15 +538,40 @@ export async function registerRoutes(
   // This endpoint powers the "Need Help" button with signal classification and visual anchors
   app.post("/api/socratic/orchestrate", async (req, res) => {
     try {
-      const { questionId, userSelectedAnswer, displayedLabel, learnerStyle, recentMathAnswers } = req.body;
+      const { questionId, questionData, userSelectedAnswer, displayedLabel, learnerStyle, recentMathAnswers } = req.body;
       
-      if (!questionId || !userSelectedAnswer) {
-        return res.status(400).json({ message: "questionId and userSelectedAnswer are required" });
+      if (!userSelectedAnswer) {
+        return res.status(400).json({ message: "userSelectedAnswer is required" });
+      }
+      
+      if (!questionId && !questionData) {
+        return res.status(400).json({ message: "Either questionId or questionData is required" });
       }
 
-      const question = await storage.getQuestion(questionId);
-      if (!question) {
-        return res.status(404).json({ message: "Question not found" });
+      let question;
+      
+      if (questionId) {
+        question = await storage.getQuestion(questionId);
+        if (!question) {
+          return res.status(404).json({ message: "Question not found" });
+        }
+      } else {
+        question = {
+          id: 0,
+          sourceId: null,
+          questionText: questionData.question || questionData.questionText,
+          options: questionData.options,
+          correctAnswer: String.fromCharCode(97 + (questionData.correctIndex ?? 0)),
+          explanation: questionData.explanation || '',
+          topic: questionData.category || questionData.topic || 'Real Estate Math',
+          subtopic: null,
+          section: 'VIII',
+          subsection: null,
+          courseType: 'national',
+          cognitiveLevel: null,
+          difficulty: 'medium',
+          caseStudy: false,
+        };
       }
 
       // Orchestrate the full response with anchoring bias detection
