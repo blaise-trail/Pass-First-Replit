@@ -1,9 +1,8 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { SocraticDrawer, type SocraticDrawerHandle } from "@/components/SocraticDrawer";
 import { useUser } from "@/hooks/use-users";
 import { ArrowLeft, CheckCircle, XCircle, Target, Zap, Sparkles } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -21,22 +20,6 @@ type DailyChallengeQuestion = {
   subtopic?: string;
 };
 
-type SessionMistake = {
-  questionId: number;
-  topic: string;
-  subtopic?: string;
-  wrongAnswer: string;
-  correctAnswer: string;
-  timestamp: number;
-};
-
-type CognitiveDetection = {
-  type: 'anchoring_bias' | 'rushing' | 'repeated_error' | 'none';
-  anchoredNumber?: string;
-  repeatedConcept?: string;
-  timeSpent?: number;
-};
-
 type DailyChallengeData = {
   questionCount: number;
   questions: DailyChallengeQuestion[];
@@ -46,7 +29,6 @@ export default function DailyChallenge() {
   const [username, setUsername] = useState<string | null>(null);
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const socraticDrawerRef = useRef<SocraticDrawerHandle>(null);
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
@@ -56,11 +38,6 @@ export default function DailyChallenge() {
   const [correctAnswersCount, setCorrectAnswersCount] = useState(0);
   const [showResults, setShowResults] = useState(false);
   const [newlyMasteredCount, setNewlyMasteredCount] = useState(0);
-  
-  // Cognitive Layer: Track time spent and session mistakes
-  const [questionStartTime, setQuestionStartTime] = useState<number>(Date.now());
-  const [sessionMistakes, setSessionMistakes] = useState<SessionMistake[]>([]);
-  const [currentCognitiveDetection, setCurrentCognitiveDetection] = useState<CognitiveDetection | undefined>();
   const [reinforcementMessage, setReinforcementMessage] = useState<string | null>(null);
 
   useEffect(() => {
@@ -115,24 +92,6 @@ export default function DailyChallenge() {
     },
   });
 
-  const getInitialPrompt = useMutation({
-    mutationFn: async (data: { 
-      questionId: number; 
-      selectedAnswer: string;
-      timeSpent?: number;
-      sessionHistory?: SessionMistake[];
-    }) => {
-      const response = await apiRequest("POST", "/api/socratic/initial-prompt", data);
-      return response.json();
-    },
-    onSuccess: (data) => {
-      // Store cognitive detection for UI feedback
-      setCurrentCognitiveDetection(data.cognitiveDetection);
-      // Open drawer with cognitive alert for amber border
-      socraticDrawerRef.current?.open(data.prompt, true, data.cognitiveDetection);
-    },
-  });
-
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
@@ -182,9 +141,6 @@ export default function DailyChallenge() {
   const handleCheckAnswer = async () => {
     if (!selectedAnswer || !user || !question) return;
     
-    // Calculate time spent on this question
-    const timeSpent = Math.round((Date.now() - questionStartTime) / 1000);
-    
     const response = await fetch(`/api/questions/${question.id}`);
     const fullQuestion = await response.json();
     const correct = selectedAnswer.toLowerCase() === fullQuestion.correctAnswer.toLowerCase();
@@ -206,26 +162,6 @@ export default function DailyChallenge() {
       } catch (e) {
         setReinforcementMessage(null);
       }
-    } else {
-      // Track this mistake for session history (keep last 3)
-      const newMistake: SessionMistake = {
-        questionId: question.id,
-        topic: fullQuestion.topic || question.section || 'general',
-        subtopic: fullQuestion.subtopic,
-        wrongAnswer: selectedAnswer,
-        correctAnswer: fullQuestion.correctAnswer,
-        timestamp: Date.now(),
-      };
-      const updatedMistakes = [...sessionMistakes, newMistake].slice(-3);
-      setSessionMistakes(updatedMistakes);
-      
-      // Pass cognitive layer data to initial prompt
-      getInitialPrompt.mutate({ 
-        questionId: question.id, 
-        selectedAnswer,
-        timeSpent,
-        sessionHistory: sessionMistakes, // Pass prior mistakes (before this one)
-      });
     }
     
     recordAttempt.mutate({
@@ -276,9 +212,6 @@ export default function DailyChallenge() {
       setSelectedAnswer(answers[questions[currentIndex + 1]?.id] || null);
       setShowFeedback(false);
       setIsCorrect(false);
-      // Reset question timer for next question
-      setQuestionStartTime(Date.now());
-      setCurrentCognitiveDetection(undefined);
       setReinforcementMessage(null);
     }
   };
@@ -486,16 +419,6 @@ export default function DailyChallenge() {
           </div>
         </Card>
       </div>
-
-      <SocraticDrawer 
-        ref={socraticDrawerRef}
-        userId={user?.id || 0}
-        questionId={question?.id || 0}
-        questionText={question?.questionText}
-        selectedAnswer={selectedAnswer || ''}
-        displayedLabel={selectedAnswer?.toUpperCase()}
-        isCorrect={isCorrect}
-      />
     </div>
   );
 }
