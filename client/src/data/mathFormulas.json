@@ -1,45 +1,101 @@
 {
-  "universal_rule": {
-    "title": "The Universal T-Chart",
-    "instructions": "Top ÷ Bottom = Other Bottom; Bottom × Bottom = Top",
-    "variables": ["Part (Top)", "Total (Bottom Left)", "Rate (Bottom Right)"]
-  },
-  "formulas": [
+  "pages": [
     {
-      "name": "Commissions",
-      "top": "Commission $",
-      "left": "Sales Price",
-      "right": "Commission %"
+      "id": 1,
+      "title": "The Foundations",
+      "subtitle": "The Universal T-Chart",
+      "content": {
+        "tChart": {
+          "description": "Top ÷ Bottom = Other Bottom; Bottom × Bottom = Top",
+          "relationships": ["Total × Rate = Part", "Part ÷ Total = Rate", "Part ÷ Rate = Total"]
+        },
+        "formulas": [
+          { "name": "Commissions", "top": "Commission $", "left": "Sales Price", "right": "Commission %" },
+          { "name": "Interest", "top": "Annual Interest $", "left": "Loan Balance", "right": "Interest Rate %" },
+          { "name": "Cap Rate", "top": "Net Operating Income", "left": "Market Value", "right": "Cap Rate %" },
+          { "name": "LTV", "top": "Loan Amount", "left": "Property Value", "right": "LTV %" },
+          { "name": "GRM", "top": "Sales Price", "left": "Monthly Rent", "right": "GRM" }
+        ],
+        "texasSpecific": [
+          { "label": "Property Taxes", "formula": "(Assessed Value ÷ 100) × Tax Rate" },
+          { "label": "Prorations", "formula": "360-day year (30 days/month)" },
+          { "label": "Seller's Net", "formula": "(Price × (100% - Comm%)) - Costs" },
+          { "label": "Points", "formula": "Loan × Point% (1 pt = 1%)" }
+        ]
+      }
     },
     {
-      "name": "Interest",
-      "top": "Annual Interest $",
-      "left": "Loan Balance",
-      "right": "Interest Rate %"
+      "id": 2,
+      "title": "Keywords & Measures",
+      "subtitle": "Decoding Word Problems",
+      "content": {
+        "operationKeywords": [
+          { "keyword": "AND", "operation": "+", "meaning": "Addition", "example": "Price AND tax = Total" },
+          { "keyword": "OF", "operation": "×", "meaning": "Multiply", "example": "20% OF $100 = $20" },
+          { "keyword": "TO / PER", "operation": "÷", "meaning": "Division", "example": "Price PER acre" }
+        ],
+        "measures": [
+          { "unit": "1 Acre", "equals": "43,560 sq. ft." },
+          { "unit": "1 Section", "equals": "640 Acres" },
+          { "unit": "1 Mile", "equals": "5,280 ft." },
+          { "unit": "1 Township", "equals": "36 Sections" }
+        ],
+        "ruSquared": {
+          "title": "R U Squared?",
+          "rule": "Square the conversion factor for area",
+          "examples": [
+            { "conversion": "sq. ft. → sq. yards", "factor": "÷ 9 (3² = 9)" },
+            { "conversion": "sq. yards → sq. ft.", "factor": "× 9" }
+          ]
+        },
+        "practicalMath": {
+          "title": "Working Backward",
+          "rule": "Original = Current ÷ (100% ± Change%)",
+          "example": "Sold at $180K with 10% loss → $180K ÷ 0.90 = $200K original"
+        }
+      }
     },
     {
-      "name": "Income Value (Cap Rate)",
-      "top": "Net Operating Income",
-      "left": "Market Value",
-      "right": "Cap Rate %"
-    },
-    {
-      "name": "Loan-to-Value (LTV)",
-      "top": "Loan Amount",
-      "left": "Property Value",
-      "right": "LTV %"
-    },
-    {
-      "name": "Gross Rent Multiplier",
-      "top": "Sales Price",
-      "left": "Monthly Rent",
-      "right": "GRM"
+      "id": 3,
+      "title": "The Maggie Method",
+      "subtitle": "Prorations Made Simple",
+      "content": {
+        "mnemonic": {
+          "acronym": "DAM",
+          "letters": ["D", "A", "M"],
+          "words": ["Divide", "Add", "Multiply"],
+          "description": "The 3-step process for all proration problems"
+        },
+        "steps": [
+          {
+            "step": 1,
+            "letter": "D",
+            "action": "DIVIDE",
+            "purpose": "Get the daily rate",
+            "example": "$3,600 annual tax ÷ 360 = $10/day"
+          },
+          {
+            "step": 2,
+            "letter": "A",
+            "action": "ADD",
+            "purpose": "Count the days",
+            "example": "Close Mar 15: Jan(30) + Feb(30) + Mar(15) = 75 days"
+          },
+          {
+            "step": 3,
+            "letter": "M",
+            "action": "MULTIPLY",
+            "purpose": "Calculate proration",
+            "example": "$10/day × 75 days = $750 owed"
+          }
+        ],
+        "keyRules": [
+          "Texas uses 360-day year (30 days/month)",
+          "Seller pays THROUGH day of closing",
+          "Taxes in ARREARS → Seller credits Buyer",
+          "Rent in ADVANCE → Seller credits unused portion"
+        ]
+      }
     }
-  ],
-  "texas_specific": [
-    { "name": "Property Taxes", "formula": "(Assessed Value ÷ 100) × Tax Rate" },
-    { "name": "Prorations", "note": "Use 360-day statutory year (30 days/month)" },
-    { "name": "Seller's Net", "formula": "(Sales Price × (100% - Commission %)) - Costs - Payoff" },
-    { "name": "Points", "formula": "Loan Amount × Point % (1 point = 1%)" }
   ]
 }
