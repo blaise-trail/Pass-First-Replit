@@ -17,7 +17,7 @@ import acreageLogicSvg from "@/assets/acreage-logic.svg";
 import texasShieldSvg from "@/assets/texas-shield.svg";
 import trecHierarchySvg from "@/assets/trec-hierarchy.svg";
 import amortizationSnowballSvg from "@/assets/amortization-snowball.svg";
-import bundleOfSticksSvg from "@/assets/bundle-of-sticks.svg";
+import bundleOfRightsPng from "@assets/bundle-of-righs_1766613883256.png";
 
 type SignalType = 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'amortization' | 'rights' | 'fiduciary' | 'none';
 
@@ -70,7 +70,7 @@ const SIGNAL_CONFIG: Record<SignalType, {
     label: 'Property Rights',
     icon: Building2,
     color: 'bg-emerald-500/10 text-emerald-600 border-emerald-200 dark:text-emerald-400',
-    svg: bundleOfSticksSvg,
+    svg: bundleOfRightsPng,
   },
   fiduciary: {
     label: 'Agency Signal',
