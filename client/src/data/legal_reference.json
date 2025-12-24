@@ -1,0 +1,72 @@
+{
+  "propertyOwnership": {
+    "title": "Property Ownership Rules",
+    "metaphor": {
+      "analytical": "Two-Container Rule: Classify by source (gift/inheritance = separate container) and timing (before marriage = separate, during marriage = community)",
+      "narrative": "Personal Backpack vs. Shared Suitcase: Your backpack holds gifts, inheritance, and personal injury awards. The shared suitcase holds everything earned during the marriage."
+    },
+    "rules": [
+      { "type": "separate", "description": "Gifts received (even during marriage)" },
+      { "type": "separate", "description": "Inheritance received" },
+      { "type": "separate", "description": "Personal injury awards (except lost wages)" },
+      { "type": "separate", "description": "Property owned before marriage" },
+      { "type": "community", "description": "Income earned during marriage" },
+      { "type": "community", "description": "Income from separate property during marriage" },
+      { "type": "community", "description": "Property purchased with community funds" }
+    ],
+    "triggers": ["community", "separate", "property", "inheritance", "gift", "marriage", "spouse"]
+  },
+  "homestead": {
+    "title": "Texas Homestead Exemptions",
+    "metaphor": {
+      "analytical": "Urban = 10 acres max. Rural = 100 acres (single) or 200 acres (family). Protections apply regardless of value.",
+      "narrative": "Think of it as your 'protected zone' around your home. In the city, it's a small shield (10 acres). In the country, it expands to protect your land (100/200 acres)."
+    },
+    "rules": [
+      { "location": "urban", "maxAcres": 10, "description": "Urban homestead: up to 10 acres" },
+      { "location": "rural_single", "maxAcres": 100, "description": "Rural homestead (single person): up to 100 acres" },
+      { "location": "rural_family", "maxAcres": 200, "description": "Rural homestead (family): up to 200 acres" }
+    ],
+    "triggers": ["homestead", "acres", "urban", "rural", "exemption", "protected"]
+  },
+  "agency": {
+    "title": "Agency Relationships",
+    "metaphor": {
+      "analytical": "IABS = Information (at first substantive dialogue). Intermediary = Broker is neutral referee. Appointed agents = Active advocates.",
+      "narrative": "The IABS is your business card - show it when the real conversation starts. As an intermediary, the broker becomes a referee - neutral, can't coach either side. Appointed agents become coaches for their respective teams."
+    },
+    "rules": [
+      { "form": "IABS", "timing": "At first substantive dialogue (before discussing specifics)", "description": "Information About Brokerage Services" },
+      { "type": "intermediary", "description": "Broker represents both parties neutrally - cannot advocate" },
+      { "type": "appointed", "description": "Broker appoints agents to each party - agents can advocate" }
+    ],
+    "triggers": ["IABS", "intermediary", "agency", "broker", "appointed", "represent", "substantive"]
+  },
+  "timelines": {
+    "title": "Critical Timelines",
+    "metaphor": {
+      "analytical": "Option Fee = 3 days. Title Commitment = 20 days. Earnest Money = Per contract terms.",
+      "narrative": "The 3-day rule is your 'quick decisions' deadline (option fee). The 20-day rule is your 'title check' window - enough time to review the property's legal history."
+    },
+    "rules": [
+      { "item": "Option Fee", "days": 3, "description": "Delivered within 3 days of contract execution" },
+      { "item": "Title Commitment", "days": 20, "description": "Seller must provide within 20 days" },
+      { "item": "Survey", "days": "Varies", "description": "Per contract terms, typically 5-10 days before closing" }
+    ],
+    "triggers": ["option", "fee", "title", "commitment", "days", "deadline", "timeline"]
+  },
+  "hierarchy": {
+    "title": "TREC Hierarchy",
+    "metaphor": {
+      "analytical": "Legislature = Creates laws. TREC = Enforces rules/licensing (Referee). Broker = Supervises agents (Coach). Agent = Works under broker.",
+      "narrative": "Think of it like a sports league: The Legislature is the League Owner who writes the rulebook. TREC is the Referee who enforces rules and hands out penalties. The Broker is your Coach who trains you and handles team disputes. You're the Player."
+    },
+    "rules": [
+      { "entity": "Texas Legislature", "role": "Creates real estate laws", "analogy": "League Owner" },
+      { "entity": "TREC", "role": "Regulates licenses, enforces rules, handles complaints", "analogy": "Referee" },
+      { "entity": "Broker", "role": "Supervises agents, handles disputes within brokerage", "analogy": "Coach" },
+      { "entity": "Sales Agent", "role": "Works under broker supervision", "analogy": "Player" }
+    ],
+    "triggers": ["TREC", "broker", "hierarchy", "complaint", "license", "supervise", "legislature"]
+  }
+}

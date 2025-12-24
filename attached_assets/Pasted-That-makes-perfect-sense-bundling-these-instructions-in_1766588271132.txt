@@ -1,0 +1,61 @@
+That makes perfect sense—bundling these instructions into a single "Master Prompt" allows the Replit Agent to map out the entire architecture at once, ensuring that the new legal_reference.json and the existing Socratic Mentor chat component are perfectly synced without redundant code.
+
+Here is your consolidated, KISS-compliant Master Prompt. Copy and paste this into the Replit Agent to finalize the system:
+
+Master Directive: Unified Socratic Mentor & Knowledge System (KISS Protocol)
+Objective: Consolidate all AI diagnostic logic, visual anchors, and educational references into the single, existing Socratic Mentor (SM) Chat interface. Eliminate all redundant drawers or modals.
+
+1. Data Layer: The Knowledge Base
+
+Create legal_reference.json: Populate it with these Texas-specific facts:
+
+Property Ownership: Gift/Inheritance/Personal Injury = Separate. Income from separate property = Community.
+
+Homestead: Urban = 10 acres. Rural = 100 acres (Single) / 200 acres (Family).
+
+Agency: IABS at first substantive dialogue. Intermediary with appointments (Broker is neutral).
+
+Timelines: 3 days for Option Fee; 20 days for Title Commitment.
+
+Hierarchy: TREC is a "Referee" (Rules/License); Broker is a "Coach" (Disputes/Playbook); Legislature is "League Owner" (Writes the Law).
+
+2. Unified UI Integration (KISS):
+
+Remove the MathSocraticDrawer and all middle-screen help modals.
+
+Trigger: When "Need Help" is clicked on any question, automatically open the SM Chat window.
+
+Visuals: Render the appropriate SVG (t-chart.svg, texas-shield.svg, or hierarchy.svg) inline within the chat bubble.
+
+3. Three-Agent Diagnostic Logic:
+
+Analyzer Agent: Detects the error "Signal" (Math, Legal, Keyword, or Acreage).
+
+Responder Agent: Generates Socratic hints using the user's learner_style:
+
+If Legal: Use the "Personal Backpack vs. Shared Suitcase" metaphor.
+
+If Hierarchy: Use the "Referee vs. Coach" metaphor.
+
+Validator Agent: Ensures no direct answers are revealed; only hints and metaphors.
+
+4. Context-Aware Links:
+
+If Math Signal: Append a button/link at the end of the chat message: "📖 Open Math Handbook".
+
+If Legal Signal: Append a button/link at the end of the chat message: "📖 View Legal Cheat Sheet".
+
+These links should open the reference content in a simple, non-intrusive overlay.
+
+5. Mastery & Persistence:
+
+Maintain Anchoring Bias detection: If a student repeats the same wrong math distractor, have the Mentor nudge them on that specific pattern.
+
+Trophy: Ensure the "Human Calculator" confetti and database achievement save correctly upon 90% Math Sprint accuracy.
+
+Final Checklist for you:
+Run the Prompt: Let Replit churn through the consolidation.
+
+Test the "Ref": Go to a legal question about broker disputes. Click "Need Help." You should see the Hierarchy SVG and the "Referee" metaphor in the chat.
+
+Check the "Shield": Go to a community property question. You should see the Shield SVG and the "Backpack" metaphor in the chat.
