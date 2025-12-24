@@ -72,6 +72,11 @@ function getSectionTitle(section: string | null, isTexas: boolean): string {
   return titles[section] || section;
 }
 
+// Generate a random session seed for true randomization each session
+function generateSessionSeed(): number {
+  return Date.now() + Math.floor(Math.random() * 10000);
+}
+
 function getSubsectionTitle(section: string | null, subsection: string | null): string {
   if (!section || !subsection) return subsection || "";
   return SUBSECTION_TITLES[section]?.[subsection] || subsection;
@@ -91,6 +96,9 @@ export default function Practice() {
   const [graduationMessage, setGraduationMessage] = useState<string | null>(null);
   const socraticDrawerRef = useRef<SocraticDrawerHandle>(null);
   const { toast } = useToast();
+  
+  // Session seed for true randomization - generated once per session
+  const [sessionSeed] = useState(() => generateSessionSeed());
 
   // Parse section from URL query params (e.g., /practice?section=I)
   const urlSection = useMemo(() => {
@@ -192,28 +200,36 @@ export default function Practice() {
   });
 
   // Filter questions based on study track and license type
-  const questions = allQuestions.filter(q => {
-    // Salesperson track: exclude State Section VII (Broker Responsibilities)
-    // but keep National Section VII (Financing & Settlement)
-    if (user?.track === 'salesperson' && q.section === 'VII' && q.courseType === 'state') {
-      return false;
-    }
-    
-    // Filter by study track - this handles national vs state questions
-    if (user?.studyTrack === 'national_only') {
-      return q.courseType === 'national';
-    }
-    if (user?.studyTrack === 'state_only') {
-      return q.courseType === 'state';
-    }
-    return true;
-  });
+  const filteredQuestions = useMemo(() => {
+    return allQuestions.filter(q => {
+      // Salesperson track: exclude State Section VII (Broker Responsibilities)
+      // but keep National Section VII (Financing & Settlement)
+      if (user?.track === 'salesperson' && q.section === 'VII' && q.courseType === 'state') {
+        return false;
+      }
+      
+      // Filter by study track - this handles national vs state questions
+      if (user?.studyTrack === 'national_only') {
+        return q.courseType === 'national';
+      }
+      if (user?.studyTrack === 'state_only') {
+        return q.courseType === 'state';
+      }
+      return true;
+    });
+  }, [allQuestions, user?.track, user?.studyTrack]);
+  
+  // Shuffle questions using session seed for true randomization each session
+  const questions = useMemo(() => {
+    if (filteredQuestions.length === 0) return [];
+    return shuffleArray(filteredQuestions, sessionSeed);
+  }, [filteredQuestions, sessionSeed]);
 
   // Derived values - safe to compute even with empty questions array
   const question = questions[currentIndex];
   const options = question?.options as QuestionOptions | undefined;
   const isCorrect = selectedAnswer === question?.correctAnswer;
-  // Shuffle answer options using question ID as seed for consistency
+  // Shuffle answer options using session seed + question ID for true randomization
   const answerOptions = useMemo(() => {
     if (!options) return [];
     const baseOptions = [
@@ -222,14 +238,14 @@ export default function Practice() {
       { key: 'c', label: 'C', text: options.c },
       { key: 'd', label: 'D', text: options.d },
     ];
-    // Use question ID as seed so same question always shows same shuffle
-    const shuffled = shuffleArray(baseOptions, question?.id || 0);
+    // Use session seed + question ID for different shuffle each session
+    const shuffled = shuffleArray(baseOptions, (question?.id || 0) + sessionSeed);
     // Reassign labels A, B, C, D to shuffled positions
     return shuffled.map((opt, idx) => ({
       ...opt,
       label: String.fromCharCode(65 + idx), // A, B, C, D
     }));
-  }, [options, question?.id]);
+  }, [options, question?.id, sessionSeed]);
 
   const handleNext = () => {
     if (currentIndex < questions.length - 1) {

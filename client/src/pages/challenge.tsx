@@ -22,6 +22,11 @@ function shuffleArray<T>(array: T[], seed: number): T[] {
   return shuffled;
 }
 
+// Generate a random session seed for true randomization each session
+function generateSessionSeed(): number {
+  return Date.now() + Math.floor(Math.random() * 10000);
+}
+
 const SECTION_TITLES: Record<string, string> = {
   "I": "National I: Real Property Characteristics & Legal Descriptions",
   "II": "National II: Forms of Ownership & Transfer of Title",
@@ -65,6 +70,9 @@ export default function Challenge() {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [showResults, setShowResults] = useState(false);
+  
+  // Session seed for true randomization - generated once per session
+  const [sessionSeed] = useState(() => generateSessionSeed());
   const [challengeResult, setChallengeResult] = useState<{
     score: number;
     passed: boolean;
@@ -179,7 +187,7 @@ export default function Challenge() {
   const totalQuestions = questions.length;
   const isLastQuestion = currentIndex === totalQuestions - 1;
 
-  // Shuffle answer options using question ID as seed for consistency
+  // Shuffle answer options using session seed + question ID for true randomization
   // Must be called before any early returns to maintain hook order
   const answerOptions = useMemo(() => {
     if (!question?.options) return [];
@@ -189,14 +197,14 @@ export default function Challenge() {
       { key: 'c', label: 'C', text: question.options.c || '' },
       { key: 'd', label: 'D', text: question.options.d || '' },
     ];
-    // Use question ID as seed so same question always shows same shuffle
-    const shuffled = shuffleArray(baseOptions, question.id);
+    // Use session seed + question ID for different shuffle each session
+    const shuffled = shuffleArray(baseOptions, question.id + sessionSeed);
     // Reassign labels A, B, C, D to shuffled positions
     return shuffled.map((opt, idx) => ({
       ...opt,
       label: String.fromCharCode(65 + idx), // A, B, C, D
     }));
-  }, [question?.options, question?.id]);
+  }, [question?.options, question?.id, sessionSeed]);
 
   if (isLoading) {
     return (

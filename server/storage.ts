@@ -752,7 +752,7 @@ export class DatabaseStorage implements IStorage {
       .map(([date, count]) => ({ date, count }));
   }
   
-  // === DAILY CHALLENGE - RANDOM QUESTIONS ===
+  // === DAILY CHALLENGE - RANDOM QUESTIONS WITH WEAKNESS BOOST ===
   async getDailyChallengeQuestions(userId: number, limit: number = 5): Promise<Question[]> {
     // Get user to check their track
     const user = await this.getUser(userId);
@@ -772,9 +772,50 @@ export class DatabaseStorage implements IStorage {
       return true;
     });
     
-    // Shuffle and take the limit
-    const shuffled = filteredQuestions.sort(() => Math.random() - 0.5);
-    return shuffled.slice(0, limit);
+    // === WEAKNESS BOOST LOGIC ===
+    // Get user's section mastery scores
+    const studyTrack = user?.studyTrack || 'full';
+    const trackMastery = await this.calculateTrackMastery(userId, studyTrack);
+    
+    // Find weak sections (below 30% readiness)
+    const weakSections = new Set<string>();
+    trackMastery.sections.forEach(s => {
+      if (s.score < 30) {
+        weakSections.add(s.section);
+      }
+    });
+    
+    // If there are weak sections, boost their weight (3x more likely to appear)
+    const WEAK_SECTION_WEIGHT = 3;
+    
+    // Create weighted array - weak section questions appear multiple times
+    let weightedQuestions: typeof filteredQuestions = [];
+    filteredQuestions.forEach(q => {
+      if (q.section && weakSections.has(q.section)) {
+        // Add weak section questions multiple times for higher weight
+        for (let i = 0; i < WEAK_SECTION_WEIGHT; i++) {
+          weightedQuestions.push(q);
+        }
+      } else {
+        weightedQuestions.push(q);
+      }
+    });
+    
+    // Shuffle weighted array and select unique questions
+    const shuffled = weightedQuestions.sort(() => Math.random() - 0.5);
+    
+    // Take unique questions up to limit
+    const selectedIds = new Set<number>();
+    const result: Question[] = [];
+    for (const q of shuffled) {
+      if (!selectedIds.has(q.id)) {
+        selectedIds.add(q.id);
+        result.push(q);
+        if (result.length >= limit) break;
+      }
+    }
+    
+    return result;
   }
 }
 

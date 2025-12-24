@@ -29,6 +29,7 @@ interface MathQuestion {
 
 type SprintMode = "select" | "quick" | "full";
 
+// Fisher-Yates shuffle for questions (random each time)
 function shuffleArray<T>(array: T[]): T[] {
   const shuffled = [...array];
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -36,6 +37,23 @@ function shuffleArray<T>(array: T[]): T[] {
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
   return shuffled;
+}
+
+// Seeded Fisher-Yates shuffle for options (consistent within session)
+function shuffleArraySeeded<T>(array: T[], seed: number): T[] {
+  const shuffled = [...array];
+  let currentSeed = seed;
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    currentSeed = (currentSeed * 1103515245 + 12345) & 0x7fffffff;
+    const j = currentSeed % (i + 1);
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+// Generate a random session seed for true randomization each session
+function generateSessionSeed(): number {
+  return Date.now() + Math.floor(Math.random() * 10000);
 }
 
 const allQuestions = mathSprintQuestions as MathQuestion[];
@@ -67,6 +85,9 @@ export default function MathSprint() {
   const [isLoadingHelp, setIsLoadingHelp] = useState(false);
   const [userId, setUserId] = useState<number | null>(null);
   const socraticDrawerRef = useRef<SocraticDrawerHandle>(null);
+  
+  // Session seed for true randomization - generated once per session
+  const [sessionSeed] = useState(() => generateSessionSeed());
   
   // Update mode if URL param changes (e.g., navigating from Section VIII results)
   useEffect(() => {
@@ -104,12 +125,18 @@ export default function MathSprint() {
     setIsLoadingHelp(true);
     
     try {
+      // Build options object using original (unshuffled) option indices
       const optionsObject: Record<string, string> = {};
       currentQuestion.options.forEach((opt, idx) => {
         optionsObject[String.fromCharCode(97 + idx)] = opt;
       });
       
-      const userAnswerLetter = String.fromCharCode(97 + selectedAnswer);
+      // Get the original answer letter from the shuffled selection
+      const originalIndex = getOriginalIndex(selectedAnswer);
+      const userAnswerLetter = String.fromCharCode(97 + originalIndex);
+      
+      // Get the displayed label (A, B, C, D) that the student sees
+      const displayedLabel = getDisplayedLabel(selectedAnswer);
       
       const res = await fetch('/api/socratic/orchestrate', {
         method: 'POST',
@@ -123,6 +150,7 @@ export default function MathSprint() {
             category: currentQuestion.category,
           },
           userSelectedAnswer: userAnswerLetter,
+          displayedLabel: displayedLabel, // Pass the shuffled label student sees
           learnerStyle: learnerStyle,
           recentMathAnswers: recentWrongAnswers,
         }),
@@ -163,9 +191,43 @@ export default function MathSprint() {
   }, [mode]);
   
   const currentQuestion = shuffledQuestions[currentIndex];
-  const isCorrect = selectedAnswer === currentQuestion?.correctIndex;
   const totalQuestions = shuffledQuestions.length;
   const progress = ((currentIndex) / totalQuestions) * 100;
+  
+  // Shuffle answer options using session seed + question index for true randomization
+  const shuffledOptions = useMemo(() => {
+    if (!currentQuestion?.options) return [];
+    const baseOptions = currentQuestion.options.map((text, idx) => ({
+      originalIndex: idx,
+      text,
+      label: String.fromCharCode(65 + idx), // Will be reassigned after shuffle
+    }));
+    // Use session seed + currentIndex for different shuffle each session
+    const shuffled = shuffleArraySeeded(baseOptions, currentIndex + sessionSeed);
+    // Reassign labels A, B, C, D to shuffled positions
+    return shuffled.map((opt, idx) => ({
+      ...opt,
+      label: String.fromCharCode(65 + idx), // A, B, C, D
+    }));
+  }, [currentQuestion?.options, currentIndex, sessionSeed]);
+  
+  // Find which shuffled position contains the correct answer
+  const correctShuffledIndex = useMemo(() => {
+    return shuffledOptions.findIndex(opt => opt.originalIndex === currentQuestion?.correctIndex);
+  }, [shuffledOptions, currentQuestion?.correctIndex]);
+  
+  // Check if selected answer is correct (comparing against shuffled position)
+  const isCorrect = selectedAnswer === correctShuffledIndex;
+  
+  // Helper to get the displayed label for the selected answer
+  const getDisplayedLabel = (shuffledIdx: number) => {
+    return shuffledOptions[shuffledIdx]?.label || '';
+  };
+  
+  // Get the original index from a shuffled selection
+  const getOriginalIndex = (shuffledIdx: number) => {
+    return shuffledOptions[shuffledIdx]?.originalIndex ?? shuffledIdx;
+  };
 
   useEffect(() => {
     const stored = localStorage.getItem("passfirst_user");
@@ -188,7 +250,8 @@ export default function MathSprint() {
       });
     } else {
       setWrongCount(w => w + 1);
-      const wrongAnswerText = currentQuestion.options[selectedAnswer];
+      // Get the wrong answer text from shuffled options
+      const wrongAnswerText = shuffledOptions[selectedAnswer]?.text || '';
       setRecentWrongAnswers(prev => [...prev.slice(-4), wrongAnswerText]);
     }
   };
@@ -477,9 +540,9 @@ export default function MathSprint() {
               </p>
 
               <div className="space-y-3">
-                {currentQuestion.options.map((option, idx) => {
+                {shuffledOptions.map((opt, idx) => {
                   const isSelected = selectedAnswer === idx;
-                  const isCorrectOption = idx === currentQuestion.correctIndex;
+                  const isCorrectOption = idx === correctShuffledIndex;
                   const showCorrect = answered && isCorrectOption;
                   const showWrong = answered && isSelected && !isCorrect;
 
@@ -501,9 +564,9 @@ export default function MathSprint() {
                     >
                       <div className="flex items-center gap-3">
                         <span className="w-8 h-8 rounded-full bg-muted flex items-center justify-center text-sm font-semibold">
-                          {String.fromCharCode(65 + idx)}
+                          {opt.label}
                         </span>
-                        <span className="flex-1">{option}</span>
+                        <span className="flex-1">{opt.text}</span>
                         {showCorrect && <CheckCircle className="w-5 h-5 text-[#22C55E]" />}
                         {showWrong && <XCircle className="w-5 h-5 text-destructive" />}
                       </div>
