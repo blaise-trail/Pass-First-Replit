@@ -1,11 +1,18 @@
 import { useState, useMemo, useEffect } from "react";
-import { useLocation } from "wouter";
+import { useLocation, useSearch } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { MathReferenceModal } from "@/components/MathReferenceModal";
-import { ArrowLeft, CheckCircle, XCircle, BookOpen, Zap, Trophy, RotateCcw, Dumbbell, Target } from "lucide-react";
+import { ArrowLeft, CheckCircle, XCircle, BookOpen, Zap, Trophy, RotateCcw, Dumbbell, Target, Award, Star } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import mathSprintQuestions from "@/data/math_sprint.json";
@@ -41,13 +48,33 @@ const PAGE_TITLES: Record<number, string> = {
 
 export default function MathSprint() {
   const [, setLocation] = useLocation();
-  const [mode, setMode] = useState<SprintMode>("select");
+  const searchString = useSearch();
+  
+  // Parse mode from URL query params (e.g., /math-sprint?mode=full)
+  const urlMode = useMemo(() => {
+    const params = new URLSearchParams(searchString);
+    const modeParam = params.get('mode');
+    if (modeParam === 'full' || modeParam === 'quick') {
+      return modeParam;
+    }
+    return null;
+  }, [searchString]);
+  
+  const [mode, setMode] = useState<SprintMode>(urlMode || "select");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [answered, setAnswered] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
   const [wrongCount, setWrongCount] = useState(0);
   const [showResults, setShowResults] = useState(false);
+  const [showAchievementPopup, setShowAchievementPopup] = useState(false);
+  
+  // Update mode if URL param changes (e.g., navigating from Section VIII results)
+  useEffect(() => {
+    if (urlMode && mode === "select") {
+      setMode(urlMode);
+    }
+  }, [urlMode, mode]);
   
   const shuffledQuestions = useMemo(() => {
     const shuffled = shuffleArray(allQuestions);
@@ -94,7 +121,14 @@ export default function MathSprint() {
       const percentage = Math.round((correctCount / totalQuestions) * 100);
       
       if (mode === "full" && percentage >= 90) {
+        const alreadyEarned = localStorage.getItem("passfirst_human_calculator") === "true";
         localStorage.setItem("passfirst_human_calculator", "true");
+        
+        // Show achievement popup only if newly earned
+        if (!alreadyEarned) {
+          setShowAchievementPopup(true);
+        }
+        
         confetti({
           particleCount: 150,
           spread: 100,
@@ -441,6 +475,46 @@ export default function MathSprint() {
           )}
         </div>
       </div>
+
+      {/* Achievement Unlocked Popup */}
+      <Dialog open={showAchievementPopup} onOpenChange={setShowAchievementPopup}>
+        <DialogContent className="max-w-md text-center">
+          <DialogHeader className="space-y-4">
+            <div className="mx-auto w-24 h-24 rounded-full bg-[#22C55E]/20 flex items-center justify-center">
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", stiffness: 200, damping: 10 }}
+              >
+                <Award className="w-14 h-14 text-[#22C55E]" />
+              </motion.div>
+            </div>
+            <DialogTitle className="text-2xl font-display font-bold text-[#22C55E]">
+              Achievement Unlocked!
+            </DialogTitle>
+            <DialogDescription className="space-y-3">
+              <div className="flex items-center justify-center gap-2">
+                <Star className="w-5 h-5 text-[#DB8B0D]" />
+                <span className="text-lg font-semibold text-foreground">Human Calculator</span>
+                <Star className="w-5 h-5 text-[#DB8B0D]" />
+              </div>
+              <p className="text-muted-foreground">
+                You scored 90% or higher on the full 50-question Math Sprint!
+                Your mastery of real estate math is now proven.
+              </p>
+            </DialogDescription>
+          </DialogHeader>
+          <div className="mt-4">
+            <Button 
+              onClick={() => setShowAchievementPopup(false)} 
+              className="w-full bg-[#22C55E] hover:bg-[#22C55E]/90"
+              data-testid="button-close-achievement"
+            >
+              Awesome!
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

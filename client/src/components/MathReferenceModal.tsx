@@ -92,8 +92,20 @@ function Page1ContentComponent() {
 
   return (
     <div className="space-y-5">
+      {/* VISUAL ANCHOR 1: Universal T-Chart */}
       <section>
-        <div className="bg-muted/50 rounded-md p-4 mb-4">
+        <div className="flex items-center gap-2 mb-3">
+          <div className="w-8 h-8 rounded-full bg-[#1E3A5F] dark:bg-[#4A90D9] flex items-center justify-center">
+            <span className="text-white font-bold text-sm">1</span>
+          </div>
+          <h3 className="font-bold text-base text-[#1E3A5F] dark:text-[#4A90D9]">
+            The Universal T-Chart
+          </h3>
+        </div>
+        <p className="text-xs text-muted-foreground mb-3 ml-10">
+          Use this for Commission, Interest, and Value calculations. Find the PART on top, TOTAL and RATE on bottom.
+        </p>
+        <div className="bg-muted/50 rounded-md p-4">
           <div className="flex flex-col items-center mb-4">
             <div className="relative w-48 h-28 mb-2">
               <div className="absolute top-2 left-1/2 -translate-x-1/2 text-center px-3 py-1 bg-[#DB8B0D]/20 rounded">
@@ -116,13 +128,7 @@ function Page1ContentComponent() {
             {content.tChart.relationships.join(" | ")}
           </p>
         </div>
-      </section>
-
-      <section>
-        <h3 className="font-semibold text-sm mb-3 text-[#1E3A5F] dark:text-[#4A90D9]">
-          Formula Applications
-        </h3>
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 mt-4">
           {content.formulas.map((formula) => (
             <TChart
               key={formula.name}
@@ -132,6 +138,59 @@ function Page1ContentComponent() {
               right={formula.right}
             />
           ))}
+        </div>
+      </section>
+
+      {/* VISUAL ANCHOR 2: Acreage Logic */}
+      <section>
+        <div className="flex items-center gap-2 mb-3">
+          <div className="w-8 h-8 rounded-full bg-[#22C55E] flex items-center justify-center">
+            <span className="text-white font-bold text-sm">2</span>
+          </div>
+          <h3 className="font-bold text-base text-[#22C55E]">
+            The Acreage Logic
+          </h3>
+        </div>
+        <p className="text-xs text-muted-foreground mb-3 ml-10">
+          Use this for Legal Descriptions and Square Footage conversions. Multiply denominators, then divide into 640.
+        </p>
+        <div className="bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-md p-4">
+          <div className="text-center mb-4">
+            <p className="text-sm font-semibold text-foreground mb-2">The Rule:</p>
+            <div className="flex items-center justify-center gap-2 flex-wrap">
+              <code className="bg-background px-2 py-1 rounded text-sm font-mono">NW 1/4</code>
+              <span className="text-muted-foreground">of the</span>
+              <code className="bg-background px-2 py-1 rounded text-sm font-mono">SE 1/4</code>
+              <span className="text-muted-foreground">=</span>
+              <code className="bg-[#22C55E]/20 px-2 py-1 rounded text-sm font-mono font-bold">4 x 4 = 16</code>
+            </div>
+            <p className="text-sm font-semibold text-foreground mt-3">
+              640 acres / 16 = <span className="text-[#22C55E]">40 acres</span>
+            </p>
+          </div>
+          <div className="space-y-2 text-xs">
+            <div className="flex items-start gap-2">
+              <span className="text-[#22C55E] font-bold">Step 1:</span>
+              <span className="text-muted-foreground">Multiply all denominators together (4 x 4 = 16)</span>
+            </div>
+            <div className="flex items-start gap-2">
+              <span className="text-[#22C55E] font-bold">Step 2:</span>
+              <span className="text-muted-foreground">Divide 640 by that number (640 / 16 = 40)</span>
+            </div>
+            <div className="flex items-start gap-2">
+              <span className="text-[#22C55E] font-bold">Step 3:</span>
+              <span className="text-muted-foreground">For sq ft, multiply acres x 43,560</span>
+            </div>
+          </div>
+        </div>
+        <div className="mt-3 bg-muted/30 rounded-md p-3">
+          <p className="text-xs font-semibold text-foreground mb-2">Quick Reference:</p>
+          <div className="grid grid-cols-2 gap-2 text-xs">
+            <div className="flex justify-between"><span>1 Section</span><span className="font-mono">640 acres</span></div>
+            <div className="flex justify-between"><span>1 Acre</span><span className="font-mono">43,560 sq ft</span></div>
+            <div className="flex justify-between"><span>1/4 Section</span><span className="font-mono">160 acres</span></div>
+            <div className="flex justify-between"><span>1 Mile</span><span className="font-mono">5,280 ft</span></div>
+          </div>
         </div>
       </section>
 

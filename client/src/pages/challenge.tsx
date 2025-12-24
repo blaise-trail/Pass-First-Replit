@@ -4,7 +4,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useUser } from "@/hooks/use-users";
-import { ArrowLeft, CheckCircle, XCircle, Trophy, Award, Target } from "lucide-react";
+import { ArrowLeft, CheckCircle, XCircle, Trophy, Award, Target, Dumbbell, Zap } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -335,6 +335,40 @@ export default function Challenge() {
             )}
 
             <p className="text-lg mb-8">{challengeResult.message}</p>
+
+            {/* Math Sprint CTA for Section VIII with score < 70% */}
+            {section === "VIII" && challengeResult.score < 70 && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                className="mb-6"
+              >
+                <Card className="p-4 bg-[#22C55E]/10 border-[#22C55E]/30">
+                  <div className="flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-full bg-[#22C55E]/20 flex items-center justify-center">
+                        <Target className="w-6 h-6 text-[#22C55E]" />
+                      </div>
+                      <div className="text-left">
+                        <p className="font-semibold text-sm">Struggling with the math?</p>
+                        <p className="text-xs text-muted-foreground">
+                          Master all 50 math concepts with The Challenge!
+                        </p>
+                      </div>
+                    </div>
+                    <Button 
+                      onClick={() => setLocation('/math-sprint?mode=full')}
+                      className="gap-2 bg-[#22C55E] hover:bg-[#22C55E]/90"
+                      data-testid="button-start-challenge"
+                    >
+                      <Zap className="w-4 h-4" />
+                      Start The Challenge
+                    </Button>
+                  </div>
+                </Card>
+              </motion.div>
+            )}
 
             <div className="flex gap-4 justify-center">
               <Button 
