@@ -7,15 +7,20 @@ PassFirst AI is a Harvard-style Socratic AI mentor platform designed to guide st
 The AI mentor should be direct, intellectually challenging, and never give generic encouragement. It should immediately address misconceptions when a student answers incorrectly, using relatable real-life analogies. The mentor must never give answers away directly. Responses should be written at a 6th grade reading level using everyday words and short sentences.
 
 ## Recent Changes (December 2024)
-- **Socratic Mentor Orchestrator**: Three-agent system for "Need Help" cascade flow:
-  - **Analyzer Agent**: Classifies errors into signal types (math, legal, keyword, acreage, hierarchy)
-  - **Responder Agent**: Generates dynamic Socratic responses based on learner style (analytical vs narrative)
-  - **Validator Agent**: Ensures Socratic integrity - blocks answer reveals, enforces question endings
-  - **Anchoring Bias Detection**: Identifies when students repeatedly focus on the same distractor numbers in math questions
-  - **Visual Anchor System**: Maps signals to educational SVGs (t-chart.svg, acreage-logic.svg, texas-shield.svg, trec-hierarchy.svg)
-- **Human Calculator Trophy**: Integrated into dashboard milestone system. Earned by scoring 90%+ on 50-question Math Sprint. Persisted via localStorage.
-- **NeedHelpDrawer Component**: Displays contextual Socratic guidance with signal badges, visual anchors, and anchoring bias nudges.
-- **Math Sprint Mode**: New 15-question math practice quiz accessible from sidebar. Features "Need Help?" button that opens Math Reference Handbook directly to the relevant page when students answer incorrectly.
+
+### KISS Consolidation (Dec 24)
+- **Unified SM Chat**: All help interactions now flow through a single SocraticDrawer component. Removed redundant MathSocraticDrawer to eliminate UI clutter.
+- **openOrchestrated() Method**: New entry point for AI-orchestrated responses with signal metadata, visual anchors, and context-aware links.
+- **Inline SVG Rendering**: Visual anchors (T-Chart, Texas Shield, TREC Hierarchy, Acreage Logic) now display inline within chat bubbles based on signal type.
+- **Context-Aware Action Buttons**: Math signals show "Open Math Handbook" button; Legal/Hierarchy signals show "View Legal Cheat Sheet" button.
+- **legal_reference.json**: New knowledge base with Texas-specific facts (Property Ownership, Homestead, Agency, Timelines, TREC Hierarchy) with analytical and narrative metaphors.
+
+### Socratic Mentor Orchestrator (Dec 23)
+- **Three-Agent Architecture**: Analyzer (signal classification), Responder (dynamic Socratic hints), Validator (integrity checks)
+- **Anchoring Bias Detection**: Identifies when students repeatedly focus on the same distractor numbers in math questions
+- **Visual Anchor System**: Maps signals to educational SVGs (t-chart.svg, acreage-logic.svg, texas-shield.svg, trec-hierarchy.svg)
+- **Human Calculator Trophy**: Earned by scoring 90%+ on 50-question Math Sprint. Persisted via POST /api/users/:id/trophies with database backup.
+- **Math Sprint Mode**: The Gym (15 questions) and The Challenge (50 questions) with "Need Help?" button that opens unified SM Chat.
 - **Math-Only Filter**: Added toggle button on Practice Exams page to filter exclusively for Section VIII (Real Estate Math Calculations) questions.
 - **Math Reference Handbook Enhancement**: Modal now supports `initialPage` prop and custom trigger components for programmatic control and contextual navigation.
 - **Socratic Mentor Response Structure**: Changed from 3-part to 2-part structure (fix confusion + analogy). Removed mandatory Socratic questions - now ends with reinforcing statements instead.
