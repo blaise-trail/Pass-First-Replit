@@ -123,15 +123,25 @@ const VISUAL_ANCHOR_MAP: Record<SignalType, string> = {
 export function analyzeSignal(question: Question, userSelectedAnswer: string): AnalyzerResult {
   const questionText = (question.questionText || '').toLowerCase();
   const topic = (question.topic || '').toLowerCase();
-  const section = (question.section || '').toLowerCase();
+  const section = (question.section || '').toUpperCase();
   const options = question.options as Record<string, string>;
   const wrongAnswer = (options[userSelectedAnswer.toLowerCase()] || '').toLowerCase();
   
-  // Math Signal Detection (general finance/calculation keywords)
+  // Check if this is a Section VIII (Math) question - use includes for robust matching
+  const isMathSection = section.includes('VIII') || section.includes('8');
+  
+  // Check if answer options contain numbers (strong indicator of math question)
+  const allOptionsText = Object.values(options).join(' ');
+  const hasNumericOptions = /\$[\d,]+|\d+%|\d{2,}/.test(allOptionsText);
+  
+  // Strong math indicators in question text
+  const hasCalculationPrompt = /calculate|how much|what is the|find the|what would|what will/.test(questionText);
+  
+  // Math Signal Detection
   const mathKeywords = [
-    'calculate', 'percent', '%', 'commission', 'price', 'rate',
-    'appreciation', 'depreciation', 'prorate', 'equity', 'ltv', 'dti', 'points', 'yield', 'cap rate',
-    'interest', 'loan', 'mortgage', 'payment' // Kept for general finance questions
+    'calculate', 'percent', '%', 'commission', 'prorate', 'equity', 
+    'ltv', 'dti', 'points', 'yield', 'cap rate', 'appreciation', 'depreciation',
+    'interest rate', 'loan amount', 'mortgage payment', 'down payment'
   ];
   
   // Amortization-specific Signal Detection (higher priority for amortization-specific questions)
@@ -143,15 +153,15 @@ export function analyzeSignal(question: Question, userSelectedAnswer: string): A
   
   // Acreage/Measurement Signal Detection
   const acreageKeywords = [
-    'acre', 'section', 'township', 'square feet', 'sq ft', 'frontage',
-    'legal description', 'lot', 'metes and bounds', 'plat', 'survey',
-    'rectangular survey', 'government survey', 'quarter', '640', '43560'
+    'acre', 'township', 'square feet', 'sq ft', 'frontage',
+    'legal description', 'metes and bounds', 'plat', 'survey',
+    'rectangular survey', 'government survey', 'quarter section', '640 acres', '43560'
   ];
   
   // TREC/Hierarchy Signal Detection
   const hierarchyKeywords = [
     'trec', 'commissioner', 'governor', 'license', 'licensing', 'enforcement',
-    'real estate commission', 'broker', 'salesperson', 'sponsor', 'appointed'
+    'real estate commission', 'sponsor', 'appointed'
   ];
   
   // Legal/Texas Rules Signal Detection  
@@ -159,7 +169,8 @@ export function analyzeSignal(question: Question, userSelectedAnswer: string): A
     'community property', 'separate property', 'homestead', 'spouse', 'marriage',
     'inheritance', 'gift', 'inherited', 'gifted', 'before marriage', 'during marriage',
     'deed', 'title', 'lien', 'encumbrance', 'easement', 'covenant', 'restriction',
-    'texas', 'statute', 'trec rule', 'disclosure', 'fiduciary'
+    'texas', 'statute', 'trec rule', 'disclosure', 'fiduciary', 'agency', 'agent',
+    'listing agent', 'buyer agent', 'dual agency', 'misrepresentation', 'misleading'
   ];
   
   // Combine question text, topic, and wrong answer for analysis
@@ -172,8 +183,16 @@ export function analyzeSignal(question: Question, userSelectedAnswer: string): A
   const legalScore = legalKeywords.filter(k => fullText.includes(k)).length;
   const amortizationScore = amortizationKeywords.filter(k => fullText.includes(k)).length;
   
-  // Check section for math
-  if (section.includes('viii') || section.includes('8') || topic.includes('math')) {
+  // Section VIII questions: prioritize math/acreage signals
+  if (isMathSection) {
+    if (amortizationScore > 0) {
+      return {
+        signal: 'amortization',
+        confidence: 0.9,
+        keywords: amortizationKeywords.filter(k => fullText.includes(k)),
+        visualAnchor: VISUAL_ANCHOR_MAP['amortization'],
+      };
+    }
     return {
       signal: acreageScore > mathScore ? 'acreage' : 'math',
       confidence: 0.9,
@@ -182,9 +201,14 @@ export function analyzeSignal(question: Question, userSelectedAnswer: string): A
     };
   }
   
-  // Determine highest scoring signal
+  // Non-Section-VIII: Only allow math signal if question has numeric options OR calculation prompt
+  // This prevents agency/ethics questions from incorrectly showing math signals
+  const isLikelyMathQuestion = hasNumericOptions || hasCalculationPrompt;
+  const effectiveMathScore = isLikelyMathQuestion ? mathScore : 0;
+  
+  // Determine highest scoring signal (excluding weak math matches for non-Section-VIII)
   const scores = [
-    { signal: 'math' as SignalType, score: mathScore },
+    { signal: 'math' as SignalType, score: effectiveMathScore },
     { signal: 'acreage' as SignalType, score: acreageScore },
     { signal: 'hierarchy' as SignalType, score: hierarchyScore },
     { signal: 'legal' as SignalType, score: legalScore },
@@ -193,7 +217,7 @@ export function analyzeSignal(question: Question, userSelectedAnswer: string): A
   
   const topSignal = scores.sort((a, b) => b.score - a.score)[0];
   
-  // If no strong signal, default to keyword
+  // If no strong signal, default to keyword (no SVG shown)
   if (topSignal.score === 0) {
     return {
       signal: 'keyword',
