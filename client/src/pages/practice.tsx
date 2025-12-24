@@ -94,6 +94,7 @@ export default function Practice() {
   const [answered, setAnswered] = useState(false);
   const [attemptCount, setAttemptCount] = useState(0);
   const [graduationMessage, setGraduationMessage] = useState<string | null>(null);
+  const [triggerHint, setTriggerHint] = useState(false);
   const socraticDrawerRef = useRef<SocraticDrawerHandle>(null);
   const { toast } = useToast();
   
@@ -164,14 +165,19 @@ export default function Practice() {
       selectedAnswer: string; 
       isCorrect: boolean;
     }) => {
-      return apiRequest("POST", "/api/mastery/attempt", data);
+      const response = await apiRequest("POST", "/api/mastery/attempt", data);
+      return response.json();
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
       // Invalidate all mastery-related caches to update dashboard in real-time
       if (user) {
         queryClient.invalidateQueries({ queryKey: ["/api/mastery"] });
         queryClient.invalidateQueries({ queryKey: ["/api/mastery/badges", user.id] });
         queryClient.invalidateQueries({ queryKey: ["/api/mastery/all", user.id] });
+      }
+      // Adaptive Difficulty: Check if hint should be triggered (2 consecutive wrong)
+      if (data?.triggerHint) {
+        setTriggerHint(true);
       }
     },
   });
@@ -254,6 +260,7 @@ export default function Practice() {
       setShowExplanation(false);
       setAnswered(false);
       setAttemptCount(0);
+      setTriggerHint(false);
       // Reset Socratic mentor session for new question
       socraticDrawerRef.current?.resetSession();
     }
@@ -569,12 +576,16 @@ export default function Practice() {
                   <Button
                     onClick={handleRequestHelp}
                     disabled={getInitialPrompt.isPending}
-                    variant="outline"
-                    className="flex items-center gap-2 rounded-xl border-primary text-primary"
+                    variant={triggerHint ? "default" : "outline"}
+                    className={`flex items-center gap-2 rounded-xl ${
+                      triggerHint 
+                        ? "bg-[#DB8B0D] text-white animate-pulse shadow-lg shadow-[#DB8B0D]/30" 
+                        : "border-primary text-primary"
+                    }`}
                     data-testid="button-request-help"
                   >
                     <Sparkles className="w-4 h-4" />
-                    {getInitialPrompt.isPending ? "Thinking..." : "Help on this question"}
+                    {getInitialPrompt.isPending ? "Thinking..." : triggerHint ? "Get Help Now!" : "Help on this question"}
                   </Button>
                 )}
                 <Button
