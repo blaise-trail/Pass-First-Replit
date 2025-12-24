@@ -151,6 +151,31 @@ export async function registerRoutes(
     }
   });
 
+  // Unlock trophy endpoint
+  const unlockTrophySchema = z.object({
+    trophyId: z.string(),
+  });
+
+  app.post("/api/users/:id/trophies", async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      if (isNaN(id) || id <= 0) {
+        return res.status(400).json({ message: "Invalid user ID" });
+      }
+      
+      const parsed = unlockTrophySchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ message: "Invalid trophy ID" });
+      }
+      
+      const user = await storage.unlockTrophy(id, parsed.data.trophyId);
+      res.json(user);
+    } catch (err) {
+      console.error("Error unlocking trophy:", err);
+      res.status(500).json({ message: "Failed to unlock trophy" });
+    }
+  });
+
   // Questions
   app.get(api.questions.list.path, async (req, res) => {
     const section = req.query.section as string | undefined;

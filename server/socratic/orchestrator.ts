@@ -233,7 +233,9 @@ export async function generateDynamicResponse(
     questionText.includes('marriage');
   
   const propertyMetaphor = isPropertyOwnershipQuestion
-    ? ` Use the "Personal Backpack vs. Shared Suitcase" analogy: Items brought into marriage OR received as personal gifts/inheritance go in the "Separate" backpack. Everything earned DURING marriage goes in the "Community" suitcase.`
+    ? learnerStyle === 'analytical'
+      ? ` Apply the TWO-CONTAINER RULE: Container 1 (Separate) = items owned BEFORE marriage + gifts/inheritance TO ONE SPOUSE. Container 2 (Community) = income/purchases DURING marriage. Classification depends on SOURCE and TIMING, not title.`
+      : ` Use the "Personal Backpack vs. Shared Suitcase" story: Imagine you're packing for a trip WITH your spouse. Your personal backpack holds things you brought FROM HOME (before marriage) or special gifts just for YOU (inheritance, personal gifts). The shared suitcase holds everything you BOUGHT TOGETHER during the trip (marriage). When classifying property, ask: "Did this come from my backpack or our shared suitcase?"`
     : '';
   
   const signalContext = {

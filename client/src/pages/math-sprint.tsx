@@ -144,6 +144,23 @@ export default function MathSprint() {
         // Show achievement popup only if newly earned
         if (!alreadyEarned) {
           setShowAchievementPopup(true);
+          
+          // Save trophy to database
+          try {
+            const stored = localStorage.getItem("passfirst_user");
+            if (stored) {
+              const userData = JSON.parse(stored);
+              if (userData.id) {
+                fetch(`/api/users/${userData.id}/trophies`, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ trophyId: 'human-calculator' }),
+                });
+              }
+            }
+          } catch (e) {
+            console.error('Error saving trophy:', e);
+          }
         }
         
         confetti({

@@ -189,8 +189,8 @@ export function MathSocraticDrawer({
           </DrawerHeader>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-4">
-          <div className="mx-auto w-full max-w-2xl space-y-4">
+        <div className="flex-1 overflow-y-auto px-4 pb-4">
+          <div className="mx-auto w-full max-w-2xl space-y-4 pb-4">
             {isLoading ? (
               <div className="flex flex-col items-center justify-center py-16 gap-4">
                 <Loader2 className="w-10 h-10 animate-spin text-[#DB8B0D]" />

@@ -72,6 +72,9 @@ export interface IStorage {
   
   // Daily Challenge - Get random questions (limit 5 for daily)
   getDailyChallengeQuestions(userId: number, limit?: number): Promise<Question[]>;
+  
+  // Trophies
+  unlockTrophy(userId: number, trophyId: string): Promise<User>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -92,6 +95,28 @@ export class DatabaseStorage implements IStorage {
 
   async updateUser(id: number, updates: Partial<InsertUser>): Promise<User> {
     const [updated] = await db.update(users).set(updates).where(eq(users.id, id)).returning();
+    return updated;
+  }
+
+  async unlockTrophy(userId: number, trophyId: string): Promise<User> {
+    const user = await this.getUser(userId);
+    if (!user) throw new Error("User not found");
+    
+    // Handle null or invalid trophies safely
+    let currentTrophies: Record<string, string> = {};
+    if (user.trophies && typeof user.trophies === 'object') {
+      currentTrophies = user.trophies as Record<string, string>;
+    }
+    
+    // Only add if not already earned
+    if (!currentTrophies[trophyId]) {
+      currentTrophies[trophyId] = new Date().toISOString();
+    }
+    
+    const [updated] = await db.update(users)
+      .set({ trophies: currentTrophies })
+      .where(eq(users.id, userId))
+      .returning();
     return updated;
   }
 
