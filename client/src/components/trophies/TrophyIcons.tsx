@@ -57,6 +57,35 @@ export const Ribbon = ({ isLocked, size = "w-24 h-24" }: TrophyProps) => (
   </TrophyWrapper>
 );
 
+export const Calculator = ({ isLocked, size = "w-24 h-24" }: TrophyProps) => (
+  <TrophyWrapper isLocked={isLocked} size={size}>
+    <svg viewBox="0 0 200 240" fill="none" className={size}>
+      <path d="M40 10h120c10 0 18 8 18 18v184c0 10-8 18-18 18H40c-10 0-18-8-18-18V28c0-10 8-18 18-18z" fill="black"/>
+      <path d="M45 20h110c8 0 14 6 14 14v172c0 8-6 14-14 14H45c-8 0-14-6-14-14V34c0-8 6-14 14-14z" fill="#1E3A5F"/>
+      <rect x="40" y="35" width="120" height="45" rx="6" fill="#22C55E"/>
+      <text x="100" y="68" textAnchor="middle" fill="white" fontSize="28" fontWeight="bold">90%</text>
+      <rect x="40" y="95" width="35" height="30" rx="4" fill="#DB8B0D"/>
+      <rect x="82" y="95" width="35" height="30" rx="4" fill="#DB8B0D"/>
+      <rect x="125" y="95" width="35" height="30" rx="4" fill="#DB8B0D"/>
+      <rect x="40" y="135" width="35" height="30" rx="4" fill="#4A90D9"/>
+      <rect x="82" y="135" width="35" height="30" rx="4" fill="#4A90D9"/>
+      <rect x="125" y="135" width="35" height="30" rx="4" fill="#4A90D9"/>
+      <rect x="40" y="175" width="35" height="30" rx="4" fill="#4A90D9"/>
+      <rect x="82" y="175" width="35" height="30" rx="4" fill="#4A90D9"/>
+      <rect x="125" y="175" width="35" height="30" rx="4" fill="#22C55E"/>
+      <text x="57" y="115" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">7</text>
+      <text x="100" y="115" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">8</text>
+      <text x="142" y="115" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">9</text>
+      <text x="57" y="155" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">4</text>
+      <text x="100" y="155" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">5</text>
+      <text x="142" y="155" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">6</text>
+      <text x="57" y="195" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">1</text>
+      <text x="100" y="195" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">0</text>
+      <text x="142" y="195" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">=</text>
+    </svg>
+  </TrophyWrapper>
+);
+
 export const LockedTrophy5 = ({ isLocked = true, size = "w-24 h-24" }: TrophyProps) => (
   <TrophyWrapper isLocked={isLocked} size={size}>
     <svg viewBox="0 0 100 120" fill="none" className={size}>
@@ -107,6 +136,7 @@ export const TrophyIcons = {
   GrandTrophy,
   Shield,
   Ribbon,
+  Calculator,
   LockedTrophy5,
   LockedTrophy6,
   LockedTrophy7,

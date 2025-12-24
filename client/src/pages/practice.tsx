@@ -5,13 +5,20 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SocraticDrawer, type SocraticDrawerHandle } from "@/components/SocraticDrawer";
 import { useUser } from "@/hooks/use-users";
-import { ArrowLeft, CheckCircle, XCircle, HelpCircle, Sparkles, Calculator } from "lucide-react";
+import { ArrowLeft, CheckCircle, XCircle, HelpCircle, Sparkles, Calculator, Zap, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Question } from "@shared/schema";
 import { formatSlug } from "@/lib/format-utils";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import confetti from "canvas-confetti";
 import { useToast } from "@/hooks/use-toast";
+
+interface GroupedMasteryData {
+  sections: Array<{
+    code: string;
+    score: number;
+  }>;
+}
 
 // Fisher-Yates shuffle for randomizing answer positions
 function shuffleArray<T>(array: T[], seed: number): T[] {
@@ -101,6 +108,23 @@ export default function Practice() {
   }, [setLocation]);
 
   const { data: user } = useUser(username || "");
+  
+  const [showMathSprintBanner, setShowMathSprintBanner] = useState(true);
+
+  // Fetch grouped mastery data to check Section VIII score
+  const { data: groupedData } = useQuery<GroupedMasteryData>({
+    queryKey: ["/api/mastery/grouped", user?.id],
+    enabled: !!user?.id,
+  });
+
+  // Check if Section VIII score is below 70%
+  const sectionVIIIScore = useMemo(() => {
+    if (!groupedData?.sections) return null;
+    const section = groupedData.sections.find(s => s.code === 'VIII');
+    return section?.score ?? null;
+  }, [groupedData?.sections]);
+
+  const showMathSprintNotification = sectionVIIIScore !== null && sectionVIIIScore < 70 && showMathSprintBanner;
 
   // Fetch questions - optionally filtered by section from URL
   const { data: allQuestions = [], isLoading } = useQuery<Question[]>({
@@ -344,6 +368,54 @@ export default function Practice() {
             </span>
           </div>
         </div>
+
+        {/* Math Sprint Notification Banner */}
+        <AnimatePresence>
+          {showMathSprintNotification && (
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              className="relative"
+            >
+              <Card className="p-4 bg-[#DB8B0D]/10 border-[#DB8B0D]/30">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-[#DB8B0D]/20 flex items-center justify-center">
+                      <Zap className="w-5 h-5 text-[#DB8B0D]" />
+                    </div>
+                    <div>
+                      <p className="font-medium text-sm">Having trouble with math?</p>
+                      <p className="text-xs text-muted-foreground">
+                        Your Section VIII score is {sectionVIIIScore}%. Try a quick Math Sprint to build your skills!
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button 
+                      size="sm" 
+                      onClick={() => setLocation('/math-sprint')}
+                      className="gap-1.5 bg-[#DB8B0D] hover:bg-[#DB8B0D]/90"
+                      data-testid="button-math-sprint-cta"
+                    >
+                      <Zap className="w-3.5 h-3.5" />
+                      Try Math Sprint
+                    </Button>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => setShowMathSprintBanner(false)}
+                      className="h-8 w-8"
+                      data-testid="button-dismiss-math-sprint"
+                    >
+                      <X className="w-4 h-4" />
+                    </Button>
+                  </div>
+                </div>
+              </Card>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Progress bar - Gold accent */}
         <div className="w-full bg-secondary rounded-full h-2">

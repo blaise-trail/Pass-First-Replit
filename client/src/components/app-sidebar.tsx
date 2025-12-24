@@ -21,6 +21,7 @@ import {
   GrandTrophy,
   Shield,
   Ribbon,
+  Calculator,
   LockedTrophy5,
   LockedTrophy6,
   LockedTrophy7,
@@ -88,11 +89,13 @@ export function AppSidebar() {
   const trophyUnlocks = useMemo(() => {
     const masteredCount = groupedData?.trueMasteredQuestionCount || 0;
     const hasStableSections = groupedData?.sections?.some(s => !s.isAtRisk && s.score > 0) || false;
+    const hasHumanCalculator = localStorage.getItem("passfirst_human_calculator") === "true";
     return {
       starMedal: masteredCount >= 10,
       shield: hasStableSections,
       ribbon: currentStreak >= 3,
       grandTrophy: overallReadiness >= 100,
+      humanCalculator: hasHumanCalculator,
     };
   }, [groupedData, currentStreak, overallReadiness]);
 
@@ -177,8 +180,8 @@ export function AppSidebar() {
           <div className={`w-10 h-10 rounded-full flex items-center justify-center ${trophyUnlocks.ribbon ? 'bg-[#E74C3C]/20' : 'bg-muted'}`}>
             <Ribbon isLocked={!trophyUnlocks.ribbon} size="w-6 h-6" />
           </div>
-          <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
-            <LockedTrophy5 isLocked={true} size="w-6 h-6" />
+          <div className={`w-10 h-10 rounded-full flex items-center justify-center ${trophyUnlocks.humanCalculator ? 'bg-[#22C55E]/20' : 'bg-muted'}`}>
+            <Calculator isLocked={!trophyUnlocks.humanCalculator} size="w-6 h-6" />
           </div>
           <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center">
             <LockedTrophy6 isLocked={true} size="w-6 h-6" />

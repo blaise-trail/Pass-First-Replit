@@ -5,10 +5,10 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { MathReferenceModal } from "@/components/MathReferenceModal";
-import { ArrowLeft, CheckCircle, XCircle, BookOpen, Zap, Trophy, RotateCcw } from "lucide-react";
+import { ArrowLeft, CheckCircle, XCircle, BookOpen, Zap, Trophy, RotateCcw, Dumbbell, Target } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
-import mathQuestions from "@/data/math_questions.json";
+import mathSprintQuestions from "@/data/math_sprint.json";
 
 interface MathQuestion {
   id: string;
@@ -20,6 +20,8 @@ interface MathQuestion {
   explanation: string;
 }
 
+type SprintMode = "select" | "quick" | "full";
+
 function shuffleArray<T>(array: T[]): T[] {
   const shuffled = [...array];
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -29,7 +31,7 @@ function shuffleArray<T>(array: T[]): T[] {
   return shuffled;
 }
 
-const questions = mathQuestions as MathQuestion[];
+const allQuestions = mathSprintQuestions as MathQuestion[];
 
 const PAGE_TITLES: Record<number, string> = {
   1: "The Foundations",
@@ -39,6 +41,7 @@ const PAGE_TITLES: Record<number, string> = {
 
 export default function MathSprint() {
   const [, setLocation] = useLocation();
+  const [mode, setMode] = useState<SprintMode>("select");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
   const [answered, setAnswered] = useState(false);
@@ -46,7 +49,11 @@ export default function MathSprint() {
   const [wrongCount, setWrongCount] = useState(0);
   const [showResults, setShowResults] = useState(false);
   
-  const shuffledQuestions = useMemo(() => shuffleArray(questions), []);
+  const shuffledQuestions = useMemo(() => {
+    const shuffled = shuffleArray(allQuestions);
+    return mode === "quick" ? shuffled.slice(0, 15) : shuffled;
+  }, [mode]);
+  
   const currentQuestion = shuffledQuestions[currentIndex];
   const isCorrect = selectedAnswer === currentQuestion?.correctIndex;
   const totalQuestions = shuffledQuestions.length;
@@ -83,7 +90,18 @@ export default function MathSprint() {
       setAnswered(false);
     } else {
       setShowResults(true);
-      if (correctCount / totalQuestions >= 0.8) {
+      // correctCount is already up-to-date from handleSubmit, no need to add again
+      const percentage = Math.round((correctCount / totalQuestions) * 100);
+      
+      if (mode === "full" && percentage >= 90) {
+        localStorage.setItem("passfirst_human_calculator", "true");
+        confetti({
+          particleCount: 150,
+          spread: 100,
+          origin: { y: 0.5 },
+          colors: ['#22C55E', '#DB8B0D', '#FFD700', '#1E3A5F']
+        });
+      } else if (percentage >= 80) {
         confetti({
           particleCount: 100,
           spread: 70,
@@ -102,17 +120,113 @@ export default function MathSprint() {
     setWrongCount(0);
     setShowResults(false);
   };
+  
+  const handleModeSelect = (selectedMode: "quick" | "full") => {
+    setMode(selectedMode);
+  };
+  
+  const handleBackToModeSelect = () => {
+    setMode("select");
+    setCurrentIndex(0);
+    setSelectedAnswer(null);
+    setAnswered(false);
+    setCorrectCount(0);
+    setWrongCount(0);
+    setShowResults(false);
+  };
+
+  if (mode === "select") {
+    const hasEarnedTrophy = localStorage.getItem("passfirst_human_calculator") === "true";
+    
+    return (
+      <div className="min-h-screen bg-background text-foreground p-4 sm:p-6 lg:p-8">
+        <div className="max-w-2xl mx-auto space-y-6">
+          <div className="flex items-center gap-4">
+            <Button 
+              variant="ghost" 
+              onClick={() => setLocation("/dashboard")}
+              className="flex items-center gap-2"
+              data-testid="button-back-to-dashboard"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Dashboard
+            </Button>
+          </div>
+          
+          <div className="text-center mb-8">
+            <h1 className="text-3xl font-display font-bold text-[#1E3A5F] dark:text-[#4A90D9] mb-2">
+              Math Sprint
+            </h1>
+            <p className="text-muted-foreground">
+              Choose your training mode
+            </p>
+          </div>
+          
+          <div className="grid gap-4 md:grid-cols-2">
+            <Card 
+              className="p-6 cursor-pointer hover:border-[#DB8B0D] transition-colors"
+              onClick={() => handleModeSelect("quick")}
+              data-testid="card-quick-sprint"
+            >
+              <div className="flex flex-col items-center text-center gap-4">
+                <div className="w-16 h-16 rounded-full bg-[#DB8B0D]/10 flex items-center justify-center">
+                  <Dumbbell className="w-8 h-8 text-[#DB8B0D]" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold mb-1">The Gym</h3>
+                  <p className="text-sm text-muted-foreground mb-2">Quick 15-question warm-up</p>
+                  <Badge variant="secondary">15 Questions</Badge>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Perfect for daily practice and building confidence
+                </p>
+              </div>
+            </Card>
+            
+            <Card 
+              className="p-6 cursor-pointer hover:border-[#22C55E] transition-colors"
+              onClick={() => handleModeSelect("full")}
+              data-testid="card-full-sprint"
+            >
+              <div className="flex flex-col items-center text-center gap-4">
+                <div className="w-16 h-16 rounded-full bg-[#22C55E]/10 flex items-center justify-center">
+                  <Target className="w-8 h-8 text-[#22C55E]" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-semibold mb-1">The Challenge</h3>
+                  <p className="text-sm text-muted-foreground mb-2">Full 50-question sprint</p>
+                  <Badge variant="secondary">50 Questions</Badge>
+                </div>
+                <div className="flex items-center gap-2 text-xs">
+                  <Trophy className={`w-4 h-4 ${hasEarnedTrophy ? 'text-[#22C55E]' : 'text-muted-foreground'}`} />
+                  <span className={hasEarnedTrophy ? 'text-[#22C55E]' : 'text-muted-foreground'}>
+                    {hasEarnedTrophy ? 'Human Calculator Earned!' : '90% = Human Calculator Trophy'}
+                  </span>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (showResults) {
     const percentage = Math.round((correctCount / totalQuestions) * 100);
     const passed = percentage >= 80;
+    const earnedTrophy = mode === "full" && percentage >= 90;
     
     return (
       <div className="min-h-screen bg-background text-foreground p-4 sm:p-6 lg:p-8">
         <div className="max-w-2xl mx-auto">
           <Card className="p-8 text-center">
             <div className="mb-6">
-              {passed ? (
+              {earnedTrophy ? (
+                <div className="relative">
+                  <Trophy className="w-16 h-16 mx-auto text-[#22C55E]" />
+                  <Badge className="absolute -top-2 -right-2 bg-[#22C55E]">NEW!</Badge>
+                </div>
+              ) : passed ? (
                 <Trophy className="w-16 h-16 mx-auto text-[#DB8B0D]" />
               ) : (
                 <BookOpen className="w-16 h-16 mx-auto text-[#1E3A5F] dark:text-[#4A90D9]" />
@@ -120,10 +234,16 @@ export default function MathSprint() {
             </div>
             
             <h2 className="text-2xl font-display font-bold mb-2">
-              {passed ? "Math Master!" : "Keep Practicing!"}
+              {earnedTrophy ? "Human Calculator!" : passed ? "Math Master!" : "Keep Practicing!"}
             </h2>
             
-            <p className="text-4xl font-bold mb-4" style={{ color: passed ? '#22C55E' : '#1E3A5F' }}>
+            {earnedTrophy && (
+              <p className="text-sm text-[#22C55E] font-medium mb-2">
+                You earned the Human Calculator trophy!
+              </p>
+            )}
+            
+            <p className="text-4xl font-bold mb-4" style={{ color: earnedTrophy ? '#22C55E' : passed ? '#22C55E' : '#1E3A5F' }}>
               {percentage}%
             </p>
             
@@ -148,6 +268,9 @@ export default function MathSprint() {
               <Button onClick={handleRestart} className="gap-2" data-testid="button-restart-sprint">
                 <RotateCcw className="w-4 h-4" />
                 Try Again
+              </Button>
+              <Button variant="outline" onClick={handleBackToModeSelect} data-testid="button-change-mode">
+                Change Mode
               </Button>
               <Button variant="outline" onClick={() => setLocation("/dashboard")} data-testid="button-back-dashboard">
                 Back to Dashboard
