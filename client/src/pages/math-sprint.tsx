@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { useLocation, useSearch } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -11,8 +11,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { MathSocraticDrawer } from "@/components/MathSocraticDrawer";
-import { ArrowLeft, CheckCircle, XCircle, HelpCircle, BookOpen, Zap, Trophy, RotateCcw, Dumbbell, Target, Award, Star } from "lucide-react";
+import { SocraticDrawer, SocraticDrawerHandle } from "@/components/SocraticDrawer";
+import { ArrowLeft, CheckCircle, XCircle, HelpCircle, BookOpen, Zap, Trophy, RotateCcw, Dumbbell, Target, Award, Star, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import mathSprintQuestions from "@/data/math_sprint.json";
@@ -64,6 +64,9 @@ export default function MathSprint() {
   const [showAchievementPopup, setShowAchievementPopup] = useState(false);
   const [recentWrongAnswers, setRecentWrongAnswers] = useState<string[]>([]);
   const [learnerStyle, setLearnerStyle] = useState<'analytical' | 'narrative'>('narrative');
+  const [isLoadingHelp, setIsLoadingHelp] = useState(false);
+  const [userId, setUserId] = useState<number | null>(null);
+  const socraticDrawerRef = useRef<SocraticDrawerHandle>(null);
   
   // Update mode if URL param changes (e.g., navigating from Section VIII results)
   useEffect(() => {
@@ -72,12 +75,15 @@ export default function MathSprint() {
     }
   }, [urlMode, mode]);
   
-  // Load learner style from user profile
+  // Load learner style and userId from user profile
   useEffect(() => {
     const stored = localStorage.getItem("passfirst_user");
     if (stored) {
       try {
         const userData = JSON.parse(stored);
+        if (userData.id) {
+          setUserId(userData.id);
+        }
         // Map learnerMethod to analytical/narrative
         // 'logic' → 'analytical', 'metaphors'/'repetition' → 'narrative'
         if (userData.learnerMethod === 'logic') {
@@ -90,6 +96,66 @@ export default function MathSprint() {
       }
     }
   }, []);
+  
+  // KISS: Unified "Need Help?" handler - calls orchestration API then opens SM Chat
+  const handleNeedHelp = async () => {
+    if (!currentQuestion || selectedAnswer === null) return;
+    
+    setIsLoadingHelp(true);
+    
+    try {
+      const optionsObject: Record<string, string> = {};
+      currentQuestion.options.forEach((opt, idx) => {
+        optionsObject[String.fromCharCode(97 + idx)] = opt;
+      });
+      
+      const userAnswerLetter = String.fromCharCode(97 + selectedAnswer);
+      
+      const res = await fetch('/api/socratic/orchestrate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          questionData: {
+            question: currentQuestion.question,
+            options: optionsObject,
+            correctIndex: currentQuestion.correctIndex,
+            explanation: currentQuestion.explanation,
+            category: currentQuestion.category,
+          },
+          userSelectedAnswer: userAnswerLetter,
+          learnerStyle: learnerStyle,
+          recentMathAnswers: recentWrongAnswers,
+        }),
+      });
+      
+      if (!res.ok) {
+        throw new Error('Failed to fetch help');
+      }
+      
+      const result = await res.json() as {
+        response: string;
+        signal: 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'none';
+        anchoringBiasNudge?: string | null;
+      };
+      
+      // Open unified SM Chat with orchestrated data
+      socraticDrawerRef.current?.openOrchestrated({
+        response: result.response,
+        signal: result.signal,
+        anchoringBiasNudge: result.anchoringBiasNudge,
+        handbookPage: currentQuestion.handbookPage - 1,
+      });
+    } catch (error) {
+      console.error('Error getting help:', error);
+      // Fallback: open with generic message
+      socraticDrawerRef.current?.open(
+        "Let's think about this step by step. What principle were you applying when you chose that answer?",
+        true
+      );
+    } finally {
+      setIsLoadingHelp(false);
+    }
+  };
   
   const shuffledQuestions = useMemo(() => {
     const shuffled = shuffleArray(allQuestions);
@@ -474,18 +540,25 @@ export default function MathSprint() {
 
             {!isCorrect && selectedAnswer !== null && (
               <div className="mt-4 flex justify-center">
-                <MathSocraticDrawer
-                  question={currentQuestion}
-                  selectedAnswer={selectedAnswer}
-                  recentWrongAnswers={recentWrongAnswers}
-                  learnerStyle={learnerStyle}
-                  trigger={
-                    <Button variant="outline" className="gap-2" data-testid="button-need-help">
+                <Button 
+                  variant="outline" 
+                  className="gap-2" 
+                  onClick={handleNeedHelp}
+                  disabled={isLoadingHelp}
+                  data-testid="button-need-help"
+                >
+                  {isLoadingHelp ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Analyzing...
+                    </>
+                  ) : (
+                    <>
                       <HelpCircle className="w-4 h-4" />
                       Need Help?
-                    </Button>
-                  }
-                />
+                    </>
+                  )}
+                </Button>
               </div>
             )}
           </motion.div>
@@ -552,6 +625,14 @@ export default function MathSprint() {
           </div>
         </DialogContent>
       </Dialog>
+      
+      {/* Unified SM Chat for all help signals */}
+      <SocraticDrawer
+        ref={socraticDrawerRef}
+        userId={userId || undefined}
+        questionText={currentQuestion?.question}
+        selectedAnswer={selectedAnswer !== null ? currentQuestion?.options[selectedAnswer] : undefined}
+      />
     </div>
   );
 }

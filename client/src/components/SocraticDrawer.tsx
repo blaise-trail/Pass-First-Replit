@@ -3,10 +3,65 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetClose } from "@/comp
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Send, Sparkles, X, MessageCircleQuestion, BookOpen } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { Send, Sparkles, X, MessageCircleQuestion, BookOpen, Calculator, Scale, Building2, AlertTriangle } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { motion } from "framer-motion";
+import { MathReferenceModal } from "@/components/MathReferenceModal";
+import tChartSvg from "@/assets/t-chart.svg";
+import acreageLogicSvg from "@/assets/acreage-logic.svg";
+import texasShieldSvg from "@/assets/texas-shield.svg";
+import trecHierarchySvg from "@/assets/trec-hierarchy.svg";
+
+type SignalType = 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'none';
+
+const SIGNAL_CONFIG: Record<SignalType, { 
+  label: string; 
+  icon: typeof Calculator;
+  color: string;
+  svg: string | null;
+  handbookPage?: number;
+}> = {
+  math: { 
+    label: 'Math Signal', 
+    icon: Calculator,
+    color: 'bg-blue-500/10 text-blue-600 border-blue-200 dark:text-blue-400',
+    svg: tChartSvg,
+    handbookPage: 0,
+  },
+  acreage: { 
+    label: 'Acreage Signal', 
+    icon: Building2,
+    color: 'bg-green-500/10 text-green-600 border-green-200 dark:text-green-400',
+    svg: acreageLogicSvg,
+  },
+  legal: { 
+    label: 'Legal Signal', 
+    icon: Scale,
+    color: 'bg-purple-500/10 text-purple-600 border-purple-200 dark:text-purple-400',
+    svg: texasShieldSvg,
+  },
+  hierarchy: { 
+    label: 'TREC Signal', 
+    icon: Building2,
+    color: 'bg-amber-500/10 text-amber-600 border-amber-200 dark:text-amber-400',
+    svg: trecHierarchySvg,
+  },
+  keyword: { 
+    label: 'Definition Signal', 
+    icon: BookOpen,
+    color: 'bg-gray-500/10 text-gray-600 border-gray-200 dark:text-gray-400',
+    svg: null,
+  },
+  none: {
+    label: '',
+    icon: Sparkles,
+    color: '',
+    svg: null,
+  },
+};
 
 interface CognitiveDetection {
   type: 'anchoring_bias' | 'rushing' | 'repeated_error' | 'none';
@@ -58,8 +113,16 @@ interface SocraticDrawerProps {
   cognitiveDetection?: CognitiveDetection; // For amber border visual feedback
 }
 
+interface OrchestratedData {
+  response: string;
+  signal: SignalType;
+  anchoringBiasNudge?: string | null;
+  handbookPage?: number;
+}
+
 export interface SocraticDrawerHandle {
   open: (initialPrompt?: string, isNewSession?: boolean, cognitiveAlert?: CognitiveDetection) => void;
+  openOrchestrated: (data: OrchestratedData) => void;
   close: () => void;
   resetSession: () => void; // Clears conversation history for new challenge sessions
 }
@@ -67,6 +130,9 @@ export interface SocraticDrawerHandle {
 interface ChatMessage {
   role: 'user' | 'ai';
   text: string;
+  signal?: SignalType;
+  anchoringBiasNudge?: string | null;
+  handbookPage?: number;
 }
 
 export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerProps>(({ 
@@ -117,6 +183,31 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
         }]);
         setConversationHistory([]);
       }
+      setIsOpen(true);
+    },
+    openOrchestrated: (data: OrchestratedData) => {
+      // KISS: Unified entry point for orchestrated AI responses (math, legal, etc.)
+      setMessages([]);
+      setConversationHistory([]);
+      setIsNewSessionFlag(true);
+      
+      // Set cognitive alert if anchoring bias detected
+      if (data.anchoringBiasNudge) {
+        setHasCognitiveAlert(true);
+      } else {
+        setHasCognitiveAlert(false);
+      }
+      
+      // Add the AI message with signal metadata for inline SVG rendering
+      setMessages([{ 
+        role: 'ai', 
+        text: data.response,
+        signal: data.signal,
+        anchoringBiasNudge: data.anchoringBiasNudge,
+        handbookPage: data.handbookPage,
+      }]);
+      setConversationHistory([{ role: 'model', text: data.response }]);
+      setIsGlobalMode(false); // Ensure we're in question mode
       setIsOpen(true);
     },
     close: () => {
@@ -222,28 +313,90 @@ export const SocraticDrawer = forwardRef<SocraticDrawerHandle, SocraticDrawerPro
         
         <ScrollArea className="flex-1 px-10 py-8" ref={scrollRef}>
           <div className="space-y-6">
-            {messages.map((msg, i) => (
-              <motion.div 
-                key={i}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2, ease: "easeOut" }}
-                className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                data-testid={`chat-message-${msg.role}-${i}`}
-              >
-                <div 
-                  className={`
-                    max-w-[88%] px-4 py-3 text-[15px] font-sans
-                    ${msg.role === 'user' 
-                      ? 'bg-[#1E3A5F] text-white rounded-2xl rounded-br-md shadow-sm' 
-                      : 'bg-stone-100 dark:bg-zinc-800 text-foreground rounded-2xl rounded-bl-md border border-stone-200 dark:border-zinc-700'}
-                  `}
-                  style={{ lineHeight: '1.6' }}
+            {messages.map((msg, i) => {
+              const signalConfig = msg.signal ? SIGNAL_CONFIG[msg.signal] : null;
+              const SignalIcon = signalConfig?.icon || Sparkles;
+              
+              return (
+                <motion.div 
+                  key={i}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
+                  data-testid={`chat-message-${msg.role}-${i}`}
                 >
-                  {msg.role === 'ai' ? renderMessageWithFormatting(msg.text) : msg.text}
-                </div>
-              </motion.div>
-            ))}
+                  {msg.role === 'ai' && signalConfig && signalConfig.label && (
+                    <Badge variant="outline" className={`mb-2 gap-1 ${signalConfig.color}`}>
+                      <SignalIcon className="w-3 h-3" />
+                      {signalConfig.label}
+                    </Badge>
+                  )}
+                  
+                  {msg.role === 'ai' && signalConfig?.svg && (
+                    <Card className="mb-3 p-3 bg-muted/30 w-full max-w-[88%]">
+                      <img 
+                        src={signalConfig.svg} 
+                        alt={`${signalConfig.label} Visual Aid`}
+                        className="w-full max-w-xs mx-auto"
+                        data-testid="img-visual-anchor"
+                      />
+                    </Card>
+                  )}
+                  
+                  {msg.role === 'ai' && msg.anchoringBiasNudge && (
+                    <Card className="mb-3 p-3 bg-amber-500/10 border-amber-300 dark:border-amber-600 w-full max-w-[88%]">
+                      <div className="flex items-start gap-2">
+                        <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
+                        <div>
+                          <p className="text-xs font-medium text-amber-700 dark:text-amber-300 mb-1">
+                            Pattern Detected
+                          </p>
+                          <p className="text-xs text-amber-600 dark:text-amber-400" data-testid="text-bias-nudge">
+                            {msg.anchoringBiasNudge}
+                          </p>
+                        </div>
+                      </div>
+                    </Card>
+                  )}
+                  
+                  <div 
+                    className={`
+                      max-w-[88%] px-4 py-3 text-[15px] font-sans
+                      ${msg.role === 'user' 
+                        ? 'bg-[#1E3A5F] text-white rounded-2xl rounded-br-md shadow-sm' 
+                        : 'bg-stone-100 dark:bg-zinc-800 text-foreground rounded-2xl rounded-bl-md border border-stone-200 dark:border-zinc-700'}
+                    `}
+                    style={{ lineHeight: '1.6' }}
+                  >
+                    {msg.role === 'ai' ? renderMessageWithFormatting(msg.text) : msg.text}
+                  </div>
+                  
+                  {msg.role === 'ai' && msg.signal === 'math' && (
+                    <div className="mt-3">
+                      <MathReferenceModal
+                        initialPage={msg.handbookPage || 0}
+                        trigger={
+                          <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground" data-testid="button-open-math-handbook">
+                            <BookOpen className="w-4 h-4" />
+                            Open Math Handbook
+                          </Button>
+                        }
+                      />
+                    </div>
+                  )}
+                  
+                  {msg.role === 'ai' && (msg.signal === 'legal' || msg.signal === 'hierarchy') && (
+                    <div className="mt-3">
+                      <Button variant="ghost" size="sm" className="gap-2 text-muted-foreground" data-testid="button-view-legal-cheat">
+                        <Scale className="w-4 h-4" />
+                        View Legal Cheat Sheet
+                      </Button>
+                    </div>
+                  )}
+                </motion.div>
+              );
+            })}
             {sendMessage.isPending && (
               <motion.div 
                 initial={{ opacity: 0 }}
