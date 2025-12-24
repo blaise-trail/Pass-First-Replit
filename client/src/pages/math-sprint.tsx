@@ -63,6 +63,7 @@ export default function MathSprint() {
   const [showResults, setShowResults] = useState(false);
   const [showAchievementPopup, setShowAchievementPopup] = useState(false);
   const [recentWrongAnswers, setRecentWrongAnswers] = useState<string[]>([]);
+  const [learnerStyle, setLearnerStyle] = useState<'analytical' | 'narrative'>('narrative');
   
   // Update mode if URL param changes (e.g., navigating from Section VIII results)
   useEffect(() => {
@@ -70,6 +71,25 @@ export default function MathSprint() {
       setMode(urlMode);
     }
   }, [urlMode, mode]);
+  
+  // Load learner style from user profile
+  useEffect(() => {
+    const stored = localStorage.getItem("passfirst_user");
+    if (stored) {
+      try {
+        const userData = JSON.parse(stored);
+        // Map learnerMethod to analytical/narrative
+        // 'logic' → 'analytical', 'metaphors'/'repetition' → 'narrative'
+        if (userData.learnerMethod === 'logic') {
+          setLearnerStyle('analytical');
+        } else {
+          setLearnerStyle('narrative');
+        }
+      } catch (e) {
+        console.error('Error parsing user data:', e);
+      }
+    }
+  }, []);
   
   const shuffledQuestions = useMemo(() => {
     const shuffled = shuffleArray(allQuestions);
@@ -441,6 +461,7 @@ export default function MathSprint() {
                   question={currentQuestion}
                   selectedAnswer={selectedAnswer}
                   recentWrongAnswers={recentWrongAnswers}
+                  learnerStyle={learnerStyle}
                   trigger={
                     <Button variant="outline" className="gap-2" data-testid="button-need-help">
                       <HelpCircle className="w-4 h-4" />

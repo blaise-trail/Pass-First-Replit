@@ -32,6 +32,7 @@ interface MathSocraticDrawerProps {
   question: MathSprintQuestion;
   selectedAnswer: number;
   recentWrongAnswers?: string[];
+  learnerStyle?: 'analytical' | 'narrative';
   trigger?: React.ReactNode;
 }
 
@@ -85,6 +86,7 @@ export function MathSocraticDrawer({
   question,
   selectedAnswer,
   recentWrongAnswers = [],
+  learnerStyle = 'narrative',
   trigger,
 }: MathSocraticDrawerProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -127,7 +129,7 @@ export function MathSocraticDrawer({
               category: question.category,
             },
             userSelectedAnswer: userAnswerLetter,
-            learnerStyle: 'narrative',
+            learnerStyle: learnerStyle,
             recentMathAnswers: recentWrongAnswers,
           }),
         });
