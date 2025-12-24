@@ -7,6 +7,7 @@ import {
   DrawerTitle,
   DrawerDescription,
   DrawerTrigger,
+  DrawerClose,
 } from "@/components/ui/drawer";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -249,6 +250,14 @@ export function MathSocraticDrawer({
                 <p className="text-xs text-center text-muted-foreground">
                   Study the visual, think through the hint, then try again!
                 </p>
+
+                <div className="flex justify-center pt-4">
+                  <DrawerClose asChild>
+                    <Button variant="default" data-testid="button-close-help">
+                      Got It
+                    </Button>
+                  </DrawerClose>
+                </div>
               </>
             ) : null}
           </div>

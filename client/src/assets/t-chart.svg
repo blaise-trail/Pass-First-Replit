@@ -32,9 +32,13 @@
   <text x="285" y="155" text-anchor="middle" class="text-label white">RATE</text>
   <text x="285" y="172" text-anchor="middle" class="text-small white">(%)</text>
   
-  <!-- Division symbol on horizontal bar -->
-  <circle cx="90" cy="104" r="12" class="white"/>
-  <text x="90" y="110" text-anchor="middle" class="text-symbol navy">÷</text>
+  <!-- Division symbol on left side of horizontal bar -->
+  <circle cx="115" cy="104" r="12" class="white"/>
+  <text x="115" y="110" text-anchor="middle" class="text-symbol navy">÷</text>
+  
+  <!-- Division symbol on right side of horizontal bar -->
+  <circle cx="285" cy="104" r="12" class="white"/>
+  <text x="285" y="110" text-anchor="middle" class="text-symbol navy">÷</text>
   
   <!-- Multiplication symbol on vertical bar -->
   <circle cx="200" cy="220" r="12" class="white"/>
