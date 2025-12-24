@@ -101,10 +101,25 @@ function Router() {
 }
 
 function App() {
+  const [location] = useLocation();
+  const isPublicRoute = location === "/onboarding";
+  
   const style = {
     "--sidebar-width": "16rem",
     "--sidebar-width-icon": "3rem",
   };
+
+  // Render onboarding outside the sidebar layout
+  if (isPublicRoute) {
+    return (
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Onboarding />
+          <Toaster />
+        </TooltipProvider>
+      </QueryClientProvider>
+    );
+  }
 
   return (
     <QueryClientProvider client={queryClient}>
