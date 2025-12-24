@@ -26,7 +26,12 @@ function AuthenticatedLayout({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const stored = localStorage.getItem("passfirst_user");
     if (stored) {
-      setUsername(stored);
+      try {
+        const userData = JSON.parse(stored);
+        setUsername(userData.username || stored);
+      } catch {
+        setUsername(stored);
+      }
     }
   }, []);
   

@@ -68,7 +68,12 @@ export default function DailyChallenge() {
     if (!stored) {
       setLocation("/onboarding");
     } else {
-      setUsername(stored);
+      try {
+        const userData = JSON.parse(stored);
+        setUsername(userData.username || stored);
+      } catch {
+        setUsername(stored);
+      }
     }
   }, [setLocation]);
 

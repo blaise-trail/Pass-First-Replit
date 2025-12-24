@@ -50,8 +50,8 @@ export default function Onboarding() {
       examDate: formData.examDate?.toISOString(),
     }, {
       onSuccess: (user) => {
-        // Store user ID/username in local storage for simple persist
-        localStorage.setItem("passfirst_user", user.username);
+        // Store full user profile in local storage for learner style preferences
+        localStorage.setItem("passfirst_user", JSON.stringify(user));
         toast({ title: "Welcome aboard!", description: "Your journey to mastery begins now." });
         setLocation("/dashboard");
       },

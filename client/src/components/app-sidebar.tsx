@@ -52,7 +52,14 @@ export function AppSidebar() {
 
   useEffect(() => {
     const stored = localStorage.getItem("passfirst_user");
-    setUsername(stored);
+    if (stored) {
+      try {
+        const userData = JSON.parse(stored);
+        setUsername(userData.username || stored);
+      } catch {
+        setUsername(stored);
+      }
+    }
   }, []);
 
   const { data: user } = useQuery<{ id: number }>({
