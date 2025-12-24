@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { SocraticDrawer, type SocraticDrawerHandle } from "@/components/SocraticDrawer";
 import { useUser } from "@/hooks/use-users";
-import { ArrowLeft, CheckCircle, XCircle, HelpCircle, Sparkles } from "lucide-react";
+import { ArrowLeft, CheckCircle, XCircle, HelpCircle, Sparkles, Calculator } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import type { Question } from "@shared/schema";
 import { formatSlug } from "@/lib/format-utils";
@@ -298,7 +298,7 @@ export default function Practice() {
     <div className="min-h-screen bg-background text-foreground p-4 sm:p-6 lg:p-8">
       <div className="max-w-3xl mx-auto space-y-6">
         {/* Header with back button */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <Button 
             variant="ghost" 
             onClick={() => setLocation("/")}
@@ -308,8 +308,20 @@ export default function Practice() {
             <ArrowLeft className="w-4 h-4" />
             Dashboard
           </Button>
-          <div className="text-sm font-medium text-muted-foreground">
-            Question {currentIndex + 1} of {questions.length}
+          <div className="flex items-center gap-3">
+            <Button
+              variant={urlSection === 'VIII' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setLocation(urlSection === 'VIII' ? '/practice' : '/practice?section=VIII')}
+              className="gap-1.5"
+              data-testid="button-math-only-filter"
+            >
+              <Calculator className="w-4 h-4" />
+              Math Only
+            </Button>
+            <span className="text-sm font-medium text-muted-foreground">
+              {currentIndex + 1} / {questions.length}
+            </span>
           </div>
         </div>
 
