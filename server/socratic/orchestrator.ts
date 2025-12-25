@@ -115,7 +115,7 @@ const VISUAL_ANCHOR_MAP: Record<SignalType, string> = {
   'legal': '/assets/texas-shield.svg',
   'hierarchy': '/assets/trec-hierarchy.svg',
   'keyword': '/assets/t-chart.svg', // Default to T-Chart for definitions
-  'amortization': '/assets/amortization-snowball.svg',
+  'amortization': '/assets/seesaw-effect.png',
   'rights': '/assets/bundle-of-sticks.svg', // Bundle of Sticks for property rights
   'fiduciary': '/assets/texas-shield.svg', // Reuse Texas Shield for fiduciary duties
 };
@@ -166,7 +166,7 @@ export const SECTION_WARM_WELCOMES: Record<string, WarmWelcomeConfig> = {
   },
   'VIII': {
     title: 'Real Estate Calculations',
-    metaphor: `Before you calculate anything, let me share a simple picture that makes loan math click.\n\nThink of a loan like a snowball rolling uphill toward the sun. Early on, the snowball is huge — most of your payment melts into interest (the sun's heat). But as months pass, the snowball shrinks and more of your payment chips away at the actual principal.\n\n**The Sun always gets paid first.** That's the golden rule of amortization.`,
+    metaphor: `Before you calculate anything, let me share a simple picture that makes loan math click.\n\nThink of your mortgage as a Seesaw. Even though your total payment stays the same every month, the balance inside shifts. Early on, you pay mostly interest (the money bag). As time goes on, the interest goes down and more of your money hits the principal (the house), building your equity faster!\n\n**The Seesaw always balances.** That's the golden rule of amortization.`,
     signal: 'amortization',
   },
 };
@@ -341,7 +341,7 @@ export async function generateDynamicResponse(
   const amortizationMetaphor = isAmortizationQuestion
     ? learnerStyle === 'analytical'
       ? ` Remember: Early Payments = High Interest, Low Principal. Late Payments = Low Interest, High Principal. As the loan balance shrinks, less interest accrues.`
-      : ` Use the "Snowball & Sun" story: Your loan is a snowball, and your monthly payment is the sun. At first, the sun's heat mostly keeps the ice (interest) from growing. As time passes and the snowball melts, more sunlight hits the core (principal) directly. Near the end, the sun destroys the core faster and faster until it's gone.`
+      : ` Use the "Seesaw Effect" story: Think of your mortgage as a Seesaw. Even though your total payment stays the same every month, the balance inside shifts. Early on, you pay mostly interest (the money bag). As time goes on, the interest goes down and more of your money hits the principal (the house), building your equity faster!`
     : '';
 
   const signalContext: Record<SignalType, string> = {

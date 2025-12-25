@@ -107,7 +107,7 @@
     "title": "Amortization & Loan Payments",
     "metaphor": {
       "analytical": "Early payments = High Interest, Low Principal. Late payments = Low Interest, High Principal. Total Interest decreases as Principal Balance shrinks.",
-      "narrative": "Snowball & Sun: Imagine your loan is a snowball. Your monthly payment is the sun. At first, the sun's heat mostly keeps the ice (interest) from growing. As time passes, the snowball melts, and more sunlight hits the core (principal) directly. Near the end, the sun destroys the core faster and faster until it's gone."
+      "narrative": "The Seesaw Effect: Think of your mortgage as a Seesaw. Even though your total payment stays the same every month, the balance inside shifts. Early on, you pay mostly interest (the money bag). As time goes on, the interest goes down and more of your money hits the principal (the house), building your equity faster!"
     },
     "rules": [
       { "timing": "Early Payments", "principal": "Low", "interest": "High", "description": "Most of payment goes to interest" },

@@ -16,7 +16,7 @@ import tChartSvg from "@/assets/t-chart.svg";
 import acreageLogicSvg from "@/assets/acreage-logic.svg";
 import texasShieldSvg from "@/assets/texas-shield.svg";
 import trecHierarchySvg from "@/assets/trec-hierarchy.svg";
-import amortizationSnowballSvg from "@/assets/amortization-snowball.svg";
+import seesawEffectPng from "@assets/seesaw_effect_v3_1766683945728.png";
 import bundleOfRightsPng from "@assets/bundle-of-righs_1766613883256.png";
 
 type SignalType = 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'amortization' | 'rights' | 'fiduciary' | 'none';
@@ -63,7 +63,7 @@ const SIGNAL_CONFIG: Record<SignalType, {
     label: 'Amortization Signal',
     icon: Calculator,
     color: 'bg-cyan-500/10 text-cyan-600 border-cyan-200 dark:text-cyan-400',
-    svg: amortizationSnowballSvg,
+    svg: seesawEffectPng,
     handbookPage: 2, // Mortgage Payment Calculations page
   },
   rights: {
