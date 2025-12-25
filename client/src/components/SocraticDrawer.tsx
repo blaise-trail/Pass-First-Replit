@@ -14,10 +14,10 @@ import { MathReferenceModal } from "@/components/MathReferenceModal";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import tChartSvg from "@/assets/t-chart.svg";
 import trecHierarchySvg from "@/assets/trec-hierarchy.svg";
-import seesawEffectPng from "@assets/seesaw_effect_v3_1766683945728.png";
-import bundleOfRightsPng from "@assets/bundle-of-rights-2_1766687237819.png";
-import acreageLogicPng from "@assets/acreage-logic_1766687237818.png";
-import texasShieldPng from "@assets/texas-shield_1766687237819.png";
+import seesawEffectPng from "@assets/seesaw_effect_v3_1766705592458.png";
+import bundleOfRightsPng from "@assets/bundle-of-rights-2_1766705592458.png";
+import acreageLogicPng from "@assets/acreage-logic_1766705592457.png";
+import texasShieldPng from "@assets/texas-shield_1766705592458.png";
 
 type SignalType = 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'amortization' | 'rights' | 'fiduciary' | 'none';
 
