@@ -220,6 +220,8 @@ export default function Dashboard() {
   const [username, setUsername] = useState<string | null>(null);
   const [, setLocation] = useLocation();
   const [openSections, setOpenSections] = useState<Set<string>>(new Set());
+  const [nationalGroupOpen, setNationalGroupOpen] = useState(true);
+  const [stateGroupOpen, setStateGroupOpen] = useState(true);
   const [showExamDatePicker, setShowExamDatePicker] = useState(false);
   const [selectedExamDate, setSelectedExamDate] = useState("");
   
@@ -518,6 +520,14 @@ export default function Dashboard() {
 
   const nationalSections = groupedData?.sections.filter(s => !s.isTexas) || [];
   const texasSections = groupedData?.sections.filter(s => s.isTexas) || [];
+  
+  // Calculate average scores for section groups
+  const nationalAvgScore = nationalSections.length > 0 
+    ? Math.round(nationalSections.reduce((sum, s) => sum + s.score, 0) / nationalSections.length) 
+    : 0;
+  const stateAvgScore = texasSections.length > 0 
+    ? Math.round(texasSections.reduce((sum, s) => sum + s.score, 0) / texasSections.length) 
+    : 0;
 
   return (
     <div className="flex-1 min-h-screen bg-[#F9FAFB] dark:bg-background text-foreground">
@@ -826,24 +836,44 @@ export default function Dashboard() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
           >
-            <h2 className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100 mb-4 flex items-center gap-2">
-              <div className="w-1 h-6 bg-[#1E3A5F] rounded-full" />
-              National Exam Sections
-            </h2>
-            <div className="space-y-3">
-              {nationalSections.map((section, idx) => (
-                <SectionCard
-                  key={section.code}
-                  section={section}
-                  isOpen={openSections.has(section.code)}
-                  onToggle={() => toggleSection(section.code)}
-                  getSectionName={getSectionName}
-                  getStatusColor={getStatusColor}
-                  getStatusBadge={getStatusBadge}
-                  index={idx}
-                />
-              ))}
-            </div>
+            <Collapsible open={nationalGroupOpen} onOpenChange={setNationalGroupOpen}>
+              <CollapsibleTrigger asChild>
+                <button 
+                  className="w-full flex items-center justify-between mb-4 group hover-elevate active-elevate-2 rounded-lg p-2 -ml-2"
+                  data-testid="button-toggle-national-sections"
+                >
+                  <div className="flex items-center gap-2">
+                    <div className="w-1 h-6 bg-[#1E3A5F] rounded-full" />
+                    <h2 className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100">
+                      National Exam Sections
+                    </h2>
+                    {!nationalGroupOpen && (
+                      <div className="flex items-center gap-2 ml-2">
+                        <Progress value={nationalAvgScore} className="w-16 h-2" />
+                        <span className="text-sm font-medium text-muted-foreground">{nationalAvgScore}%</span>
+                      </div>
+                    )}
+                  </div>
+                  <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform duration-200 ${nationalGroupOpen ? 'rotate-0' : '-rotate-90'}`} />
+                </button>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <div className="space-y-3">
+                  {nationalSections.map((section, idx) => (
+                    <SectionCard
+                      key={section.code}
+                      section={section}
+                      isOpen={openSections.has(section.code)}
+                      onToggle={() => toggleSection(section.code)}
+                      getSectionName={getSectionName}
+                      getStatusColor={getStatusColor}
+                      getStatusBadge={getStatusBadge}
+                      index={idx}
+                    />
+                  ))}
+                </div>
+              </CollapsibleContent>
+            </Collapsible>
           </motion.section>
         )}
 
@@ -854,24 +884,44 @@ export default function Dashboard() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
           >
-            <h2 className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100 mb-4 flex items-center gap-2">
-              <div className="w-1 h-6 bg-[#DB8B0D] rounded-full" />
-              Texas State Sections
-            </h2>
-            <div className="space-y-3">
-              {texasSections.map((section, idx) => (
-                <SectionCard
-                  key={`TX-${section.code}`}
-                  section={section}
-                  isOpen={openSections.has(`TX-${section.code}`)}
-                  onToggle={() => toggleSection(`TX-${section.code}`)}
-                  getSectionName={getSectionName}
-                  getStatusColor={getStatusColor}
-                  getStatusBadge={getStatusBadge}
-                  index={idx}
-                />
-              ))}
-            </div>
+            <Collapsible open={stateGroupOpen} onOpenChange={setStateGroupOpen}>
+              <CollapsibleTrigger asChild>
+                <button 
+                  className="w-full flex items-center justify-between mb-4 group hover-elevate active-elevate-2 rounded-lg p-2 -ml-2"
+                  data-testid="button-toggle-state-sections"
+                >
+                  <div className="flex items-center gap-2">
+                    <div className="w-1 h-6 bg-[#DB8B0D] rounded-full" />
+                    <h2 className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100">
+                      Texas State Sections
+                    </h2>
+                    {!stateGroupOpen && (
+                      <div className="flex items-center gap-2 ml-2">
+                        <Progress value={stateAvgScore} className="w-16 h-2" />
+                        <span className="text-sm font-medium text-muted-foreground">{stateAvgScore}%</span>
+                      </div>
+                    )}
+                  </div>
+                  <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform duration-200 ${stateGroupOpen ? 'rotate-0' : '-rotate-90'}`} />
+                </button>
+              </CollapsibleTrigger>
+              <CollapsibleContent>
+                <div className="space-y-3">
+                  {texasSections.map((section, idx) => (
+                    <SectionCard
+                      key={`TX-${section.code}`}
+                      section={section}
+                      isOpen={openSections.has(`TX-${section.code}`)}
+                      onToggle={() => toggleSection(`TX-${section.code}`)}
+                      getSectionName={getSectionName}
+                      getStatusColor={getStatusColor}
+                      getStatusBadge={getStatusBadge}
+                      index={idx}
+                    />
+                  ))}
+                </div>
+              </CollapsibleContent>
+            </Collapsible>
           </motion.section>
         )}
 
