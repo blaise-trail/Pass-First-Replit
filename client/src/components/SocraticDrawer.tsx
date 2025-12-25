@@ -13,11 +13,11 @@ import { motion } from "framer-motion";
 import { MathReferenceModal } from "@/components/MathReferenceModal";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import tChartSvg from "@/assets/t-chart.svg";
-import acreageLogicSvg from "@/assets/acreage-logic.svg";
-import texasShieldSvg from "@/assets/texas-shield.svg";
 import trecHierarchySvg from "@/assets/trec-hierarchy.svg";
 import seesawEffectPng from "@assets/seesaw_effect_v3_1766683945728.png";
-import bundleOfRightsPng from "@assets/bundle-of-righs_1766613883256.png";
+import bundleOfRightsPng from "@assets/bundle-of-rights-2_1766687237819.png";
+import acreageLogicPng from "@assets/acreage-logic_1766687237818.png";
+import texasShieldPng from "@assets/texas-shield_1766687237819.png";
 
 type SignalType = 'math' | 'legal' | 'keyword' | 'acreage' | 'hierarchy' | 'amortization' | 'rights' | 'fiduciary' | 'none';
 
@@ -39,13 +39,13 @@ const SIGNAL_CONFIG: Record<SignalType, {
     label: 'Acreage Signal', 
     icon: Building2,
     color: 'bg-green-500/10 text-green-600 border-green-200 dark:text-green-400',
-    svg: acreageLogicSvg,
+    svg: acreageLogicPng,
   },
   legal: { 
     label: 'Legal Signal', 
     icon: Scale,
     color: 'bg-purple-500/10 text-purple-600 border-purple-200 dark:text-purple-400',
-    svg: texasShieldSvg,
+    svg: texasShieldPng,
   },
   hierarchy: { 
     label: 'TREC Signal', 
@@ -76,7 +76,7 @@ const SIGNAL_CONFIG: Record<SignalType, {
     label: 'Agency Signal',
     icon: Scale,
     color: 'bg-indigo-500/10 text-indigo-600 border-indigo-200 dark:text-indigo-400',
-    svg: texasShieldSvg, // Reuse Texas Shield for agency/fiduciary
+    svg: texasShieldPng, // Reuse Texas Shield for agency/fiduciary
   },
   none: {
     label: '',

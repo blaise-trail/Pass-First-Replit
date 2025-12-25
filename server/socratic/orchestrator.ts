@@ -111,13 +111,13 @@ export function detectAnchoringBias(
 // === VISUAL ANCHOR MAPPING ===
 const VISUAL_ANCHOR_MAP: Record<SignalType, string> = {
   'math': '/assets/t-chart.svg',
-  'acreage': '/assets/acreage-logic.svg',
-  'legal': '/assets/texas-shield.svg',
+  'acreage': '/assets/acreage-logic.png',
+  'legal': '/assets/texas-shield.png',
   'hierarchy': '/assets/trec-hierarchy.svg',
   'keyword': '/assets/t-chart.svg', // Default to T-Chart for definitions
   'amortization': '/assets/seesaw-effect.png',
-  'rights': '/assets/bundle-of-sticks.svg', // Bundle of Sticks for property rights
-  'fiduciary': '/assets/texas-shield.svg', // Reuse Texas Shield for fiduciary duties
+  'rights': '/assets/bundle-of-rights.png', // Bundle of Rights for property rights
+  'fiduciary': '/assets/texas-shield.png', // Reuse Texas Shield for fiduciary duties
 };
 
 // === WARM WELCOME CONFIGURATION ===
@@ -131,7 +131,7 @@ export interface WarmWelcomeConfig {
 export const SECTION_WARM_WELCOMES: Record<string, WarmWelcomeConfig> = {
   'I': {
     title: 'Real Property Rights',
-    metaphor: `Before we dive in, here's a simple picture that makes property law click.\n\nImagine owning land is like holding a bundle of sticks. Each stick is a different right—the 'Possession Stick,' the 'Mineral Stick,' the 'Air Rights Stick.' You can sell one stick (like mineral rights) but keep the rest.\n\n**You own the bundle. You choose which sticks to share.**`,
+    metaphor: `Owning land isn't just about the dirt; it's about the rights that come with it.\n\nEach "stick" in your bundle represents a power you hold—like the right to exclude others or the right to sell (Disposition). If you lease your property, you're just temporarily handing someone the "Possession" stick!\n\n**You own the bundle. You choose which sticks to share.**`,
     signal: 'rights',
   },
   'II': {
@@ -346,12 +346,12 @@ export async function generateDynamicResponse(
 
   const signalContext: Record<SignalType, string> = {
     'math': 'This is a MATH question. Focus on the calculation method, formula, or numerical relationship the student missed.',
-    'acreage': 'This is an ACREAGE/MEASUREMENT question. Focus on land divisions, square footage conversions, or legal description logic.',
-    'legal': `This is a TEXAS LAW question. Focus on the legal distinction, rule, or Texas-specific requirement the student confused.${propertyMetaphor}`,
+    'acreage': `This is an ACREAGE/MEASUREMENT question. Think of a Section like a square mile of Texas land. It's always 640 acres. When you see a legal description like "the NW 1/4," you are just cutting that square into four 160-acre pieces. Focus on land divisions, square footage conversions, or legal description logic.`,
+    'legal': `This is a TEXAS LAW question. Texas is a Community Property state, which means the law creates a "shield" around what you and your spouse build together. The secret to a smooth closing is knowing what's inside the shield (50/50) and what stays outside as separate property (Gifts, Inheritance, or Owned Before Marriage).${propertyMetaphor}`,
     'hierarchy': 'This is a TREC/REGULATORY question. Focus on the organizational structure, licensing requirements, or enforcement chain.',
     'keyword': 'This is a TERMINOLOGY question. Focus on the precise definition or key distinction between similar terms.',
     'amortization': `This is an AMORTIZATION question. Focus on how loan payments are divided between principal and interest over time.${amortizationMetaphor}`,
-    'rights': `This is a PROPERTY RIGHTS question. Focus on the "Bundle of Sticks" concept - which rights (possession, control, enjoyment, exclusion, disposition) are being transferred, retained, or limited.`,
+    'rights': `This is a PROPERTY RIGHTS question. Owning land isn't just about the dirt; it's about the rights that come with it. Each "stick" in your bundle represents a power you hold—like the right to exclude others or the right to sell (Disposition). If you lease your property, you're just temporarily handing someone the "Possession" stick!`,
     'fiduciary': `This is an AGENCY/FIDUCIARY question. Focus on OLDCAR duties (Obedience, Loyalty, Disclosure, Confidentiality, Accounting, Reasonable Care) and who owes what to whom.`,
   };
 
