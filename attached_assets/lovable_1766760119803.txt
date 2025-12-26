@@ -1,0 +1,270 @@
+1. ONBOARDING (6-Step Flow)
+Location: src/pages/Onboarding.tsx
+
+Implemented Steps:
+
+License Type Selection - Choose between Salesperson or Broker exam (with specs: passing scores, question counts)
+Exam Scope Selection - Choose National only, State only, or Both (saves to profile)
+Exam Date Setting - Optional calendar picker with estimated date fallback (180 days)
+Time Commitment - Sliders for daily study hours and weekly study days
+Study Navigator Introduction - Brief introduction to the personalized study system
+Diagnostic Quiz - 10-question initial assessment using practice session
+Data Stored: profiles table (license_type, exam_type, has_national_access, has_state_access, exam_date, daily_study_hours, weekly_study_days)
+
+2. PRICING & PAYMENTS
+Location: src/pages/Pricing.tsx, src/config/stripeProducts.ts
+
+Features:
+
+Two-tier pricing: Weekly ($49/week) and Guaranteed Pass ($199 one-time)
+License-based products: Separate products for Salesperson/Broker
+Stripe Integration: Full checkout flow via create-checkout edge function
+Clean unauthenticated view for visitors vs. authenticated view with sidebar
+Trust indicators and feature lists per tier
+Edge Functions: create-checkout, check-subscription, request-extension
+
+3. DASHBOARD
+Location: src/pages/Dashboard.tsx
+
+Widgets (Progressive Disclosure by Questions Answered):
+
+Questions	Features Shown
+0	Hero section, Daily Challenge, Learning Path Widget
+1+	Section Progress Widget
+25+	Today's Plan Widget
+50+	Readiness Timeline, Weakness Alerts, Weekly Task Progress, Topic Mastery Bars
+100+	Dashboard Stats Row, Weekly Progress Summary, Peer Comparison, Quick Actions
+Key Components:
+
+FirstTimeTutorial - Onboarding overlay for new users
+FeatureUnlockCelebration - Animated celebration modals
+MilestoneCelebration - Confetti + sound for milestones
+AnnouncementBanner - Admin announcements
+ExtensionRequest / UpgradeModule - Subscription management
+LearningPathWidget - Guided section navigation for new users
+Smart Study Button: Uses useSmartStudyRoute hook to determine optimal next action
+
+4. LEARNING PATH
+Location: src/pages/LearningPath.tsx, src/hooks/useStudyProgress.tsx
+
+Features:
+
+Section-by-section sequential progression (National I → VIII, then State I → VIII)
+Mastery Gate: 85% accuracy required to unlock next section
+Visual Status: Locked, In Progress, Mastered (with icons/badges)
+Progress bars per section with mastery percentage
+"Recommended Next Step" card for current unlocked section
+Study Guide + Practice buttons per section
+Database: study_progress table tracking section/subsection mastery
+
+5. STUDY GUIDE (Traditional - Pre-Socratic)
+Location: src/pages/StudyGuide.tsx, src/hooks/useStudyGuide.tsx
+
+Current Structure:
+
+Sections with subsections containing:
+Discovery Tab: Single diagnostic scenario (multiple choice) to identify knowledge gaps
+Learn Tab: Expandable accordion of concepts (definition, explanation, examples, common mistakes, exam tips)
+Test-Out Tab: 5-10 hard questions, 85% threshold to skip subsection
+Content Status: Only National Section I is fully populated with concepts
+
+Database Tables: study_guide_sections, study_guide_subsections, study_concepts
+
+6. PRACTICE MODE
+Location: src/pages/Practice.tsx, src/hooks/usePracticeSession.tsx
+
+Features:
+
+First-timer welcome screen with step-by-step guidance
+Second-timer encouragement screen after first practice
+Study Mode Toggle: Learning mode (immediate feedback) vs. Test mode (explanations at end)
+Filters: Section, difficulty, question count (10-50)
+Special Practice Types:
+Review Mistakes (wrong answers)
+Flagged Questions
+Spaced Repetition Due
+Case Study (Broker only)
+AI Quiz Generator (weak topics)
+Question interface: Flag questions, progress bar, immediate/delayed explanations
+Results screen with accuracy, topic breakdown, mastery updates
+7. QUIZ MODE
+Location: src/pages/Quiz.tsx, src/hooks/useQuizSession.tsx
+
+Features:
+
+First-timer welcome explaining Quiz vs. Practice differences
+Pre-quiz briefing with exam rules, success tips, mental preparation checklist
+Timed sessions (configurable 10-60 minutes)
+Question navigation with dot indicators
+Flag functionality for review
+Hidden score during quiz (exam simulation)
+Submit confirmation dialog
+Detailed results with question review
+8. FULL EXAM SIMULATION
+Location: src/pages/FullExamSimulation.tsx, src/hooks/useExamSession.tsx
+
+Three Exam Options:
+
+National Only: 85 questions, 150 minutes
+State Only: 40 questions (Salesperson) / 50 questions (Broker), 90 minutes
+Full Combined: Both sections sequentially
+Features:
+
+Pause/Resume functionality
+Section timer with time-up handling
+Automatic section transition (National → State)
+Exam briefing with rules, tips, mental checklist
+Official documentation links (Pearson VUE handbook/outline)
+Comprehensive results with section breakdown
+9. PASS PREDICTOR
+Location: src/pages/PassPredictor.tsx, src/hooks/usePassPredictor.tsx
+
+Features:
+
+Three-tier analysis: National score, State score, Combined score
+Readiness indicators per section
+Confidence levels: High, Medium, Low
+Weak topics and strong topics identification
+Recommended study hours calculation
+Section performance breakdown with progress bars
+Minimum 100 questions required for prediction
+Algorithm: Calculates weighted scores based on section accuracy, adjusts for exam type (Salesperson 70%, Broker 75%)
+
+10. ACHIEVEMENTS & GAMIFICATION
+Location: src/pages/Achievements.tsx, src/hooks/useAchievementBadges.tsx
+
+Badge Types:
+
+First Practice, First Quiz, First Exam
+Question Milestones (100, 250, 500, 1000)
+Study Streaks (7-day, 30-day)
+Perfect Quiz
+Topic Mastery
+Mastery Achievement
+Features:
+
+SVG badge assets in src/assets/badges/
+Progress tracking toward locked badges
+Achievement gallery showing earned vs. locked
+Earned date display
+11. PERFORMANCE ANALYTICS
+Location: src/pages/Performance.tsx, src/hooks/usePerformanceAnalytics.tsx
+
+Charts (using Recharts):
+
+Line chart: Score trend over 30 days
+Bar chart: Performance by difficulty
+Pie chart: Question distribution by difficulty
+Topic-by-topic breakdown with trend indicators (improving, declining, stable)
+Stats: Overall accuracy, topics studied, improving topics, declining topics
+
+12. STUDY RECOMMENDATIONS
+Location: src/pages/StudyRecommendations.tsx, src/hooks/useStudyRecommendations.tsx
+
+Features:
+
+Exam countdown with alert if not set
+AI-generated insights: Estimated ready date, ranking, predicted score
+Prioritized recommendations with focus areas, reasons, suggested practice
+Daily study plan with topics and estimated time per day
+Weak topics identification (<70% accuracy)
+Methodology explanation card
+13. AI STUDY TUTOR
+Location: src/components/study-tutor/, supabase/functions/study-tutor-chat/
+
+Features:
+
+Floating button accessible from any page
+Side-drawer chat interface
+Streaming responses via Lovable AI Gateway (Gemini 2.5 Pro)
+Context-aware: Passes user weak areas, recent topics, current section
+Pattern analysis integration for personalized responses
+Suggested prompts for new conversations
+System Prompt: Comprehensive AI persona as real estate exam tutor, uses Socratic hints
+
+14. SPACED REPETITION SYSTEM
+Locations:
+
+src/pages/SpacedRepetitionAnalytics.tsx
+src/hooks/useSpacedRepetitionMetrics.tsx
+Database function: calculate_next_review_date
+Algorithm:
+
+Incorrect/low confidence: 1-3 day intervals
+Correct + increasing confidence: 3 → 7 → 14 → 30 → 90 → 180 day intervals
+Mastery threshold: review_count >= 3
+Features:
+
+Due reviews tracking
+Review streak
+Mastered cards count
+Flashcard integration
+15. FLASHCARDS
+Location: src/pages/Flashcards.tsx, src/hooks/useFlashcardSession.tsx
+
+Features:
+
+Card filters: Section, category (definitions, formulas, concepts, rules)
+Study modes: All cards vs. Due for Review (spaced repetition)
+Flip animation for card interaction
+5-level confidence rating (emoji-based)
+Session results with progress breakdown
+16. DAILY CHALLENGE
+Location: src/pages/DailyChallenge.tsx, src/hooks/useDailyChallenge.tsx
+
+Features:
+
+Daily timed quiz (5 questions, 5 minutes default)
+Points system: Base points + perfect score bonus + streak bonus
+Streak tracking with visual flame indicator
+Results breakdown with points calculation
+Answer review with explanations
+Challenge stats (total completed, longest streak, total points)
+17. ADDITIONAL FEATURES
+Feature	Location	Status
+Weekly Report	src/pages/WeeklyReport.tsx	Implemented - Weekly progress summary emails
+Goals	src/pages/Goals.tsx	Implemented - Custom goal setting/tracking
+Friends	src/pages/Friends.tsx	Implemented - Friend requests, connections
+Leaderboard	src/pages/Leaderboard.tsx	Implemented - Weekly/all-time rankings
+Social Feed	src/pages/SocialFeed.tsx	Implemented - Activity posts
+Study Groups	src/pages/StudyGroups.tsx	Implemented - Group creation, sessions
+Notifications	src/components/notifications/	Implemented - Bell icon, notification center
+Search	src/pages/Search.tsx	Implemented - Question/topic search
+Quiz History	src/pages/QuizHistory.tsx	Implemented - Past session review
+Admin Dashboard	src/pages/Admin.tsx	Implemented - User management, analytics
+18. DATABASE SCHEMA HIGHLIGHTS
+Core Tables:
+
+profiles - User data, exam settings, subscription info
+questions - 1,870 questions with tags, difficulty, section mappings
+user_responses - Individual answer tracking
+quiz_sessions - Test session records
+study_progress - Section/subsection mastery tracking
+study_guide_sections/subsections/concepts - Learning content
+pass_predictions - Prediction algorithm output
+achievement_badges - Earned badges
+daily_challenges, daily_challenge_completions - Challenge system
+study_navigator_tasks - Personalized study plan tasks
+19. WHAT'S MISSING / GAPS FOR SOCRATIC TRANSITION
+Study Guide Content: Only National Section I populated; Sections II-VIII and all State sections are placeholders
+Socratic Flow: Current discovery is single-question, not multi-turn dialogue
+AI Tutor Integration in Learning: Tutor is separate from Study Guide flow; not embedded in learning progression
+Decaying Mastery: Algorithm defined in knowledge base but not fully implemented
+Case Study Questions: Framework exists but minimal content
+20. KEY HOOKS FOR REPLIT COMPARISON
+Hook	Purpose
+useOnboarding	Onboarding completion check
+useStudyProgress	Section mastery & unlocking
+useSmartStudyRoute	Intelligent routing to optimal study activity
+usePassPredictor	Exam readiness prediction
+useFeatureUnlocks	Progressive feature disclosure
+useStudyRecommendations	AI-powered study plan generation
+useAdvancedAnalytics	Confidence intervals, time-to-ready, cohort comparison
+usePredictiveWeaknessAlert	Trend detection for declining topics
+useStudyTutor	AI chat session management
+useSpacedRepetitionMetrics	Review scheduling
+This comprehensive inventory should give Replit a clear picture of what's implemented in Lovable. The platform is approximately 85% complete in core infrastructure, with the main gaps being:
+
+Complete question bank population
+Real study guide content for all sections
+True Socratic questioning flows (multi-turn dialogues replacing single discovery scenarios)
