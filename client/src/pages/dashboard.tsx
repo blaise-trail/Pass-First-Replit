@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo, useCallback } from "react";
+import { useEffect, useState, useMemo, useCallback, useRef } from "react";
 import { useLocation, Link } from "wouter";
 import { useQuery } from "@tanstack/react-query";
 import { useUser } from "@/hooks/use-users";
@@ -28,6 +28,7 @@ import {
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { motion, AnimatePresence } from "framer-motion";
+import confetti from "canvas-confetti";
 import { 
   StarMedal, 
   GrandTrophy, 
@@ -229,6 +230,11 @@ export default function Dashboard() {
   const [activeMilestone, setActiveMilestone] = useState<MilestoneData | null>(null);
   const [showMilestoneModal, setShowMilestoneModal] = useState(false);
   
+  // Victory Modal state for 100% section mastery celebration
+  const [showVictoryModal, setShowVictoryModal] = useState(false);
+  const [victorySection, setVictorySection] = useState<{ name: string; code: string; isTexas: boolean } | null>(null);
+  const celebratedSectionsRef = useRef<Set<string>>(new Set());
+  
   // Track which milestones have been acknowledged (loaded from localStorage)
   const [acknowledgedMilestones, setAcknowledgedMilestones] = useState<Set<string>>(() => {
     const acknowledged = new Set<string>();
@@ -414,6 +420,69 @@ export default function Dashboard() {
       }
     }
   }, [trophyUnlocks, acknowledgedMilestones]);
+
+  // Section Mastery Celebration: Detect when any section reaches 100%
+  useEffect(() => {
+    if (!groupedData?.sections) return;
+    
+    for (const section of groupedData.sections) {
+      if (section.score === 100) {
+        const sectionKey = section.isTexas ? `TX-${section.code}` : section.code;
+        
+        // Check if we've already celebrated this section
+        if (!celebratedSectionsRef.current.has(sectionKey)) {
+          // Mark as celebrated
+          celebratedSectionsRef.current.add(sectionKey);
+          
+          // Store in localStorage to persist across sessions
+          const celebratedKey = `passfirst_celebrated_${sectionKey}`;
+          if (localStorage.getItem(celebratedKey) !== "true") {
+            localStorage.setItem(celebratedKey, "true");
+            
+            // Get section name
+            const sectionName = section.isTexas 
+              ? TEXAS_SECTION_NAMES[section.code] || `Texas Section ${section.code}`
+              : SECTION_NAMES[section.code] || `Section ${section.code}`;
+            
+            setVictorySection({ name: sectionName, code: section.code, isTexas: section.isTexas });
+            setShowVictoryModal(true);
+            
+            // Trigger confetti burst
+            confetti({
+              particleCount: 100,
+              spread: 70,
+              origin: { y: 0.6 },
+              colors: ['#DB8B0D', '#1E3A5F', '#22C55E', '#FFD700'],
+            });
+            
+            // Second confetti burst after 300ms
+            setTimeout(() => {
+              confetti({
+                particleCount: 50,
+                spread: 100,
+                origin: { y: 0.5, x: 0.3 },
+                colors: ['#DB8B0D', '#1E3A5F', '#22C55E'],
+              });
+              confetti({
+                particleCount: 50,
+                spread: 100,
+                origin: { y: 0.5, x: 0.7 },
+                colors: ['#DB8B0D', '#1E3A5F', '#22C55E'],
+              });
+            }, 300);
+            
+            break; // Only show one celebration at a time
+          }
+        }
+      }
+    }
+  }, [groupedData?.sections]);
+
+  // Handle victory modal close
+  const handleVictoryClose = useCallback(() => {
+    setShowVictoryModal(false);
+    setVictorySection(null);
+  }, []);
 
   // Mutation to update exam date
   const updateExamDate = useMutation({
@@ -845,7 +914,7 @@ export default function Dashboard() {
             <Collapsible open={nationalGroupOpen} onOpenChange={setNationalGroupOpen}>
               <CollapsibleTrigger asChild>
                 <button 
-                  className="w-full flex items-center justify-between mb-4 group hover-elevate active-elevate-2 rounded-lg p-2"
+                  className="w-full flex items-center justify-between mb-4 group hover-elevate active-elevate-2 rounded-lg p-2 focus:outline-none focus:ring-0"
                   data-testid="button-toggle-national-sections"
                 >
                   <div className="flex items-center gap-3">
@@ -853,14 +922,16 @@ export default function Dashboard() {
                     <h2 className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100">
                       National Exam Sections
                     </h2>
+                  </div>
+                  <div className="flex items-center gap-3">
                     {!nationalGroupOpen && (
-                      <div className="flex items-center gap-2 ml-2">
+                      <div className="flex items-center gap-2">
                         <Progress value={nationalAvgScore} className="w-16 h-2" />
                         <span className="text-sm font-medium text-muted-foreground">{nationalAvgScore}%</span>
                       </div>
                     )}
+                    <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform duration-200 ${nationalGroupOpen ? 'rotate-0' : '-rotate-90'}`} />
                   </div>
-                  <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform duration-200 ${nationalGroupOpen ? 'rotate-0' : '-rotate-90'}`} />
                 </button>
               </CollapsibleTrigger>
               <CollapsibleContent>
@@ -894,7 +965,7 @@ export default function Dashboard() {
             <Collapsible open={stateGroupOpen} onOpenChange={setStateGroupOpen}>
               <CollapsibleTrigger asChild>
                 <button 
-                  className="w-full flex items-center justify-between mb-4 group hover-elevate active-elevate-2 rounded-lg p-2"
+                  className="w-full flex items-center justify-between mb-4 group hover-elevate active-elevate-2 rounded-lg p-2 focus:outline-none focus:ring-0"
                   data-testid="button-toggle-state-sections"
                 >
                   <div className="flex items-center gap-3">
@@ -902,14 +973,16 @@ export default function Dashboard() {
                     <h2 className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100">
                       Texas State Sections
                     </h2>
+                  </div>
+                  <div className="flex items-center gap-3">
                     {!stateGroupOpen && (
-                      <div className="flex items-center gap-2 ml-2">
+                      <div className="flex items-center gap-2">
                         <Progress value={stateAvgScore} className="w-16 h-2" />
                         <span className="text-sm font-medium text-muted-foreground">{stateAvgScore}%</span>
                       </div>
                     )}
+                    <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform duration-200 ${stateGroupOpen ? 'rotate-0' : '-rotate-90'}`} />
                   </div>
-                  <ChevronDown className={`w-5 h-5 text-muted-foreground transition-transform duration-200 ${stateGroupOpen ? 'rotate-0' : '-rotate-90'}`} />
                 </button>
               </CollapsibleTrigger>
               <CollapsibleContent>
@@ -961,6 +1034,53 @@ export default function Dashboard() {
         onClose={handleMilestoneClose}
         milestone={activeMilestone}
       />
+      
+      {/* Victory Modal for Section Mastery */}
+      <AnimatePresence>
+        {showVictoryModal && victorySection && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
+            onClick={handleVictoryClose}
+          >
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              transition={{ type: "spring", damping: 20, stiffness: 300 }}
+              className="bg-white dark:bg-slate-900 rounded-3xl p-8 max-w-md mx-4 text-center shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+              data-testid="modal-victory"
+            >
+              <div className="w-20 h-20 bg-[#DB8B0D]/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Trophy className="w-10 h-10 text-[#DB8B0D]" />
+              </div>
+              
+              <h2 className="text-2xl font-bold text-[#1E3A5F] dark:text-slate-100 mb-3">
+                Section Mastered!
+              </h2>
+              
+              <p className="text-lg font-semibold text-[#DB8B0D] mb-4">
+                {victorySection.name}
+              </p>
+              
+              <p className="text-muted-foreground mb-6">
+                You've locked in this knowledge. That's one step closer to your Texas Real Estate License!
+              </p>
+              
+              <Button
+                onClick={handleVictoryClose}
+                className="bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white px-8 py-3 rounded-xl text-base font-semibold"
+                data-testid="button-keep-going"
+              >
+                Keep Going
+              </Button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }
