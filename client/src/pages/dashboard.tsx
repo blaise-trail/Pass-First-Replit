@@ -533,64 +533,183 @@ export default function Dashboard() {
     <div className="flex-1 min-h-screen bg-[#F9FAFB] dark:bg-background text-foreground">
       <div className="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
         
-        {/* Hero Command Center */}
+        {/* Unified Hero Section */}
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
         >
           <Card className="bg-slate-50 dark:bg-slate-900/50 rounded-3xl p-6 sm:p-8">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
               
-              {/* Left: Readiness Ring */}
-              <div className="flex flex-col items-center">
-                <div className="relative w-32 h-32">
-                  <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="42"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="6"
-                      className="text-muted/20"
-                    />
-                    <circle
-                      cx="50"
-                      cy="50"
-                      r="42"
-                      fill="none"
-                      stroke="#DB8B0D"
-                      strokeWidth="6"
-                      strokeLinecap="round"
-                      strokeDasharray={`${overallReadiness * 2.64} 264`}
-                      className="transition-all duration-1000 ease-out"
-                    />
-                  </svg>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-3xl font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-readiness-percent">
-                      {overallReadiness}%
-                    </span>
-                    <span className="text-xs text-muted-foreground">Ready</span>
+              {/* Left: Welcome + Readiness Arc (North Star) */}
+              <div className="lg:col-span-2 flex flex-col sm:flex-row items-center gap-6">
+                {/* Readiness Ring */}
+                <div className="flex flex-col items-center flex-shrink-0">
+                  <div className="relative w-36 h-36">
+                    <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="42"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="6"
+                        className="text-muted/20"
+                      />
+                      <circle
+                        cx="50"
+                        cy="50"
+                        r="42"
+                        fill="none"
+                        stroke="#DB8B0D"
+                        strokeWidth="6"
+                        strokeLinecap="round"
+                        strokeDasharray={`${overallReadiness * 2.64} 264`}
+                        className="transition-all duration-1000 ease-out"
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center">
+                      <span className="text-4xl font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-readiness-percent">
+                        {overallReadiness}%
+                      </span>
+                      <span className="text-xs text-muted-foreground">Ready</span>
+                    </div>
                   </div>
                 </div>
-                <p className="text-sm font-medium text-[#1E3A5F] dark:text-slate-200 mt-2">
-                  Exam Readiness
-                </p>
+                
+                {/* Welcome + Stats */}
+                <div className="flex-1 text-center sm:text-left">
+                  <h1 className="text-2xl sm:text-3xl font-bold text-[#1E3A5F] dark:text-slate-100">
+                    Welcome back, {user?.displayName || username}
+                  </h1>
+                  <p className="text-sm text-muted-foreground mt-1 mb-4">
+                    {groupedData?.masteredCount || 0} sections mastered, {groupedData?.atRiskCount || 0} need attention
+                  </p>
+                  
+                  {/* Quick Stats Row */}
+                  <div className="flex flex-wrap items-center gap-4 justify-center sm:justify-start">
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm text-muted-foreground">Mastered:</span>
+                      <span className="font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-questions-mastered">
+                        {groupedData?.trueMasteredQuestionCount || 0}
+                      </span>
+                    </div>
+                    <div className="w-px h-4 bg-border" />
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm text-muted-foreground">Streak:</span>
+                      <span className="font-bold text-[#DB8B0D]" data-testid="text-current-streak">
+                        {currentStreak} {currentStreak === 1 ? "day" : "days"}
+                      </span>
+                    </div>
+                    <div className="w-px h-4 bg-border" />
+                    <div className="flex items-center gap-2">
+                      <span className="text-sm text-muted-foreground">Exam:</span>
+                      {daysToExam !== null ? (
+                        <span className="font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-days-to-exam">
+                          {daysToExam} days
+                        </span>
+                      ) : showExamDatePicker ? (
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="date"
+                            value={selectedExamDate}
+                            onChange={(e) => setSelectedExamDate(e.target.value)}
+                            min={new Date().toISOString().split('T')[0]}
+                            className="text-sm border rounded px-2 py-1 bg-background"
+                            data-testid="input-exam-date"
+                          />
+                          <Button 
+                            size="sm" 
+                            onClick={() => {
+                              if (user?.id && selectedExamDate) {
+                                updateExamDate.mutate(selectedExamDate);
+                              }
+                            }}
+                            disabled={!selectedExamDate || !user?.id || updateExamDate.isPending}
+                            data-testid="button-save-exam-date"
+                          >
+                            {updateExamDate.isPending ? "..." : "Save"}
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => setShowExamDatePicker(false)}
+                            data-testid="button-cancel-exam-date"
+                          >
+                            Cancel
+                          </Button>
+                        </div>
+                      ) : (
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => setShowExamDatePicker(true)}
+                          className="flex items-center gap-1 text-[#DB8B0D] border-[#DB8B0D]/30"
+                          data-testid="button-set-exam-date"
+                        >
+                          <Calendar className="w-3 h-3" />
+                          Set Date
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                  
+                  {/* Visual Guidance Hint */}
+                  {(groupedData?.trueMasteredQuestionCount || 0) < 10 && (
+                    <p className="text-xs text-[#DB8B0D] font-medium mt-3" data-testid="text-badge-hint">
+                      Get {10 - (groupedData?.trueMasteredQuestionCount || 0)} more right to unlock your first Mastery Badge!
+                    </p>
+                  )}
+                  
+                  {/* Smart Action Button */}
+                  <div className="mt-5">
+                    {!dailyComplete ? (
+                      <Link href="/daily">
+                        <Button 
+                          className="bg-[#DB8B0D] hover:bg-[#DB8B0D]/90 text-white px-6 py-2.5 rounded-xl text-base font-semibold"
+                          data-testid="button-smart-action"
+                        >
+                          <Zap className="w-5 h-5 mr-2" />
+                          Start Daily Challenge
+                        </Button>
+                      </Link>
+                    ) : groupedData?.weakestSection ? (
+                      <Link href={`/practice?section=${groupedData.weakestSection.code}`}>
+                        <Button 
+                          className="bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white px-6 py-2.5 rounded-xl text-base font-semibold"
+                          data-testid="button-smart-action"
+                        >
+                          <Target className="w-5 h-5 mr-2" />
+                          Master: {SECTION_NAMES[groupedData.weakestSection.code] || `Section ${groupedData.weakestSection.code}`}
+                        </Button>
+                      </Link>
+                    ) : (
+                      <Link href="/practice">
+                        <Button 
+                          className="bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white px-6 py-2.5 rounded-xl text-base font-semibold"
+                          data-testid="button-smart-action"
+                        >
+                          <ArrowRight className="w-5 h-5 mr-2" />
+                          Continue Practice
+                        </Button>
+                      </Link>
+                    )}
+                  </div>
+                </div>
               </div>
-
-              {/* Center: Activity Sparkline - Connected to Database */}
-              <div className="flex flex-col items-center">
-                <p className="text-sm font-medium text-[#1E3A5F] dark:text-slate-200 mb-3">Last 7 Days</p>
-                <div className="flex items-end gap-1 h-16">
+              
+              {/* Right: Activity Chart (Subtle) */}
+              <div className="flex flex-col items-center justify-center p-4 bg-slate-100/50 dark:bg-slate-800/30 rounded-2xl">
+                <p className="text-xs font-medium text-muted-foreground mb-2">Last 7 Days</p>
+                <div className="flex items-end gap-1.5 h-12">
                   {(activityData?.activity || []).map((day, idx) => {
-                    // Find max value for scaling
                     const maxCount = Math.max(...(activityData?.activity || []).map(d => d.count), 1);
                     const heightPercent = maxCount > 0 ? (day.count / maxCount) * 100 : 0;
                     return (
                       <div
                         key={idx}
-                        className="w-6 bg-[#1E3A5F] dark:bg-slate-400 rounded-t-sm transition-all duration-300"
-                        style={{ height: `${Math.max(heightPercent, 4)}%` }}
+                        className="w-4 bg-[#1E3A5F]/60 dark:bg-slate-400/60 rounded-t-sm transition-all duration-300"
+                        style={{ height: `${Math.max(heightPercent, 8)}%` }}
                         title={`${day.date}: ${day.count} questions`}
                         data-testid={`activity-bar-${idx}`}
                       />
@@ -599,160 +718,40 @@ export default function Dashboard() {
                 </div>
                 <p className="text-xs text-muted-foreground mt-2">Questions Answered</p>
               </div>
-
-              {/* Right: Quick Stats */}
-              <div className="flex flex-col gap-4">
-                <div className="flex flex-col gap-1">
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="text-sm text-muted-foreground">Questions Mastered</span>
-                    <span className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-questions-mastered">
-                      {groupedData?.trueMasteredQuestionCount || 0}
-                    </span>
-                  </div>
-                  {/* Visual Guidance Hint - Feature 4 */}
-                  {(groupedData?.trueMasteredQuestionCount || 0) < 10 && (
-                    <p className="text-xs text-[#DB8B0D] font-medium" data-testid="text-badge-hint">
-                      Get {10 - (groupedData?.trueMasteredQuestionCount || 0)} more right to unlock your first Mastery Badge!
-                    </p>
-                  )}
-                </div>
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-sm text-muted-foreground">Current Streak</span>
-                  <span className="text-lg font-bold text-[#DB8B0D]" data-testid="text-current-streak">
-                    {currentStreak} {currentStreak === 1 ? "day" : "days"}
-                  </span>
-                </div>
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-sm text-muted-foreground">Days to Exam</span>
-                  {daysToExam !== null ? (
-                    <span className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100" data-testid="text-days-to-exam">
-                      {daysToExam}
-                    </span>
-                  ) : showExamDatePicker ? (
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="date"
-                        value={selectedExamDate}
-                        onChange={(e) => setSelectedExamDate(e.target.value)}
-                        min={new Date().toISOString().split('T')[0]}
-                        className="text-sm border rounded px-2 py-1 bg-background"
-                        data-testid="input-exam-date"
-                      />
-                      <Button 
-                        size="sm" 
-                        onClick={() => {
-                          if (user?.id && selectedExamDate) {
-                            updateExamDate.mutate(selectedExamDate);
-                          }
-                        }}
-                        disabled={!selectedExamDate || !user?.id || updateExamDate.isPending}
-                        data-testid="button-save-exam-date"
-                      >
-                        {updateExamDate.isPending ? "..." : "Save"}
-                      </Button>
-                      <Button
-                        size="sm"
-                        variant="ghost"
-                        onClick={() => setShowExamDatePicker(false)}
-                        data-testid="button-cancel-exam-date"
-                      >
-                        Cancel
-                      </Button>
-                    </div>
-                  ) : (
-                    <Button 
-                      variant="outline" 
-                      size="sm"
-                      onClick={() => setShowExamDatePicker(true)}
-                      className="flex items-center gap-1 text-[#DB8B0D] border-[#DB8B0D]/30"
-                      data-testid="button-set-exam-date"
-                    >
-                      <Calendar className="w-3 h-3" />
-                      Set Date
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Smart Action Hero - Feature 1 */}
-            <div className="pt-6 border-t border-slate-200 dark:border-slate-700">
-              <div className="text-center mb-4">
-                <h1 className="text-xl sm:text-2xl font-bold text-[#1E3A5F] dark:text-slate-100">
-                  Welcome back, {user?.displayName || username}
-                </h1>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {groupedData?.masteredCount || 0} sections mastered, {groupedData?.atRiskCount || 0} need attention
-                </p>
-              </div>
-              
-              {/* Smart Action Hero Button (GPS Logic) */}
-              <div className="flex justify-center mt-4">
-                {!dailyComplete ? (
-                  <Link href="/daily">
-                    <Button 
-                      className="bg-[#DB8B0D] hover:bg-[#DB8B0D]/90 text-white px-8 py-3 rounded-xl text-base font-semibold"
-                      data-testid="button-smart-action"
-                    >
-                      <Zap className="w-5 h-5 mr-2" />
-                      Start Daily Challenge
-                    </Button>
-                  </Link>
-                ) : groupedData?.weakestSection ? (
-                  <Link href={`/practice?section=${groupedData.weakestSection.code}`}>
-                    <Button 
-                      className="bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white px-8 py-3 rounded-xl text-base font-semibold"
-                      data-testid="button-smart-action"
-                    >
-                      <Target className="w-5 h-5 mr-2" />
-                      Master: {SECTION_NAMES[groupedData.weakestSection.code] || `Section ${groupedData.weakestSection.code}`}
-                    </Button>
-                  </Link>
-                ) : (
-                  <Link href="/practice">
-                    <Button 
-                      className="bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white px-8 py-3 rounded-xl text-base font-semibold"
-                      data-testid="button-smart-action"
-                    >
-                      <ArrowRight className="w-5 h-5 mr-2" />
-                      Continue Practice
-                    </Button>
-                  </Link>
-                )}
-              </div>
             </div>
           </Card>
         </motion.div>
 
-        {/* Big 3 Quick Actions */}
+        {/* Quick Actions Row */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           
           {/* Daily Challenge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0 }}
+            transition={{ delay: 0.1 }}
             className="h-full"
           >
-            <Card className="p-6 rounded-2xl border-2 border-transparent hover:border-[#DB8B0D]/30 transition-colors h-full flex flex-col">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-3 bg-[#1E3A5F] rounded-xl">
-                  <Zap className="w-5 h-5 text-[#DB8B0D]" />
+            <Card className="p-5 rounded-2xl border-2 border-transparent hover:border-[#DB8B0D]/30 transition-colors h-full flex flex-col">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2.5 bg-[#1E3A5F] rounded-xl">
+                  <Zap className="w-4 h-4 text-[#DB8B0D]" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-[#1E3A5F] dark:text-slate-100">Daily Challenge</h3>
+                  <h3 className="font-bold text-[#1E3A5F] dark:text-slate-100 text-sm">Daily Challenge</h3>
                   <p className="text-xs text-muted-foreground">5 quick questions</p>
                 </div>
               </div>
-              <p className="text-sm text-muted-foreground flex-1">
-                Build your streak with a quick 5-question session.
+              <p className="text-xs text-muted-foreground flex-1">
+                Build your streak with a quick session.
               </p>
-              <Link href="/daily" className="mt-4">
+              <Link href="/daily" className="mt-3">
                 <Button 
+                  size="sm"
                   className="w-full rounded-xl bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white"
                   data-testid="button-daily-challenge"
                 >
-                  Start <ArrowRight className="w-4 h-4 ml-2" />
+                  Start <ArrowRight className="w-3 h-3 ml-1" />
                 </Button>
               </Link>
             </Card>
@@ -762,28 +761,29 @@ export default function Dashboard() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
+            transition={{ delay: 0.15 }}
             className="h-full"
           >
-            <Card className="p-6 rounded-2xl border-2 border-transparent hover:border-[#DB8B0D]/30 transition-colors h-full flex flex-col">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-3 bg-[#DB8B0D] rounded-xl">
-                  <Award className="w-5 h-5 text-white" />
+            <Card className="p-5 rounded-2xl border-2 border-transparent hover:border-[#DB8B0D]/30 transition-colors h-full flex flex-col">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2.5 bg-[#DB8B0D] rounded-xl">
+                  <Award className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-[#1E3A5F] dark:text-slate-100">Mastery Challenge</h3>
+                  <h3 className="font-bold text-[#1E3A5F] dark:text-slate-100 text-sm">Mastery Challenge</h3>
                   <p className="text-xs text-muted-foreground">10 hard questions</p>
                 </div>
               </div>
-              <p className="text-sm text-muted-foreground flex-1">
-                Score 80% to earn a badge. Hard mode only.
+              <p className="text-xs text-muted-foreground flex-1">
+                Score 80% to earn a badge.
               </p>
-              <Link href="/challenge/I" className="mt-4">
+              <Link href="/challenge/I" className="mt-3">
                 <Button 
+                  size="sm"
                   className="w-full rounded-xl bg-[#DB8B0D] hover:bg-[#DB8B0D]/90 text-white"
                   data-testid="button-mastery-challenge"
                 >
-                  Challenge <Trophy className="w-4 h-4 ml-2" />
+                  Challenge <Trophy className="w-3 h-3 ml-1" />
                 </Button>
               </Link>
             </Card>
@@ -796,38 +796,42 @@ export default function Dashboard() {
             transition={{ delay: 0.2 }}
             className="h-full"
           >
-            <Card className="p-6 rounded-2xl border-2 border-slate-200 bg-[#F1F5F9] dark:bg-slate-800/50 h-full flex flex-col">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="p-3 bg-[#1E3A5F] rounded-xl">
-                  <Target className="w-5 h-5 text-white" />
+            <Card className="p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-[#F1F5F9] dark:bg-slate-800/50 h-full flex flex-col">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="p-2.5 bg-[#1E3A5F] rounded-xl">
+                  <Target className="w-4 h-4 text-white" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-[#1E3A5F] dark:text-slate-100">Weakest Area</h3>
+                  <h3 className="font-bold text-[#1E3A5F] dark:text-slate-100 text-sm">Weakest Area</h3>
                   <p className="text-xs text-muted-foreground">AI-detected gap</p>
                 </div>
               </div>
               {groupedData?.weakestSection ? (
                 <>
-                  <p className="text-sm text-muted-foreground flex-1">
-                    Section {groupedData.weakestSection.code}: {SECTION_NAMES[groupedData.weakestSection.code] || 'Unknown'} needs work at {groupedData.weakestSection.score}%.
+                  <p className="text-xs text-muted-foreground flex-1">
+                    {SECTION_NAMES[groupedData.weakestSection.code] || `Section ${groupedData.weakestSection.code}`} at {groupedData.weakestSection.score}%
                   </p>
-                  <Link href={`/practice?section=${groupedData.weakestSection.code}`} className="mt-4">
+                  <Link href={`/practice?section=${groupedData.weakestSection.code}`} className="mt-3">
                     <Button 
+                      size="sm"
                       className="w-full rounded-xl bg-[#1E3A5F] hover:bg-[#1E3A5F]/90 text-white"
                       data-testid="button-fix-weakness"
                     >
-                      Fix Now <ArrowRight className="w-4 h-4 ml-2" />
+                      Fix Now <ArrowRight className="w-3 h-3 ml-1" />
                     </Button>
                   </Link>
                 </>
               ) : (
-                <p className="text-sm text-muted-foreground flex-1">
-                  No weak areas detected yet. Complete some practice to get AI insights.
+                <p className="text-xs text-muted-foreground flex-1">
+                  Complete practice to get AI insights.
                 </p>
               )}
             </Card>
           </motion.div>
         </div>
+
+        {/* Spacer for visual breathing room */}
+        <div className="h-2" />
 
         {/* National Sections Accordion */}
         {nationalSections.length > 0 && (
