@@ -579,10 +579,11 @@ export default function Dashboard() {
                 
                 {/* Welcome + Stats */}
                 <div className="flex-1 text-center sm:text-left">
-                  <h1 className="text-2xl sm:text-3xl font-bold text-[#1E3A5F] dark:text-slate-100">
-                    Welcome back, {user?.displayName || username}
+                  <p className="text-sm text-muted-foreground">Welcome back,</p>
+                  <h1 className="text-2xl sm:text-3xl font-bold text-[#1E3A5F] dark:text-slate-100 whitespace-nowrap">
+                    {user?.displayName || username}
                   </h1>
-                  <p className="text-sm text-muted-foreground mt-1 mb-4">
+                  <p className="text-sm text-muted-foreground mt-4 mb-5">
                     {groupedData?.masteredCount || 0} sections mastered, {groupedData?.atRiskCount || 0} need attention
                   </p>
                   
@@ -839,15 +840,16 @@ export default function Dashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
+            className="max-w-4xl mx-auto"
           >
             <Collapsible open={nationalGroupOpen} onOpenChange={setNationalGroupOpen}>
               <CollapsibleTrigger asChild>
                 <button 
-                  className="w-full flex items-center justify-between mb-4 group hover-elevate active-elevate-2 rounded-lg p-2 -ml-2"
+                  className="w-full flex items-center justify-between mb-4 group hover-elevate active-elevate-2 rounded-lg p-2"
                   data-testid="button-toggle-national-sections"
                 >
-                  <div className="flex items-center gap-2">
-                    <div className="w-1 h-6 bg-[#1E3A5F] rounded-full" />
+                  <div className="flex items-center gap-3">
+                    <div className="w-1.5 h-7 bg-[#1E3A5F] rounded-full" />
                     <h2 className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100">
                       National Exam Sections
                     </h2>
@@ -862,7 +864,7 @@ export default function Dashboard() {
                 </button>
               </CollapsibleTrigger>
               <CollapsibleContent>
-                <div className="space-y-3">
+                <div className="space-y-3 pl-1">
                   {nationalSections.map((section, idx) => (
                     <SectionCard
                       key={section.code}
@@ -887,15 +889,16 @@ export default function Dashboard() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
+            className="max-w-4xl mx-auto"
           >
             <Collapsible open={stateGroupOpen} onOpenChange={setStateGroupOpen}>
               <CollapsibleTrigger asChild>
                 <button 
-                  className="w-full flex items-center justify-between mb-4 group hover-elevate active-elevate-2 rounded-lg p-2 -ml-2"
+                  className="w-full flex items-center justify-between mb-4 group hover-elevate active-elevate-2 rounded-lg p-2"
                   data-testid="button-toggle-state-sections"
                 >
-                  <div className="flex items-center gap-2">
-                    <div className="w-1 h-6 bg-[#DB8B0D] rounded-full" />
+                  <div className="flex items-center gap-3">
+                    <div className="w-1.5 h-7 bg-[#DB8B0D] rounded-full" />
                     <h2 className="text-lg font-bold text-[#1E3A5F] dark:text-slate-100">
                       Texas State Sections
                     </h2>
@@ -910,7 +913,7 @@ export default function Dashboard() {
                 </button>
               </CollapsibleTrigger>
               <CollapsibleContent>
-                <div className="space-y-3">
+                <div className="space-y-3 pl-1">
                   {texasSections.map((section, idx) => (
                     <SectionCard
                       key={`TX-${section.code}`}
