@@ -84,6 +84,7 @@ export default function MathSprint() {
   const [learnerStyle, setLearnerStyle] = useState<'analytical' | 'narrative'>('narrative');
   const [isLoadingHelp, setIsLoadingHelp] = useState(false);
   const [userId, setUserId] = useState<number | null>(null);
+  const [wrongByCategory, setWrongByCategory] = useState<Record<string, number>>({});
   const socraticDrawerRef = useRef<SocraticDrawerHandle>(null);
   
   // Session seed for true randomization - generated once per session
@@ -253,6 +254,12 @@ export default function MathSprint() {
       // Get the wrong answer text from shuffled options
       const wrongAnswerText = shuffledOptions[selectedAnswer]?.text || '';
       setRecentWrongAnswers(prev => [...prev.slice(-4), wrongAnswerText]);
+      // Track wrong answers by category for smart help trigger
+      const category = currentQuestion.category;
+      setWrongByCategory(prev => ({
+        ...prev,
+        [category]: (prev[category] || 0) + 1
+      }));
     }
   };
 
@@ -316,6 +323,7 @@ export default function MathSprint() {
     setCorrectCount(0);
     setWrongCount(0);
     setShowResults(false);
+    setWrongByCategory({});
   };
   
   const handleModeSelect = (selectedMode: "quick" | "full") => {
@@ -330,6 +338,7 @@ export default function MathSprint() {
     setCorrectCount(0);
     setWrongCount(0);
     setShowResults(false);
+    setWrongByCategory({});
   };
 
   if (mode === "select") {
@@ -605,7 +614,7 @@ export default function MathSprint() {
               </div>
             </Card>
 
-            {!isCorrect && selectedAnswer !== null && (
+            {!isCorrect && selectedAnswer !== null && (wrongByCategory[currentQuestion.category] || 0) >= 2 && (
               <div className="mt-4 flex justify-center">
                 <Button 
                   variant="outline" 
